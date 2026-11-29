@@ -1,0 +1,6 @@
+  peringatan: FOCUS Cup 12 % tertutup tokoh
+  peringatan: FREE uji.handL tanpa tugas (rest/hold/point, atau sengaja menggantung?)
+  GAGAL: CONTACT Cup.saucerR tidak di titik genggam uji.handR (jarak 240 px)
+  RAMAI cek-kontak-gagal.png: tepi latar 0.009 / tokoh 0.038 = 0.25 (maks 0.8); kroma latar 0.08 / tokoh 0.25
+  CEK cek-kontak-gagal: GAGAL (1 tokoh)
+rc=1

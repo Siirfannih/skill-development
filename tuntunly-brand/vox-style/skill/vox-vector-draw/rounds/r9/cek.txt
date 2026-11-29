@@ -1,0 +1,21 @@
+  RAMAI scene1.png: tepi latar 0.024 / tokoh 0.093 = 0.26 (maks 0.8); kroma latar 0.29 / tokoh 0.23
+  peringatan: latar di sekitar tokoh lebih jenuh dari tokoh (turunkan saturasi/nilai latar)
+  CEK scene1: LULUS (1 tokoh)
+  peringatan: FOCUS board 8 % tertutup tokoh
+  peringatan: FACE kepala murid1 17 % tertutup tangan/prop sendiri
+  peringatan: SCALE murid2: kepala 64 % dari tokoh terbesar
+  RAMAI scene2.png: tepi latar 0.064 / tokoh 0.103 = 0.62 (maks 0.8); kroma latar 0.17 / tokoh 0.19
+  CEK scene2: LULUS (3 tokoh)
+  RAMAI scene3.png: tepi latar 0.052 / tokoh 0.083 = 0.63 (maks 0.8); kroma latar 0.37 / tokoh 0.36
+  peringatan: latar di sekitar tokoh lebih jenuh dari tokoh (turunkan saturasi/nilai latar)
+  CEK scene3: LULUS (1 tokoh)
+  RAMAI scene4.png: tepi latar 0.055 / tokoh 0.108 = 0.50 (maks 0.8); kroma latar 0.31 / tokoh 0.39
+  CEK scene4: LULUS (1 tokoh)
+rounds/r9/scene1.png: pita kosong terpanjang y=0-536 (28% tinggi); zona teks atas 380px
+LULUS
+rounds/r9/scene2.png: pita kosong terpanjang y=0-656 (34% tinggi); zona teks atas 380px
+LULUS
+rounds/r9/scene3.png: pita kosong terpanjang y=0-560 (29% tinggi); zona teks atas 380px
+LULUS
+rounds/r9/scene4.png: pita kosong terpanjang y=0-532 (28% tinggi); zona teks atas 380px
+LULUS

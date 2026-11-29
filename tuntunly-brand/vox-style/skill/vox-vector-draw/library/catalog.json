@@ -1,0 +1,1569 @@
+{
+ "generated": "2026-11-29",
+ "sheets": [
+  "library/sheets/cast-front-3q-side.png",
+  "library/sheets/cast-poses.png",
+  "library/sheets/props-1.png",
+  "library/sheets/props-2.png",
+  "library/sheets/interactions.png"
+ ],
+ "cast": [
+  {
+   "id": "budi",
+   "name": "Budi",
+   "age": "adult",
+   "role": "pria dewasa, karyawan / ayah",
+   "scale": 1,
+   "look": {
+    "build": "regular",
+    "skin": "tan",
+    "hair": "black",
+    "hairStyle": "short",
+    "top": "shirt",
+    "topColor": "blue",
+    "collarColor": "cream",
+    "bottom": "pants",
+    "bottomColor": "ink",
+    "shoeColor": "ink"
+   },
+   "outfits": {
+    "santai": {
+     "top": "tee",
+     "topColor": "sky"
+    },
+    "kurir": {
+     "top": "tee",
+     "topColor": "orange",
+     "headgear": "helmet",
+     "headgearColor": "yellow"
+    }
+   },
+   "palette": [
+    "blue",
+    "cream",
+    "ink"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  },
+  {
+   "id": "rina",
+   "name": "Rina",
+   "age": "adult",
+   "role": "wanita dewasa berhijab, ibu / pembeli",
+   "scale": 0.97,
+   "look": {
+    "build": "slim",
+    "skin": "light",
+    "hair": "black",
+    "hairStyle": "hijab",
+    "headwearColor": "pink",
+    "top": "sweater",
+    "topColor": "sky",
+    "bottom": "longSkirt",
+    "bottomColor": "forest",
+    "shoeColor": "ink"
+   },
+   "outfits": {
+    "kerja": {
+     "top": "shirt",
+     "topColor": "cream",
+     "collarColor": "pink",
+     "headwearColor": "forest",
+     "bottomColor": "ink"
+    }
+   },
+   "palette": [
+    "pink",
+    "sky",
+    "forest"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  },
+  {
+   "id": "sari",
+   "name": "Sari",
+   "age": "adult",
+   "role": "wanita dewasa, dokter / guru",
+   "scale": 0.98,
+   "look": {
+    "build": "regular",
+    "skin": "brown",
+    "hair": "black",
+    "hairStyle": "bun",
+    "top": "sweater",
+    "topColor": "orange",
+    "bottom": "pants",
+    "bottomColor": "blue",
+    "shoeColor": "ink",
+    "glasses": true
+   },
+   "outfits": {
+    "dokter": {
+     "top": "shirt",
+     "topColor": "cream",
+     "collarColor": "sky",
+     "bottomColor": "ink"
+    },
+    "guru": {
+     "top": "shirt",
+     "topColor": "sand",
+     "collarColor": "burnt",
+     "bottomColor": "ink"
+    }
+   },
+   "palette": [
+    "orange",
+    "blue",
+    "cream"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  },
+  {
+   "id": "joko",
+   "name": "Pak Joko",
+   "age": "adult",
+   "role": "pedagang / pekerja (pasar, warung)",
+   "scale": 1,
+   "look": {
+    "build": "broad",
+    "skin": "deep",
+    "hair": "black",
+    "hairStyle": "buzz",
+    "top": "tee",
+    "topColor": "green",
+    "bottom": "pants",
+    "bottomColor": "ink",
+    "shoeColor": "ink"
+   },
+   "outfits": {
+    "petani": {
+     "headgear": "caping",
+     "headgearColor": "sand",
+     "topColor": "forest"
+    },
+    "kemeja": {
+     "top": "shirt",
+     "topColor": "burnt",
+     "collarColor": "cream"
+    }
+   },
+   "palette": [
+    "green",
+    "sand",
+    "ink"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  },
+  {
+   "id": "wati",
+   "name": "Mbah Wati",
+   "age": "elder",
+   "role": "lansia (nenek)",
+   "scale": 0.92,
+   "look": {
+    "build": "slim",
+    "skin": "tan",
+    "hair": "grey",
+    "hairStyle": "bun",
+    "top": "sweater",
+    "topColor": "cream",
+    "bottom": "longSkirt",
+    "bottomColor": "burnt",
+    "shoeColor": "ink",
+    "glasses": true
+   },
+   "palette": [
+    "cream",
+    "burnt",
+    "sand"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  },
+  {
+   "id": "andi",
+   "name": "Andi",
+   "age": "teen",
+   "role": "pelajar / mahasiswa",
+   "scale": 0.97,
+   "look": {
+    "build": "slim",
+    "skin": "light",
+    "hair": "brown",
+    "hairStyle": "wavy",
+    "top": "hoodie",
+    "topColor": "yellow",
+    "bottom": "pants",
+    "bottomColor": "blue",
+    "shoeColor": "cream"
+   },
+   "outfits": {
+    "sekolah": {
+     "top": "shirt",
+     "topColor": "cream",
+     "collarColor": "ink",
+     "bottomColor": "ink"
+    }
+   },
+   "palette": [
+    "yellow",
+    "blue",
+    "cream"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  },
+  {
+   "id": "dika",
+   "name": "Dika",
+   "age": "child",
+   "role": "anak laki-laki ±7 tahun",
+   "scale": 0.72,
+   "look": {
+    "build": "slim",
+    "skin": "brown",
+    "hair": "black",
+    "hairStyle": "curly",
+    "top": "tee",
+    "topColor": "yellow",
+    "bottom": "pants",
+    "bottomColor": "blue",
+    "shoeColor": "burnt",
+    "smile": true
+   },
+   "outfits": {
+    "sekolah": {
+     "top": "shirt",
+     "topColor": "cream",
+     "collarColor": "ink",
+     "bottomColor": "burnt"
+    }
+   },
+   "palette": [
+    "yellow",
+    "blue",
+    "burnt"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  },
+  {
+   "id": "ayu",
+   "name": "Ayu",
+   "age": "child",
+   "role": "anak perempuan ±6 tahun",
+   "scale": 0.7,
+   "look": {
+    "build": "slim",
+    "skin": "tan",
+    "hair": "black",
+    "hairStyle": "long",
+    "top": "tee",
+    "topColor": "pink",
+    "bottom": "skirt",
+    "bottomColor": "forest",
+    "shoeColor": "ink",
+    "smile": true
+   },
+   "palette": [
+    "pink",
+    "forest",
+    "yellow"
+   ],
+   "views": [
+    "front",
+    "3q",
+    "side"
+   ],
+   "poses": [
+    "stand",
+    "hold",
+    "carry",
+    "point",
+    "give",
+    "receive",
+    "pour",
+    "type",
+    "write",
+    "phone",
+    "wave",
+    "think",
+    "sit",
+    "crouch",
+    "walk"
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "banknote",
+   "topic": "uang",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"hold\", { prop: Banknote }) · vars { count: 3, color: \"pink\" }",
+   "name": "Banknote",
+   "grip": "center, pinchL, pinchR, top",
+   "size": "0.1–0.14 H (lebar lembar uang); sizeFor(BANKNOTE, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "center": [
+     0,
+     -25
+    ],
+    "pinchL": [
+     -40,
+     -30
+    ],
+    "pinchR": [
+     40,
+     -30
+    ],
+    "top": [
+     0,
+     -50
+    ]
+   },
+   "keyDetails": [
+    "persegi panjang 2:1 dengan sudut sedikit bulat",
+    "medalion oval di kiri",
+    "angka nominal di kanan",
+    "bingkai garis dalam"
+   ],
+   "thumb": "library/thumbs/banknote.png"
+  },
+  {
+   "id": "coins",
+   "name": "Coins",
+   "topic": "uang",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "holdR={<Coin/>} for one coin; stacks lie on a surface",
+   "use": "<Coins x y size count/> on a counter; countCoins pose (SKILL §3.6)",
+   "size": "stack 0.05–0.06 H wide",
+   "thumb": "library/thumbs/coins.png"
+  },
+  {
+   "id": "wallet",
+   "topic": "uang",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"hold\", { prop: Wallet }) · give/receive",
+   "name": "Wallet",
+   "grip": "grip, left, right, top, under",
+   "size": "0.1–0.13 H (lebar dompet); sizeFor(WALLET, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "grip": [
+     0,
+     -30
+    ],
+    "left": [
+     -46,
+     -32
+    ],
+    "right": [
+     46,
+     -32
+    ],
+    "top": [
+     0,
+     -64
+    ],
+    "under": [
+     0,
+     2
+    ]
+   },
+   "keyDetails": [
+    "persegi lebar sudut bulat",
+    "lipatan tengah/tutup dengan jahitan",
+    "kartu dan uang menyembul di atas"
+   ],
+   "thumb": "library/thumbs/wallet.png"
+  },
+  {
+   "id": "piggybank",
+   "name": "PiggyBank",
+   "topic": "uang",
+   "from": "lib/room.tsx",
+   "status": "ok",
+   "grip": "slot: piggySlot(pig) + placeInto (coin drop)",
+   "use": "SKILL §3.6 row 'dropping a coin'",
+   "size": "≈ 0.18 H",
+   "thumb": "library/thumbs/piggybank.png"
+  },
+  {
+   "id": "calculator",
+   "topic": "uang",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"hold\", { prop: Calculator }) · type: touch(..., \"key\", { hand: \"point\" })",
+   "name": "Calculator",
+   "grip": "grip, hold, screen, key",
+   "size": "0.12–0.16 H (tinggi kalkulator); sizeFor(CALCULATOR, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "grip": [
+     0,
+     -34
+    ],
+    "hold": [
+     -30,
+     -40
+    ],
+    "screen": [
+     0,
+     -80
+    ],
+    "key": [
+     0,
+     -40
+    ]
+   },
+   "keyDetails": [
+    "badan tegak sudut bulat",
+    "layar hijau pucat di atas dengan angka",
+    "kisi tombol 4×4",
+    "satu tombol warna (=)"
+   ],
+   "thumb": "library/thumbs/calculator.png"
+  },
+  {
+   "id": "card",
+   "topic": "uang",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"hold\", { prop: Card }) · exchange(CARD, …, { from: \"pinchL\", to: \"pinchR\" })",
+   "name": "Card",
+   "grip": "center, pinchL, pinchR, top",
+   "size": "0.08–0.11 H (lebar kartu); sizeFor(CARD, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "center": [
+     0,
+     -31
+    ],
+    "pinchL": [
+     -42,
+     -31
+    ],
+    "pinchR": [
+     42,
+     -31
+    ],
+    "top": [
+     0,
+     -63
+    ]
+   },
+   "keyDetails": [
+    "persegi panjang 1,6:1 sudut bulat",
+    "chip emas kotak di kiri",
+    "garis nomor di bawah",
+    "logo bulat di kanan bawah"
+   ],
+   "thumb": "library/thumbs/card.png"
+  },
+  {
+   "id": "qris",
+   "topic": "uang",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "stands on a counter: <Qris x y={top} size/>; a phone pointed at `code`",
+   "name": "Qris",
+   "grip": "top, code",
+   "size": "0.14–0.2 H (tinggi papan QRIS berdiri); sizeFor(QRIS, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "top": [
+     0,
+     -100
+    ],
+    "code": [
+     0,
+     -51
+    ]
+   },
+   "keyDetails": [
+    "papan tegak di kaki miring (akrilik)",
+    "pita judul merah di atas",
+    "kotak kode QR hitam-putih",
+    "kaki penyangga"
+   ],
+   "thumb": "library/thumbs/qris.png"
+  },
+  {
+   "id": "receipt",
+   "topic": "uang",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"hold\", { prop: Receipt }) (anchor pinch)",
+   "name": "Receipt",
+   "grip": "pinch, center",
+   "size": "0.1–0.14 H (panjang struk); sizeFor(RECEIPT, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "pinch": [
+     0,
+     -92
+    ],
+    "center": [
+     0,
+     -50
+    ]
+   },
+   "keyDetails": [
+    "kertas sempit panjang",
+    "tepi bawah bergerigi sobekan",
+    "baris teks pendek + garis total tebal"
+   ],
+   "thumb": "library/thumbs/receipt.png"
+  },
+  {
+   "id": "basket",
+   "topic": "belanja",
+   "from": "lib/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"carry\", { prop: Basket })",
+   "name": "Basket",
+   "grip": "grip, rim",
+   "size": "0.24–0.28 H (lebar badan keranjang); sizeFor(BASKET, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "grip": [
+     0,
+     -100
+    ],
+    "rim": [
+     0,
+     -64
+    ]
+   },
+   "keyDetails": [
+    "gagang lengkung menyatu di atas (tempat genggam)",
+    "bibir tebal",
+    "lubang anyaman plastik 2 baris",
+    "belanjaan menyembul"
+   ],
+   "thumb": "library/thumbs/basket.png"
+  },
+  {
+   "id": "bag",
+   "topic": "belanja",
+   "from": "lib/props2.tsx",
+   "status": "ok",
+   "use": "act(p, \"carry\", { prop: Bag }) (default carry prop)",
+   "name": "Bag",
+   "grip": "grip",
+   "size": "0.17–0.22 H (lebar badan tas); sizeFor(BAG, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "grip": [
+     0,
+     -118
+    ]
+   },
+   "keyDetails": [
+    "badan trapesium melebar ke atas",
+    "dua tali lengkung menyatu di genggaman",
+    "belanjaan menyembul (daun / roti)"
+   ],
+   "thumb": "library/thumbs/bag.png"
+  },
+  {
+   "id": "plasticbag",
+   "topic": "belanja",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "exchange(PLASTIC_BAG, seller, buyer, { from: \"ears\", to: \"under\", giverHand: { hand: \"fist\", angle: 10 } }) · carry by \"ears\"",
+   "name": "PlasticBag",
+   "grip": "ears, earL, earR, under, belly",
+   "size": "0.13–0.17 H (lebar badan kantong); sizeFor(PLASTIC_BAG, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "ears": [
+     0,
+     -126
+    ],
+    "earL": [
+     -26,
+     -118
+    ],
+    "earR": [
+     26,
+     -118
+    ],
+    "under": [
+     0,
+     2
+    ],
+    "belly": [
+     -20,
+     -50
+    ]
+   },
+   "keyDetails": [
+    "badan karung membulat di bawah",
+    "dua telinga runcing di atas (tempat jinjing)",
+    "kerut plastik di bahu",
+    "isi berwarna terlihat samar (cabai)"
+   ],
+   "thumb": "library/thumbs/plasticbag.png"
+  },
+  {
+   "id": "scale",
+   "topic": "belanja",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "stands on a counter/cart top; things lie at `pan`",
+   "note": "vars contents chili | none",
+   "name": "Scale",
+   "grip": "pan, panL, panR, dial",
+   "size": "0.17–0.22 H (lebar badan timbangan); sizeFor(SCALE, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "pan": [
+     0,
+     -110
+    ],
+    "panL": [
+     -50,
+     -108
+    ],
+    "panR": [
+     50,
+     -108
+    ],
+    "dial": [
+     0,
+     -50
+    ]
+   },
+   "keyDetails": [
+    "badan trapesium kokoh",
+    "muka jam bulat dengan jarum dan skala",
+    "piring timbang cekung di atas tiang",
+    "isi di piring (cabai)"
+   ],
+   "thumb": "library/thumbs/scale.png"
+  },
+  {
+   "id": "cart",
+   "name": "Cart",
+   "topic": "belanja",
+   "from": "lib/sets.tsx",
+   "status": "ok",
+   "grip": "surface (rest hands on `top`)",
+   "use": "<Cart x0 x1 top bottom sign/> = counter of Exchange counter:true",
+   "size": "full frame width",
+   "thumb": "library/thumbs/cart.png"
+  },
+  {
+   "id": "counter",
+   "name": "Counter",
+   "topic": "belanja",
+   "from": "lib/scene.tsx",
+   "status": "ok",
+   "grip": "surface; standingBehind() fits it",
+   "use": "warung etalase behind a seller (SKILL §3.6)",
+   "size": "top ≈ 0.47 H",
+   "thumb": "library/thumbs/counter.png"
+  },
+  {
+   "id": "canshelf",
+   "name": "CanShelf",
+   "topic": "belanja",
+   "from": "lib/sets.tsx",
+   "status": "ok",
+   "grip": "none (background set piece, plane 1)",
+   "use": "shop wall behind people",
+   "size": "w in px",
+   "thumb": "library/thumbs/canshelf.png"
+  },
+  {
+   "id": "mug",
+   "topic": "dapur",
+   "from": "lib/props.tsx",
+   "status": "ok",
+   "use": "touch(p, MUG, place, \"handle\")",
+   "name": "Mug",
+   "grip": "handle, rim, side",
+   "size": "0.08–0.1 H (tinggi badan mug); sizeFor(MUG, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "handle": [
+     56,
+     -53
+    ],
+    "rim": [
+     0,
+     -100
+    ],
+    "side": [
+     -40,
+     -50
+    ]
+   },
+   "keyDetails": [
+    "gagang cincin di samping",
+    "bibir dengan minuman gelap",
+    "badan silinder sedikit mengecil ke bawah"
+   ],
+   "thumb": "library/thumbs/mug.png"
+  },
+  {
+   "id": "cup",
+   "topic": "dapur",
+   "from": "lib/props.tsx",
+   "status": "ok",
+   "use": "pour target / exchange by saucerL-saucerR",
+   "name": "Cup",
+   "grip": "rim, handle, saucerL, saucerR, under",
+   "size": "0.1–0.13 H (lebar bibir cangkir); sizeFor(CUP, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "rim": [
+     0,
+     -62
+    ],
+    "handle": [
+     56,
+     -39
+    ],
+    "saucerL": [
+     -76,
+     -8
+    ],
+    "saucerR": [
+     76,
+     -8
+    ],
+    "under": [
+     0,
+     2
+    ]
+   },
+   "keyDetails": [
+    "tatakan pipih lebih lebar dari cangkir",
+    "mangkuk membulat di bawah",
+    "crema + hati latte art",
+    "gagang kecil"
+   ],
+   "thumb": "library/thumbs/cup.png"
+  },
+  {
+   "id": "pitcher",
+   "topic": "dapur",
+   "from": "lib/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"pour\") (default pour prop, drawn 0.15 H)",
+   "name": "Pitcher",
+   "grip": "handle, spout, rim",
+   "size": "0.08–0.1 H (tinggi badan pitcher); sizeFor(PITCHER, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "handle": [
+     -60,
+     -56
+    ],
+    "spout": [
+     68,
+     -110
+    ],
+    "rim": [
+     0,
+     -96
+    ]
+   },
+   "keyDetails": [
+    "paruh runcing di bibir depan",
+    "gagang lingkar di belakang",
+    "badan baja melebar ke bawah",
+    "kilap vertikal"
+   ],
+   "thumb": "library/thumbs/pitcher.png"
+  },
+  {
+   "id": "plate",
+   "topic": "dapur",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"give\", { prop: Plate }) · exchange rimL/rimR",
+   "name": "Plate",
+   "grip": "rimL, rimR, under, underL, underR",
+   "size": "0.14–0.18 H (lebar piring); sizeFor(PLATE, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "rimL": [
+     -48,
+     -18
+    ],
+    "rimR": [
+     48,
+     -18
+    ],
+    "under": [
+     0,
+     2
+    ],
+    "underL": [
+     -24,
+     0
+    ],
+    "underR": [
+     24,
+     0
+    ]
+   },
+   "keyDetails": [
+    "elips lebar pipih dengan bibir",
+    "kaki tipis",
+    "nasi putih membukit + telur ceplok"
+   ],
+   "thumb": "library/thumbs/plate.png"
+  },
+  {
+   "id": "bowl",
+   "topic": "dapur",
+   "from": "lib/props2.tsx",
+   "status": "ok",
+   "use": "exchange(BOWL, …, { from: \"rimL\", to: \"rimR\" })",
+   "name": "Bowl",
+   "grip": "rim, rimL, rimR, under, underL, underR",
+   "size": "0.12–0.16 H (lebar bibir mangkuk); sizeFor(BOWL, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "rim": [
+     0,
+     -56
+    ],
+    "rimL": [
+     -50,
+     -44
+    ],
+    "rimR": [
+     50,
+     -44
+    ],
+    "under": [
+     0,
+     4
+    ],
+    "underL": [
+     -26,
+     2
+    ],
+    "underR": [
+     26,
+     2
+    ]
+   },
+   "keyDetails": [
+    "mangkuk setengah bulat di atas kaki cincin",
+    "kuah dengan bakso bulat menyembul",
+    "pita warna di bawah bibir"
+   ],
+   "thumb": "library/thumbs/bowl.png"
+  },
+  {
+   "id": "pot",
+   "topic": "dapur",
+   "from": "lib/props2.tsx",
+   "status": "ok",
+   "use": "on a counter + <Steam/>; carry by earL/earR",
+   "name": "Pot",
+   "grip": "top, earL, earR",
+   "size": "0.16–0.22 H (lebar badan panci); sizeFor(POT, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "top": [
+     0,
+     -86
+    ],
+    "earL": [
+     -60,
+     -60
+    ],
+    "earR": [
+     60,
+     -60
+    ]
+   },
+   "keyDetails": [
+    "silinder baja lebih lebar dari tinggi",
+    "dua telinga gagang di kiri dan kanan",
+    "bibir tebal + kuah keruh",
+    "garis cincin di badan"
+   ],
+   "thumb": "library/thumbs/pot.png"
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "topic": "belajar",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "holdBoth (open) / holdR (closed)",
+   "use": "POSES.read + holdBoth={<Book open/>}",
+   "size": "open ≈ 0.22 H, closed 0.12 H",
+   "thumb": "library/thumbs/book.png"
+  },
+  {
+   "id": "smartphone",
+   "topic": "belajar",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"phone\") / act(p, \"type\") (default)",
+   "name": "Smartphone",
+   "grip": "grip, side, screen, top",
+   "size": "0.14–0.17 H (tinggi ponsel); sizeFor(SMARTPHONE, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "grip": [
+     0,
+     -28
+    ],
+    "side": [
+     -24,
+     -40
+    ],
+    "screen": [
+     0,
+     -60
+    ],
+    "top": [
+     0,
+     -100
+    ]
+   },
+   "keyDetails": [
+    "badan tegak sudut bulat 2:1",
+    "layar terang hampir penuh",
+    "notch/kamera kecil di atas",
+    "kartu UI sederhana di layar"
+   ],
+   "thumb": "library/thumbs/smartphone.png"
+  },
+  {
+   "id": "phone",
+   "name": "Phone",
+   "topic": "belajar",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "holdR (thumb on the bezel), hero offset",
+   "use": "Phone screen={…} hero (custom screen)",
+   "size": "0.16 H",
+   "thumb": "library/thumbs/phone.png"
+  },
+  {
+   "id": "laptop",
+   "name": "Laptop / LaptopSide",
+   "topic": "belajar",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "typeOn(keys)",
+   "use": "desk scenes: seatedSide()/seatedFront() (SKILL §3.5)",
+   "size": "0.3 H",
+   "thumb": "library/thumbs/laptop.png"
+  },
+  {
+   "id": "clipboard",
+   "topic": "belajar",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"write\") / act(p, \"hold\") (default hold prop)",
+   "name": "Clipboard",
+   "grip": "grip, gripR, pen, top",
+   "size": "0.16–0.22 H (tinggi papan); sizeFor(CLIPBOARD, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "grip": [
+     -32,
+     -50
+    ],
+    "gripR": [
+     32,
+     -50
+    ],
+    "pen": [
+     10,
+     -54
+    ],
+    "top": [
+     0,
+     -100
+    ]
+   },
+   "keyDetails": [
+    "papan cokelat tegak",
+    "penjepit logam di atas",
+    "kertas formulir dengan baris + kotak centang"
+   ],
+   "thumb": "library/thumbs/clipboard.png"
+  },
+  {
+   "id": "calendar",
+   "topic": "belajar",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "on a wall (bg) or held by pinch; vars circle = day index",
+   "name": "Calendar",
+   "grip": "hang, top, pinch",
+   "size": "0.16–0.24 H (lebar kalender); sizeFor(CALENDAR, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "hang": [
+     0,
+     -108
+    ],
+    "top": [
+     0,
+     -100
+    ],
+    "pinch": [
+     -44,
+     -50
+    ]
+   },
+   "keyDetails": [
+    "kepala warna dengan cincin spiral di atas",
+    "kisi tanggal 7 kolom",
+    "satu tanggal dilingkari",
+    "paku gantung"
+   ],
+   "thumb": "library/thumbs/calendar.png"
+  },
+  {
+   "id": "whiteboard",
+   "name": "Whiteboard",
+   "topic": "belajar",
+   "from": "lib/room.tsx",
+   "status": "ok",
+   "grip": "whiteboardSlot(board).point(i) for pointAt",
+   "use": "pairAtBoard (SKILL §10.1)",
+   "size": "≈ 0.75 H wide",
+   "thumb": "library/thumbs/whiteboard.png"
+  },
+  {
+   "id": "barchart",
+   "name": "BarChart",
+   "topic": "belajar",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "none (on a board/screen)",
+   "use": "inside Whiteboard children or as a graphic",
+   "size": "free",
+   "thumb": "library/thumbs/barchart.png"
+  },
+  {
+   "id": "bulb",
+   "name": "Bulb",
+   "topic": "belajar",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "none (idea symbol above a head)",
+   "use": "beat 'idea': pops above the thinker",
+   "size": "0.2 H",
+   "thumb": "library/thumbs/bulb.png"
+  },
+  {
+   "id": "wallclock",
+   "name": "WallClock",
+   "topic": "rumah",
+   "from": "lib/scene.tsx",
+   "status": "ok",
+   "grip": "none (wall)",
+   "use": "time of day: time={23.75}",
+   "size": "≈ 0.15 H",
+   "thumb": "library/thumbs/wallclock.png"
+  },
+  {
+   "id": "parcel",
+   "topic": "rumah",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"give\") (default give prop) · exchange gripL/gripR",
+   "name": "Parcel",
+   "grip": "gripL, gripR, under, top",
+   "size": "0.2–0.28 H (lebar muka depan kardus); sizeFor(PARCEL, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "gripL": [
+     -48,
+     -40
+    ],
+    "gripR": [
+     48,
+     -40
+    ],
+    "under": [
+     0,
+     2
+    ],
+    "top": [
+     10,
+     -88
+    ]
+   },
+   "keyDetails": [
+    "kardus 3/4: muka depan + atas + samping",
+    "lakban melintang di atas dan turun di depan",
+    "label alamat putih"
+   ],
+   "thumb": "library/thumbs/parcel.png"
+  },
+  {
+   "id": "desk-chair",
+   "name": "Desk + Chair",
+   "topic": "rumah",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "fitted by seatedSide()/seatedFront()",
+   "use": "never placed by eye (SKILL §3.5)",
+   "size": "from the fit helper",
+   "thumb": "library/thumbs/desk-chair.png"
+  },
+  {
+   "id": "desklamp",
+   "name": "DeskLamp",
+   "topic": "rumah",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "none",
+   "use": "night desk: part=light → book → part=lamp",
+   "size": "0.25–0.3 H",
+   "thumb": "library/thumbs/desklamp.png"
+  },
+  {
+   "id": "umbrella",
+   "topic": "luar",
+   "from": "lib/props2.tsx",
+   "status": "ok",
+   "use": "holdIt(p, \"R\", UMBRELLA, handPt, { anchor: \"handle\" }) + mood rain",
+   "name": "Umbrella",
+   "grip": "handle, top, edgeL, edgeR",
+   "size": "0.55–0.65 H (lebar kubah); sizeFor(UMBRELLA, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "handle": [
+     0,
+     -40
+    ],
+    "top": [
+     0,
+     -278
+    ],
+    "edgeL": [
+     -104,
+     -184
+    ],
+    "edgeR": [
+     104,
+     -184
+    ]
+   },
+   "keyDetails": [
+    "kubah lebar dengan tepi bergerigi",
+    "tiang lurus",
+    "gagang melengkung (J)",
+    "ujung puncak",
+    "rusuk dari puncak"
+   ],
+   "thumb": "library/thumbs/umbrella.png"
+  },
+  {
+   "id": "stethoscope",
+   "topic": "kesehatan",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "touch(doc, STETHOSCOPE, { …chestOf(patient), at: \"face\" }, \"grip\", { hand: \"pinch\" }) + <StethoscopeTube neck={neckOf(doc)} …/>",
+   "name": "Stethoscope",
+   "grip": "face, grip, tube",
+   "size": "0.05–0.07 H (panjang kepala stetoskop (cakram + tangkai)); sizeFor(STETHOSCOPE, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "face": [
+     0,
+     -2
+    ],
+    "grip": [
+     0,
+     -30
+    ],
+    "tube": [
+     0,
+     -96
+    ]
+   },
+   "keyDetails": [
+    "cakram perak bulat (diafragma)",
+    "tangkai pendek ke selang",
+    "selang gelap melengkung ke leher (StethoscopeTube)"
+   ],
+   "thumb": "library/thumbs/stethoscope.png"
+  },
+  {
+   "id": "firstaid",
+   "topic": "kesehatan",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"carry\", { prop: FirstAid }) (anchor handle) · on a shelf",
+   "name": "FirstAid",
+   "grip": "handle, under, gripL, gripR",
+   "size": "0.2–0.26 H (lebar kotak); sizeFor(FIRST_AID, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "handle": [
+     0,
+     -90
+    ],
+    "under": [
+     0,
+     2
+    ],
+    "gripL": [
+     -48,
+     -40
+    ],
+    "gripR": [
+     48,
+     -40
+    ]
+   },
+   "keyDetails": [
+    "kotak sudut bulat terang",
+    "palang besar di tengah",
+    "gagang di atas",
+    "gesper/garis tutup"
+   ],
+   "thumb": "library/thumbs/firstaid.png"
+  },
+  {
+   "id": "wateringcan",
+   "topic": "kebun",
+   "from": "library/props.tsx",
+   "status": "ok",
+   "use": "act(p, \"pour\", { prop: WateringCan, target }) + touch(..., \"back\") for the second hand",
+   "name": "WateringCan",
+   "grip": "handle, spout, body, back",
+   "size": "0.22–0.28 H (lebar badan gembor); sizeFor(WATERING_CAN, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "handle": [
+     -36,
+     -108
+    ],
+    "spout": [
+     126,
+     -92
+    ],
+    "body": [
+     0,
+     -40
+    ],
+    "back": [
+     -58,
+     -52
+    ]
+   },
+   "keyDetails": [
+    "badan tong membulat",
+    "corong panjang miring dari bawah depan",
+    "kepala pancur melebar di ujung corong",
+    "gagang lengkung di atas belakang"
+   ],
+   "thumb": "library/thumbs/wateringcan.png"
+  },
+  {
+   "id": "plant",
+   "name": "Plant",
+   "topic": "kebun",
+   "from": "lib/objects.tsx",
+   "status": "ok",
+   "grip": "pour target = pot top (size/300 × 130 above y)",
+   "use": "<Plant x y size/> on the ground or a table",
+   "size": "0.3–0.35 H",
+   "thumb": "library/thumbs/plant.png"
+  },
+  {
+   "id": "bike",
+   "topic": "kendaraan",
+   "from": "lib/props2.tsx",
+   "status": "ok",
+   "use": "HeroFull prop slot; hands on saddle/rim with touch()",
+   "name": "Bike",
+   "grip": "rearAxle, frontAxle, rimTop, rimBack, rimFront, tireLow, saddle",
+   "size": "0.42–0.48 H (diameter roda); sizeFor(BIKE, H)",
+   "anchors": {
+    "base": [
+     0,
+     0
+    ],
+    "rearAxle": [
+     -80,
+     -50
+    ],
+    "frontAxle": [
+     80,
+     -50
+    ],
+    "rimTop": [
+     -80,
+     -96
+    ],
+    "rimBack": [
+     -126,
+     -50
+    ],
+    "rimFront": [
+     -36,
+     -50
+    ],
+    "tireLow": [
+     -112,
+     -18
+    ],
+    "saddle": [
+     -30,
+     -116
+    ]
+   },
+   "keyDetails": [
+    "dua roda besar berjari-jari",
+    "rangka segitiga",
+    "sadel di atas tiang",
+    "stang di depan",
+    "rantai + gir belakang"
+   ],
+   "thumb": "library/thumbs/bike.png"
+  },
+  {
+   "id": "scooter",
+   "name": "Scooter",
+   "topic": "kendaraan",
+   "from": "lib/outdoor.tsx",
+   "status": "draft",
+   "grip": "none (parked; rider pose not solved)",
+   "use": "HeroFull prop slot / background (depth)",
+   "size": "≈ 0.9 H long",
+   "note": "riding pose not in the library: request it",
+   "thumb": "library/thumbs/scooter.png"
+  }
+ ]
+}

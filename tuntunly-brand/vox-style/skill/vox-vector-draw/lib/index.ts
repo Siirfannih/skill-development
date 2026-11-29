@@ -1,0 +1,34 @@
+export { Character, RIG, seatedHipY, seatHeightFor, handPositions, torsoFrame } from "./Character";
+export { reach } from "./rig";
+export type { CharacterProps, Top, Bottom, Build } from "./Character";
+export { BUILD, KID } from "./Character";
+export { POSES, blendPose, spring, idle, walk } from "./poses";
+export type { Pose, PoseName, HandShape, View, Eyes } from "./poses";
+export { Book, Phone, Bulb, Coins, BarChart, LineChart, Laptop, Desk, Chair, DeskLamp, Plant, Shop, LaptopSide, chairSizeFor, deskTop } from "./objects";
+export { Grain } from "./Grain";
+export { VoxTheme, useTheme, useScene } from "./theme";
+export type { Theme, ClothName, SkinName, HairColor, AccentName, SceneRoles, SceneSet, SceneMode } from "./theme";
+export { tuntunly } from "./themes/tuntunly";
+export { shift, mix, tone, lstar, valueGap } from "./color";
+export { taper, capsule, rrect, roundPoly } from "./geom";
+export { FRAME_9x16, Backdrop, LightPool, Sun, Moon, Window, WallClock, Door, DeskFront, Counter, Coin, Pencil, PaperSheet, seatedFront, standingBehind, seatedSide, Fitted, FIG_9x16, pairAtBoard } from "./scene";
+export { Whiteboard, whiteboardSlot, PiggyBank, piggySlot, KitchenCounter, Pie } from "./room";
+export { Mountains, Tree, Facade, Scooter, Sickle, RiceBundle, RiceClump, RiceField, fade, fadeTone } from "./outdoor";
+export type { Depth, Peak } from "./outdoor";
+export { handAt, pointAt, placeInto } from "./aim";
+export { HAND_GRIP } from "./parts";
+export type { Headgear } from "./parts";
+// r10: props as specs (construction method) + the hand ↔ prop grip library. references/props-and-hands.md
+export { buildProp, propPoint, propTransform, PropWorksheet, shapeCount, BUDGET, STEP_NAMES } from "./prop";
+export type { PropSpec, PropShape, PropPlace, PropProps, Role, Budget, Step } from "./prop";
+export { Mug, MUG, Cup, CUP, Pitcher, PITCHER, Basket, BASKET, Boat, BOAT, Net, NET, Rope, Stream } from "./props";
+export { gripOn, hold, inHand, carry, pour, pull, give, typeOn, restOn, point, shoulderAt, Held } from "./grip";
+// r11: the scene layer. Shot templates (composition), interaction solvers (contacts), moods (sky/weather/backdrop), set pieces.
+export { shot, Shot, Cast } from "./shots";
+export type { ShotKind, ShotLayout, ShotOpts, Slot } from "./shots";
+export { exchange, use, touch, carryIt, pourIt, holdIt, rest, sideToward, withPose, Contacts } from "./interact";
+export type { Contact, Actor } from "./interact";
+export { moodOf, MoodProvider, useMood, useMoodName, useBgTone, bgTone, bgColor, MoodBackdrop, Rain, Puddle } from "./mood";
+export type { Mood, MoodName, Plane } from "./mood";
+export { Cart, Pegboard, CanShelf } from "./sets";
+export { Bowl, BOWL, Pot, POT, Steam, Umbrella, UMBRELLA, Bag, BAG, Wrench, WRENCH, Bike, BIKE } from "./props2";

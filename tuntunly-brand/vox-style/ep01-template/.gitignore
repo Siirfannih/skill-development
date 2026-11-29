@@ -1,0 +1,9 @@
+# keluaran render dan audio besar: tidak masuk repo (repo publik)
+out/
+audio/
+qc/
+remotion/node_modules
+remotion/public/audio/
+*.wav
+*.mp4
+*.mp3

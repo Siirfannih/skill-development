@@ -1,0 +1,32 @@
+{
+  "_catatan": "Detik peristiwa visual = detik SFX (satu sumber untuk visual dan alat/mix.py). Diturunkan dari kata.json (onset kata VO).",
+  "durasi": 56.3,
+  "adegan": [
+    {"id": "pembuka",  "mulai": 0.0,   "medan": "krem",     "masuk": {"jenis": "potong"}},
+    {"id": "kokbisa",  "mulai": 4.50,  "medan": "bakar",    "masuk": {"jenis": "wipe", "dari": "bawah"}, "keluar": {"jenis": "kolaps", "at": 6.18}},
+    {"id": "pantai1",  "mulai": 6.18,  "medan": "krem",     "masuk": {"jenis": "potong"}, "bawah": true},
+    {"id": "mikir",    "mulai": 15.72, "medan": "kuning",     "masuk": {"jenis": "iris"}, "keluar": {"jenis": "kolaps", "at": 19.28}},
+    {"id": "pantai2",  "mulai": 19.28, "medan": "krem",     "masuk": {"jenis": "potong"}, "bawah": true},
+    {"id": "pantai3",  "mulai": 30.28, "medan": "hijauTua", "masuk": {"jenis": "wipe", "dari": "kanan"}},
+    {"id": "hotelling","mulai": 35.72, "medan": "bakar",    "masuk": {"jenis": "iris"}},
+    {"id": "peta",     "mulai": 40.05, "medan": "krem",     "masuk": {"jenis": "whip", "arah": 1}},
+    {"id": "rugi",     "mulai": 49.60, "medan": "hijauTua", "masuk": {"jenis": "wipe", "dari": "kiri"}},
+    {"id": "rumahmu",  "mulai": 52.92, "medan": "krem",     "masuk": {"jenis": "iris"}}
+  ],
+  "t": {
+    "gerobakA_rakit": 0.30, "penjualA_muncul": 0.62, "payungA_buka": 1.00, "ujung_tanda": 1.35,
+    "gerobakB_mendarat": 3.40, "penjualB_muncul": 3.58, "lirikA": 3.95,
+    "laut_gambar": 6.36, "label_0": 6.92, "label_1km": 7.14, "pembeli_dup": 7.87, "pembeli_rata": 8.57,
+    "gerobakA_d_mendarat": 11.55, "label_q": 11.74, "gerobakB_d_mendarat": 12.88, "label_3q": 13.07,
+    "pilih": 14.47,
+    "mikir_pose": 16.68, "lho": 17.33, "tunjuk": 17.98,
+    "A_geser1": 19.64, "semua_kiri": 20.13, "plus_tengah": 21.41,
+    "B_geser1": 24.42, "terus1": 25.55, "terus2": 25.89, "ketemu": 28.50, "nempel": 29.61,
+    "B_mundur": 31.15, "hilang": 32.43, "B_kembali": 34.21, "B_nempel2": 34.95,
+    "kertas_rakit": 36.14, "tokoh_muncul": 36.36, "garis_gambar": 37.92, "titik_ketemu": 38.40, "angka1929": 38.75,
+    "tokoA": 40.40, "tokoB": 40.62, "jadi_pin": 41.47, "jalan_gambar": 41.95, "sekolah": 43.87, "rumah": 44.53,
+    "titik_ramai": 45.34, "incar": 47.31, "pin_mendarat": 48.07, "sepi": 48.65,
+    "ujung_pembeli": 50.67, "jalur": 51.61,
+    "rumahku": 53.30, "toko_A2": 54.11, "toko_B2": 54.26, "tanya": 54.60
+  }
+}

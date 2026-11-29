@@ -1,0 +1,8 @@
+  peringatan: HERO Bowl 10 % tertutup
+  RAMAI scene1.png: tepi latar 0.017 / tokoh 0.064 = 0.27 (maks 0.8); kroma latar 0.18 / tokoh 0.22
+  CEK scene1: LULUS (2 tokoh)
+  peringatan: FACE kepala ibu 16 % tertutup tangan/prop sendiri
+  RAMAI scene2.png: tepi latar 0.048 / tokoh 0.073 = 0.65 (maks 0.8); kroma latar 0.17 / tokoh 0.20
+  CEK scene2: LULUS (1 tokoh)
+  RAMAI scene3.png: tepi latar 0.054 / tokoh 0.074 = 0.73 (maks 0.8); kroma latar 0.15 / tokoh 0.21
+  CEK scene3: LULUS (1 tokoh)

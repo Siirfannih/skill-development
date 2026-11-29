@@ -1,0 +1,355 @@
+{
+ "_catatan": "Cue SFX ep01: '@kunci' = detik dari waktu.json t; '@kunci+0.2' = sesudahnya. Satu cue = satu peristiwa yang terlihat.",
+ "cue": [
+  [
+   "@gerobakA_rakit",
+   "muncul",
+   "roda gerobak A"
+  ],
+  [
+   "@gerobakA_rakit+0.17",
+   "muncul",
+   "badan gerobak A"
+  ],
+  [
+   "@payungA_buka",
+   "muncul",
+   "payung terbuka"
+  ],
+  [
+   "@penjualA_muncul",
+   "muncul",
+   "penjual A"
+  ],
+  [
+   "@ujung_tanda",
+   "muncul",
+   "batu ujung pantai"
+  ],
+  [
+   "@gerobakB_mendarat-0.87",
+   "geser",
+   "gerobak B didorong masuk"
+  ],
+  [
+   "@gerobakB_mendarat",
+   "tiba",
+   "gerobak B berhenti persis di sebelah"
+  ],
+  [
+   "4.70",
+   "wipe",
+   "medan bakar naik"
+  ],
+  [
+   "5.84",
+   "aksen",
+   "Soalnya gini"
+  ],
+  [
+   "6.42",
+   "kolaps",
+   "medan jadi penggaris"
+  ],
+  [
+   "@label_0",
+   "ketik",
+   "label 0"
+  ],
+  [
+   "@label_1km",
+   "ketik",
+   "label 1 km"
+  ],
+  [
+   "@pembeli_dup",
+   "duplikat",
+   "pembeli 1"
+  ],
+  [
+   "@pembeli_dup+0.17",
+   "duplikat",
+   "pembeli 2-3"
+  ],
+  [
+   "@pembeli_dup+0.37",
+   "duplikat",
+   "pembeli 4-7"
+  ],
+  [
+   "@gerobakA_d_mendarat-0.93",
+   "geser",
+   "gerobak A didorong masuk"
+  ],
+  [
+   "@gerobakA_d_mendarat",
+   "tiba",
+   "gerobak A di 1/4"
+  ],
+  [
+   "@label_q",
+   "ketik",
+   "label 1/4"
+  ],
+  [
+   "@gerobakB_d_mendarat-0.93",
+   "geser",
+   "gerobak B didorong masuk"
+  ],
+  [
+   "@gerobakB_d_mendarat",
+   "tiba",
+   "gerobak B di 3/4"
+  ],
+  [
+   "@label_3q",
+   "ketik",
+   "label 3/4"
+  ],
+  [
+   "@pilih",
+   "muncul",
+   "wilayah tumbuh, pembeli memilih"
+  ],
+  [
+   "15.98",
+   "iris",
+   "dorong ke payung A"
+  ],
+  [
+   "@mikir_pose",
+   "muncul",
+   "pose mikir"
+  ],
+  [
+   "@lho",
+   "aksen",
+   "loh: melompat kecil"
+  ],
+  [
+   "@tunjuk",
+   "tiba",
+   "menunjuk ke tengah"
+  ],
+  [
+   "18.35",
+   "geser",
+   "geser dikit"
+  ],
+  [
+   "19.52",
+   "kolaps",
+   "medan kuning jadi payung"
+  ],
+  [
+   "@A_geser1",
+   "geser",
+   "A geser ke tengah"
+  ],
+  [
+   "@plus_tengah",
+   "muncul",
+   "pembeli tengah pindah ke A"
+  ],
+  [
+   "@B_geser1",
+   "geser",
+   "B ikut geser"
+  ],
+  [
+   "@terus1",
+   "geser",
+   "A geser lagi"
+  ],
+  [
+   "@terus2",
+   "geser",
+   "B geser lagi"
+  ],
+  [
+   "26.65",
+   "geser",
+   "A geser"
+  ],
+  [
+   "27.22",
+   "geser",
+   "B geser"
+  ],
+  [
+   "@ketemu",
+   "geser",
+   "ketemu di tengah"
+  ],
+  [
+   "@nempel",
+   "benturan",
+   "menempel (puncak)"
+  ],
+  [
+   "30.48",
+   "wipe",
+   "medan hijau tua menyapu"
+  ],
+  [
+   "@B_mundur",
+   "geser",
+   "B mundur ke ujung"
+  ],
+  [
+   "@hilang",
+   "muncul",
+   "pembeli tengah pindah ke A"
+  ],
+  [
+   "@B_kembali",
+   "geser",
+   "B kembali"
+  ],
+  [
+   "@B_nempel2",
+   "tiba",
+   "B menempel lagi"
+  ],
+  [
+   "35.98",
+   "iris",
+   "dorong ke titik tengah"
+  ],
+  [
+   "@kertas_rakit",
+   "kertas",
+   "kertas masuk"
+  ],
+  [
+   "@tokoh_muncul",
+   "muncul",
+   "Hotelling"
+  ],
+  [
+   "@garis_gambar",
+   "geser",
+   "garis pantai digambar"
+  ],
+  [
+   "39.00",
+   "tiba",
+   "dua titik bertemu"
+  ],
+  [
+   "@angka1929",
+   "ketik",
+   "1929 diketik"
+  ],
+  [
+   "40.05",
+   "whip",
+   "whip pan hotelling -> peta (v4)"
+  ],
+  [
+   "@tokoA",
+   "muncul",
+   "toko A"
+  ],
+  [
+   "@tokoB",
+   "muncul",
+   "toko B"
+  ],
+  [
+   "@jadi_pin",
+   "kolaps",
+   "toko jadi pin"
+  ],
+  [
+   "@jalan_gambar",
+   "geser",
+   "jalan besar menggambar"
+  ],
+  [
+   "@sekolah",
+   "muncul",
+   "sekolah"
+  ],
+  [
+   "@rumah",
+   "duplikat",
+   "perumahan"
+  ],
+  [
+   "@rumah+0.25",
+   "duplikat",
+   "perumahan 2"
+  ],
+  [
+   "@titik_ramai",
+   "muncul",
+   "titik ramai 1"
+  ],
+  [
+   "@titik_ramai+0.15",
+   "muncul",
+   "titik ramai 2-3"
+  ],
+  [
+   "@incar",
+   "kolaps",
+   "dua pin terbang"
+  ],
+  [
+   "@pin_mendarat",
+   "tiba",
+   "pin mendarat di titik yang sama"
+  ],
+  [
+   "49.80",
+   "wipe",
+   "medan hijau tua menyapu"
+  ],
+  [
+   "@ujung_pembeli",
+   "muncul",
+   "pembeli ujung"
+  ],
+  [
+   "@jalur",
+   "geser",
+   "jejak memanjang"
+  ],
+  [
+   "53.18",
+   "iris",
+   "dorong ke pembeli ujung"
+  ],
+  [
+   "@rumahku",
+   "muncul",
+   "rumahmu"
+  ],
+  [
+   "@toko_A2",
+   "tiba",
+   "pin toko A"
+  ],
+  [
+   "@toko_B2",
+   "tiba",
+   "pin toko B"
+  ],
+  [
+   "@tanya",
+   "aksen",
+   "juga?"
+  ],
+  [
+   "23.2",
+   "dorong",
+   "kamera pan ke B (v4, ganti potong-zoom)"
+  ],
+  [
+   "34.4",
+   "dorong",
+   "kamera dorong ke titik tengah (v4, ganti potong-zoom)"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+$ node harness/render.mjs <tmp> --entry blind-test-2/scenes.tsx --check
+  CEK scene1-student-night: LULUS (1 tokoh)
+  CEK scene2-saving: LULUS (1 tokoh)
+  GAGAL: EDGE fig@940,1680: legs terpotong tepi frame (6592 px²)
+  GAGAL: EDGE fig@940,1680: torso terpotong tepi frame (13328 px²)
+  GAGAL: EDGE fig@940,1680: armL terpotong tepi frame (6176 px²)
+  GAGAL: TOUCH fig@170,1680.handR menyentuh fig@940,1680.torso (912 px²)
+  GAGAL: TOUCH fig@170,1680.handR menyentuh fig@940,1680.armR (96 px²)
+  GAGAL: TOUCH fig@940,1680.armR menyentuh fig@170,1680.handR (96 px²)
+  CEK scene3-whiteboard: GAGAL (2 tokoh)
+(render.mjs keluar dengan kode 1 = GAGAL)
+
+$ node harness/render.mjs rounds/r8 --entry rounds/r8/scenes.tsx --check
+  CEK scene1: LULUS (1 tokoh)
+  CEK scene2: LULUS (1 tokoh)
+  peringatan: FOCUS board 15 % tertutup tokoh
+  CEK scene3: LULUS (2 tokoh)
+
+$ kosong.py
+rounds/r8/scene1.png: pita kosong terpanjang y=0-400 (21% tinggi); zona teks atas 380px
+LULUS
+rounds/r8/scene2.png: pita kosong terpanjang y=0-524 (27% tinggi); zona teks atas 380px
+LULUS
+rounds/r8/scene3.png: pita kosong terpanjang y=0-640 (33% tinggi); zona teks atas 380px
+LULUS
+
+$ r7 regresi
+  CEK scene1: LULUS (1 tokoh)
+  CEK scene2: LULUS (1 tokoh)

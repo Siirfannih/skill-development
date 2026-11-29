@@ -1,0 +1,17 @@
+{
+  "name": "vox-vector-draw",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node harness/render.mjs out",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.23.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.5.4"
+  }
+}

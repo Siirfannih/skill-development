@@ -1,0 +1,9 @@
+node_modules/
+.tmp/
+rounds/*/banding.png
+rounds/*/zoom*.png
+anchors/local/
+rounds/**/kritik/local/
+library/**/kritik/local/
+library/demo/draf*/
+library/demo/final/

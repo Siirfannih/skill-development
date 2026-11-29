@@ -1,0 +1,114 @@
+{
+ "_catatan": "Peta peristiwa visual -> SFX gaya Tuntunly Vox. Satu peristiwa = satu file (tanpa lapis ganda kecuali 'benturan'). level_db relatif median ucapan VO; 'jangkar' = bagian file yang diletakkan tepat di detik peristiwa (onset untuk transien, puncak untuk whoosh). Lisensi: Epidemic = akun Irfan (KATALOG.md, putusan PAKAI/CADANGAN), Kenyset = paket gratis Pixabay (lisensi belum diverifikasi per file).",
+ "akar": "~/sfx",
+ "peristiwa": {
+  "muncul": {
+   "file": "Kenyset/creatorshome-plop-333525.mp3",
+   "level_db": -11,
+   "jangkar": "onset",
+   "maks_dtk": 0.34,
+   "untuk": "benda/tokoh merakit diri atau muncul (pegas)"
+  },
+  "duplikat": {
+   "file": "Kenyset/multi-pop-2-188167.mp3",
+   "level_db": -13,
+   "jangkar": "onset",
+   "maks_dtk": 0.22,
+   "untuk": "1 -> banyak (tiap gelombang duplikasi, maks 3 cue)"
+  },
+  "geser": {
+   "file": "Epidemic/taktil/paper-sheet-laminated-slide-01-91b5b50b.wav",
+   "level_db": -14,
+   "jangkar": "onset",
+   "maks_dtk": 0.6,
+   "untuk": "benda berpindah di tanah / garis menggambar diri"
+  },
+  "tiba": {
+   "file": "Epidemic/mekanik/led-plastic-button-press-single-ab33e364.wav",
+   "level_db": -9,
+   "jangkar": "onset",
+   "maks_dtk": 0.25,
+   "untuk": "benda berhenti/snap di posisi (gerobak tiba, pin mendarat, menempel)"
+  },
+  "benturan": {
+   "file": "Epidemic/impact/impact-cinematic-hit-thud-thin-reverb-866b9c73.wav",
+   "level_db": -10,
+   "jangkar": "onset",
+   "maks_dtk": 0.7,
+   "untuk": "momen puncak saja (maks 2 per video)"
+  },
+  "ketik": {
+   "file": "Epidemic/mekanik/keyboard-apple-key-press-single-d58cda3c.wav",
+   "level_db": -17,
+   "jangkar": "onset",
+   "maks_dtk": 0.2,
+   "untuk": "label mono diketik"
+  },
+  "kertas": {
+   "file": "Epidemic/taktil/notepad-page-turn-single-ffd6737b.wav",
+   "level_db": -12,
+   "jangkar": "onset",
+   "maks_dtk": 0.6,
+   "untuk": "kertas/kartu masuk"
+  },
+  "wipe": {
+   "file": "Kenyset/swoosh-015-383769.mp3",
+   "level_db": -8,
+   "jangkar": "puncak",
+   "maks_dtk": 1.0,
+   "untuk": "medan warna menyapu (puncak di tengah wipe)"
+  },
+  "iris": {
+   "file": "Epidemic/air/designed-whoosh-soft-airy-073cf199.wav",
+   "level_db": -8,
+   "jangkar": "puncak",
+   "maks_dtk": 1.0,
+   "untuk": "dorong ke titik sampai penuh"
+  },
+  "kolaps": {
+   "file": "Epidemic/air/whoosh-mids-16bb9f7c.wav",
+   "level_db": -9,
+   "jangkar": "puncak",
+   "maks_dtk": 0.8,
+   "untuk": "medan menyusut jadi bentuk; benda terbang (busur)"
+  },
+  "aksen": {
+   "file": "Kenyset/marimba-bloop-2-188149.mp3",
+   "level_db": -10,
+   "jangkar": "onset",
+   "maks_dtk": 0.9,
+   "untuk": "kata hero / angka kunci / tanya penutup (maks 1 per 10 dtk)"
+  },
+  "potong": {
+   "file": "Epidemic/mekanik/light-switch-off-single-8fad2b2d.wav",
+   "level_db": -15,
+   "jangkar": "onset",
+   "maks_dtk": 0.2,
+   "untuk": "potongan keras / potong-zoom (S-A12: potongan = klik, bukan whoosh)"
+  },
+  "whip": {
+   "file": "Epidemic/air/whoosh-soft-short-02-e62847da.wav",
+   "level_db": -9,
+   "jangkar": "puncak",
+   "maks_dtk": 0.6,
+   "untuk": "v4: whip pan antar adegan (kit/Kamera whipPan); puncak = potongan di puncak kecepatan"
+  },
+  "dorong": {
+   "file": "Epidemic/air/whoosh-soft-short-02-e62847da.wav",
+   "level_db": -19,
+   "jangkar": "puncak",
+   "maks_dtk": 0.5,
+   "untuk": "v4: dorong/pan kamera besar yang menggantikan potong-zoom v3 (desir sangat pelan, mengalah ke VO)"
+  }
+ },
+ "musik": {
+  "file": "Kenyset/nightfall-future-bass-music-228100.mp3",
+  "potong": [
+   0.0,
+   16.5
+  ],
+  "level_db": -16,
+  "xfade_dtk": 1.2,
+  "lisensi": "pola ID Pixabay, BELUM diverifikasi"
+ }
+}

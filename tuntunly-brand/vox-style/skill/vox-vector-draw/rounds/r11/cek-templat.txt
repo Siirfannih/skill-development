@@ -1,0 +1,25 @@
+  peringatan: FOCUS Mug 18 % tertutup tokoh
+  RAMAI t-HeroMedium.png: tepi latar 0.023 / tokoh 0.059 = 0.40 (maks 0.8); kroma latar 0.11 / tokoh 0.33
+  CEK t-HeroMedium: LULUS (1 tokoh)
+  peringatan: FOCUS Bike 17 % tertutup tokoh
+  peringatan: FREE dimas.handL tanpa tugas (rest/hold/point, atau sengaja menggantung?)
+  RAMAI t-HeroFull.png: tepi latar 0.028 / tokoh 0.078 = 0.36 (maks 0.8); kroma latar 0.23 / tokoh 0.21
+  peringatan: latar di sekitar tokoh lebih jenuh dari tokoh (turunkan saturasi/nilai latar)
+  CEK t-HeroFull: LULUS (1 tokoh)
+  peringatan: HERO Cup 11 % tertutup
+  RAMAI t-Exchange.png: tepi latar 0.027 / tokoh 0.046 = 0.58 (maks 0.8); kroma latar 0.19 / tokoh 0.27
+  CEK t-Exchange: LULUS (2 tokoh)
+  peringatan: FACE kepala sari 17 % tertutup tangan/prop sendiri
+  RAMAI t-HeroAtWork.png: tepi latar 0.024 / tokoh 0.049 = 0.49 (maks 0.8); kroma latar 0.21 / tokoh 0.31
+  CEK t-HeroAtWork: LULUS (1 tokoh)
+  peringatan: FOCUS Bowl 15 % tertutup tokoh
+ramai: area kosong
+  CEK t-CloseProp: LULUS (1 tokoh)
+  peringatan: HERO Bag 7 % tertutup
+  peringatan: FREE rio.handL tanpa tugas (rest/hold/point, atau sengaja menggantung?)
+  RAMAI t-OutdoorHero.png: tepi latar 0.037 / tokoh 0.062 = 0.59 (maks 0.8); kroma latar 0.10 / tokoh 0.20
+  CEK t-OutdoorHero: LULUS (1 tokoh)
+  peringatan: FOCUS Cup 10 % tertutup tokoh
+  peringatan: FREE budi.handL tanpa tugas (rest/hold/point, atau sengaja menggantung?)
+  RAMAI t-Pair.png: tepi latar 0.018 / tokoh 0.068 = 0.27 (maks 0.8); kroma latar 0.19 / tokoh 0.27
+  CEK t-Pair: LULUS (2 tokoh)

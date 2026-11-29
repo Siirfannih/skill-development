@@ -1,0 +1,11 @@
+  RAMAI scene1.png: tepi latar 0.050 / tokoh 0.098 = 0.51 (maks 0.8); kroma latar 0.17 / tokoh 0.30
+  CEK scene1: LULUS (2 tokoh)
+  RAMAI scene2.png: tepi latar 0.049 / tokoh 0.073 = 0.66 (maks 0.8); kroma latar 0.34 / tokoh 0.31
+  peringatan: latar di sekitar tokoh lebih jenuh dari tokoh (turunkan saturasi/nilai latar)
+  CEK scene2: LULUS (1 tokoh)
+  RAMAI scene3.png: tepi latar 0.048 / tokoh 0.085 = 0.57 (maks 0.8); kroma latar 0.18 / tokoh 0.18
+  peringatan: latar di sekitar tokoh lebih jenuh dari tokoh (turunkan saturasi/nilai latar)
+  CEK scene3: LULUS (1 tokoh)
+kosong scene1: LULUS
+kosong scene2: LULUS
+kosong scene3: LULUS
