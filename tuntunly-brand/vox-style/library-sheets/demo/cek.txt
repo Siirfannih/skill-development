@@ -4,14 +4,14 @@
   peringatan: FREE ibu.handL tanpa tugas (rest/hold/point, atau sengaja menggantung?)
   RAMAI scene1.png: tepi latar 0.015 / tokoh 0.091 = 0.16 (maks 0.8); kroma latar 0.19 / tokoh 0.25
   CEK scene1: LULUS (3 tokoh)
-  kritik: /home/irfan/work/tuntunly-fox-20261128/claude/vox-vector-draw/library/demo/final/kritik/scene1.png
-  kritik (lokal, jangan commit): /home/irfan/work/tuntunly-fox-20261128/claude/vox-vector-draw/library/demo/final/kritik/local/scene1.png
+  kritik: PC kerja (di luar repo): library/demo/final/kritik/scene1.png
+  kritik (lokal, jangan commit): PC kerja (di luar repo): library/demo/final/kritik/local/scene1.png
   peringatan: HERO PlasticBag 7 % tertutup
   RAMAI scene2.png: tepi latar 0.028 / tokoh 0.057 = 0.50 (maks 0.8); kroma latar 0.21 / tokoh 0.30
   CEK scene2: LULUS (2 tokoh)
-  kritik: /home/irfan/work/tuntunly-fox-20261128/claude/vox-vector-draw/library/demo/final/kritik/scene2.png
-  kritik (lokal, jangan commit): /home/irfan/work/tuntunly-fox-20261128/claude/vox-vector-draw/library/demo/final/kritik/local/scene2.png
+  kritik: PC kerja (di luar repo): library/demo/final/kritik/scene2.png
+  kritik (lokal, jangan commit): PC kerja (di luar repo): library/demo/final/kritik/local/scene2.png
   RAMAI scene3.png: tepi latar 0.023 / tokoh 0.088 = 0.27 (maks 0.8); kroma latar 0.25 / tokoh 0.25
   CEK scene3: LULUS (1 tokoh)
-  kritik: /home/irfan/work/tuntunly-fox-20261128/claude/vox-vector-draw/library/demo/final/kritik/scene3.png
-  kritik (lokal, jangan commit): /home/irfan/work/tuntunly-fox-20261128/claude/vox-vector-draw/library/demo/final/kritik/local/scene3.png
+  kritik: PC kerja (di luar repo): library/demo/final/kritik/scene3.png
+  kritik (lokal, jangan commit): PC kerja (di luar repo): library/demo/final/kritik/local/scene3.png

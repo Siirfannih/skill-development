@@ -8,7 +8,9 @@ Gaya explainer vektor datar ala Vox untuk Tuntunly: tanpa outline, grain kertas,
 | `skill/vox-vector-draw/` | Skill: `SKILL.md` (untuk model besar), `EASY.md` (model kecil), `SURVEI.md`, `SUMBER.md`, `references/`, `lib/` (komponen SVG, kamera, templat shot), `library/` (8 tokoh x 3 tampak x 15 pose, 41 prop; 40 lolos; `catalog.json`, `CATALOG.md`, thumbs), `harness/` (render, cek, kritik), `examples/`, `rounds/` (PROGRES.md + KRITIK + hasil r1-r11 sebagai JPG), `anchors/own/` |
 | `library-sheets/` | Lembar cast, pose, prop, interaksi, ws, demo, dan sheet putaran (JPG terkompres) |
 | `blind-tests/t1..t7/` | Adegan uji buta (JPG <= 720 px), kode adegan, `CATATAN.md` |
-| `ep01-template/` | Template episode: `kit/` (tokens, Kamera, KineticText, Grain, Transisi, Orang/Benda/vox.ts, `alat/`, `sfx-peta.json`, `STYLE.md`), `remotion/` (src ep01), dok (STORYBOARD, DECISIONS, AUDIT, LOG, RESEP, REF-SPEC, GAP), `out/` sheet + still v1-v4 (JPG) |
+| `ep01-template/` | Template episode: `kit/` (tokens, Kamera, KineticText, Grain, Transisi, Orang/Benda/vox.ts, `alat/`, `sfx-peta.json`, `STYLE.md`), `remotion/` (src ep01), dok (STORYBOARD, DECISIONS, AUDIT, LOG, RESEP, REF-SPEC, GAP), `renders/` sheet + still v1-v4 (29 JPG) |
+
+Isi repo (dihitung dari `git ls-files`): 355 file, ±19,9 MB. `skill/` 182 file (9,2 MB), `library-sheets/` 28 (3,7 MB), `blind-tests/` 72 (3,7 MB), `ep01-template/` 72 (3,3 MB, termasuk 29 JPG di `renders/` dan `remotion/package-lock.json`), plus README. Semua JPG lebar <= 1080 px; tidak ada file > 1 MB.
 
 ## Cara pakai
 - **Model besar (Opus)**: baca `skill/vox-vector-draw/SKILL.md`, gambar dan kritik-diri lewat harness.
@@ -41,12 +43,12 @@ Plateau Sonnet ±6,7; Opus sendiri ±7-7,5. Menambah API skill tidak menaikkan s
 Bed uji `nightfall-future-bass-music-228100.mp3` = Pixabay "Nightfall / Future Bass Music" (SoulProdMusic, Pixabay Content License). Halaman Pixabay menandai "Content ID Registered": ada risiko klaim Content ID di YouTube. Jangan publikasikan dengan trek ini sebelum Irfan memutuskan. Filenya tidak ada di repo.
 
 ## Tidak ikut di repo (ada di PC node-c)
-Sumber: `/home/irfan/work/tuntunly-fox-20261128` (branch `tuntunly-vox-20261128`).
+Sumber: clone kerja di PC kerja (di luar repo), branch `tuntunly-vox-20261128`.
 - Video referensi pihak ketiga dan semua frame/crop darinya (di luar repo, lisensi bukan milik kita).
 - Audio: VO ep01 (VO Soalnya Gini, hanya bahan uji, bukan aset Tuntunly final), musik bed, SFX, `mix.wav`: `projects/tuntunly-vox/audio/`, `remotion/public/audio/`.
-- Video render v1-v4 (mp4; v4 24 MB > batas): `projects/tuntunly-vox/out/`.
+- Video render v1-v4 (mp4; v4 24 MB > batas): `projects/tuntunly-vox/out/` di clone kerja.
 - Font woff2 (Geist, Instrument Serif, JetBrains Mono) tidak ikut karena file lisensi OFL belum disertakan; unduh dari sumber resminya ke `ep01-template/remotion/public/fonts/`.
-- `node_modules` (Remotion memakai node_modules proyek lain; tidak ada lockfile Remotion), `.bundle`, cache `qc/`, PNG asli resolusi penuh dan hasil buta mentah di `claude/vox-vector-draw/blind-test*/` dan `rounds/`.
+- `node_modules` (tidak ikut; `ep01-template/remotion/package-lock.json` dibuat dengan `npm install --package-lock-only`, `npm ci` penuh belum dijalankan), `.bundle`, cache `qc/`, PNG asli resolusi penuh dan hasil buta mentah di `claude/vox-vector-draw/blind-test*/` dan `rounds/`.
 - Catatan: gambar dikonversi PNG -> JPG; sebagian dokumen .md masih menyebut nama `.png`.
 - Path lama `claude/vox-vector-draw` di dokumen/skrip lama kini `skill/vox-vector-draw` (impor kode sudah diperbaiki; teks dokumen belum semuanya).
 
