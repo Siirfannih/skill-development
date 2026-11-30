@@ -1,0 +1,66 @@
+---
+name: riset-konten-sosmed
+description: "Use when a brief (JENIS riset, steps R1 collect, R2 rank, R3 disqualify) asks you to find high-engagement social posts (X, Threads, Instagram, TikTok) for content ideas, using read-only public data. Covers turning X API v2 JSON into the eng-rank CSV, deterministic engagement ranking, and rubric-based disqualification. Not for writing the content itself (script-workshop, R4)."
+---
+# Riset konten sosmed (read-only)
+Finds posts that over-perform for their own account, so the owner can adapt the angle. Three mechanical-to-judgment steps; the owner's decisions (audience, angle, reference examples, what counts as good) always come from the brief, never from you.
+
+## 1. Guardrails (always)
+- **Read-only.** No like, follow, post, reply, comment, repost or DM, on any platform. Reading public pages and data only.
+- **Never use Irfan's Chrome, browser profile, cookies or logins.** No login at all: if a page needs one, record "not accessible" and move on.
+- **No stealth, no captcha solving, no scraping at volume.** A dozen posts per account at human pace is reading; a crawler is not.
+- **Numbers you cannot verify are marked RAGU.** Copy numbers from the JSON or page, never estimate. Missing means empty or 0 plus `ragu`, not a guess.
+- **The owner's decisions are not yours.** Audience, angle, reference examples and "good/relevant" criteria come from the brief's KEPUTUSAN PEMILIK section. Anything missing: stop and ask with the prefix `PEMILIK:`.
+
+## 2. Pipeline
+| Step | Input | Do | Output |
+|---|---|---|---|
+| R1 collect | brief, `R1/x-raw/` | §3 | `R1/kandidat.csv` |
+| R2 rank | `R1/kandidat.csv` | §4 | `R2/ranking.csv` |
+| R3 disqualify | `R2/ranking.csv` | §5 | `R3/lolos.csv`, `gugur.csv`, `perlu-pemilik.csv` |
+R4 (shortlist and adaptation) is `script-workshop`, not this skill. Each step has its own brief; do only yours.
+
+## 3. R1 collect
+**CSV schema (exact, one header row):** `platform,akun,url,tanggal,likes,replies,reposts,views,is_thread_continuation,is_reply,is_repost,teks`. Booleans 0/1. Fill the three boolean columns honestly even when you collected originals only; R2 relies on them.
+
+**X.** You have no X login. The head pulls raw X API v2 JSON through the Grok Bot read access and drops it in `R1/x-raw/` (search and per-account timelines). Convert it, do not retype it:
+```
+python3 <skill>/scripts/x-json-ke-csv.py <folder>/R1/x-raw/ -o <folder>/R1/kandidat.csv
+```
+Mapping (fixed; the reason is that every number must be traceable to the JSON):
+- `akun` = `includes.users[].username` via `author_id`; `url` = `https://x.com/<akun>/status/<id>`; `tanggal` = `created_at`.
+- `likes` = `like_count`, `replies` = `reply_count`, `views` = `impression_count`.
+- `reposts` = `retweet_count` only. `quote_count` is excluded by default: the public Reposts figure on the page excludes quotes, so this stays comparable with what the owner sees. Pass `--quotes-as-reposts` only when the brief says so.
+- `is_repost` = type `retweeted`. `is_thread_continuation` = `replied_to` with `in_reply_to_user_id` equal to the author (self-thread). `is_reply` = `replied_to` to someone else. A `replied_to` without `in_reply_to_user_id` is counted as reply (safe side) and reported on stderr.
+- `teks` = `note_tweet.text` when present (full long post), else `text`, on one line.
+- A quote tweet is an original post. Duplicates across search and timeline files are kept once.
+Check stderr: counts of rows, `akun_tanpa_includes`, `tanpa_metrics`. Mention them in RESULT.md. Exit 2 means no readable tweets: write the error in RESULT.md and stop.
+Public single-post verification (`cdn.syndication.twimg.com`) is allowed only to check numbers of a URL you already have.
+
+**Threads, Instagram, TikTok.** Public pages only, no login, read-only, human pace, by hand with the browser tool the session gives you (never Irfan's). Copy the numbers shown; when a page hides a count (views on Threads/IG feed posts, for example) leave it empty. The row then stays in the CSV and R2 flags the account RAGU.
+Instagram method reference (adopt the idea, do not copy code or the "drive the user's own Chrome" step, which this repo forbids): the `ig-viral` skill in `/home/irfan/skill-sources/jakeschincariol_instagram-agent-skill/skills/ig-viral/`. Its core: raw views are not evidence; rank each post by **views ÷ that account's own median** and treat above ~3x as a signal, below ~1.5x as the account's normal day. Pick accounts of similar size to the target (within about 10x), a mix of direct niche, adjacent niche and a few much larger ones for format only. Capture per post: account, followers, median of the last ~12, views, hook verbatim. Report sample size plainly: dozens of posts across several accounts supports a claim, a dozen does not. Here, the ratio is `skor_outlier` from eng-rank (engagement-based); keep views as a second check where visible.
+
+## 4. R2 rank
+`eng-rank` lives in agent-ops (`bin/eng-rank`, worktree `/home/irfan/work/agent-ops-perbaikan`; do not copy it):
+```
+eng-rank <folder>/R1/kandidat.csv --hari <hari> --hari-ini <tanggal> > <folder>/R2/ranking.csv
+```
+It drops thread continuations, replies and reposts, computes each account's median from all its originals (history included), outputs only rows inside the window, and appends `engagement` (likes+replies+reposts), `median_akun`, `n_akun`, `rentang_hari_akun`, `skor_outlier`, `ragu`. `ragu=1` when the account has fewer than 10 originals, under 14 days of history, or a median of 2 or less. Do not rewrite the logic and do not fix the R1 CSV silently: on exit 2 copy the message into RESULT.md and stop. Recompute 3 random rows by hand and record match or mismatch in VERIFIKASI.
+
+## 5. R3 disqualify
+Apply the rubric the brief gives you (owner's answers, passed in the brief; nothing is hardcoded here). Rules of use:
+- Judge each row against each rubric item, one reason per rejection, citing the item. `lolos + gugur + perlu-pemilik` must equal the input row count.
+- A case the rubric does not cover goes to `perlu-pemilik.csv` with the question, and one question is sent as `PEMILIK:`. You never extend or reinterpret the rubric.
+- Evidence: judge from the text and numbers in the data you hold (`R1/x-raw/` JSON for X). Do not open X URLs (you have no login). Rows with `ragu=1` are still judged; keep the flag.
+- Passing rows get `alasan_lolos` (the angle and format that can be adapted) and a category from the brief's list.
+
+## 6. Not available yet (needs Irfan's permission)
+Not vendored, not installed, not to be fetched by any worker:
+- browser-act TikTok readers (`tiktok-profile-videos`, `tiktok-search-videos`): would give public TikTok views and counts without login; until then TikTok numbers are typed by hand from public pages or left RAGU.
+- browser-act X/Threads/IG readers: would read public pages without the Grok Bot path; blocked pending the decision on a dedicated login-free browser profile on pc-server.
+- pi-skills `brave-search`: account and keyword discovery by search, needs a `BRAVE_API_KEY`; until then discovery uses the brief's keywords and accounts only.
+- agentic-awesome-skills `boring-marketing-audience-research`: structured ICP interviews; the ICP stays the owner's answer in KONTEKS until then.
+Never use, even if later vendored: browser-act write skills (`x-dm-auto-chat`, `x-keyword-comment`, `reddit-warmup`), pi-skills `browser-cookies.js` and `--profile`, any stealth or captcha tool.
+
+## 7. Tests
+`python3 -m unittest discover -s claude/riset-konten-sosmed/scripts/tests` (converter unit tests plus an end-to-end run through eng-rank; the end-to-end test skips when eng-rank is absent, set `ENG_RANK=<path>` to point at it). Fixtures are trimmed real API responses plus one hand-made edge-case file.

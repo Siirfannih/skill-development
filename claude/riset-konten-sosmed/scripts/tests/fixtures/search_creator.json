@@ -1,0 +1,107 @@
+{
+ "data": [
+  {
+   "author_id": "1932741344",
+   "created_at": "2026-10-01T15:31:01.000Z",
+   "id": "2105681902351094179",
+   "note_tweet": {
+    "entities": {
+     "cashtags": [
+      {
+       "end": 687,
+       "start": 683,
+       "tag": "ITL"
+      }
+     ],
+     "hashtags": [
+      {
+       "end": 1628,
+       "start": 1618,
+       "tag": "InterLink"
+      },
+      {
+       "end": 1643,
+       "start": 1629,
+       "tag": "InterLinkLive"
+      },
+      {
+       "end": 1648,
+       "start": 1644,
+       "tag": "ITL"
+      },
+      {
+       "end": 1654,
+       "start": 1649,
+       "tag": "ITLG"
+      }
+     ]
+    },
+    "text": "🎥💜 Emak-emak kreator, pernah kepikiran nggak… bagaimana kalau “day in my life” yang selama ini kamu bagikan bisa berkembang menjadi bagian dari ekosistem digital yang lebih luas?\n\nHari ini mungkin aktivitasnya sederhana:\n\n🍳 Bikin konten masak\n📱 Upload ke Facebook / YouTube / TikTok\n👥 Bangun followers dan komunitas\n🎥 Sesekali livestream\n🛍️ Rekomendasikan produk\n💬 Berinteraksi dengan audience\n\nSebenarnya kamu sudah menjadi Creator.\n\nYang menarik adalah bagaimana perjalanan itu bisa berkembang ke tahap berikutnya.\n\nPostingan terbaru InterLink memperkenalkan visi InterLink Live sebagai bagian dari Social Super App yang menghubungkan:\n\nCreator → Audience → Community → Commerce → $ITL\n\nDalam visi tersebut, livestream bukan hanya tempat untuk mendapatkan views.\n\nCreator berpotensi membangun komunitas, menghadirkan produk atau layanan, berinteraksi dengan audience, dan terhubung dengan berbagai aktivitas ekonomi di dalam ekosistem.\n\nDan yang menarik…\n\nKamu tidak harus sudah punya jutaan followers.\n\nKalau hari ini kamu sudah punya:\n\n📱 Smartphone\n🎥 Kemampuan membuat konten\n👥 Audience atau komunitas\n❤️ Passion terhadap bidangmu\n\n…kamu sudah punya modal paling penting:\n\nCOMMUNITY.\n\nMungkin generasi kreator berikutnya bukan hanya mereka yang membuat konten.\n\nMereka adalah orang-orang yang membangun komunitas, brand, bisnis, dan ekonomi digital di sekitar konten mereka.\n\nDan mungkin saja…\n\n“Day in My Life” seorang emak-emak hari ini, bisa menjadi awal perjalanan seorang Creator di ekosistem Web3 besok. 💜\n\nInterLink sedang membangun ke arah visi tersebut.\n\nMari kita lihat bagaimana visi ini berkembang. 🚀\n\n#InterLink #InterLinkLive #ITL #ITLG"
+   },
+   "public_metrics": {
+    "bookmark_count": 0,
+    "impression_count": 675,
+    "like_count": 37,
+    "quote_count": 0,
+    "reply_count": 4,
+    "retweet_count": 7
+   },
+   "referenced_tweets": [
+    {
+     "id": "2105673218736497016",
+     "type": "quoted"
+    }
+   ],
+   "text": "🎥💜 Emak-emak kreator, pernah kepikiran nggak… bagaimana kalau “day in my life” yang selama ini kamu bagikan bisa berkembang menjadi bagian dari ekosistem digital yang lebih luas?\n\nHari ini mungkin aktivitasnya sederhana:\n\n🍳 Bikin konten masak\n📱 Upload ke Facebook / YouTube / https://t.co/h0DiDODUbh https://t.co/FBMdbfxH9S",
+   "url": "https://x.com/Dianalfian2405/status/2105681902351094179"
+  },
+  {
+   "author_id": "1744579054878269440",
+   "created_at": "2026-11-22T06:32:39.000Z",
+   "id": "2124390587533316200",
+   "public_metrics": {
+    "bookmark_count": 0,
+    "impression_count": 5371,
+    "like_count": 150,
+    "quote_count": 0,
+    "reply_count": 9,
+    "retweet_count": 2
+   },
+   "text": "adek ku: kok ini viral lagi ya?\naku: lah emang iya? kok bisa?\nadek: yg lewat fyp lu apesih?😒\n\nadek: eh lu tau si ini gak si konten kreator tiktok yg bla bla...\naku: gak, siapa emang dia?\nadek: DASAR TUAAAA GANTI ALGORITMA TIKTOK LU JANGAN HARUTO MULU\n\n😭😭😭😭😭😭😭",
+   "url": "https://x.com/fatihawtnbe/status/2124390587533316200"
+  }
+ ],
+ "includes": {
+  "users": [
+   {
+    "id": "1932741344",
+    "name": "Dyan | InterLink 👤 + 🌐",
+    "public_metrics": {
+     "followers_count": 1475,
+     "following_count": 845,
+     "like_count": 3891,
+     "listed_count": 1,
+     "media_count": 626,
+     "tweet_count": 3914
+    },
+    "username": "Dianalfian2405"
+   },
+   {
+    "id": "1744579054878269440",
+    "name": "i'm Fatiaa 💫 —rest",
+    "public_metrics": {
+     "followers_count": 1815,
+     "following_count": 1417,
+     "like_count": 66371,
+     "listed_count": 0,
+     "media_count": 9720,
+     "tweet_count": 77399
+    },
+    "username": "fatihawtnbe"
+   }
+  ]
+ },
+ "meta": {
+  "result_count": 2
+ }
+}
