@@ -68,9 +68,9 @@ class Converter(unittest.TestCase):
         # replied_to without in_reply_to_user_id: conservative = reply, and reported
         self.assertEqual((by["1003"]["is_reply"], by["1003"]["is_thread_continuation"]), ("1", "0"))
         self.assertIn("balasan_tanpa_in_reply_to_user_id=1", p.stderr)
-        # no public_metrics -> zeros; newline in text collapsed to one line
-        self.assertEqual((by["1004"]["likes"], by["1004"]["views"]), ("0", "0"))
-        self.assertEqual(by["1004"]["teks"], "tanpa metrics dua baris")
+        # no public_metrics -> not in the main CSV (eng-rank would read empty as 0), counted on stderr
+        self.assertNotIn("1004", by)
+        self.assertIn("tanpa_metrics=1", p.stderr)
         # author missing from includes -> handle from tweet url
         self.assertEqual(by["1005"]["akun"], "akuntiga")
         self.assertEqual(by["1005"]["reposts"], "3")
@@ -96,7 +96,80 @@ class Converter(unittest.TestCase):
         finally:
             os.unlink(f.name)
         self.assertEqual(p.returncode, 2)
-        self.assertIn("no tweets", p.stderr)
+        self.assertIn("no usable tweets", p.stderr)
+
+
+class Round1Fixes(unittest.TestCase):
+    def test_id_lookup_never_makes_fake_account_i(self):
+        # ids_full-style file (no author_id, url x.com/i/status/<id>) sorts first, q_-style copy has the author
+        rows, p = rows_of("ids_full_trim.json", "q_overlap_trim.json")
+        self.assertNotIn("i", {r["akun"] for r in rows})
+        by = {r["url"].rsplit("/", 1)[1]: r for r in rows}
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(by["2118653222978236814"]["akun"], "alienulis")
+        self.assertEqual(by["2120345751347970069"]["akun"], "SitiNurais23yh")
+        self.assertEqual(by["2120345751347970069"]["likes"], "122016")
+        self.assertIn("duplikat=2", p.stderr)
+
+    def test_id_lookup_order_does_not_matter(self):
+        rows, _ = rows_of("q_overlap_trim.json", "ids_full_trim.json")
+        self.assertEqual({r["akun"] for r in rows}, {"alienulis", "SitiNurais23yh"})
+
+    def test_repost_count_alias(self):
+        o = {"data": [{"id": "7", "author_id": "1", "created_at": "2026-11-01T00:00:00Z", "text": "x",
+                       "public_metrics": {"like_count": 1, "repost_count": 4}}],
+             "includes": {"users": [{"id": "1", "username": "u"}]}}
+        self.assertEqual(conv.convert([o])[0]["reposts"], 4)
+
+    def test_unresolvable_author_is_dropped_and_counted(self):
+        p = run(os.path.join(FIX, "ids_full_trim.json"))
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("sin_autor=2", p.stderr)
+        self.assertNotIn("i,", p.stdout)
+
+    def test_handle_i_rejected_from_url(self):
+        self.assertEqual(conv.handle_from_url("https://x.com/i/status/1"), "")
+        self.assertEqual(conv.handle_from_url("https://x.com/i/web/status/1"), "")
+        self.assertEqual(conv.handle_from_url("https://x.com/akun/status/1"), "akun")
+
+    def test_duplicate_prefers_metrics_when_both_resolved(self):
+        a = {"data": [{"id": "5", "author_id": "1", "created_at": "2026-11-01T00:00:00Z", "text": "x"}],
+             "includes": {"users": [{"id": "1", "username": "u"}]}}
+        b = {"data": [{"id": "5", "author_id": "1", "created_at": "2026-11-01T00:00:00Z", "text": "x",
+                       "public_metrics": {"like_count": 3}}], "includes": {"users": [{"id": "1", "username": "u"}]}}
+        rows = conv.convert([a, b])
+        self.assertEqual([r["likes"] for r in rows], [3])
+
+    def test_rows_without_metrics_go_to_tanpa_angka(self):
+        with tempfile.TemporaryDirectory() as d:
+            ta = os.path.join(d, "tanpa-angka.csv")
+            p = run(os.path.join(FIX, "sintetis_edge.json"), "--tanpa-angka", ta)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertNotIn("/1004", p.stdout)
+            with open(ta, encoding="utf-8") as fh:
+                got = list(csv.DictReader(fh))
+            self.assertEqual([g["url"] for g in got], ["https://x.com/akunsatu/status/1004"])
+            self.assertEqual(got[0]["teks"], "tanpa metrics dua baris")  # newline collapsed
+            self.assertEqual(got[0]["alasan"], "tanpa public_metrics")
+            self.assertEqual(list(got[0]), ["platform", "akun", "url", "tanggal", "teks", "alasan"])
+
+    def test_all_rows_without_metrics_exits_2(self):
+        p = run(os.path.join(FIX, "sintetis_tanpa_metrics.json"))
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("tweet.fields=public_metrics", p.stderr)
+        self.assertEqual(p.stdout, "")
+
+    def test_raw_control_char_inside_string_still_parsed(self):
+        raw = ('{"data":[{"id":"9","author_id":"1","created_at":"2026-11-01T00:00:00Z","text":"a\tb",'
+               '"public_metrics":{"like_count":1}}],"includes":{"users":[{"id":"1","username":"u"}]}}')
+        raw = raw.replace("\\t", "\t")  # literal tab inside the JSON string (strict JSON rejects it)
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "x.txt")
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(raw)
+            p = run(f)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("/status/9", p.stdout)
 
 
 @unittest.skipUnless(os.path.exists(ENG_RANK), "eng-rank not found (set ENG_RANK)")
