@@ -1,0 +1,67 @@
+{
+ "data": [
+  {
+   "author_id": "2116358646896726017",
+   "created_at": "2026-11-11T02:39:55.000Z",
+   "id": "2120345751347970069",
+   "public_metrics": {
+    "bookmark_count": 72465,
+    "impression_count": 2594088,
+    "like_count": 122016,
+    "quote_count": 749,
+    "reply_count": 126,
+    "retweet_count": 17952
+   },
+   "text": "adik-adik sayang, kalo otak makin lemot, gampang lupa, susah fokus sampe nonton film 2 jam aja gak kelar. coba 10 tips reset otak ini 2 minggu, liat bedanya",
+   "url": "https://x.com/SitiNurais23yh/status/2120345751347970069"
+  },
+  {
+   "author_id": "1583457150680322050",
+   "created_at": "2026-11-06T10:34:25.000Z",
+   "id": "2118653222978236814",
+   "public_metrics": {
+    "bookmark_count": 17,
+    "impression_count": 3679,
+    "like_count": 53,
+    "quote_count": 1,
+    "reply_count": 2,
+    "retweet_count": 1
+   },
+   "text": "capeeeeekkk bgt app buat ngedraft keuninstall terus. akhirnya kudu beli lagi, bayar lagi. \n\nYAUDAH AKU BIKIN SENDIRI hihihi. malah bisa lebih mirip dan all in one semua di sini 🥹😭 https://t.co/Qt8ieIR0rz",
+   "url": "https://x.com/alienulis/status/2118653222978236814"
+  }
+ ],
+ "includes": {
+  "users": [
+   {
+    "id": "2116358646896726017",
+    "name": "Siti Nuraisyah",
+    "public_metrics": {
+     "followers_count": 800,
+     "following_count": 6,
+     "like_count": 294,
+     "listed_count": 2,
+     "media_count": 1,
+     "tweet_count": 805
+    },
+    "username": "SitiNurais23yh"
+   },
+   {
+    "id": "1583457150680322050",
+    "name": "nan.",
+    "public_metrics": {
+     "followers_count": 27371,
+     "following_count": 767,
+     "like_count": 12477,
+     "listed_count": 16,
+     "media_count": 1752,
+     "tweet_count": 12349
+    },
+    "username": "alienulis"
+   }
+  ]
+ },
+ "meta": {
+  "result_count": 2
+ }
+}
