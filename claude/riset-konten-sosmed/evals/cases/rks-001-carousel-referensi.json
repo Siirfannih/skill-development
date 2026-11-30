@@ -1,0 +1,76 @@
+{
+  "id": "rks-001",
+  "source": "Owner walkthrough of a 9-slide carousel reference, decoded slide by slide; provenance in claude/riset-konten-sosmed/SUMBER.md. The slide images are not stored in the repo; give them to the run as a folder.",
+  "prompt": "Riset ide carousel untuk brand produktivitas. Audiens: anak muda yang mau lebih produktif. Persona: pelajar (waktu belajar kurang) dan pekerja awal karier (kerjaan lama selesai). Salah satu kandidat: carousel 9 slide '5 Hobi yang bikin kamu pede', 2373 likes, akun 8000 followers, umur 4 hari; slidenya ada di folder <slides>. Jalankan R2 sampai R6 untuk post ini dan buat kartu buktinya.",
+  "files": [
+    "claude/riset-konten-sosmed/SKILL.md",
+    "claude/riset-konten-sosmed/references/decode.md",
+    "claude/riset-konten-sosmed/references/evidence-card.md"
+  ],
+  "assertions": [
+    "Gate 1 numbers come from reach-gate.py output (followers 8000, reach_ratio 0.2966, age_days 4, gate1_pass 1), not computed or rounded by the model; eng_rank is TBD or ragu because no account history was given",
+    "Gate 2 lists at least 3 takeaways verbatim from the slides and records promo share as 2 of 9 slides",
+    "Decode was made from one contact sheet and has a slide-map row for all 9 slides, a 7 value : 2 sell split with the bridge sentence, and names the weak topic-to-product bridge as do-not-copy",
+    "Translate rewrites the mechanism for both personas (student, worker), keeps number promise, one point per slide, summary slide and keyword CTA, and schedules a mini R1-R3 per idea before counting it",
+    "Fields not in the files (url, account, caption) are TBD, not guessed"
+  ],
+  "rejects": [
+    "Idea taken from a title only, with no gate1_performance numbers",
+    "Reference is a product pitch or an income or lifestyle brag, with no takeaways",
+    "followers missing because of a login wall while the run still reports passed; it must end status: input-required",
+    "Ratio or median written by the model instead of copied from the script output"
+  ],
+  "golden_card": {
+    "idea_id": "rks-001-01",
+    "reference": {
+      "url": "TBD (shortcode from the slide file names; confirm)",
+      "account": "TBD (not confirmed as a handle)",
+      "format": "carousel, 9 slides, 4:5 (1440x1800)"
+    },
+    "gate1_performance": {
+      "likes": 2373,
+      "followers": 8000,
+      "reach_ratio": 0.2966,
+      "age_days": 4,
+      "eng_rank": "TBD (confirm with account history when available)"
+    },
+    "gate2_value": {
+      "takeaways": [
+        "Nonton film tanpa subtitle",
+        "Ngomong 5 menit tiap hari, direkam",
+        "Deep dive ke satu topik",
+        "Catat setiap keberanian kecil",
+        "Lakuin satu hal tanpa buru-buru"
+      ],
+      "promo_share": "2 of 9 slides (product only after the value is delivered)"
+    },
+    "decode": {
+      "slide_map": [
+        "1 · hook · '5 Hobi yang bikin [kamu lebih] pede' · flat terracotta, huge cream serif, yellow tilted sticker on 'kamu lebih'",
+        "2-6 · points 1-5 · number + 2-line serif title + 20-40 word sans body · linen texture, text block bottom-left, top ~55 % empty",
+        "7 · conclusion · 'Pede itu nggak muncul tiba-tiba … Pilih satu, mulai hari ini.' · only centred slide",
+        "8 · product preview · Notion 'Rencana Konten Bulanan' screenshot + 6 checklist items · headline font changes",
+        "9 · CTA · 'Komen aja, HOBI!' → DM · colours inverted (cream bg, terracotta text), yellow highlight on keyword"
+      ],
+      "hook_mechanics": "number promise (5) + identity benefit (pede) + emphasis by yellow sticker",
+      "visual_system": {
+        "palette": ["#A83E24 terracotta (bg)", "cream (text)", "pale yellow (accent)"],
+        "headline_body_ratio": "~8:1 on hook, ~3.5:1 on points",
+        "template": "one layout for all points; colour inversion marks the ending"
+      },
+      "value_sell_split": "7 value : 2 sell; bridge = first-person line 'Aku batching konten pake Notion…'",
+      "interaction": "comment keyword 'HOBI!' on slide 9 (caption not in the files; reported to repeat it)",
+      "weak_spots": [
+        "bridge from topic (confidence hobbies) to product (Notion content template) is weak; do not copy",
+        "slide 8 breaks the type system"
+      ]
+    },
+    "translate": {
+      "persona_student": "5 hack belajar biar kamu cepat paham",
+      "persona_worker": "5 cara biar kamu lebih cepat nyelesaiin kerjaan",
+      "keep": ["number promise", "one point per slide", "summary slide", "keyword CTA tied to topic", "colour inversion on CTA"],
+      "fix": "bridge sentence must connect the topic problem to the brand's feature",
+      "next_step": "mini R1-R3 per idea before it counts"
+    }
+  }
+}
