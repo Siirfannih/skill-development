@@ -9,7 +9,8 @@ Usage: python3 sfx_comfort.py [--min-comfort <ambang>] file1 [file2 ...]   (prin
   (senyap/rusak). Tanpa flag: hanya tabel, keluar 0."""
 import sys, json, re, subprocess, numpy as np, scipy.signal as ss
 
-E = __import__('os').environ.get('EARSHOT', 'earshot')
+import os as _os
+E = _os.environ.get('EARSHOT') or _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'earshot_aman.py')  # gerbang disk + pangkas cache
 def metrics(f):
     import librosa
     y, sr = librosa.load(f, sr=44100, mono=True)

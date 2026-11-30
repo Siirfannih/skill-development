@@ -29,7 +29,8 @@ NOTES = "C C# D D# E F F# G G# A A# B".split()
 
 
 def earshot_bin():
-    for c in (os.environ.get("EARSHOT"), shutil.which("earshot"), os.path.expanduser("~/work/mg-venv/bin/earshot")):
+    # bawaan: earshot_aman.py (gerbang disk + batas bersamaan + pangkas cache decoded, orkestrasi.md §7)
+    for c in (os.environ.get("EARSHOT"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "earshot_aman.py")):
         if c and Path(c).exists():
             return c
     raise SystemExit("FAIL: earshot tidak ditemukan (set EARSHOT=...)")

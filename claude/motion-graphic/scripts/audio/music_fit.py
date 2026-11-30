@@ -149,7 +149,9 @@ def earshot_rank(query, paths):
     if shutil.which("earshot") is None:
         return None
     try:
-        out = subprocess.run(["earshot", "rank", query, *paths, "--json"], capture_output=True, text=True, timeout=900)
+        # lewat earshot_aman.py: gerbang disk, maks 2 earshot bersamaan, cache decoded dipangkas (orkestrasi.md §7)
+        aman = os.path.join(os.path.dirname(os.path.abspath(__file__)), "earshot_aman.py")
+        out = subprocess.run([aman, "rank", query, *paths, "--json"], capture_output=True, text=True, timeout=900)
         res = json.loads(out.stdout)
         items = res.get("results") or res.get("ranked") or []
         return {os.path.abspath(r.get("path", r.get("file", ""))): r.get("z") for r in items}
