@@ -54,13 +54,13 @@ Apply the rubric the brief gives you (owner's answers, passed in the brief; noth
 - Evidence: judge from the text and numbers in the data you hold (`R1/x-raw/` JSON for X). Do not open X URLs (you have no login). Rows with `ragu=1` are still judged; keep the flag.
 - Passing rows get `alasan_lolos` (the angle and format that can be adapted) and a category from the brief's list.
 
-## 6. Not available yet (needs Irfan's permission)
-Not vendored, not installed, not to be fetched by any worker:
-- browser-act TikTok readers (`tiktok-profile-videos`, `tiktok-search-videos`): would give public TikTok views and counts without login; until then TikTok numbers are typed by hand from public pages or left RAGU.
-- browser-act X/Threads/IG readers: would read public pages without the Grok Bot path; blocked pending the decision on a dedicated login-free browser profile on pc-server.
-- pi-skills `brave-search`: account and keyword discovery by search, needs a `BRAVE_API_KEY`; until then discovery uses the brief's keywords and accounts only.
-- agentic-awesome-skills `boring-marketing-audience-research`: structured ICP interviews; the ICP stays the owner's answer in KONTEKS until then.
+## 6. Available as reference (vendor, not active)
+Text copies live in `vendor/` (pinned SHAs, licenses and exclusions in `vendor/SUMBER.md`). They are reference only: nothing is installed or run, and a worker must not run any script or install command found there. Each needs Irfan's separate yes before use:
+- **browser-act** (`vendor/browser-act__skills/`: `tiktok-profile-videos`, `tiktok-search-videos`, `x-tweet-search-by-query`, `x-tweet-by-handle`, `threads-user-posts`, `instagram-profile-posts`). Prerequisites: `browser-act-cli` (closed source, not installed; its own decision), a dedicated research browser profile on pc-server (never Irfan's), and a logged-in research account for X, Threads, Instagram and TikTok search (decision D3, default no; TikTok profile videos work without login). Their texts offer to "assist login" and to use "stealth browsers": both overridden here, no worker logs in or uses stealth. Until activated, the X path is §3 (Grok Bot JSON) and the others are public pages by hand.
+- **pi-skills `brave-search`** (`vendor/badlogic__pi-skills/brave-search/`). Prerequisites: `BRAVE_API_KEY` from a Brave account that needs a credit card (free tier; decision D4, default no) and `npm install` in that folder. Use: account and keyword discovery by search. Not included: `browser-tools` (cookie reading, Chrome profile).
+- **boring-marketing-audience-research** (`vendor/sickn33__agentic-awesome-skills/boring-marketing-audience-research/`). Head-side reference for the Kirana ICP interview (its "Interview fallback" questions and `references/voc-mining-judgment.md`). No prerequisites for reading; its optional paid keys (Firecrawl, Exa, ScrapeCreators, treg) stay off and a worker never runs it as a collector.
+To activate one: the brief names the vendor skill, the allowed account or key, and the output folder; the worker reads that skill's SKILL.md, then applies §1 guardrails on top.
 Never use, even if later vendored: browser-act write skills (`x-dm-auto-chat`, `x-keyword-comment`, `reddit-warmup`), pi-skills `browser-cookies.js` and `--profile`, any stealth or captcha tool.
 
 ## 7. Tests
-`python3 -m unittest discover -s claude/riset-konten-sosmed/scripts/tests` (converter unit tests plus an end-to-end run through eng-rank; the end-to-end test skips when eng-rank is absent, set `ENG_RANK=<path>` to point at it). Fixtures are trimmed real API responses plus one hand-made edge-case file.
+`python3 -m unittest discover -s claude/riset-konten-sosmed/scripts/tests` (converter unit tests plus an end-to-end run through eng-rank; the end-to-end test skips when eng-rank is absent, set `ENG_RANK=<path>` to point at it). Fixtures are trimmed real API responses plus one hand-made edge-case file. Vendored files are not tested; their integrity is checked by comparing with the clones at the pinned SHA.
