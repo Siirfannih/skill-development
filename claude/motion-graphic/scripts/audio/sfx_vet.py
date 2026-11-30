@@ -119,7 +119,7 @@ def measure(path):
 
 
 def earshot_info(path):
-    exe = os.environ.get("EARSHOT") or os.path.expanduser("~/work/mg-venv/bin/earshot")
+    exe = os.environ.get("EARSHOT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "earshot_aman.py")  # earshot_aman: gerbang disk + pangkas cache
     out = {}
     try:
         d = json.loads(subprocess.run([exe, "describe", path, "--json"], capture_output=True, text=True, timeout=300).stdout)

@@ -21,8 +21,9 @@ Untuk proyek baru: cue sheet ada di `render/cues.json` (list of `{t, kind, db, v
 | `visual_coverage.py silent.mp4` | setiap event visual punya suara ±5 frame | 35 |
 | `sfx_span.py --video silent.mp4 --sfx stems/sfx.wav --cues cues.json` | sampel cue ≥ span `sampai` (HABIS); gerak panjang tanpa SFX (SENYAP) | 35 |
 | `sync_cues.py silent.mp4` | geser SFX ke onset objek, buang yang tidak mengikuti apa pun, maks 2 suara/100 ms | 37 |
+| `earshot_aman.py <argumen earshot>` | pembungkus earshot yang dipakai semua skrip audio: tolak jalan bila disk bebas < 10 GB, maks 2 earshot bersamaan, pangkas cache decoded ke 3 GB setelah tiap panggilan, atasi `__pycache__` milik user lain di mg-venv | `../../references/orkestrasi.md` §7 |
 | `ears.py file [--json]` | telinga gabungan: suara orang terdeteksi → stem musik demucs → earshot + ukuran (bpm, mayor/minor, onset, level per 10 dtk) → tabel SETUJU/BEDA/BELUM TERUJI + pertanyaan telinga kedua | §14.0B |
 
 Urutan lapisan dijaga `../gate/audio_order.py` (suara → visual → SFX → musik, `audio.md` §14.0C). `lock suara` wajib membawa `--words`, `--source-words`, `--cut-map`, dan `--voice-source` (menjalankan `voice_level.py`); `lock sfx` wajib membawa `--objects`. `check` mengulang gerbang tersebut, dan `juri/render.sh final` menolak render sebelum hasilnya PASS. Alur v18: build audio `--nosync` → `sync_cues.py` → build → `audio_phone.py --fix` → build → `../gate/sfx_density.py` + `visual_coverage.py` + `earshot critique`. Berlaku untuk semua video, termasuk klip podcast.
-Butuh: numpy, scipy, librosa, soundfile, pyloudnorm, pedalboard, ffmpeg (dengan rubberband), earshot (`EARSHOT=/path/to/earshot`). Kunci ElevenLabs dibaca dari `$MG_ROOT/.el_key` — jangan pernah di-commit.
+Butuh: numpy, scipy, librosa, soundfile, pyloudnorm, pedalboard, ffmpeg (dengan rubberband), earshot (selalu lewat `earshot_aman.py`; `EARSHOT=/path/to/earshot` hanya untuk uji alat). Kunci ElevenLabs dibaca dari `$MG_ROOT/.el_key` — jangan pernah di-commit.
 Contoh lengkap pemakaian: `projects/jadisatu-60s/remotion/tools/audio_build.py`.

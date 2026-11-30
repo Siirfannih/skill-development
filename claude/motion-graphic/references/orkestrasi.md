@@ -89,6 +89,11 @@ Urutannya: ukur dulu, baru ubah.
 ## 7. Disk (gerbang sebelum `frames` dan `final`, juga di awal sesi)
 Cek ruang disk (`df -BG` pada disk proyek dan `/tmp`) sebelum `frames`/`final`. Bila sempit, hapus hanya cache milik proyekmu sendiri dengan path literal (`qc/frames/`, `qc/frame_audit/` versi lama yang sudah digantikan, `qc/.bundle` lama, `out/chunks/` setelah sambung berhasil) dan catat di `STATUS.md`; jangan menghapus hasil kirim, aset sumber, stem audio final, atau milik proyek lain. Bila masih sempit, render final per rentang lalu sambung; jangan memaksa render penuh.
 
+Disk juga dijaga **saat analisis**, bukan hanya sebelum render. Pemicu: 30 Nov 2026 subagen audio menjalankan 4 `music_fit.py` paralel atas puluhan potongan musik; cache decoded earshot (float32 48 kHz, ±23 MB/menit audio, tanpa batas) tumbuh ±19 GB/jam sampai disk 100 % dan render master crash dua kali.
+- **Cache alat berat diberi batas.** earshot selalu lewat `scripts/audio/earshot_aman.py` (gerbang bebas ≥ 10 GB, maks 2 proses bersamaan, cache decoded dipangkas ke 3 GB; atur dengan `MG_MIN_FREE_GB`, `MG_EARSHOT_SLOTS`, `MG_EARSHOT_DECODED_GB`). Jangan set `EARSHOT` ke biner mentah kecuali untuk uji alat.
+- **Brief subagen/pekerja untuk kerja berat** (audio, frame, unduhan) wajib memuat: batas tulisan disk (mis. ≤ 2 GB), paralelisme maksimal (≤ 2 proses berat), lokasi file sementara + kewajiban menghapusnya di akhir, dan syarat berhenti "bebas < 10 GB". Tanpa empat butir ini brief belum boleh dikirim.
+- **Pengirim brief memantau** `df -h` pada disk kerja selama subagen jalan (tiap kali dibangunkan atau tiap ±10 menit); bila turun cepat, hentikan pekerjanya dulu, cari penulisnya, baru bersihkan.
+
 ## 8. Batas dan eskalasi
 - Maksimal 3 ronde per beat. Gagal 2× di butir yang sama = ganti pendekatan: rancang ulang perintahnya, jangan mengulang perintah yang sama.
 - Pekerja yang gagal 2× di tugas yang sama naik satu tingkat: pekerja lain bila ada, lalu kamu.
