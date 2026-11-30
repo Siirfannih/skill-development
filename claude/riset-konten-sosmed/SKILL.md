@@ -9,7 +9,7 @@ Finds posts that over-perform for their own account, so the owner can adapt the 
 - **Read-only.** No like, follow, post, reply, comment, repost or DM, on any platform. Reading public pages and data only.
 - **Never use Irfan's Chrome, browser profile, cookies or logins.** No login at all: if a page needs one, record "not accessible" and move on.
 - **No stealth, no captcha solving, no scraping at volume.** A dozen posts per account at human pace is reading; a crawler is not.
-- **Numbers you cannot verify are marked RAGU.** Copy numbers from the JSON or page, never estimate. A row without counts is never written to `kandidat.csv` (eng-rank reads empty as 0, which would fake a low engagement); it goes to `R1/tanpa-angka.csv` (see §3).
+- **Numbers you cannot verify are marked RAGU.** Copy numbers from the JSON or page, never estimate. A row without counts is never written to `kandidat.csv` (eng-rank skips and counts such rows, so a guess would fake the ranking); it goes to `R1/tanpa-angka.csv` (see §3). Numbers are plain integers: `1200`, never `1.2K`, `1,2 rb` or `1.234` (eng-rank skips rows with non-integer metrics).
 - **The owner's decisions are not yours.** Audience, angle, reference examples and "good/relevant" criteria come from the brief's KEPUTUSAN PEMILIK section. Anything missing: stop and ask with the prefix `PEMILIK:`.
 
 ## 2. Pipeline
@@ -18,7 +18,7 @@ Finds posts that over-perform for their own account, so the owner can adapt the 
 | R1 collect | brief, `R1/x-raw/` | §3 | `R1/kandidat.csv` |
 | R2 rank | `R1/kandidat.csv` | §4 | `R2/ranking.csv` |
 | R3 disqualify | `R2/ranking.csv` | §5 | `R3/lolos.csv`, `gugur.csv`, `perlu-pemilik.csv` |
-R4 (shortlist and adaptation) is `script-workshop`, not this skill. Each step has its own brief; do only yours.
+Paths: each step writes only to its own task `out/` (OpenBot sandbox: /home is read-only), under `R1/`, `R2/`, `R3/`; the `<folder>` below means that `out/` for what you write, and the previous step's `out/` (path in the brief's INPUT) for what you read. R4 (shortlist and adaptation) is `script-workshop`, not this skill. Each step has its own brief; do only yours.
 
 ## 3. R1 collect
 **CSV schema (exact, one header row):** `platform,akun,url,tanggal,likes,replies,reposts,views,is_thread_continuation,is_reply,is_repost,teks`. Booleans 0/1. Fill the three boolean columns honestly even when you collected originals only; R2 relies on them.
@@ -54,9 +54,9 @@ The vendored browser-act `SKILL.vendor.md` files are **recipes only** (which URL
 Login-walled data (X search, IG detail, TikTok search) stays behind decision D3: a dedicated research account on a dedicated browser profile on pc-server, default no. Never Irfan's Chrome profile.
 
 ## 4. R2 rank
-`eng-rank` lives in agent-ops (`bin/eng-rank`, worktree `/home/irfan/work/agent-ops-perbaikan`; do not copy it):
+`eng-rank` lives in agent-ops (live path `/home/irfan/agent-ops/bin/eng-rank`, not on PATH; call it by absolute path, do not copy it):
 ```
-eng-rank <folder>/R1/kandidat.csv --hari <hari> --hari-ini <tanggal> > <folder>/R2/ranking.csv
+/home/irfan/agent-ops/bin/eng-rank <folder>/R1/kandidat.csv --hari <hari> --hari-ini <tanggal> > <folder>/R2/ranking.csv
 ```
 It drops thread continuations, replies and reposts, computes each account's median from all its originals (history included), outputs only rows inside the window, and appends `engagement` (likes+replies+reposts), `median_akun`, `n_akun`, `rentang_hari_akun`, `skor_outlier`, `ragu`. `ragu=1` when the account has fewer than 10 originals, under 14 days of history, or a median of 2 or less. Do not rewrite the logic and do not fix the R1 CSV silently: on exit 2 copy the message into RESULT.md and stop. Recompute 3 random rows by hand and record match or mismatch in VERIFIKASI.
 
