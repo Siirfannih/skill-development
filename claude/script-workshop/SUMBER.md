@@ -81,3 +81,10 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | baris "E20" | Kata Irfan di kolom tanda diucapkan 8 Nov |
 | baris "E21" | Kata Irfan di kolom tanda diucapkan 8 Nov, supermarketing |
 | baris "E22" | Kata Irfan di kolom tanda diucapkan 24 Nov, script 01 @siirfannih (bedah 12 video) |
+
+## `SKILL.md` (tahap funnel)
+| Aturan | Asal-usul |
+|---|---|
+| §2 langkah 0 · "tahap funnel dari baris `TAHAP FUNNEL`…" | Irfan 1 Des: pakai funnel marketing penuh (TOFU/MOFU/BOFU/RETAIN), keputusan D1 dan D3 di ops-report `agents/skills/marketing/funnel-konten/SUMBER.md` |
+| §4 "CTA dan sebutan produk sesuai tahap…", "Draf membawa medan `tahap`…" | Irfan 1 Des, fase 2 rencana funnel: penulisan membaca tahap dari brief dan draf dicek `funnel_cek.py` |
+| `guide/hindari/` E18 kolom pencegah, kalimat `funnel.yaml` | sama |
