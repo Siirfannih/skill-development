@@ -20,6 +20,7 @@ RULES = [
     ("preset", re.compile(r"Easing\.(?:ease\b|inOut\(\s*Easing\.(?:ease|quad|cubic|sin)\b|out\(\s*Easing\.(?:ease|quad|cubic|sin)\b|in\(\s*Easing\.(?:ease|quad|cubic|sin)\b)|['\"]ease(?:-in|-out|-in-out)?['\"]|power[1-4]\.")),
     ("stagger rata", re.compile(r"\b(?:i|idx|index|k|j)\s*\*\s*(?:\d+(?:\.\d+)?|STAGGER|stagger\w*)\b")),
     ("blur masuk", re.compile(r"blur\(\s*\$?\{?[^)]*(?:1\s*-\s*|interpolate)")),
+    ("crossfade lapis", re.compile(r"(?:const\s+swap\s*=\s*interpolate\([^)]*,\s*\[0,\s*1\]|opacity:\s*swap\b|seamInBlur\b|pushBoardBlur\b)")),
 ]
 
 # easing buatan sendiri: pola kurva keluar/masuk umum dan nama kurva toolkit yang didefinisikan ulang

@@ -157,15 +157,19 @@ def spam_check(cues):
 def role_issues(cues):
     """Satu peran = satu file sepanjang video, dan satu file = satu peran: bunyi yang sama selalu
     berarti hal yang sama. Varian file (nama sama, akhiran _1/_2/-v2) dihitung file yang berbeda."""
-    by_role, by_file = {}, {}
+    by_role, by_file, by_file_pilar = {}, {}, {}
     for c in cues:
         r, f = c["peran"].strip().lower(), c["file"].split("/")[-1]
+        p = str(c.get("pilar") or "").strip().lower()
         if not r or not f:
             continue
         by_role.setdefault(r, set()).add(f)
         by_file.setdefault(f, set()).add(r)
+        if p:
+            by_file_pilar.setdefault(f, set()).add(p)
     issues = [f"peran '{r}' memakai {len(fs)} file: {', '.join(sorted(fs))[:120]}" for r, fs in by_role.items() if len(fs) > 1]
     issues += [f"file {f} dipakai {len(rs)} peran: {', '.join(sorted(rs))}" for f, rs in by_file.items() if len(rs) > 1]
+    issues += [f"file {f} melintasi {len(ps)} pilar berbeda: {', '.join(sorted(ps))}" for f, ps in by_file_pilar.items() if len(ps) > 1]
     return issues
 
 

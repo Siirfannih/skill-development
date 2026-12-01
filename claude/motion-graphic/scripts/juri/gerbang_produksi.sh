@@ -82,16 +82,48 @@ if [ -n "$PALET" ]; then
   fi
 else echo "warna: dilewati (tidak ada palet.json; buat dengan warna/cek-warna.mjs masuk <referensi>)"; fi
 
+AUDIO_DIRS=("$AUDIO_DIR" "$P/audio" "$QC")
+# Jika stem tidak berada langsung di top-level folder audio, pindai subfolder render terbaru (mis. audio/render_r11 atau audio/render)
+HAS_TOP_STEM=0
+for d in "${AUDIO_DIRS[@]}"; do
+  if [ -f "$d/stem_vo.wav" ] && [ -f "$d/stem_music.wav" ] && [ -f "$d/stem_sfx.wav" ]; then
+    HAS_TOP_STEM=1; break
+  fi
+done
+if [ "$HAS_TOP_STEM" = 0 ]; then
+  NEWEST_RENDER="$(ls -td "$P"/audio/render_* "$P/audio/render" 2>/dev/null | while read -r rd; do
+    [ -f "$rd/stem_vo.wav" ] && [ -f "$rd/stem_music.wav" ] && [ -f "$rd/stem_sfx.wav" ] && { echo "$rd"; break; }
+  done || true)"
+  [ -n "$NEWEST_RENDER" ] && AUDIO_DIRS+=("$NEWEST_RENDER")
+fi
+
 SUDAH=":"
-for d in "$AUDIO_DIR" "$P/audio" "$QC"; do
+CUES_FOUND=""
+for d in "${AUDIO_DIRS[@]}"; do
   [ -d "$d" ] || continue; d="$(cd "$d" && pwd)"; case "$SUDAH" in *":$d:"*) continue ;; esac; SUDAH="$SUDAH$d:"
+  [ -f "$d/cues.json" ] && [ -z "$CUES_FOUND" ] && CUES_FOUND="$d/cues.json"
   if [ -f "$d/sfx_potong.json" ]; then
     "$PY" "$HERE/../audio/sfx_potong.py" --laporan "$d/sfx_potong.json" \
       || { echo "GAGAL gerbang potong SFX ($d/sfx_potong.json): potong di jeda sunyi atau fade 150-300 ms yang selesai di batas objek."; gagal=1; }
   fi
   if [ -f "$d/stem_vo.wav" ] && [ -f "$d/stem_music.wav" ] && [ -f "$d/stem_sfx.wav" ]; then
     "$PY" "$HERE/../audio/audio_phone.py" --root "$d" --gate \
-      || { echo "GAGAL gerbang speaker HP ($d): SFX harsh harus 0 dan median VO clarity >= 8 dB (audio_phone.py --root $d --list)."; gagal=1; }
+      || { echo "GAGAL gerbang speaker HP / BGM ($d): periksa harsh SFX, kejelasan VO, dan kehadiran BGM vs SFX (audio_phone.py --root $d --list)."; gagal=1; }
   fi
 done
+
+# VO-scene sync gate (jika manifest scene_timing + words.json tersedia)
+SCENE_TIMING="$(ls -t "$QC"/scene_timing*.json 2>/dev/null | head -1 || true)"
+WORDS_JSON="$(ls -t "$P"/vo/words*.json "$P"/audio/words*.json 2>/dev/null | head -1 || true)"
+if [ -n "$SCENE_TIMING" ] && [ -n "$WORDS_JSON" ]; then
+  "$PY" "$HERE/../gate/vo_scene_sync.py" --words "$WORDS_JSON" --scenes "$SCENE_TIMING" \
+    || { echo "GAGAL gerbang sinkron VO-adegan ($SCENE_TIMING vs $WORDS_JSON)."; gagal=1; }
+fi
+
+# SFX density gate ketat (jika cues.json + video deliverable sudah ada)
+VID_CAND="$(ls -t "$P"/deliver/*.mp4 "$QC/final.mp4" 2>/dev/null | head -1 || true)"
+if [ -n "$CUES_FOUND" ] && [ -n "$VID_CAND" ]; then
+  "$PY" "$HERE/../gate/sfx_density.py" "$VID_CAND" "$CUES_FOUND" --ketat \
+    || { echo "GAGAL gerbang sfx_density ($CUES_FOUND pada $VID_CAND)."; gagal=1; }
+fi
 exit "$gagal"

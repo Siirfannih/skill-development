@@ -9,7 +9,7 @@
 #                                                                        (scripts/lego/; jalur utama untuk video berfootage)
 #
 # <proyek> berisi RESEP.md dan folder remotion/ (src/index.ts). Bundle dibuat sekali dan dipakai ulang sampai src berubah.
-# Gerbang `final` (temuan dicetak sebagai informasi dan render lanjut; KETAT=1 menolak bila ada yang gagal. Keluar keras hanya bila render mustahil:
+# Gerbang `final` (gerbang_produksi.sh selalu memblokir bila gagal; temuan lain dicetak sebagai informasi dan render lanjut kecuali KETAT=1. Keluar keras bila render mustahil:
 #   src, Python audio, atau folder audio tidak ada):
 #   0. audio/ORDER.json lulus audio_order.py check; bukti potongan sumber, jeda, palet SFX, dan urutan lapisan diuji ulang
 #   1. RESEP.md lulus resep_check.py
@@ -165,7 +165,7 @@ case "$MODE" in
   final|lego)
     if [ "$MODE" = lego ]; then LEGO="$P/${COMP}"; [ -f "$LEGO" ] || { echo "GAGAL: $LEGO tidak ada (render.sh <proyek> lego lego/lego.json)"; exit 1; }; OUT="(lego)"; RANGE=""
     else [ $# -ge 1 ] || { echo "beri nama file keluaran"; exit 1; }; OUT="$1"; RANGE="${2:-}"; fi
-    gagal=0
+    gagal=0; gagal_produksi=0
     PYTHON_BIN="$(audio_python)" || {
       echo "GAGAL gerbang audio: Python dengan numpy + soundfile tidak ditemukan. Pasang requirements.txt atau set PYTHON=/path/venv/bin/python."
       exit 1
@@ -202,7 +202,7 @@ case "$MODE" in
     TEMA="$(ls -d "$R"/src/*/bersama/tema.ts 2>/dev/null | head -1 || true)"; if [ -n "$TEMA" ] && grep -q "export const MEREK" "$TEMA"; then python3 "$HERE/tema_cek.py" "$(dirname "$(dirname "$TEMA")")" || { echo "GAGAL gerbang: gaya adegan di luar tema.ts (templates/sistem-desain)."; gagal=1; }; fi
     if [ -f "$P/lego/lego.json" ] && [ -f "$P/lego/lapisan.json" ]; then python3 "$HERE/kt_ocr.py" "$P/lego" --terima "$QC/kt_ocr_terima.json" --simpan "$QC/kt_ocr" || { echo "GAGAL gerbang: kata KT belum utuh/terbaca 4 f setelah onsetnya (kt_ocr.py; OCR salah baca → qc/kt_ocr_terima.json dengan frame yang dicek)."; gagal=1; }; fi
     if [ -f "$P/TAHAP.md" ]; then python3 "$HERE/tahap.py" "$P" cek final || { echo "GAGAL gerbang: langkah tahap sebelum Deliver belum selesai berbukti (TAHAP.md); jalankan tahap.py untuk langkah berikutnya."; gagal=1; }; fi
-    bash "$HERE/gerbang_produksi.sh" "$P" "$AUDIO_DIR" "$PYTHON_BIN" || { echo "GAGAL gerbang produksi: komposisi episode, potong SFX, atau mix speaker HP (lihat baris di atas)."; gagal=1; }
+    bash "$HERE/gerbang_produksi.sh" "$P" "$AUDIO_DIR" "$PYTHON_BIN" || { echo "GAGAL gerbang produksi: komposisi episode, potong SFX, VO-sync, atau mix speaker HP / BGM (lihat baris di atas)."; gagal=1; gagal_produksi=1; }
     python3 "$HERE/motion_lint.py" "$R/src" $([ -d "$P/storyboard" ] && echo "$P/storyboard") ${WARIS:+--hanya $CHANGED} || { echo "GAGAL gerbang: gerak preset/stagger rata/blur masuk/easing sendiri (Lantai B13a); pakai toolkit/gerak/curves."; gagal=1; }
     python3 "$HERE/audio_bus_check.py" "$R/src" || { echo "GAGAL gerbang: audio di dalam <Sequence> adegan terpotong di batas adegan; putar mix lewat satu komponen '// audio-bus' di root."; gagal=1; }
     ns="$(printf '%.0f' "$(newest_src)")"; st="$(find "$QC/stills" -name '*.png' -printf '%T@\n' 2>/dev/null | sort -n | head -1)"; st="$(printf '%.0f' "${st:-0}")"  # still PALING LAMA: satu still basi = gagal (builder-trap-r2 r7: JB13 basi lolos)
@@ -228,6 +228,10 @@ case "$MODE" in
       # Sinkron lego: pts frame dasar tidak boleh ganda/bergeser, dan tiap lapisan ber-alpha harus tampil di frame rencananya.
       "$PYTHON_BIN" "$HERE/../lego/base_pts.py" "$LEGO" || { echo "GAGAL gerbang: pts frame dasar lego ganda/bergeser (base_pts.py); gabungkan klip dasar pendek ke tetangga."; gagal=1; }
       "$PYTHON_BIN" "$HERE/../lego/cek_master.py" "$LEGO" || { echo "GAGAL gerbang: lapisan tampil di frame berbeda dari rencana (cek_master.py)."; gagal=1; }
+    fi
+    if [ "$gagal_produksi" = 1 ]; then
+      echo "Render penuh ditolak (gerbang_produksi.sh GAGAL)."
+      exit 1
     fi
     if [ "$gagal" != 0 ]; then
       if [ "${KETAT:-0}" = 1 ]; then echo "Render penuh ditolak (KETAT=1)."; exit 1; fi

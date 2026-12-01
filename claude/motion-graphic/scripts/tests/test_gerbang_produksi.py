@@ -131,7 +131,7 @@ class AudioPhoneGate(unittest.TestCase):
         rng = np.random.default_rng(1); n = SR * 6; t = np.arange(n) / SR
         vo = bicara(n, rng)
         mu = (0.2 * ss.sosfilt(ss.butter(4, [300, 3000], "band", fs=SR, output="sos"), rng.standard_normal(n)) if musik_keras
-              else 0.01 * np.sin(2 * np.pi * 440 * t))
+              else (0.045 * np.sin(2 * np.pi * 130 * t) + 0.012 * np.sin(2 * np.pi * 440 * t) + 0.008 * np.sin(2 * np.pi * 1100 * t)))
         fx = np.zeros(n); i = SR * 2; w = int(0.16 * SR); env = np.hanning(w)
         fx[i:i + w] = (0.9 * np.sin(2 * np.pi * 4000 * t[:w]) if harsh else 0.05 * np.sin(2 * np.pi * 700 * t[:w])) * env
         for nama, y in (("stem_vo", vo), ("stem_music", mu), ("stem_sfx", fx), ("mix", vo + mu + fx)):
@@ -159,6 +159,17 @@ class AudioPhoneGate(unittest.TestCase):
     def test_stem_hilang_gagal(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertNotEqual(run(sys.executable, PHONE, "--root", d, "--gate").returncode, 0)
+
+    def test_bgm_pelan_dan_sfx_lebih_keras_gagal(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.tulis(d)
+            t = np.arange(SR * 6) / SR
+            sf.write(f"{d}/stem_music.wav", 0.002 * np.sin(2 * np.pi * 440 * t), SR)
+            r = run(sys.executable, PHONE, "--root", d, "--gate")
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertIn("BGM hilang", r.stdout)
+            r_no_bgm = run(sys.executable, PHONE, "--root", d, "--gate", "--tanpa-musik")
+            self.assertEqual(r_no_bgm.returncode, 0, r_no_bgm.stdout + r_no_bgm.stderr)
 
 
 class SfxComfortGate(unittest.TestCase):
