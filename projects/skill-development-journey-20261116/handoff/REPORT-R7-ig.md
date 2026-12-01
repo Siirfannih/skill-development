@@ -150,3 +150,39 @@ python3 qc/r7/ig/r2/buat_bukti.py
 ```
 
 `preserve-command.json` menyisipkan hanya patch f91–179 ke cache R7 lama dengan enkode lossless. Resep QC ronde 2 memuat sumber absolut; bila override pekerja lain berubah, buat ulang resep QC dari keluaran `r7_ig.py qc` dengan `keluar: rakitan.mp4` di folder r2 sebelum compose. Penilaian estetika dan integrasi master tetap oleh Sutradara. Tidak ada biaya generasi atau aset baru; pemakaian token model tidak tersedia dalam sesi ini.
+
+## Ronde 3
+
+**Siap ditinjau; QA teknis lolos.** TASK-R7-ig-r3 mengerjakan hanya audit #3 dan #5 yang dipilih D-473, dengan warna D-463. Basis still sebelum: `out/varian-A_r7.mp4`; basis cache: `lego/cache/r7_ig_D_IG_r2.mp4`. [Cakupan dan sumber](../qc/r7/ig/r3/lingkup.json).
+
+- **#3:** [still sebelum/sesudah pertanyaan CTA](../qc/r7/ig/r3/temuan3-sebelum-sesudah.jpg).
+- **#5:** [still sebelum/sesudah PROFESIONAL](../qc/r7/ig/r3/temuan5-sebelum-sesudah.jpg).
+- [Sanding ringkas](../qc/r7/ig/r3/sanding.jpg), [klip rentang 76,31–83,82](../qc/r7/ig/r3/rakitan.mp4), [10 pasangan still penuh dan nomor frame](../qc/r7/ig/r3/still-waktu.json).
+
+| Pesan | Maksud | Alasan | Bentuk visual |
+|---|---|---|---|
+| “Udah kerasa video editing profesional nggak?” | Meminta penilaian hasil edit dari penonton | Kata akhir dan tanda tanya perlu terbaca pada ucapan, bukan sesudahnya | Bentuk empat kata awal tetap; PROFESIONAL berganti ke “nggak?” utuh di ruang kanan wajah |
+| “Atau masih kerasa AI?” | Menyajikan pilihan pertanyaan kedua | Komentar tiruan bukan pengganti narasi pembicara | Atau di bidang video; masih → masih kerasa → masih kerasa AI? di titik narasi panel ronde 2, satu blok maksimal tiga kata |
+| “profesional” | Penekanan penilaian edit | D-463 menetapkan hijau merek | Latar chartreuse `#C8E64A`, huruf hitam `#080608`; bentuk slab dan matte tetap |
+
+**Pertanyaan CTA:** ejaan persis `edit/words.json` adalah **nggak?** (79,2127–79,2477). Kata tampil langsung utuh selama f84–87 lokal, **79,212467–79,345933 master**, tanpa tiga frame reveal yang akan menghabiskan ucapan 35 ms. Durasi baca **0,133467 dtk**. PROFESIONAL keluar pada f84, menggantikan batas f86 ronde 2, supaya tidak bersaing dengan kata tanya; ini perubahan batas untuk #3. Atau tampil f88–93 di posisi kanan video yang aman sepanjang pan.
+
+Pertanyaan kedua mulai f94, menambahkan kerasa pada f103 dan AI? pada f111. Wadah selebar frasa lengkap dikunci: kata yang sudah tampil tetap di tempat; hanya kata tambahan yang mendapat reveal tiga frame. Frasa lengkap sudah utuh f114–132 (**0,633967 dtk**), lalu digantikan Comment pada f133. SF Pro Bold 48 px dalam panel, minimal **61,44 px di layar**, hitam di putih, kontras **20,19:1**. “nggak?” memakai bentuk narasi bidang video ronde 2, Poppins 700, **71,12 px di layar**. Isi dan waktu komentar tiruan tetap.
+
+**Warna PROFESIONAL:** `PENGECUALIAN.hijauProfesional.warna` kini menunjuk `MEREK.hijauMerek`. Literal `#34C759`/`#28B255` tidak ada di `tema.ts`; tinta tetap `#080608`. Kontras token **14,30:1**. Ukuran, posisi, pembesaran, dan foreground tetap memakai komponen/matte yang sama. [Hasil ukur warna cache dan keterbacaan](../qc/r7/ig/r3/hasil.json). Selisih RGB kecil terhadap token berasal dari konversi YUV; toleransi pemeriksaan maksimal tiga tingkat per kanal.
+
+Seluruh **66 frame revisi** diperiksa: [f67–90](../qc/r7/ig/r3/semua-frame-1.jpg), [f91–114](../qc/r7/ig/r3/semua-frame-2.jpg), [f115–132](../qc/r7/ig/r3/semua-frame-3.jpg). Narasi tidak menutup wajah atau thread; sebelum pan, kata tanya mengisi ruang kanan wajah; sesudah pan, frasa panel yang lebih tebal menjadi fokus, diimbangi wajah pada sisi kiri. Tiap still sebelum/sesudah memakai frame master yang sama. Penilaian integrasi master tetap oleh Sutradara.
+
+**Verifikasi dan penyerahan:**
+
+- `npx tsc --noEmit` **exit 0**: [log](../qc/r7/ig/r3/tsc.log), [exit](../qc/r7/ig/r3/tsc.exit).
+- **157/157 frame identik** terhadap cache R2, pada f0–66 dan f133–222; ini mencakup empat kata awal, seluruh interaksi ketik/kirim/balasan, penutup, dan **GRATIS 12/12** (f187–198). GRATIS tetap biru startup `#2E5BFF`. [Framemd5 tiap frame](../qc/r7/ig/r3/identitas-frame.json).
+- Kamera/props ronde 2, `KataBelakang.tsx`, waktu peristiwa, kedua matte, cache R2, resep R6, `teks.json`, `edit/words.json`, dan master basis memiliki SHA256 identik dengan awal tugas. Satu-satunya perubahan `b6.tsx` adalah batas keluar PROFESIONAL. [Bukti cakupan](../qc/r7/ig/r3/cakupan-terjaga.json), [hash basis](../qc/r7/ig/r3/basis-hashes.json).
+- [Override IG](../lego/r7_override_ig.json) menunjuk [cache R3](../lego/cache/r7_ig_D_IG_r3.mp4), **223 frame @30 fps, 1920×1080, tanpa audio**. Waktu/posisi D_IG dan daftar `buang` tetap. [Probe cache](../qc/r7/ig/r3/cache-probe.json).
+- Rakitan rentang **225 frame @30000/1001**, **7,507500 dtk**, mulai master f2287 (76,309567). [Probe rakitan](../qc/r7/ig/r3/rakitan-probe.json), [log rakit](../qc/r7/ig/r3/rakit.log). `r7_gabung.py` dijalankan dari folder `lego/`: **exit 0, 57 lapisan**; [log](../qc/r7/ig/r3/gabung.log).
+
+Filter kualitas untuk perubahan ini (antislop `during`, preferensi global): **Hard Gate PASS**: kata dari ucapan, kontras 14,30:1/20,19:1 dan font ≥61 px; **Purpose Gate PASS**: warna mengikuti merek dan narasi menyatakan pertanyaan; **Liveliness PASS**: arah ronde 2 energy 2 / rhythm 2 / motion 3 dipertahankan, kamera dan hierarki tetap hidup; **Craftsmanship PASS**: render rentang dilihat, 66 frame diperiksa, typecheck dan identitas piksel terbukti. Kontrol aplikasi interaktif tidak berlaku untuk video ini; komentar cerita berasal dari arahan sebelumnya.
+
+Kode berubah: `b6.tsx`, `bersama/ig/NarasiIG.tsx`, satu token `bersama/tema.ts`. Aset baru hanya cache `r7_ig_D_IG_r3.mp4` dan bukti QC ronde 3. Tidak mengubah audio atau merender master penuh. Tidak commit/push dan tidak mengubah PETA, sesuai R7-BERSAMA. Tidak ada biaya generasi baru; pemakaian token model tidak tersedia.
+
+Reproduksi dari folder `remotion/`: render `DuniaIG` dengan props `../qc/r7/ig/props.json`, `--frames=67-93` ke `../qc/r7/ig/r3/patch-67-93.mp4`, lalu `--frames=94-132` ke `../qc/r7/ig/r3/patch-94-132.mp4`; keduanya memakai `--codec=h264 --crf=12 --image-format=png --muted --concurrency=3`. Dari root proyek: `python3 qc/r7/ig/r3/bangun.py`, `python3 ../../claude/motion-graphic/scripts/lego/compose.py qc/r7/ig/r3/rakitan.json`, lalu `python3 qc/r7/ig/r3/bukti.py`. Skrip bangun memeriksa frame terlindungi sebelum menerbitkan cache secara atomik.

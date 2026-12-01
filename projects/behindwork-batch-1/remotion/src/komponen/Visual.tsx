@@ -4,6 +4,8 @@ import { CURVE } from '../lib/curves';
 import { grade, warna } from '../tema';
 import type { KB, Lapisan } from '../tipe';
 import { Artikel, Chat, Iklan, Jangkar, Kanvas, Scrim } from './Editorial';
+import { VoxEp03 } from './VoxEp03';
+import { CutoutEp01 } from './CutoutEp01';
 
 // Kamera = transform pada lapisan dunia (push/pan) sepanjang adegan; kurva heavy/drift dari curves.ts (Lantai B13a).
 export const kamera = (kb: KB | undefined, frame: number, total: number) => {
@@ -27,9 +29,13 @@ export const SatuLapisan: React.FC<{ l: Lapisan; total: number; detikAdegan: num
     case 'kanvas':
       return <Kanvas warnaK={l.warna} />;
     case 'scrim':
-      return <Scrim sisi={l.sisi} kuat={l.kuat} />;
+      return <Scrim sisi={l.sisi} kuat={l.kuat} dari={l.dari} tGlobal={tGlobal} />;
     case 'artikel':
       return <Artikel l={l} tGlobal={tGlobal} />;
+    case 'vox':
+      return <VoxEp03 l={l} tGlobal={tGlobal} />;
+    case 'cutout':
+      return <CutoutEp01 l={l} tGlobal={tGlobal} />;
     case 'chat':
       return <Chat l={l} tGlobal={tGlobal} />;
     case 'iklan':

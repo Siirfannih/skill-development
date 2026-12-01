@@ -74,3 +74,62 @@ Koordinat berikut adalah titik kaki pada still penuh hasil rakitan. Kontur ini j
 - Pembacaan merek/awal sesi mengikuti handoff R7-BERSAMA yang sudah disiapkan Sutradara. Tidak ada commit/push proyek atau edit PETA dari pekerja ini.
 
 Token: pemakaian sesi tidak disediakan alat CLI; tidak diestimasi. Tidak ada kebutuhan keputusan produk baru.
+
+
+## Ronde 3
+
+Status: **siap ditinjau; QA teknis lolos**. Cakupan hanya temuan **#1 dan #11**, berdasarkan TASK-R7-tokoh-r2, D-473, serta master `out/varian-A_r7.mp4`. Bagian ini memuat hasil terbaru; angka di bagian sebelumnya berasal dari ronde sebelumnya.
+
+### #1 · tumpuan tokoh sebelum DECISION
+
+- K_Clawd0 dan K_Clawd mengikuti **garis atas bahu**, dihitung dari kontur torso yang tersambung ke bagian bawah matte. Kolom yang masih memuat kepala di atas bahu tidak disalahartikan sebagai garis bahu. Bidang yang tegak tidak dipilih sebagai tumpuan.
+- Clawd memakai **75% skala sebelumnya selama di bahu**, agar keempat kakinya muat pada bidang tersebut. Posisi, kemiringan bidang dan bayangan kontak lembut mengikuti matte serta kamera r7 per frame. Kemiringan menempatkan kaki sepanjang garis atas bahu; bentuk tubuh/piksel tetap.
+- ChatGPT bertumpu di puncak bahu kanan. Gemini bertumpu pada mahkota kepala ChatGPT, mengikuti posisi, squash, dan kemiringan induknya. Tidak ada lintasan terbang.
+- Mulai **f364 / 12,145467 s**, posisi, ukuran, squash, potongan dan gerak tokoh di DECISION memakai ulang paket ProRes lama. **147 frame tokoh identik piksel**, masing-masing 49 frame Clawd/ChatGPT/Gemini. Audio dan bentuk `KarakterPixel.tsx` tidak berubah.
+- **Sisa di luar kepemilikan tugas:** Clawd pada **f48 / 1,6016 s** sudah tertanam di movie `D_REPO` (`cache/r7_ui_d_repo.mp4`, mulai 1,53821 s), ketika K_Clawd0 telah habis. Tokoh itu masih di depan sisi baju pada awal transisi, lalu pindah ke kepala cutout. ID D_REPO dan kode UI tidak ada dalam FILE BOLEH tugas ini; tidak diubah. Jadi klaim “seluruh 0–8 detik sudah bebas melayang” belum diberikan. Untuk Sutradara/pemilik tugas UI: [sebelum/sesudah 1,6 s yang tetap](../qc/r7/tokoh/r3/sanding_01_repo_1.6.jpg).
+
+### #11 · bubble bergiliran lalu habis sebelum cincin
+
+- Maksimum **satu bubble terlihat per frame**, dibuktikan dari alpha movie hasil render. Tidak ada irisan bubble dengan strip kepala/wajah.
+- Keluar melalui **skala pop-out 6 frame, kurva `leave`**, tanpa fade. Frame terakhir yang masih berisi bubble adalah **f312 / 10,410400 s**; **f313 / 10,443767 s** sudah kosong. Ini bertepatan dengan frame pertama cincin “itu”; tidak ada bubble bersamaan dengan cincin.
+- Masing-masing bubble tetap terlihat sampai akhir kata nama model. Saat jarak antarnama kurang dari 6 frame, proses mengecil dimulai pada akhir kata; bubble masih terlihat sampai nama selesai dan habis sebelum bubble berikutnya masuk.
+- **Default urutan yang dipakai: ChatGPT → Claude → Gemini**, mengikuti audio terkunci di `edit/words.json` (8,506–9,256 / 9,3734–9,7385 / 9,7484–10,3135 s). TASK menuliskan Claude → ChatGPT → Gemini; perbedaan ini sudah ditanyakan di sesi. Urutan ucapan dipakai agar setiap bubble hadir saat nama tokohnya disebut, tanpa mengubah audio. Belum ada jawaban atas pertanyaan opsional tersebut saat laporan ini ditulis.
+
+### Rumus visual · D-466
+
+| Pesan | Maksud | Alasan | Bentuk visual |
+|---|---|---|---|
+| Tokoh AI hadir bersama pembicara | Tokoh merupakan bagian dari dunia footage | Kaki di depan dinding tidak memiliki tumpuan yang terbaca | Bidang atas bahu, skala yang muat, kemiringan kaki mengikuti bidang dan bayangan kontak |
+| ChatGPT, Claude, Gemini | Penonton mengenali model yang sedang disebut | Bubble serentak bersaing dengan narasi | Satu bubble per nama; pop-out 6 frame sebelum fokus berpindah |
+| itu bisa ngebuat sebuah | Perhatian kembali ke penjelasan pembicara | Cincin memerlukan ruang visual setelah perkenalan | Semua bubble sudah kosong di f313; tokoh tetap hadir |
+
+### Waktu untuk integrasi SFX
+
+Frame global pada 30000/1001 fps, dihitung dari 0. Isi bubble dan bunyi tidak diubah oleh tugas ini; onset pop berikut perlu dipakai pekerja audio/Sutradara.
+
+| Bubble | Awal pop | Puncak pop | Awal leave (6 f) | Sudah kosong |
+|---|---:|---:|---:|---:|
+| B_Codex | f254 · 8.475133 s | f259 · 8.641967 s | f274 · 9.142467 s | f280 · 9.342667 s |
+| B_Clawd | f280 · 9.342667 s | f285 · 9.509500 s | f286 · 9.542867 s | f292 · 9.743067 s |
+| B_Gemini | f292 · 9.743067 s | f297 · 9.909900 s | f307 · 10.243567 s | f313 · 10.443767 s |
+
+Onset tokoh dan pendaratan DECISION tetap seperti ronde sebelumnya. Detail terukur: [events.json](../qc/r7/tokoh/r3/events.json) dan [bubble_clock.json](../qc/r7/tokoh/r3/bubble_clock.json).
+
+### Bukti terbaru
+
+- **#1, still sebelum/sesudah dari master r7 vs rakitan R3:** [0,4 / 0,9 / 5,0 s](../qc/r7/tokoh/r3/sanding_01a.jpg), [6,6 / 7,4 / 8,9 s](../qc/r7/tokoh/r3/sanding_01b.jpg), [9,7 / 10,5 / 12,1 s](../qc/r7/tokoh/r3/sanding_01c.jpg).
+- **#11:** [bubble per nama](../qc/r7/tokoh/r3/sanding_11a.jpg), [leave dan cincin tanpa bubble](../qc/r7/tokoh/r3/sanding_11b.jpg).
+- [DECISION sebelum/sesudah](../qc/r7/tokoh/r3/sanding_decision.jpg); [hash frame identik](../qc/r7/tokoh/r3/decision_exact.json).
+- [Rakitan 0–15 detik](../qc/r7/tokoh/r3/rakitan_0-15.mp4), 1920×1080, 450 frame, 15,015 detik. Lembar **6 fps / 90 gambar**: [0–5](../qc/r7/tokoh/r3/lembar_6fps_1.jpg), [5–10](../qc/r7/tokoh/r3/lembar_6fps_2.jpg), [10–15](../qc/r7/tokoh/r3/lembar_6fps_3.jpg).
+- **22 pasangan still resolusi penuh**: [sebelum](../qc/r7/tokoh/r3/before/) dan [sesudah](../qc/r7/tokoh/r3/after/), nama `fNNNN.png`; frame 12, 27, 45, 48, 144, 150, 198, 222, 263, 267, 285, 291, 299, 309, 313, 315, 318, 342, 363, 366, 384, 405.
+- `npx tsc --noEmit`: **exit 0**, [rekaman perintah dan hash sumber](../qc/r7/tokoh/r3/typecheck.json), [log](../qc/r7/tokoh/r3/tsc.log). [Verifikasi tujuh aset](../qc/r7/tokoh/r3/assets.json), [hasil pemeriksaan](../qc/r7/tokoh/r3/verification.json), [pemeriksa yang dapat dijalankan ulang](../qc/r7/tokoh/r3/verify_r3.py).
+- **1412 titik kaki hasil decode**, seluruh kaki terdeteksi. Jarak tepi raster terhadap bidang tumpu -8.33…13.33 px; ini cek geometri pada bahu yang berkurva, bukan putusan rasa. Tumpuan dinilai dari still dan lembar gerak terbaru. [Angka per kaki/frame](../qc/r7/tokoh/r3/feet_pixels.json).
+
+### Integrasi dan cakupan file
+
+- [Override diperbarui](../lego/r7_override_tokoh.json): **7 ganti, 0 tambah, 0 buang**, hanya K_Clawd0, K_Clawd, K_Codex, K_Gemini, B_Codex, B_Clawd, B_Gemini. Movie baru: `lego/cache/r7_tokoh_r3_<id>.mov`. Movie ronde sebelumnya tetap tersedia.
+- Sumber berubah: `lego/r7_tokoh.py`, `remotion/src/video/bersama/BubbleSapa.tsx`, `remotion/src/video/bersama/tokoh/TokohR7.tsx`, override milik tugas ini, bukti di `qc/r7/tokoh/r3/`, serta bagian laporan ini. `keluarFrames` bersifat opsional; pemakai bubble lain tetap memakai nilai sebelumnya.
+- Rakit QC memakai resep pribadi dari salinan `lego_r7.json` sebelum pengerjaan, dengan penggantian tujuh ID saja. Tidak menjalankan penggabung bersama atau menimpa master. Handoff R7-BERSAMA menugaskan commit/push dan integrasi master kepada Sutradara.
+- Reproduksi: `python3 lego/r7_tokoh.py prepare-r3`, `render-r3`, `seal-r3`, `compose-r3`, lalu `python3 qc/r7/tokoh/r3/verify_r3.py` dan `proof.py`. Pemeriksaan `seal-r3` memastikan bagian DECISION berasal dari frame lama.
+
+Sisa integrasi: tokoh yang tertanam di D_REPO pada catatan #1 dan penyesuaian onset SFX oleh pemiliknya. Perlu keputusan: urutan bubble pada catatan #11; default yang dipakai mengikuti ucapan. Token: antarmuka sesi tidak menyediakan angka penggunaan; tidak diestimasi.

@@ -54,7 +54,9 @@ export const Kanvas: React.FC<{ warnaK: 'terang' | 'gelap' }> = ({ warnaK }) => 
   <AbsoluteFill style={{ background: warnaK === 'terang' ? warna.terang : warna.gelap }} />
 );
 
-export const Scrim: React.FC<{ sisi: 'kiri' | 'kanan' | 'atas' | 'bawah' | 'rata'; kuat?: number }> = ({ sisi, kuat = 0.62 }) => {
+export const Scrim: React.FC<{ sisi: 'kiri' | 'kanan' | 'atas' | 'bawah' | 'rata'; kuat?: number; dari?: number; tGlobal?: number }> = ({ sisi, kuat: kuatPenuh = 0.62, dari, tGlobal = 0 }) => {
+  // dari: scrim masuk dalam 6 f sejak detik itu, supaya bagian awal adegan (wajah) tidak ikut diredam
+  const kuat = dari === undefined ? kuatPenuh : kuatPenuh * Math.min(1, Math.max(0, (tGlobal - dari) / 0.2));
   if (sisi === 'rata') return <AbsoluteFill style={{ background: `rgba(0,0,0,${kuat * 0.55})` }} />;
   const arah = { kiri: 'to right', kanan: 'to left', atas: 'to bottom', bawah: 'to top' }[sisi];
   return <AbsoluteFill style={{ background: `linear-gradient(${arah}, rgba(0,0,0,${kuat}) 0%, rgba(0,0,0,${kuat * 0.55}) 38%, rgba(0,0,0,0) 72%)` }} />;

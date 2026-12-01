@@ -5,7 +5,7 @@ KEY = open(os.path.expanduser('~/.config/elevenlabs/api_key')).read().strip()
 VOICE = '1I8tElkHzrblGqkJtwn3'
 def tts(text, out, model='eleven_v4'):
     req = urllib.request.Request(
-        f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_192',
+        f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
         data=json.dumps({'text': text, 'model_id': model}).encode(),
         headers={'xi-api-key': KEY, 'Content-Type': 'application/json'})
     try:

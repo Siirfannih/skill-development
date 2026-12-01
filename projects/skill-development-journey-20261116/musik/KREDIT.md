@@ -19,8 +19,8 @@ Track terpilih dari berkas yang sudah ada di PC; tidak ada pembelian atau genera
 
 | Track | Artis | Pemakaian | Sumber dan izin |
 |---|---|---|---|
-| Relax | Peyruis | 0–23,6 dan 72,1–83,817 dtk | [Sumber unduhan lokal](https://www.youtube.com/watch?v=R74UaQUr1Hw); [ketentuan artis](https://peyruis.com/use-my-music): penggunaan media sosial dengan kredit. Konteks video ini personal, bukan iklan. |
-| Holiday Party | Infraction | 23,6–72,1 dtk; potongan baru pada 53,9 | [Sumber unduhan lokal](https://www.youtube.com/watch?v=oD8Bqq8ldgI); [halaman track dan kredit penggunaan gratis](https://inaudio.org/track/holiday-party-funk-rock/). Halaman mencantumkan CC BY 3.0 dan teks kredit InAudio. |
+| Relax | Peyruis | Ronde 2: hanya 72,1–83,817 dtk | [Sumber unduhan lokal](https://www.youtube.com/watch?v=R74UaQUr1Hw); [ketentuan artis](https://peyruis.com/use-my-music): penggunaan media sosial dengan kredit. Konteks video ini personal, bukan iklan. |
+| Holiday Party | Infraction | Ronde 2: 0–72,1 dtk; sambungan pada 23,6 dan 53,9 | [Sumber unduhan lokal](https://www.youtube.com/watch?v=oD8Bqq8ldgI); [halaman track dan kredit penggunaan gratis](https://inaudio.org/track/holiday-party-funk-rock/). Halaman mencantumkan CC BY 3.0 dan teks kredit InAudio. |
 
 Kredit untuk caption versi BGM baru:
 
@@ -36,3 +36,5 @@ Kandidat lain yang diperiksa, tidak dipakai: Energy (Bensound), Feel Good (MBB),
 20 judul, sumber berkas, hash, BPM, estimasi kunci, skor, dan alasan pemilihan: [REPORT-R7-bgm.md](../handoff/REPORT-R7-bgm.md) dan `audio/r7/candidates.json`. Catatan lisensi di atas hanya untuk dua track terpilih; judul “No Copyright” pada kandidat lain tidak dianggap bukti izin.
 
 Pembanding R7 memakai mix R6 yang disalin persis ke `audio/r7/mix_r7_bgmlama.wav`; kredit versi A di atas tetap berlaku untuk pembanding.
+
+Ronde 2 memulihkan dua sumber dari arsip lokal `work_behindwork.tar.zst` ke `audio/r7/r2/sources/`. Kedua SHA-256 persis sama dengan sumber Ronde 1; bukti di `audio/r7/r2/source_restore.json`. Tidak ada lagu baru atau perubahan kredit artis. Rentang pemakaian Ronde 1 tetap tercatat dalam laporan BGM bagian riwayat.

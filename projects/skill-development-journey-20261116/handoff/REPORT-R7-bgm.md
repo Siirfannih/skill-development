@@ -1,5 +1,9 @@
 # REPORT · TASK-R7-bgm · D-460
 
+**Hasil terbaru: [Ronde 2](#ronde-2), TASK-R7-bgm-r2: QA teknis PASS, 13/13 pemeriksaan.** Pembuka Holiday Party 119–120 BPM; bed tiap babak −24,84…−23,61 LUFS; median kejernihan 14,61 dB; true peak WAV/AAC −1,10/−1,06 dBTP. [Mix terbaru](../audio/r7/mix_final_bgmbaru.wav) · [mux uji terbaru](../audio/r7/cek_final_bgmbaru.mp4).
+
+Bagian sebelum **Ronde 2** berikut adalah riwayat Ronde 1, termasuk angka peak dan perintah verifikasi lama.
+
 **Siap ditinjau. QA teknis TASK lolos, 12/12 pemeriksaan.** Dua track lokal mengganti bed R4; suara dan SFX R6 tetap ×1,0. Pratinjau dipasang pada visual R6 sesuai TASK.
 
 - [Pratinjau BGM baru](../audio/r7/pratinjau_bgmbaru.mp4)
@@ -158,3 +162,91 @@ File kerja diserahkan ke Sutradara untuk digabung. Tidak ada commit/push repo pr
 
 Token: alat pemakaian token sesi tidak tersedia; tidak ditaksir.
 
+## Ronde 2
+
+**Siap ditinjau; gerbang audio TASK-R7-bgm-r2 PASS.** Dasar delta: **D-473, temuan audit #13**, meneruskan D-460. Pembuka 0–23,6 s memakai Holiday Party; Relax hanya untuk penutup 72,1–83,817 s. Stem musik dan mix BGM baru dibangun ulang; suara, stem SFX R7, cue, serta mix/mux BGM lama mempertahankan SHA-256 awal.
+
+- [Stem musik R7](../audio/r7/stem_musik_r7.wav), [mix WAV](../audio/r7/mix_final_bgmbaru.wav), [mux AAC uji](../audio/r7/cek_final_bgmbaru.mp4).
+- [Verifikasi hasil terbaru](../audio/r7/r2/verification.json), [ketukan dan kontinuitas](../audio/r7/r2/beat_continuity.json), [rebuild PCM](../audio/r7/r2/rebuild_identity.json).
+- [Baseline sebelum edit](../audio/r7/r2/baseline.json), [ukuran sebelum](../audio/r7/r2/before_measurements.json), [reproduksi kegagalan sebelum perbaikan](../audio/r7/r2/red.json).
+
+### Pilihan per babak
+
+| Pesan | Maksud | Alasan pilihan | Bentuk audio |
+|---|---|---|---|
+| Pembuka, tokoh, AI slop/viral · 0–23,6 s | Energi hadir sejak awal | Pembuka lama lebih lambat dan 1,9 LU di bawah pembanding | Holiday Party dari ketukan sumber 32,093587 s; 120,00 lalu 118,97 BPM; efek parodi dan stop-down tetap |
+| App Claude, manfaat, kartu · 23,6–53,9 s | Penjelasan tetap terbaca sambil bergerak | Musik perlu hadir tanpa menutup ucapan dan klik UI | Potongan Holiday Party utama; target bed −24,8 LUFS |
+| Lintas agen/workflow · 53,9–72,1 s | Dorongan menuju puncak kerja | Drum stabil membantu ritme tindakan agen | Potongan Holiday Party kedua; target −23,6 LUFS |
+| 100% FULL AI, IG, gratis · 72,1–83,817 s | Reveal dan penutup terasa ringan | Perubahan warna bunyi membedakan penutup | Relax, target −24,7 LUFS; stop-down dan ekor tetap |
+
+### Loudness per babak, sebelum/sesudah
+
+Semua angka **LUFS stereo**, diukur dengan meter yang sama pada batas sampel yang sama. Kolom bed terpakai membaca `logs/sfx/music_used_bgmbaru.wav`, yaitu musik **setelah** envelope peak yang benar-benar dijumlah ke mix. Kolom stem membaca `stem_musik_r7.wav` sebelum envelope peak.
+
+| Babak s | Stem sebelum | Stem sesudah | Bed terpakai sebelum | Bed terpakai sesudah | Kenaikan bed |
+|---|---:|---:|---:|---:|---:|
+| 0–23,6 | −30,23 | −24,20 | −30,25 | **−24,21** | +6,03 LU |
+| 23,6–53,9 | −27,42 | −24,80 | −27,42 | **−24,84** | +2,58 LU |
+| 53,9–72,1 | −25,54 | −23,60 | −25,55 | **−23,61** | +1,94 LU |
+| 72,1–83,817 | −29,31 | −24,70 | −29,31 | **−24,71** | +4,60 LU |
+
+Keempat babak memenuhi **−25…−22 LUFS**, baik pada stem maupun bed yang masuk mix. Pembuka terukur 119–120 BPM menggantikan 102–103 BPM hasil aransemen lama. Kredit pemakaian di [KREDIT.md](../musik/KREDIT.md) sudah diperbarui.
+
+Kalibrasi dilakukan **setelah** EQ, efek parodi, duck ucapan, dan stop-down; nilai −27,5 pada metadata potongan hanyalah level tahap awal. Gain antarbabak berubah dengan ramp 500 ms. Duck ucapan tetap maksimum 1,5 dB, envelope 510 ms, dan kantong EQ tetap −2 dB @450 Hz, −1,5 dB @1,6 kHz, −4 dB @3,15 kHz. Stop-down musik 0,7 s tetap berbunyi.
+
+Peak ditangani di jalur mix `--mix-bgm-only`: suara dan SFX R7 menjadi basis tetap, lalu envelope musik dihitung terhadap penjumlahan oversampled 4×. Envelope ini menyentuh total **469 ms**, dengan reduksi lokal maksimum **16,41 dB** pada konflik peak; tidak ada pemrosesan master. [Bukti otomasi](../audio/r7/r2/mix_checks.json). Jalur ini melewati perencanaan/pembangunan aset SFX dan hanya menulis varian BGM baru.
+
+### Sambungan di ketukan
+
+Knots sumber jatuh tepat pada grid beat terukur; hasil audio juga diuji dengan onset detector resolusi 5,8 ms. Tidak ada offset musik tambahan sesudah perakitan.
+
+| Sambungan s | Onset terdeteksi s | Selisih |
+|---|---:|---:|
+| 12,000 · perubahan tempo pembuka | 11,993107 | −6,9 ms |
+| 23,600 · frasa Holiday Party utama | 23,608889 | +8,9 ms |
+| 53,900 · frasa Holiday Party kedua | 53,887710 | −12,3 ms |
+| 57,000 · perubahan tempo | 56,981769 | −18,2 ms |
+| 72,100 · Holiday Party → Relax | 72,103764 | +3,8 ms |
+| 72,600 · hit reveal | 72,591383 | −8,6 ms |
+| 82,650 · hit penutup | 82,645624 | −4,4 ms |
+
+Maksimum selisih **18,3 ms**, kurang dari satu frame 33,37 ms. Musik 100 ms pertama **−24,79 dBFS RMS**; nol jendela 100 ms <−45 dBFS di luar stop-down/ekor yang direncanakan; nol digital silence.
+
+### Gerbang hasil terbaru
+
+| Pemeriksaan | Hasil | Bukti |
+|---|---|---|
+| Gerbang TASK | **PASS 13/13**, tanpa kegagalan | `r2/verification.json` |
+| Loudness empat babak | **PASS −24,84…−23,61 LUFS** pada bed terpakai | tabel di atas |
+| `audio_phone.py` | **PASS median 14,6121 dB ≥12**; sebelum 16,7201 dB | `r2/audio_phone.log` |
+| True peak WAV | **PASS −1,10 dBTP**; resampling 4× −1,09999983 dBFS | `r2/verification.json` |
+| True peak AAC | **PASS −1,06 dBTP** | `r2/cek_final_bgmbaru_loudness.log` |
+| Sample peak WAV | **−1,105527 dBFS** | `r2/mix_checks.json` |
+| Integrated WAV / AAC | **−15,47 / −15,48 LUFS** | `r2/verification.json` |
+| Suara ×1,0 | **PASS**; gain regresi 0,999999999973; galat pemulihan ≤2,98e−08 | `r2/verification.json` |
+| `voice_level.py` | **PASS**, −16,2→−16,2 LUFS; crest 14,8→14,8 dB | `r2/voice_level.log` |
+| `sfx_density.py` | **PASS**, 73 cue, 0,87/s | `r2/sfx_density.log` |
+| Mix lama dan input dilindungi | **PASS 13/13 SHA-256 tetap**, termasuk WAV/mux lama, stem SFX, cue, objek, suara, musik R4/mix R6 | `r2/baseline.json`, `r2/verification.json` |
+| Format dan mux | **PASS** 48 kHz stereo FLOAT, 4.023.219 sampel; 2512 paket H.264, payload/PTS/DTS identik sumber | `r2/verification.json` |
+| Rebuild | **PASS PCM identik** pada stem, bed terpakai, dan mix baru | `r2/rebuild_identity.json` |
+
+Pengujian HP memakai model lokal. **65/73 cue** terdengar pada 20/50/100%, bunyi SFX tajam **0**. Median TASK lolos; ukuran jendela tetap dilaporkan utuh: minimum **−1,45 dB**, **29** jendela <8 dB, dibanding 27 sebelum revisi. Ini kelulusan median yang diminta, belum pemeriksaan perangkat HP fisik atau kelulusan semua jendela.
+
+`audio_qa.py` juga diukur ulang: mix tidak memiliki jendela hening 100 ms; LRA 3,4 LU. [Ukuran lengkap](../audio/r7/r2/audio_qa.json). Target kelulusan sesi ini mengikuti TASK; tidak mengubah profil atau gerbang global.
+
+### Sumber dan reproduksi
+
+Folder sumber lama `~/work/behindwork` sudah diarsipkan. Dua MP3 dipulihkan ke `audio/r7/r2/sources/` dari arsip lokal, dan **kedua SHA-256 persis cocok dengan `candidates.json` Ronde 1**. Pembangun memakai salinan itu bila path lama tidak tersedia dan menolak hash yang berbeda. [Bukti pemulihan](../audio/r7/r2/source_restore.json).
+
+Dari folder proyek, berurutan:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 ~/work/mg-venv/bin/python audio/r7_bgm.py --stem-only
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 ~/work/mg-venv/bin/python audio/r7_sfx.py --mix-bgm-only --mux
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 ~/work/mg-venv/bin/python audio/r7/r2/verify_r2.py
+PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$PWD/audio/r7/numba" OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 ~/work/mg-venv/bin/python audio/r7/r2/check_music.py
+```
+
+Uji rebuild terpisah: jalankan `audio/r7/r2/rebuild.py` dengan interpreter dan env di atas, lalu verifikasi kembali. WAV FLOAT menulis timestamp pada chunk `PEAK`; pemeriksaan awal seluruh byte menangkap perubahan header tersebut. Karena itu identitas rebuild dinilai pada **PCM terdekode**, sedangkan file lama yang dilindungi tetap dibandingkan seluruh byte.
+
+R7-BERSAMA diikuti: tidak menjalankan doctor --fix, tidak mengubah PETA, tidak commit/push proyek. Profil siirfan `profil_cek.py` LULUS. Scope TASK selesai; penggabungan visual/publication tetap pada Sutradara. Token pemakaian sesi tidak tersedia; tidak ditaksir.

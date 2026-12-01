@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SatuLapisan } from './komponen/Visual';
+import { FlashGrid } from './komponen/FlashGrid';
 import { CURVE } from './lib/curves';
 import { Subtitle, TeksKT } from './komponen/Teks';
 import type { Adegan, Episode, KT } from './tipe';
@@ -22,10 +23,31 @@ const maskGrid = (p: number) => {
   return `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'>${r}</svg>")`;
 };
 
+// Blok bertangga (kartu 89 T2): adegan baru membuka lewat persegi berukuran berbeda di atas hitam, titik fokus dulu,
+// jeda tidak rata, tiap blok 0,85 -> 1 (CURVE.land 5 f), lalu frame penuh di f 11-14.
+const BLOK_BAWAAN = [[0.54, 0.14, 0.30, 0.46], [0.30, 0.34, 0.26, 0.40], [0.50, 0.56, 0.42, 0.34], [0.08, 0.10, 0.24, 0.30], [0.84, 0.08, 0.16, 0.56], [0.06, 0.62, 0.40, 0.30]];
+const BLOK_F = [0, 2, 4, 6, 8, 9];
+export const BLOK_TOTAL = 14;
+const maskBlok = (frame: number, bl: number[][]) => {
+  let r = '';
+  bl.forEach((b, i) => {
+    const lf = frame - (BLOK_F[i] ?? 9);
+    if (lf < 0) return;
+    const q = interpolate(CURVE.land(Math.min(1, lf / 5)), [0, 1], [0.85, 1]);
+    const w = b[2] * 1920 * q, h = b[3] * 1080 * q;
+    r += `<rect x='${b[0] * 1920 + (b[2] * 1920 - w) / 2}' y='${b[1] * 1080 + (b[3] * 1080 - h) / 2}' width='${w}' height='${h}' fill='white'/>`;
+  });
+  if (frame >= 11) {
+    const q = interpolate(CURVE.land(Math.min(1, (frame - 11) / 3)), [0, 1], [0.82, 1]);
+    r += `<rect x='${960 * (1 - q)}' y='${540 * (1 - q)}' width='${1920 * q}' height='${1080 * q}' fill='white'/>`;
+  }
+  return `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'>${r}</svg>")`;
+};
+
 const AdeganView: React.FC<{ a: Adegan; ktBelakang: KT[]; keluar?: { jenis: string; arah: number } }> = ({ a, ktBelakang, keluar }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const total = f(a.sampai - a.dari, fps);
+  const total = f(a.sampai, fps) - f(a.dari, fps); // ujung dibulatkan dari waktu global: adegan/KT berurutan tidak tumpang atau bolong 1 f
   const t = a.dari + frame / fps;
   const inv = a.invert && t >= a.invert[0] && t < a.invert[1];
   const dasar = a.lapisan.filter((l) => l.k !== 'potong');
@@ -38,16 +60,17 @@ const AdeganView: React.FC<{ a: Adegan; ktBelakang: KT[]; keluar?: { jenis: stri
     tr = `translateX(${interpolate(p, [0, 1], [100 * dir, 0])}%)`; flt += ` blur(${interpolate(p, [0, 1], [26, 0])}px)`;
   }
   if (a.masuk === 'grid' && frame < TUMPANG.grid) mask = maskGrid(frame / TUMPANG.grid);
+  if (a.masuk === 'blok' && frame < BLOK_TOTAL) mask = maskBlok(frame, a.blok ?? BLOK_BAWAAN);
   if (keluar && frame >= total) {
     const p = CURVE.land(Math.min(1, (frame - total) / (TUMPANG[keluar.jenis] ?? 8)));
     if (keluar.jenis === 'whip') { tr = `translateX(${interpolate(p, [0, 1], [0, -45 * keluar.arah])}%)`; flt += ` blur(${interpolate(p, [0, 1], [0, 22])}px)`; }
   }
   const putih = a.masuk === 'putih' && frame < 3 ? [1, 0.85, 0.4][frame] : 0;
   return (
-    <AbsoluteFill style={{ filter: flt || undefined, background: '#000', transform: tr, WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }}>
+    <AbsoluteFill style={{ filter: flt || undefined, background: mask && a.masuk === 'blok' ? undefined : '#000', transform: tr, WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }}>
       {dasar.map((l, i) => <SatuLapisan key={i} l={l} total={total} detikAdegan={a.sampai - a.dari} tGlobal={t} />)}
       {ktBelakang.map((k, i) => (
-        <Sequence key={`b${i}`} from={f(k.dari - a.dari, fps)} durationInFrames={Math.max(1, f(k.sampai - k.dari, fps))} layout="none">
+        <Sequence key={`b${i}`} from={f(k.dari, fps) - f(a.dari, fps)} durationInFrames={Math.max(1, f(k.sampai, fps) - f(k.dari, fps))} layout="none">
           <TeksKT k={k} />
         </Sequence>
       ))}
@@ -57,9 +80,16 @@ const AdeganView: React.FC<{ a: Adegan; ktBelakang: KT[]; keluar?: { jenis: stri
   );
 };
 
+export const FLASH_F = 6; const FLASH_PRA = 3;
+const FlashBlip: React.FC = () => {
+  const fr = useCurrentFrame();
+  const o = fr === FLASH_PRA ? 0.6 : fr === FLASH_PRA + 1 ? 0.22 : 0;
+  return o ? <AbsoluteFill style={{ background: '#FFFFFF', opacity: o }} /> : null;
+};
+
 // Musik di-duck dengan automation (Lantai E25): turun saat ucapan, naik halus di jeda >= 0,3 dtk, ramp >= 250 ms.
-const musikGain = (t: number, ucapan: [number, number][], base: number) => {
-  const duck = 0.42; // ±-7,5 dB di bawah level jeda
+const musikGain = (t: number, ucapan: [number, number][], base: number, duckDb?: number) => {
+  const duck = duckDb == null ? 0.42 : Math.pow(10, duckDb / 20); // bawaan ±-7,5 dB di bawah level jeda; Musik.duck menimpa per track
   let g = 1;
   for (const [a, b] of ucapan) {
     if (t >= a - 0.25 && t <= b + 0.3) {
@@ -81,13 +111,20 @@ export const EpisodeView: React.FC<{ ep: Episode }> = ({ ep }) => {
         const ov = nx && nx.masuk && TUMPANG[nx.masuk] ? TUMPANG[nx.masuk] : 0; // adegan lama tetap tampil di bawah selama transisi
         const keluar = ov ? { jenis: nx.masuk as string, arah: nx.arah === 'kiri' ? -1 : 1 } : undefined;
         return (
-          <Sequence key={a.id} from={f(a.dari, fps)} durationInFrames={Math.max(1, f(a.sampai - a.dari, fps) + ov)}>
+          <Sequence key={a.id} from={f(a.dari, fps)} durationInFrames={Math.max(1, f(a.sampai, fps) - f(a.dari, fps) + ov)}>
             <AdeganView a={a} ktBelakang={kb} keluar={keluar} />
           </Sequence>
         );
       })}
+      {ep.adegan.filter((a) => a.masuk === 'flashgrid').map((a, i) => (
+        // Flash Grid (kartu 14 T1): petak acak tajam 6 f, potong di frame tengah (f3) + blip terang singkat tepat di potongan
+        <Sequence key={`fg${a.id}`} from={Math.max(0, f(a.dari, fps) - FLASH_PRA)} durationInFrames={FLASH_F} layout="none">
+          <FlashGrid durationFrames={FLASH_F} cols={6} rows={4} seed={14 + i * 7} />
+          <FlashBlip />
+        </Sequence>
+      ))}
       {ep.kt.filter((k) => !k.belakang).map((k, i) => (
-        <Sequence key={`kt${i}`} from={f(k.dari, fps)} durationInFrames={Math.max(1, f(k.sampai - k.dari, fps))}>
+        <Sequence key={`kt${i}`} from={f(k.dari, fps)} durationInFrames={Math.max(1, f(k.sampai, fps) - f(k.dari, fps))}>
           <TeksKT k={k} />
         </Sequence>
       ))}
@@ -118,7 +155,7 @@ export const EpisodeView: React.FC<{ ep: Episode }> = ({ ep }) => {
             const fi = m.fadeIn ?? 0.6, fo = m.fadeOut ?? 0.8;
             const env = Math.min(1, (t - m.dari) / fi, (m.sampai - t) / fo);
             const hening = (ep.sunyi ?? []).reduce((g, [a, b]) => Math.min(g, t < a - 0.15 || t > b + 0.25 ? 1 : t < a ? (a - t) / 0.15 : t > b ? (t - b) / 0.25 : 0), 1);
-            return Math.max(0, env) * musikGain(t, ep.ucapan, base) * hening;
+            return Math.max(0, env) * musikGain(t, ep.ucapan, base, m.duck) * hening;
           }} />
         </Sequence>
       ))}

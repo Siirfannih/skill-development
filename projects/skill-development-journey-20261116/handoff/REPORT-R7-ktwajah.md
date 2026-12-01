@@ -358,3 +358,159 @@ Sebelas waktu yang diminta tersedia sebagai still utuh **1920×1080** di `r2/bef
 **QCF-01 · untuk Sutradara saat merakit master.** Bentuk `setpts=PTS-STARTPTS+t/TB` pada `compose.py` dapat membulatkan offset pecahan ke frame sebelumnya; misalnya offset T058 pada rentang 36 s menjadi 203,99999999999986 frame, padahal maksudnya frame 204. Akibatnya still ujung kata bisa kosong satu frame terlalu cepat, walaupun cache masih berisi kata. QC ronde ini memakai wrapper lokal `round_qc.py`: setelah filter fps native, offset dinyatakan sebagai bilangan frame bulat. Tidak mengubah `compose.py`, waktu override, atau animasi. Perintah aktual tersimpan dalam `recipe_<rentang>_actual_ffmpeg.json`; resep dan perintah CLI tetap disertakan. Terapkan pembulatan frame yang sama saat integrasi master; catatan ini bukan izin menggeser cue satu frame. Bukti sebelum pembulatan vs raw cache: [pts_rounding_before.jpg](../qc/r7/ktwajah/r2/pts_rounding_before.jpg).
 
 Commit/push, PETA, ledger bersama, dan audit master tetap ditangani Sutradara sesuai R7-BERSAMA. Tidak ada keputusan desain baru yang diminta.
+
+
+## Ronde 3
+
+Status: **siap ditinjau; QA teknis ID milik TASK wajah lulus**. Sisa integrasi UI: onset judul Claude Pro serta K4 T048/T049 (34,4–36,3 dtk, milik TASK UI). Rincian dan bukti di bagian koordinasi.
+
+Dasar revisi: TASK-R7-ktwajah-r3 / D-473 (#2, #9 wajah, #12), basis `out/varian-A_r7.mp4`. Snapshot kode, props, timing, override dan resep sebelum edit ada di `qc/r7/ktwajah/r3/before/`; 17 cache sebelum edit disalin ke storage terpisah (manifest SHA-256 di folder yang sama). Instruksi langsung tugas ini membatasi perubahan ke file milik ktwajah; ledger bersama, PETA, commit/push tetap oleh Sutradara menurut R7-BERSAMA.
+
+| Butir | Delta yang diizinkan | Cakupan |
+|---|---|---|
+| #2 | “frasa yang menjadi label slab … TIDAK tampil lagi di cincin/K4 sebelumnya”; “label muncul di onset kata itu” | T050 dihapus sebagai narasi dada; T056/T076 keluar dari cincin; tiga label menjadi satu objek yang mulai per kata dan bertahan sampai sapuan slab. T052 mulai f1152, setelah slab dan label kosong pada f1151; bentuk/posisi cincin ronde 2 tetap. |
+| #9 wajah | “pakai matte + deteksi tangan/mic per frame”; “berat huruf bervariasi per peran + tag kaca tipis untuk kata kunci” | Penempatan seluruh K4 milik tugas ini berdasarkan matte dan deteksi tiap frame aktif. Bobot 800 hanya kata isi; tag kaca hanya biayanya/langganan. Pop lama tetap dipakai; pil T060 mengikuti ronde 2. |
+| #12 | “dalam (T020) … jarak ≥16 px di bawah slab” | Posisi K4 T020 di bawah batas tinta alpha DECISION. Slab DECISION tidak diedit. |
+| Kartu #4 | “T068 … hanya menampilkan sama”; judul Claude Pro sudah tampil | T068 hanya kata sama. T065/T066 tetap milik UI: keputusan narasi ChatGPT Pro → Max yang diteruskan lewat kontrak TASK; file UI tidak diedit. |
+
+| Pesan | Maksud | Alasan | Bentuk visual |
+|---|---|---|---|
+| cuma mempelajari / Karena perlu / sistem kerja | Pengantar menuju slab sesudahnya | Pengulangan cincin → label memaksa membaca dua kali | Satu label progresif pada onset, posisi rapat slab tetap |
+| Jadi gak usah | Mulai pikiran baru sesudah WORKFLOW-NYA | Onset tidak perlu ditunda bila ada ruang lain | Cincin yang sama mulai setelah sapuan slab selesai |
+| biayanya / langganan / sistem | Biaya dan pekerjaan yang sedang diuji | Hierarki perlu terlihat tanpa ramai | Poppins 800 untuk kata isi, tag kaca hanya biayanya/langganan, narasi 700 |
+| dalam ngebuat video | Penjelas DECISION | Kaki huruf slab harus utuh | K4 di ruang dada dengan batas alpha + 16 px |
+| sama Claude Pro | Membandingkan paket di kartu | Nama produk sudah punya tempat di judul | K4 hanya sama; nama produk dibaca dari kartu |
+
+### Bukti terbaru dan hasil pemeriksaan
+
+**20 pasangan still**: sebelum dari `out/varian-A_r7.mp4`, sesudah dari enam rakitan rentang terbaru. Semua still asli 1920×1080; pasangan 3840×1120. Frame native, waktu aktual, serta setiap path ada di `qc/r7/ktwajah/r3/samples.json`.
+
+| Temuan | Bukti sebelum/sesudah | Hasil |
+|---|---|---|
+| #2 frasa dobel dan cincin menimpa slab | [8 pasangan](../qc/r7/ktwajah/r3/sanding_02.jpg) | T050 tidak aktif; T056/T076 tidak masuk cincin. Label mulai f1091 / f1250 / f1686 pada onset kata, lalu bertambah sesuai onset kata kedua. |
+| #2 jadi gak | [f1148](../qc/r7/ktwajah/r3/compare/02_jadi.jpg) · [f1154](../qc/r7/ktwajah/r3/compare/02_jadi_bersih.jpg) | Alpha WORKFLOW-NYA dan label terakhir terlihat f1151. Cincin pertama terlihat f1152; 0 piksel bertabrakan pada f1146–1155. Jadi/gak mulai bersamaan; usah tetap f1155. Delay yang diminta untuk menunggu slab: 224,2 / 139,3 ms; keduanya tetap terlihat sampai usah selesai. |
+| #9 wajah | [7 pasangan](../qc/r7/ktwajah/r3/sanding_09.jpg) | 28 kata K4; 5 kata isi berbobot 800, sisanya 700. Dua kata biaya memakai tag kaca 16% + garis 1 px. 415 frame cache dibaca; 278 frame sumber dideteksi. 0 benturan tinta K4 terhadap mask tangan/mic, 0 kata hilang, 0 frame tambahan. |
+| #12 dalam | [2 pasangan](../qc/r7/ktwajah/r3/sanding_12.jpg) | Jarak minimum dalam–DECISION **37 px**, ngebuat **23 px**, video **22 px**; diukur pada alpha native 1920×1080 sepanjang kata. |
+| T068 / putusan kartu #4 | [3 pasangan](../qc/r7/ktwajah/r3/sanding_04.jpg) | Narasi hanya sama. Seluruh 23 frame jendela Claude/Pro (f1491–1513) tidak mempunyai tinta narasi dari T063. |
+
+Seluruh kata K4 ditinjau pada [lembar 1](../qc/r7/ktwajah/r3/k4_review_1.jpg), [2](../qc/r7/ktwajah/r3/k4_review_2.jpg), [3](../qc/r7/ktwajah/r3/k4_review_3.jpg), [4](../qc/r7/ktwajah/r3/k4_review_4.jpg); still asli tiap kata di `word_stills/`.
+
+Enam rentang native (1920×1080, 30000/1001 fps): [0–1,2](../qc/r7/ktwajah/r3/rentang_0-1.2.mp4), [12–15](../qc/r7/ktwajah/r3/rentang_12-15.mp4), [36,3–38,9](../qc/r7/ktwajah/r3/rentang_36.3-38.9.mp4), [41,6–43,47677](../qc/r7/ktwajah/r3/rentang_41.6-43.4768.mp4), [43,47677–53,75](../qc/r7/ktwajah/r3/rentang_43.4768-53.75.mp4), [56,1–57,8](../qc/r7/ktwajah/r3/rentang_56.1-57.8.mp4). Jumlah frame dan SHA-256: `range_metadata.json`.
+
+`npx tsc --noEmit -p .`, tsc entry video, motion_lint, kompilasi Python, regresi permintaan, serta audit alpha: **lulus**. Bukti: `technical_checks.json`, `render_audit.json`, dan log masing-masing. Pengukuran benturan memakai mask 480×270 yang diperluas 16 px; jarak DECISION memakai resolusi native. Ini bukti geometri dan cakupan; penilaian master tetap oleh Sutradara.
+
+Override terbaru **20 ganti / 37 buang**. Enam cache lama yang berubah hanya T001/T020/T052/T058/T063/T074; tiga pengganti baru adalah label, dan satu tambahan buang adalah T050. Seluruh delapan slab, K1 perkenalan, K2 pembuka/parodi, kamera, teks.json, edit/words.json, dan sumber pop tetap identik dengan snapshot. Manifest: `scope.json`, `media_manifest.json`, `source_hashes.json`; snapshot override pekerja lain: `snapshot_inputs.json`. Commit/push, PETA, ledger bersama, dan audit master dilanjutkan Sutradara sesuai R7-BERSAMA.
+
+### Implementasi dan reproduksi
+
+`KataDada.tsx` menerima anchor aman yang diukur untuk seluruh durasi kata. Deteksi dijalankan pada setiap frame sumber aktif; satu anchor dipakai selama satu kata untuk menjaga gerak tenang. Bila kotak pembatas terlalu konservatif, penempatan diuji terhadap bentuk tinta Poppins, termasuk selubung pop; hasil render sesudahnya tetap diperiksa piksel per piksel. `common.ts` (kurva dan durasi pop), `Cincin.tsx`, `Tangga.tsx`, `Pil.tsx`, kamera, serta delapan slab tetap seperti basis. `index.tsx` menunggu dua bobot Poppins yang benar-benar dipakai. `LabelSlab.tsx` menambah kata sesuai onset tanpa memulai ulang label saat slab masuk, lalu memakai sapuan keluar yang sama.
+
+Deteksi tangan memakai **MediaPipe Hand Landmarker 1.2.3**, maksimum dua tangan, 21 landmark per tangan, ditambah matte RVM dan kandidat abu-abu mikrofon pada ROI tangan pemegang. Enam frame pembuka dengan genggaman tertutup memakai ROI mikrofon di sisi kanan kepala. Mask diberi margin 16 px sebelum pengujian. Dokumentasi API: [Hand Landmarker Python](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Python). Model publik: `hand_landmarker/float16/1`, SHA-256 `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1`. Dependensi dan pustaka EGL hanya lokal di folder QC (diabaikan Git); environment global tidak diubah.
+
+Perintah dari folder proyek:
+
+```bash
+python3 lego/r7_ktwajah.py prepare-r3
+python3 lego/r7_ktwajah.py override
+python3 qc/r7/ktwajah/r3/check_requested.py
+python3 lego/r7_ktwajah.py render --group buka decision_dada publish biaya langganan lintas label_workflow label_balik label_lintas
+python3 qc/r7/ktwajah/r3/audit_render.py
+python3 qc/r7/ktwajah/r3/render_proofs.py
+python3 qc/r7/ktwajah/r3/stills.py
+python3 qc/r7/ktwajah/r3/review_frames.py
+```
+
+`prepare` biasa juga memilih persiapan ronde 3 bila snapshot ronde 3 tersedia. Skrip persiapan membaca snapshot sebelum ronde ini agar pengulangan perintah tidak menumpuk revisi. Wrapper QC mempertahankan pembulatan PTS ke frame bulat seperti catatan QCF-01 ronde 2. Batas klip dipilih pada grid kamera agar tidak membuat klip dasar satu frame atau potongan alpha kosong. Gerbang bersama tidak diedit.
+
+### Koordinasi UI #4 dan #9
+
+T068 aktif hanya untuk **sama**. Seluruh tinta narasi pada jendela “Claude / Pro” dihapus; judul kartu kiri tetap sumber nama produknya. T065/T066 tidak masuk override wajah. Versi aktif UI (`r7_ui_kartu1_r3.mov`) sudah memisahkan judul tetap **ChatGPT Pro** dari narasi **Max yang**, sesuai `REPORT-R7-ui.md` §Ronde 3. Kandidat UI yang menghapus hanya “Pro” dari sumber T063 lama tidak boleh dipakai sesudah override wajah ini karena sumbernya sudah diganti.
+
+**Catatan integrasi untuk Sutradara:** resep UI saat ini memulai KARTU2 pada `t=50.28694` (f1507), sementara kata Claude pada `edit/words.json` mulai `49.7469`. Still 49,9 memperlihatkan sela sebelum kartu kiri masuk. Tugas wajah sudah mengikuti putusan “narasi hanya sama”; bila judul Claude Pro harus mengikuti onset Claude, majukan kemunculan judul/kartu melalui tugas UI. Waktu dan sumber UI tetap dikelola pemilik UI. Bukti: `compare/04_claude.jpg`, `compare/04_pro.jpg`, `snapshot_r7.json`.
+
+**Batas kepemilikan #9:** T048/T049 (“Gimana caranya biar AI ini”, 34,4–36,3 dtk) adalah K4 wajah yang dibuat TASK UI, tertulis di `handoff/TASK-R7-ui.md` baris 14 dan `lego/r7_ui.py` baris 115–119. ID ini tidak tercakup TASK wajah ronde 1. Contoh audit pada 35,5 dtk berasal dari cache UI tersebut; [still basis f1064](../qc/r7/ktwajah/r3/ui_scope_f1064.png) menunjukkan kata biar berdekatan dengan mic/tangan. Penempatan dan gaya K4 pada jendela ini perlu diteruskan ke pemilik UI. Handoff ringkas: `qc/r7/ktwajah/r3/UI-COORDINATION.md`.
+
+Token model: pemakaian token tidak diekspos oleh runtime sesi; tidak diestimasi.
+
+## Ronde 4
+
+Status: **siap ditinjau; QA teknis D-474/D-475 lulus**. Basis sebelum: `out/varian-A_r7.mp4`. Snapshot langsung sebelum edit: `qc/r7/ktwajah/r4/before/`; sepuluh cache yang berubah disalin ke storage sebelum ditimpa. Bukti di bawah berasal dari rakitan terbaru, dengan pekerjaan ronde 3 yang sudah aktif tetap dipakai.
+
+### Delta dan cakupan
+
+| Ledger | Permintaan | Hasil |
+|---|---|---|
+| D-474 | “Perbesar lagi textnya biar dia mengelilingi dan berada dibelakang irfan (seperti sebelumnya)” | K1 T017/T018, T052–T055, T074/T075 memakai busur besar dari sisi bahu kiri, atas kepala, ke sisi kanan. Tinggi tinta acuan H **101,5–112,2 px**, dibanding sekitar 60 px sebelumnya. Maksimal tiga kata; potongan pada akhir blok, tanpa fade. |
+| D-475 | “Biar nanti KT nya bisa bergelombang seperti ini” | **22 kata K1 + 28 kata K4** masuk per huruf kiri ke kanan, naik dari 0,5× tinggi acuan, memakai `land`, blur vertikal yang dihitung dari kecepatan, dan jarak huruf +25% menuju normal. Pada cincin, arah naik dan blur mengikuti normal busur. |
+
+T050/T056/T076 tetap mengikuti label ronde 3. Waktu kata, data kepala/kamera, putih hangat, bobot huruf, anchor K4, tag kaca, tangga K2, pil, tiga label, delapan slab, serta tokoh tidak diedit. Onset/akhir dalam props dan `timing.json` identik dengan snapshot ronde 3, termasuk pengecualian **Jadi/gak f1152** dari D-473 agar menunggu slab keluar. Gelombang dimulai pada frame onset yang sudah ada tersebut.
+
+| Pesan | Maksud | Alasan | Bentuk visual |
+|---|---|---|---|
+| itu bisa ngebuat sebuah | Mengantar DECISION | Kata-kata mengarah ke konsep di sekitar pembicara | Cincin besar dengan rambut di depan huruf |
+| Jadi gak usah ditanya kenapa aku gak langsung publish dan open source | Menjelaskan alasan menunda rilis | Wajah tetap pusat penjelasan, huruf hidup di ruang yang sama | Busur kiri–atas–kanan, tiga kata maksimum |
+| Dan bahkan sistem workflow ini memungkinkan | Mengantar sistem kerja lintas agent | Frasa berkembang menjadi cakupan yang lebih luas | Busur besar, kemudian label sistem kerja yang sudah ada |
+| Narasi K4 di dada | Mengikuti ucapan sambil menjaga gestur terbaca | Gerak huruf memberi penekanan tanpa menambah elemen | Gelombang pada anchor aman ronde 3; pil tetap |
+
+### Gerak dan matte
+
+- Kurva tiap huruf memakai `land` selama **6 f** bila waktu tersedia. Jeda huruf dibatasi ≤1 f, dipadatkan untuk kata panjang agar kata lengkap dalam **8–10 f**. Seluruh gerak dan pelonggaran tracking selesai sebelum cue berakhir.
+- **16 kata sangat pendek** mempunyai jendela asli 3–7 f. Masuknya dipadatkan menjadi **2–6 f**, tanpa memperpanjang cue; daftar lengkap di [short_words.json](../qc/r7/ktwajah/r4/short_words.json). Ini pengecualian durasi agar batas “jangan ubah waktu kata” tetap terpenuhi. Data semua 50 kata: [wave_timing.json](../qc/r7/ktwajah/r4/wave_timing.json).
+- Huruf K4 pertama masuk dari tepi kiri mask; tracking berkembang ke kanan. Pemeriksaan onset mencakup tinta huruf, sehingga tag kosong tidak dihitung sebagai kata yang sudah tampil. **28/28 onset mempunyai tinta**, minimum 47 piksel ukur pada 480×270.
+- Cincin dipotong dengan `lego/lubang.py potong_zoom` dan zoom dari `lego_r7_kamera.json`. Pemanggil di `r7_ktwajah.py` menyamakan clock matte serta zoom ke **30000/1001 fps**; delapan cache slab tidak dirender ulang. Pada uji f313, matte yang benar berbeda rata-rata **0,0419/255** dari hasil potong, tanpa piksel berselisih >16; pembanding f312/f314 berbeda 1,6555/1,1163. Bukti: [matte_grid.json](../qc/r7/ktwajah/r4/matte_grid.json).
+- Semua cincin memiliki alpha yang benar-benar terpotong oleh matte. Selubung tinta K1 sepanjang seluruh frame: **x=136–1680, y=64–948 px**, ketelitian ±4 px, di dalam margin 5%. Tidak ada tinta pada zona tengah mata/mulut.
+
+### Rakitan dan still
+
+Semua keluaran **1920×1080, 30000/1001 fps**, dengan audio dari basis R7. Waktu dibulatkan ke grid native. Rentang pertama dirakit dari batas kamera f295 untuk mempertahankan kurva awal, lalu dipotong tepat ke f300–374; kamera tidak dihitung ulang dari awal rentang.
+
+| Rentang diminta | Frame | Durasi | Klip |
+|---|---:|---:|---|
+| 10–12,5 s | 75 | 2,502500 s | [MP4](../qc/r7/ktwajah/r4/rentang_10-12.5.mp4) |
+| 38–42 s | 120 | 4,004000 s | [MP4](../qc/r7/ktwajah/r4/rentang_38-42.mp4) |
+| 53,8–57 s | 96 | 3,203200 s | [MP4](../qc/r7/ktwajah/r4/rentang_53.8-57.mp4) |
+| Tambahan bukti K4, 45,3453–47,08 s | 52 | 1,735067 s | [MP4](../qc/r7/ktwajah/r4/rentang_45.3453-47.08.mp4) |
+
+Lima sanding **5760×1120** memuat tiga frame penuh berdampingan: busur R4 6,5 s, basis R7, dan Ronde 4. Still asli 1920×1080 ada di `r4/before/` dan `r4/after/`.
+
+| Waktu | Sanding penuh |
+|---|---|
+| 11,0 s | [R4 / sebelum / sesudah](../qc/r7/ktwajah/r4/compare/11.0.jpg) |
+| 39,5 s | [R4 / sebelum / sesudah](../qc/r7/ktwajah/r4/compare/39.5.jpg) |
+| 40,5 s | [R4 / sebelum / sesudah](../qc/r7/ktwajah/r4/compare/40.5.jpg) |
+| 55,0 s | [R4 / sebelum / sesudah](../qc/r7/ktwajah/r4/compare/55.0.jpg) |
+| 56,0 s | [R4 / sebelum / sesudah](../qc/r7/ktwajah/r4/compare/56.0.jpg) |
+
+[Lembar lima sanding](../qc/r7/ktwajah/r4/sebelum_sesudah_R4.jpg). Ketiga strip berikut memuat **12 frame berurutan sejak onset**, tanpa sampling; frame asli juga tersedia di `r4/strips/<kata>/`.
+
+| Kata | Frame native | Strip |
+|---|---|---|
+| ngebuat, K1 | f337–348 | [12 f](../qc/r7/ktwajah/r4/strip_ngebuat_12f.jpg) |
+| memungkinkan, K1 | f1660–1671 | [12 f](../qc/r7/ktwajah/r4/strip_memungkinkan_12f.jpg) |
+| langganan, K4 | f1389–1400 | [12 f](../qc/r7/ktwajah/r4/strip_langganan_12f.jpg) |
+
+Still dan strip terbaru dilihat langsung: busur mengisi ruang dari bahu ke atas kepala, rambut menutup bagian huruf, gelombang terbaca lewat urutan huruf yang naik dan merapat. Mata/mulut tetap terlihat. Penilaian kreatif rakitan master tetap oleh Sutradara.
+
+### Pemeriksaan dan reproduksi
+
+- `npx tsc --noEmit -p .` dan typecheck entry video: **lulus** (`tsc.log`, `tsc_video.log`). Motion lint dan kompilasi Python: **lulus**.
+- Tes waktu 50 kata: **lulus**, termasuk belum tampil sebelum onset, blur mengikuti gerak, tracking 1,25→1, dan semua huruf mendarat sebelum cue berakhir. Mutasi yang membalik kondisi onset ditolak tes; sumber asli tidak diubah. Bukti: `check_wave.log`, `mutation.json`.
+- Audit **671 frame overlay**: **0** frame hilang/tambahan, **0** benturan K4 dengan mask tangan/mic, **0** tinta cincin di zona tengah wajah. Jarak minimum dalam/ngebuat/video ke DECISION tetap **39/23/22 px**. Seluruh **18 frame pil identik piksel**, selisih kanal maksimum 0. Bukti: [render_audit.json](../qc/r7/ktwajah/r4/render_audit.json).
+- **24 berkas/props yang dilindungi** dan **13 cache yang tidak direvisi** identik, termasuk dua tangga, tiga label, dan delapan slab. Override tetap **20 ganti / 37 buang**, dengan sumber aktif yang sama; isi sepuluh cache milik K1/K4 diperbarui di path tersebut. Bukti: `scope.json`, `before/media.json`, `media_manifest.json`, `source_hashes.json`, `code.diff`.
+- Metadata/SHA-256 video: `range_metadata.json`. Frame aktual still: `samples.json`. Rangkuman pemeriksaan: `technical_checks.json`.
+
+Perubahan sumber ronde ini: `Cincin.tsx`, `KataDada.tsx`, baru `gelombang.ts` + `GelombangKata.tsx`, serta `lego/r7_ktwajah.py`. Dari folder proyek:
+
+```bash
+python3 lego/r7_ktwajah.py prepare-r4
+python3 lego/r7_ktwajah.py render --group buka decision_cincin decision_dada publish biaya langganan lintas
+node qc/r7/ktwajah/r4/check_wave.cjs
+python3 qc/r7/ktwajah/r4/audit_render.py
+python3 qc/r7/ktwajah/r4/audit_scope.py
+python3 qc/r7/ktwajah/r4/render_proofs.py
+python3 qc/r7/ktwajah/r4/proofs.py
+```
+
+**Catatan integrasi yang sudah ada sebelum ronde ini:** pemeriksaan umum `r7_ktwajah.py check` menandai data rig baked tangga K2 yang masih berasal dari rig sebelum `r7_tokoh_r3_K_Clawd.mov`, pada f134–254. Props K2 identik dengan snapshot awal ronde 4 dan cache K2 tidak disentuh. Detail untuk Sutradara: `k2_rig_existing.json`; log kegagalan tetap disimpan di `r4/check.log`. Pemeriksaan cakupan K1/K4 di atas lulus; ini bukan regresi ronde 4 dan bukan alasan mengubah K2 dalam TASK ini.
+
+Commit/push, PETA, ledger bersama, dan audit master dilanjutkan Sutradara sesuai R7-BERSAMA. Token model tidak diekspos oleh runtime, tidak diestimasi.

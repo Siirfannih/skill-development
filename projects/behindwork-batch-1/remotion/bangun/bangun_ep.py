@@ -115,13 +115,15 @@ def main():
         cue(t, "sfx/bed_vinyl.wav", -31, "bed", "bed ambien pita/vinyl", sampai=min(durasi, t + bed_len)); t += bed_len - 0.4
     for i, a in enumerate(adegan):
         kinds = [l["k"] for l in a["lapisan"]]
-        if i > 0:
+        if i > 0 and not a.get("senyap"):
             if a.get("masuk") == "whip":
                 cue(a["dari"] - 0.08, "sfx/whoosh_mids.wav", -10, "transisi", "whip-pan")
             elif a.get("masuk") == "grid":
                 cue(a["dari"], "sfx/klik_deret.mp3", -17, "transisi", "petak grid membuka", sampai=a["dari"] + 0.47)
             elif a.get("masuk") == "putih":
                 cue(a["dari"], "sfx/impact_thud.wav", -14, "transisi", "kilat putih")
+            elif a.get("masuk") == "blok":
+                cue(a["dari"], "sfx/klik_deret.mp3", -18, "transisi", "blok bertangga membuka", sampai=a["dari"] + 0.45)
             elif "kartu" in kinds or "kanvas" in kinds:
                 cue(a["dari"], "sfx/cut_kontras.mp3", -12, "transisi", "potong ke kanvas")
             elif "belah" in kinds:
@@ -162,6 +164,8 @@ def main():
             cue(a["invert"][0], "sfx/glitch_cut.mp3", -14, "aksen", "kilat negatif")
     ticks = ["sfx/tick1.wav", "sfx/tick2.wav", "sfx/tick3.wav", "sfx/tick4.wav"]; laju = [1.0, 0.96, 1.04, 0.98, 1.02]; ti = 0
     for k in kt:
+        if k.get("senyap"):
+            continue
         if k["peran"] in ("r1", "lead"):
             for x in k.get("kata", []):
                 cue(x["t"], ticks[ti % 4], -19, "tick", "kata KT muncul", laju=laju[ti % 5]); ti += 1

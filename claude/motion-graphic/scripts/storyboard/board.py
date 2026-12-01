@@ -47,7 +47,7 @@ def warna_issues(sb):
     -> (gagal, catat) dengan gagal selalu kosong. Node hilang atau timeout = catatan bahwa cek dilewati."""
     palet = next((c for c in (sb / "palet.json", sb.parent / "palet.json", sb.parent / "qc" / "palet.json") if c.is_file()), None)
     if palet is None:
-        return [], []
+        return [], ["warna: palet.json belum ada (jalankan scripts/warna/cek-warna.mjs masuk <moodboard> --out palet.json agar gerbang warna aktif)"]
     mjs = Path(__file__).resolve().parents[1] / "warna" / "cek-warna.mjs"
     if not shutil.which("node") or not (mjs.parent / "node_modules").is_dir():
         return [], ["warna: palet.json ada tetapi node atau scripts/warna/node_modules tidak ada, cek warna dilewati (npm ci di scripts/warna)"]

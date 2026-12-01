@@ -20,12 +20,13 @@
       "kurva": "heavy"
      }
     }
-   ]
+   ],
+   "mode": "arsip"
   },
   {
    "id": "01b",
    "dari": 2.02,
-   "sampai": 6.74,
+   "sampai": 7.07,
    "lapisan": [
     {
      "k": "jangkar",
@@ -52,18 +53,20 @@
      ]
     }
    ],
-   "masuk": "grid"
+   "masuk": "flashgrid",
+   "mode": "arsip"
   },
   {
    "id": "01c",
-   "dari": 6.74,
+   "dari": 7.07,
    "sampai": 8.46,
    "lapisan": [
     {
      "k": "kanvas",
      "warna": "gelap"
     }
-   ]
+   ],
+   "mode": "napas"
   },
   {
    "id": "01d",
@@ -75,7 +78,8 @@
      "warna": "terang"
     }
    ],
-   "masuk": "putih"
+   "masuk": "putih",
+   "mode": "napas"
   },
   {
    "id": "02",
@@ -114,12 +118,15 @@
       }
      ],
      "padam": 13.06
+    },
+    {
+     "k": "scrim",
+     "sisi": "kanan",
+     "kuat": 0.78,
+     "dari": 11.22
     }
    ],
-   "invert": [
-    13.37,
-    13.51
-   ]
+   "mode": "arsip"
   },
   {
    "id": "03",
@@ -127,29 +134,22 @@
    "sampai": 18.41,
    "lapisan": [
     {
-     "k": "kartu",
-     "warna": "malam"
+     "k": "kanvas",
+     "warna": "terang"
     },
     {
-     "k": "irisan",
-     "src": "ep01/keynote.mp4",
-     "video": true,
-     "mulaiSumber": 6.0,
-     "clip": "inset(0 0 0 86%)",
-     "geser": 30
-    },
-    {
-     "k": "irisan",
-     "src": "ep01/keynote.mp4",
-     "video": true,
-     "mulaiSumber": 3.0,
-     "clip": "inset(62% 72% 12% 0)",
-     "geser": -24
-    },
-    {
-     "k": "tracking"
+     "k": "cutout",
+     "blok": "peta",
+     "t": {
+      "mulai": 13.51,
+      "pinA": 13.62,
+      "busur": 14.92,
+      "tiba": 16.44
+     }
     }
-   ]
+   ],
+   "masuk": "flashgrid",
+   "mode": "diagram"
   },
   {
    "id": "04a",
@@ -158,14 +158,15 @@
    "lapisan": [
     {
      "k": "kanvas",
-     "warna": "gelap"
+     "warna": "terang"
     }
-   ]
+   ],
+   "mode": "napas"
   },
   {
    "id": "04b",
    "dari": 20.42,
-   "sampai": 26.1,
+   "sampai": 26.35,
    "lapisan": [
     {
      "k": "jangkar",
@@ -199,82 +200,73 @@
       }
      ],
      "grade": "bwwarm"
+    },
+    {
+     "k": "scrim",
+     "sisi": "atas",
+     "kuat": 0.72
     }
    ],
-   "masuk": "whip"
+   "masuk": "whip",
+   "mode": "arsip"
   },
   {
    "id": "04c",
-   "dari": 26.1,
+   "dari": 26.35,
    "sampai": 27.703,
    "lapisan": [
     {
      "k": "kanvas",
      "warna": "gelap"
     }
-   ]
+   ],
+   "mode": "napas"
   },
   {
-   "id": "05a",
+   "id": "05",
    "dari": 27.703,
-   "sampai": 30.78,
-   "lapisan": [
-    {
-     "k": "kanvas",
-     "warna": "gelap"
-    }
-   ]
-  },
-  {
-   "id": "05b",
-   "dari": 30.78,
-   "sampai": 32.86,
+   "sampai": 33.1,
    "lapisan": [
     {
      "k": "kanvas",
      "warna": "terang"
+    },
+    {
+     "k": "cutout",
+     "blok": "pel",
+     "t": {
+      "chore": 27.76,
+      "pel": 29.04,
+      "toilet": 29.9,
+      "boys": 31.86,
+      "satu": 32.16
+     }
     }
    ],
-   "masuk": "putih"
+   "mode": "cutout"
   },
   {
    "id": "05c",
-   "dari": 32.86,
+   "dari": 33.1,
    "sampai": 35.273,
    "lapisan": [
     {
-     "k": "jangkar",
-     "src": "ep01/p04_obi.jpg",
-     "iw": 1920,
-     "ih": 1341,
-     "jalur": [
-      {
-       "t": 32.86,
-       "fx": 0.3,
-       "fy": 0.55,
-       "s": 1.0,
-       "ax": 0.5,
-       "ay": 0.5
-      },
-      {
-       "t": 34.04,
-       "fx": 0.3,
-       "fy": 0.55,
-       "s": 1.08,
-       "ax": 0.5,
-       "ay": 0.5
-      }
-     ],
-     "grade": "bw"
+     "k": "kanvas",
+     "warna": "terang"
     },
     {
-     "k": "scrim",
-     "sisi": "kanan",
-     "kuat": 0.7
+     "k": "cutout",
+     "blok": "asrama",
+     "t": {
+      "mulai": 33.1,
+      "teman": 33.36,
+      "tujuh": 34.04,
+      "akhir": 35.273
+     }
     }
    ],
    "masuk": "whip",
-   "arah": "kiri"
+   "mode": "cutout"
   },
   {
    "id": "06a",
@@ -304,7 +296,9 @@
      "sisi": "kiri",
      "kuat": 0.5
     }
-   ]
+   ],
+   "masuk": "blok",
+   "mode": "arsip"
   },
   {
    "id": "06b",
@@ -342,7 +336,8 @@
      "sisi": "kiri",
      "kuat": 0.5
     }
-   ]
+   ],
+   "mode": "arsip"
   },
   {
    "id": "07a",
@@ -351,14 +346,15 @@
    "lapisan": [
     {
      "k": "kanvas",
-     "warna": "gelap"
+     "warna": "terang"
     }
-   ]
+   ],
+   "mode": "napas"
   },
   {
    "id": "07b",
    "dari": 42.38,
-   "sampai": 45.58,
+   "sampai": 44.26,
    "lapisan": [
     {
      "k": "jangkar",
@@ -369,47 +365,54 @@
       {
        "t": 42.38,
        "fx": 0.5,
-       "fy": 0.45,
-       "s": 1.0,
+       "fy": 0.95,
+       "s": 1.3,
        "ax": 0.5,
-       "ay": 0.5
+       "ay": 0.5,
+       "drift": 0.004
       },
       {
        "t": 43.28,
        "fx": 0.5,
-       "fy": 0.45,
-       "s": 1.25,
+       "fy": 0.95,
+       "s": 1.36,
        "ax": 0.5,
-       "ay": 0.5
-      },
-      {
-       "t": 44.26,
-       "fx": 0.5,
-       "fy": 0.55,
-       "s": 1.6,
-       "ax": 0.5,
-       "ay": 0.5
+       "ay": 0.5,
+       "drift": 0.004
       }
      ]
     },
     {
      "k": "scrim",
-     "sisi": "atas",
-     "kuat": 0.55
+     "sisi": "bawah",
+     "kuat": 0.62
     }
    ],
-   "masuk": "whip"
+   "masuk": "whip",
+   "mode": "arsip"
   },
   {
    "id": "07c",
-   "dari": 45.58,
+   "dari": 44.26,
    "sampai": 49.078,
    "lapisan": [
     {
      "k": "kanvas",
-     "warna": "gelap"
+     "warna": "terang"
+    },
+    {
+     "k": "cutout",
+     "blok": "tangga",
+     "t": {
+      "mulai": 44.26,
+      "piring": 45.58,
+      "busboy": 47.1,
+      "waiter": 48.32
+     }
     }
-   ]
+   ],
+   "masuk": "flashgrid",
+   "mode": "diagram"
   },
   {
    "id": "08",
@@ -447,7 +450,9 @@
      "sisi": "kiri",
      "kuat": 0.5
     }
-   ]
+   ],
+   "masuk": "blok",
+   "mode": "arsip"
   },
   {
    "id": "09a",
@@ -458,7 +463,8 @@
      "k": "kanvas",
      "warna": "terang"
     }
-   ]
+   ],
+   "mode": "napas"
   },
   {
    "id": "09b",
@@ -508,11 +514,25 @@
      "tekstur": true
     }
    ],
-   "masuk": "whip"
+   "masuk": "whip",
+   "mode": "arsip"
   },
   {
    "id": "10a",
    "dari": 61.918,
+   "sampai": 63.45,
+   "lapisan": [
+    {
+     "k": "kanvas",
+     "warna": "gelap"
+    }
+   ],
+   "masuk": "whip",
+   "mode": "napas"
+  },
+  {
+   "id": "10a2",
+   "dari": 63.45,
    "sampai": 65.02,
    "lapisan": [
     {
@@ -520,7 +540,8 @@
      "warna": "terang"
     }
    ],
-   "masuk": "whip"
+   "masuk": "putih",
+   "mode": "napas"
   },
   {
    "id": "10b",
@@ -528,88 +549,49 @@
    "sampai": 71.0,
    "lapisan": [
     {
-     "k": "jangkar",
-     "src": "ep01/p10_booth_selektif.jpg",
-     "iw": 1920,
-     "ih": 1280,
-     "jalur": [
-      {
-       "t": 65.02,
-       "fx": 0.55,
-       "fy": 0.45,
-       "s": 1.05,
-       "ax": 0.5,
-       "ay": 0.5
-      },
-      {
-       "t": 66.46,
-       "fx": 0.66,
-       "fy": 0.45,
-       "s": 1.3,
-       "ax": 0.5,
-       "ay": 0.5
-      },
-      {
-       "t": 68.06,
-       "fx": 0.45,
-       "fy": 0.5,
-       "s": 1.12,
-       "ax": 0.5,
-       "ay": 0.5
-      }
-     ]
+     "k": "kanvas",
+     "warna": "terang"
+    },
+    {
+     "k": "cutout",
+     "blok": "booth",
+     "t": {
+      "booth": 65.06,
+      "dua": 68.06,
+      "rencana": 69.76,
+      "zoom": 70.45,
+      "akhir": 71.0
+     }
     }
    ],
-   "masuk": "whip"
+   "mode": "cutout"
   },
   {
    "id": "10c",
    "dari": 71.0,
-   "sampai": 71.748,
+   "sampai": 78.288,
    "lapisan": [
     {
      "k": "kanvas",
      "warna": "gelap"
-    }
-   ]
-  },
-  {
-   "id": "11",
-   "dari": 71.748,
-   "sampai": 78.288,
-   "lapisan": [
-    {
-     "k": "jangkar",
-     "src": "ep01/p02_keynote_dekat.jpg",
-     "iw": 1920,
-     "ih": 1080,
-     "jalur": [
-      {
-       "t": 71.748,
-       "fx": 0.52,
-       "fy": 0.86,
-       "s": 4.2,
-       "ax": 0.5,
-       "ay": 0.5,
-       "drift": 0.0
-      },
-      {
-       "t": 75.3,
-       "fx": 0.44,
-       "fy": 0.42,
-       "s": 1.15,
-       "ax": 0.3,
-       "ay": 0.5
-      }
-     ],
-     "grade": "nat"
     },
     {
-     "k": "scrim",
-     "sisi": "kanan",
-     "kuat": 0.45
+     "k": "cutout",
+     "blok": "chip",
+     "t": {
+      "nv": 71.0,
+      "dari": 71.8,
+      "toilet": 73.26,
+      "dan": 73.7,
+      "piring": 74.36,
+      "ke": 75.3,
+      "most": 75.92,
+      "akhir": 78.288
+     }
     }
-   ]
+   ],
+   "masuk": "flashgrid",
+   "mode": "motion-graphic"
   },
   {
    "id": "12a",
@@ -646,30 +628,32 @@
      "kuat": 0.6
     }
    ],
-   "masuk": "whip"
+   "masuk": "whip",
+   "mode": "arsip"
   },
   {
    "id": "12b",
    "dari": 80.56,
-   "sampai": 82.34,
+   "sampai": 82.6,
    "lapisan": [
     {
      "k": "kanvas",
      "warna": "terang"
     }
    ],
-   "masuk": "putih"
+   "masuk": "putih",
+   "mode": "napas"
   },
   {
    "id": "12c",
-   "dari": 82.34,
+   "dari": 82.6,
    "sampai": 85.108,
    "lapisan": [
     {
      "k": "video",
      "src": "ep01/keynote.mp4",
      "mulaiSumber": 0.0,
-     "laju": 0.5,
+     "laju": 0.36,
      "kb": {
       "s0": 1.0,
       "s1": 1.08,
@@ -678,7 +662,8 @@
      }
     }
    ],
-   "masuk": "grid"
+   "masuk": "flashgrid",
+   "mode": "arsip"
   },
   {
    "id": "13",
@@ -702,34 +687,36 @@
      ],
      "grade": "gelap"
     }
-   ]
+   ],
+   "mode": "arsip"
   }
  ],
  "kt": [
   {
    "peran": "r1",
-   "dari": 0.7,
+   "dari": 0,
    "sampai": 2.02,
-   "x": 646,
-   "y": 420,
+   "x": 1790,
+   "y": 640,
+   "jangkar": "kanan",
+   "dekat": false,
    "bayang": true,
    "kata": [
     {
-     "w": "heard",
-     "t": 0.7
+     "w": "You've probably",
+     "t": -0.2
     },
     {
-     "w": "this one",
-     "t": 0.98,
+     "w": "heard this one",
+     "t": 0.7,
      "baris": 1
     }
-   ],
-   "jangkar": "kanan"
+   ]
   },
   {
    "peran": "lead",
    "dari": 4.0,
-   "sampai": 6.74,
+   "sampai": 7.07,
    "x": 1130,
    "y": 360,
    "bayang": true,
@@ -743,7 +730,7 @@
   {
    "peran": "r2",
    "dari": 5.86,
-   "sampai": 6.74,
+   "sampai": 7.07,
    "x": 1124,
    "y": 460,
    "teks": "a car wash",
@@ -751,25 +738,34 @@
   },
   {
    "peran": "napas",
-   "dari": 7.12,
+   "dari": 7.07,
    "sampai": 8.46,
    "x": 960,
-   "y": 440,
+   "y": 431,
    "jangkar": "tengah",
    "teks": "a nice story.",
    "warna": "putih",
-   "ukuran": 170
+   "ukuran": 190,
+   "gerak": "huruf"
   },
   {
    "peran": "napas",
-   "dari": 8.52,
+   "dari": 8.46,
    "sampai": 9.69,
    "x": 960,
-   "y": 360,
+   "y": 351,
    "jangkar": "tengah",
    "teks": "NOT HOW IT\nHAPPENED.",
    "warna": "tinta",
-   "ukuran": 170
+   "ukuran": 180,
+   "aksen": "NOT",
+   "gerak": "kata",
+   "tKata": [
+    8.46,
+    8.7,
+    8.88,
+    9.14
+   ]
   },
   {
    "peran": "r1",
@@ -795,19 +791,23 @@
    "peran": "r2",
    "dari": 12.48,
    "sampai": 13.51,
-   "x": 960,
-   "y": 470,
-   "jangkar": "tengah",
+   "x": 1755,
+   "y": 420,
+   "jangkar": "kanan",
+   "dekat": false,
    "teks": "a lot harder",
-   "bayang": true
+   "bayang": true,
+   "belakang": true,
+   "penuh": true
   },
   {
    "peran": "lead",
    "dari": 14.92,
    "sampai": 18.41,
    "x": 960,
-   "y": 170,
+   "y": 590,
    "jangkar": "tengah",
+   "warna": "tinta",
    "kata": [
     {
      "w": "rewind",
@@ -817,27 +817,52 @@
   },
   {
    "peran": "giant",
-   "dari": 14.92,
+   "dari": 13.51,
    "sampai": 18.41,
    "x": 960,
-   "y": 300,
+   "y": 684,
    "jangkar": "tengah",
+   "warna": "tinta",
+   "ukuran": 300,
    "angka": {
     "dari": 2026,
     "ke": 1972,
-    "durasi": 1.52
+    "durasi": 2.93
    }
+  },
+  {
+   "peran": "lead",
+   "dari": 18.41,
+   "sampai": 20.687,
+   "x": 960,
+   "y": 300,
+   "jangkar": "tengah",
+   "warna": "tinta",
+   "belakang": true,
+   "kata": [
+    {
+     "w": "Jensen was",
+     "t": 18.41
+    }
+   ]
   },
   {
    "peran": "napas",
    "dari": 19.12,
-   "sampai": 20.42,
+   "sampai": 20.687,
    "x": 960,
-   "y": 426,
+   "y": 400,
    "jangkar": "tengah",
    "teks": "9 YEARS OLD.",
-   "warna": "putih",
-   "ukuran": 200
+   "warna": "tinta",
+   "ukuran": 210,
+   "gerak": "kata",
+   "tKata": [
+    19.12,
+    19.44,
+    19.74
+   ],
+   "belakang": true
   },
   {
    "peran": "lead",
@@ -851,7 +876,9 @@
      "w": "his uncle sent him",
      "t": 20.42
     }
-   ]
+   ],
+   "belakang": true,
+   "penuh": true
   },
   {
    "peran": "kotak",
@@ -864,82 +891,146 @@
   {
    "peran": "kotak",
    "dari": 24.12,
-   "sampai": 26.099999999999998,
+   "sampai": 26.35,
    "x": 170,
    "y": 170,
    "teks": "prestigious?"
   },
   {
    "peran": "napas",
-   "dari": 26.4,
+   "dari": 26.35,
    "sampai": 27.703,
    "x": 960,
-   "y": 388,
+   "y": 371,
    "jangkar": "tengah",
    "teks": "TOUGH.",
    "warna": "putih",
-   "ukuran": 280
+   "ukuran": 318,
+   "gerak": "huruf"
   },
   {
-   "peran": "lead",
-   "dari": 28.0,
+   "peran": "r1",
+   "dari": 27.703,
    "sampai": 30.78,
-   "x": 960,
-   "y": 330,
-   "jangkar": "tengah",
-   "kata": [
-    {
-     "w": "his daily chore:",
-     "t": 28.0
-    }
-   ]
-  },
-  {
-   "peran": "r2",
-   "dari": 29.04,
-   "sampai": 30.78,
-   "x": 960,
-   "y": 440,
-   "jangkar": "tengah",
-   "teks": "the toilets"
-  },
-  {
-   "peran": "napas",
-   "dari": 30.78,
-   "sampai": 32.86,
-   "x": 960,
-   "y": 304,
-   "jangkar": "tengah",
-   "teks": "100 BOYS.\n1 MOP.",
+   "x": 170,
+   "y": 220,
    "warna": "tinta",
-   "ukuran": 230,
-   "aksen": "100"
-  },
-  {
-   "peran": "lead",
-   "dari": 33.16,
-   "sampai": 35.273,
-   "x": 1755,
-   "y": 200,
-   "jangkar": "kanan",
-   "bayang": true,
    "kata": [
     {
-     "w": "his roommate",
-     "t": 32.98
+     "w": "his daily",
+     "t": 27.76
+    },
+    {
+     "w": "chore there?",
+     "t": 28.36,
+     "baris": 1
+    },
+    {
+     "w": "cleaning",
+     "t": 29.04,
+     "baris": 2
     }
    ]
   },
   {
    "peran": "r6",
+   "dari": 29.66,
+   "sampai": 30.78,
+   "x": 165,
+   "y": 560,
+   "warna": "tinta",
+   "teks": "the toilets",
+   "ukuran": 170
+  },
+  {
+   "peran": "r1",
+   "dari": 30.78,
+   "sampai": 33.1,
+   "x": 172,
+   "y": 130,
+   "warna": "tinta",
+   "kata": [
+    {
+     "w": "for about",
+     "t": 30.78
+    }
+   ]
+  },
+  {
+   "peran": "napas",
+   "dari": 31.48,
+   "sampai": 33.1,
+   "x": 166,
+   "y": 236,
+   "jangkar": "kiri",
+   "teks": "100 BOYS.",
+   "warna": "tinta",
+   "ukuran": 160,
+   "aksen": "100",
+   "gerak": "kata",
+   "tKata": [
+    31.48,
+    31.86
+   ]
+  },
+  {
+   "peran": "napas",
+   "dari": 32.16,
+   "sampai": 33.1,
+   "x": 166,
+   "y": 722,
+   "jangkar": "kiri",
+   "teks": "1 MOP.",
+   "warna": "tinta",
+   "ukuran": 160,
+   "gerak": "kata",
+   "tKata": [
+    32.16,
+    32.3
+   ]
+  },
+  {
+   "peran": "r1",
+   "dari": 33.4,
+   "sampai": 35.273,
+   "x": 1180,
+   "y": 250,
+   "warna": "tinta",
+   "kata": [
+    {
+     "w": "his roommate",
+     "t": 33.4
+    }
+   ]
+  },
+  {
+   "peran": "napas",
    "dari": 34.04,
    "sampai": 35.273,
-   "x": 1755,
-   "y": 290,
-   "jangkar": "kanan",
+   "x": 1168,
+   "y": 366,
+   "jangkar": "kiri",
    "teks": "17",
+   "warna": "tinta",
    "ukuran": 300,
-   "bayang": true
+   "gerak": "kata",
+   "tKata": [
+    34.04
+   ]
+  },
+  {
+   "peran": "r1",
+   "dari": 34.42,
+   "sampai": 35.273,
+   "x": 1180,
+   "y": 670,
+   "warna": "tinta",
+   "kata": [
+    {
+     "w": "years old",
+     "t": 34.42
+    }
+   ]
   },
   {
    "peran": "r1",
@@ -998,79 +1089,83 @@
   },
   {
    "peran": "napas",
-   "dari": 40.32,
+   "dari": 40.143,
    "sampai": 42.38,
    "x": 960,
-   "y": 398,
+   "y": 330,
    "jangkar": "tengah",
    "teks": "AT 15.",
-   "warna": "putih",
-   "ukuran": 260
+   "warna": "tinta",
+   "ukuran": 280,
+   "gerak": "kata",
+   "tKata": [
+    40.16,
+    40.32
+   ]
+  },
+  {
+   "peran": "lead",
+   "dari": 40.96,
+   "sampai": 42.38,
+   "x": 960,
+   "y": 640,
+   "jangkar": "tengah",
+   "warna": "tinta",
+   "kata": [
+    {
+     "w": "he got",
+     "t": 40.96
+    },
+    {
+     "w": "his first job",
+     "t": 41.32
+    }
+   ]
   },
   {
    "peran": "r2",
    "dari": 43.28,
    "sampai": 44.26,
-   "x": 1755,
-   "y": 780,
-   "jangkar": "kanan",
+   "x": 960,
+   "y": 800,
+   "jangkar": "tengah",
    "teks": "Portland",
    "bayang": true
   },
   {
-   "peran": "r2",
+   "peran": "napas",
    "dari": 44.26,
-   "sampai": 45.58,
-   "x": 960,
-   "y": 180,
-   "jangkar": "tengah",
-   "teks": "not washing cars",
-   "bayang": true
-  },
-  {
-   "peran": "napas",
-   "dari": 45.58,
-   "sampai": 46.82,
-   "x": 960,
-   "y": 440,
-   "jangkar": "tengah",
-   "teks": "washing dishes.",
-   "warna": "putih",
-   "ukuran": 170
-  },
-  {
-   "peran": "napas",
-   "dari": 47.1,
-   "sampai": 48.04,
-   "x": 960,
-   "y": 426,
-   "jangkar": "tengah",
-   "teks": "busboy.",
-   "warna": "putih",
-   "ukuran": 200
-  },
-  {
-   "peran": "napas",
-   "dari": 48.32,
-   "sampai": 49.078,
-   "x": 960,
-   "y": 426,
-   "jangkar": "tengah",
-   "teks": "waiter.",
-   "warna": "putih",
-   "ukuran": 200
+   "sampai": 45.53,
+   "x": 166,
+   "y": 124,
+   "jangkar": "kiri",
+   "teks": "not\nwashing cars,",
+   "warna": "tinta",
+   "ukuran": 124,
+   "aksen": "not",
+   "gerak": "kata",
+   "tKata": [
+    44.26,
+    44.44,
+    44.8
+   ]
   },
   {
    "peran": "lead",
    "dari": 49.44,
    "sampai": 52.578,
    "x": 785,
-   "y": 320,
+   "y": 300,
    "bayang": true,
    "kata": [
     {
-     "w": "Denny's best",
+     "w": "probably",
      "t": 49.44
+    },
+    {
+     "w": "Denny's best",
+     "t": 50.46,
+     "baris": 1
     }
    ],
    "jangkar": "kanan"
@@ -1080,21 +1175,44 @@
    "dari": 51.52,
    "sampai": 52.578,
    "x": 1018,
-   "y": 420,
+   "y": 480,
    "teks": "dishwasher",
    "bayang": true,
    "jangkar": "kanan"
   },
   {
    "peran": "napas",
-   "dari": 52.92,
-   "sampai": 54.46,
+   "dari": 52.578,
+   "sampai": 54.727,
    "x": 960,
-   "y": 431,
+   "y": 380,
    "jangkar": "tengah",
-   "teks": "didn't stay.",
+   "teks": "he didn't stay.",
    "warna": "tinta",
-   "ukuran": 190
+   "ukuran": 200,
+   "gerak": "kata",
+   "tKata": [
+    52.578,
+    52.92,
+    53.16
+   ],
+   "belakang": true
+  },
+  {
+   "peran": "lead",
+   "dari": 53.4,
+   "sampai": 54.727,
+   "x": 960,
+   "y": 610,
+   "jangkar": "tengah",
+   "warna": "tinta",
+   "belakang": true,
+   "kata": [
+    {
+     "w": "in the kitchen",
+     "t": 53.4
+    }
+   ]
   },
   {
    "peran": "r2",
@@ -1151,52 +1269,62 @@
    "ukuran": 200
   },
   {
-   "peran": "r1",
-   "dari": 61.98,
-   "sampai": 63.5,
+   "peran": "napas",
+   "dari": 61.918,
+   "sampai": 63.45,
    "x": 960,
-   "y": 470,
+   "y": 304,
    "jangkar": "tengah",
-   "warna": "tinta",
-   "kata": [
-    {
-     "w": "until finally,",
-     "t": 61.98
-    }
+   "teks": "UNTIL\nFINALLY,",
+   "warna": "putih",
+   "ukuran": 230,
+   "gerak": "kata",
+   "tKata": [
+    61.98,
+    62.3
    ]
   },
   {
    "peran": "napas",
-   "dari": 63.5,
+   "dari": 63.45,
    "sampai": 65.02,
    "x": 960,
-   "y": 351,
+   "y": 286,
    "jangkar": "tengah",
    "teks": "1993.",
    "warna": "tinta",
-   "ukuran": 360
+   "ukuran": 498,
+   "gerak": "slab"
   },
   {
-   "peran": "lead",
+   "peran": "r1",
    "dari": 65.3,
    "sampai": 68.06,
    "x": 170,
-   "y": 790,
-   "bayang": true,
+   "y": 124,
+   "warna": "tinta",
    "kata": [
     {
-     "w": "a booth at Denny's, San Jose",
+     "w": "a booth at Denny's,",
      "t": 65.3
     }
    ]
   },
   {
+   "peran": "kotak",
+   "dari": 66.46,
+   "sampai": 68.06,
+   "x": 170,
+   "y": 240,
+   "teks": "San Jose"
+  },
+  {
    "peran": "r1",
    "dari": 68.06,
-   "sampai": 71.0,
+   "sampai": 70.52,
    "x": 170,
-   "y": 700,
-   "bayang": true,
+   "y": 124,
+   "warna": "tinta",
    "kata": [
     {
      "w": "two colleagues",
@@ -1212,51 +1340,85 @@
   {
    "peran": "napas",
    "dari": 71.0,
-   "sampai": 71.748,
-   "x": 960,
-   "y": 398,
-   "jangkar": "tengah",
+   "sampai": 78.288,
+   "x": 166,
+   "y": 140,
+   "jangkar": "kiri",
    "teks": "NVIDIA.",
    "warna": "putih",
-   "ukuran": 260
+   "ukuran": 170,
+   "gerak": "huruf"
+  },
+  {
+   "peran": "r1",
+   "dari": 71.8,
+   "sampai": 73.7,
+   "x": 170,
+   "y": 440,
+   "kata": [
+    {
+     "w": "from cleaning",
+     "t": 71.8
+    }
+   ]
   },
   {
    "peran": "kotak",
    "dari": 73.26,
-   "sampai": 73.98,
-   "x": 960,
-   "y": 470,
-   "jangkar": "tengah",
+   "sampai": 73.7,
+   "x": 170,
+   "y": 560,
    "teks": "toilets"
   },
   {
-   "peran": "kotak",
-   "dari": 73.98,
+   "peran": "r1",
+   "dari": 73.7,
    "sampai": 75.3,
-   "x": 960,
-   "y": 470,
-   "jangkar": "tengah",
+   "x": 170,
+   "y": 440,
+   "kata": [
+    {
+     "w": "and washing",
+     "t": 73.7
+    }
+   ]
+  },
+  {
+   "peran": "kotak",
+   "dari": 74.36,
+   "sampai": 75.3,
+   "x": 170,
+   "y": 560,
    "teks": "dishes"
+  },
+  {
+   "peran": "r1",
+   "dari": 75.3,
+   "sampai": 75.92,
+   "x": 170,
+   "y": 440,
+   "kata": [
+    {
+     "w": "to building",
+     "t": 75.3
+    }
+   ]
   },
   {
    "peran": "r2",
    "dari": 75.92,
    "sampai": 78.288,
-   "x": 971,
-   "y": 560,
-   "jangkar": "kiri",
+   "x": 166,
+   "y": 440,
    "teks": "the most valuable",
-   "ukuran": 100,
-   "bayang": true
+   "ukuran": 100
   },
   {
    "peran": "lead",
    "dari": 76.74,
    "sampai": 78.288,
-   "x": 1248,
-   "y": 690,
-   "jangkar": "kiri",
-   "bayang": true,
+   "x": 170,
+   "y": 560,
    "kata": [
     {
      "w": "chip company",
@@ -1270,57 +1432,109 @@
    ]
   },
   {
-   "peran": "lead",
-   "dari": 79.3,
+   "peran": "r1",
+   "ukuran": 108,
+   "dari": 78.36,
    "sampai": 80.56,
    "x": 960,
-   "y": 200,
+   "y": 190,
    "jangkar": "tengah",
    "bayang": true,
    "kata": [
     {
-     "w": "so maybe the lesson is this:",
+     "w": "so maybe",
      "t": 78.36
+    },
+    {
+     "w": "the lesson",
+     "t": 79.14
+    },
+    {
+     "w": "is this:",
+     "t": 79.56
     }
    ]
   },
   {
    "peran": "napas",
    "dari": 80.56,
-   "sampai": 82.34,
+   "sampai": 82.6,
    "x": 960,
-   "y": 332,
+   "y": 323,
    "jangkar": "tengah",
    "teks": "NO JOB IS\nTOO SMALL.",
    "warna": "tinta",
-   "ukuran": 200,
-   "aksen": "SMALL."
+   "ukuran": 210,
+   "aksen": "SMALL.",
+   "gerak": "kata",
+   "tKata": [
+    80.56,
+    80.78,
+    81.0,
+    81.18,
+    81.38
+   ]
+  },
+  {
+   "peran": "r1",
+   "ukuran": 108,
+   "dari": 82.72999999999999,
+   "sampai": 85.108,
+   "x": 960,
+   "y": 645,
+   "jangkar": "tengah",
+   "bayang": true,
+   "kata": [
+    {
+     "w": "if you're building",
+     "t": 82.72999999999999
+    },
+    {
+     "w": "the habits",
+     "t": 83.24
+    }
+   ]
   },
   {
    "peran": "r2",
    "dari": 84.6,
    "sampai": 85.108,
    "x": 960,
-   "y": 790,
+   "y": 775,
    "jangkar": "tengah",
    "teks": "to the top",
    "bayang": true
   },
   {
+   "peran": "lead",
+   "dari": 85.46,
+   "sampai": 89.228,
+   "x": 960,
+   "y": 320,
+   "jangkar": "tengah",
+   "kata": [
+    {
+     "w": "so, what was",
+     "t": 85.46
+    }
+   ]
+  },
+  {
    "peran": "r2",
    "dari": 86.16,
-   "sampai": 89.22800000000001,
+   "sampai": 89.228,
    "x": 960,
    "y": 420,
    "jangkar": "tengah",
    "teks": "your first job?"
   },
   {
-   "peran": "lead",
+   "peran": "r1",
+   "ukuran": 108,
    "dari": 87.36,
-   "sampai": 89.22800000000001,
+   "sampai": 89.228,
    "x": 960,
-   "y": 590,
+   "y": 600,
    "jangkar": "tengah",
    "kata": [
     {
@@ -1330,128 +1544,7 @@
    ]
   }
  ],
- "sub": [
-  {
-   "dari": 0.0,
-   "sampai": 2.02,
-   "teks": "Mungkin kamu pernah dengar cerita ini:"
-  },
-  {
-   "dari": 2.02,
-   "sampai": 6.74,
-   "teks": "sebelum bikin NVIDIA, Jensen Huang<br>katanya kerja jadi tukang cuci mobil."
-  },
-  {
-   "dari": 6.74,
-   "sampai": 9.69,
-   "teks": "Ceritanya enak didengar,<br>tapi bukan begitu kejadiannya."
-  },
-  {
-   "dari": 9.69,
-   "sampai": 13.51,
-   "teks": "Yang sebenarnya terjadi<br>di balik jaket kulit itu jauh lebih berat."
-  },
-  {
-   "dari": 13.51,
-   "sampai": 18.41,
-   "teks": "Untuk melihatnya,<br>kita harus mundur jauh, ke tahun 1972."
-  },
-  {
-   "dari": 18.41,
-   "sampai": 20.42,
-   "teks": "Waktu itu Jensen baru sembilan tahun."
-  },
-  {
-   "dari": 20.42,
-   "sampai": 25.28,
-   "teks": "Pamannya mengirimnya ke sekolah asrama<br>di Kentucky, dikira sekolah bergengsi,"
-  },
-  {
-   "dari": 25.28,
-   "sampai": 27.703,
-   "teks": "ternyata sekolah asrama yang keras."
-  },
-  {
-   "dari": 27.703,
-   "sampai": 32.86,
-   "teks": "Tugas hariannya di sana? Bersihin toilet<br>untuk sekitar seratus anak laki-laki."
-  },
-  {
-   "dari": 32.86,
-   "sampai": 35.273,
-   "teks": "Dan teman sekamarnya remaja 17 tahun."
-  },
-  {
-   "dari": 35.273,
-   "sampai": 36.64,
-   "teks": "Dulu aku membersihkan toilet."
-  },
-  {
-   "dari": 36.64,
-   "sampai": 40.143,
-   "teks": "Aku sudah membersihkan lebih banyak toilet<br>daripada kalian semua."
-  },
-  {
-   "dari": 40.143,
-   "sampai": 44.26,
-   "teks": "Umur 15, dia dapat kerja pertamanya<br>di Denny's, Portland."
-  },
-  {
-   "dari": 44.26,
-   "sampai": 49.078,
-   "teks": "Bukan cuci mobil, tapi cuci piring,<br>lalu jadi busboy, lalu pelayan."
-  },
-  {
-   "dari": 49.078,
-   "sampai": 52.578,
-   "teks": "Mungkin aku pencuci piring<br>terbaik di Denny's."
-  },
-  {
-   "dari": 52.578,
-   "sampai": 54.46,
-   "teks": "Tapi dia nggak berhenti di dapur.<br>Dia kuliah teknik elektro,"
-  },
-  {
-   "dari": 54.46,
-   "sampai": 61.918,
-   "teks": "lalu sembilan tahun merancang chip<br>di AMD dan LSI Logic."
-  },
-  {
-   "dari": 61.918,
-   "sampai": 71.0,
-   "teks": "Sampai akhirnya, tahun 1993,<br>di sebuah booth Denny's di San Jose,"
-  },
-  {
-   "dari": 71.0,
-   "sampai": 71.748,
-   "teks": "dia dan dua rekannya duduk<br>merancang satu perusahaan: NVIDIA."
-  },
-  {
-   "dari": 71.748,
-   "sampai": 74.36,
-   "teks": "Dari bersihin toilet asrama<br>dan cuci piring,"
-  },
-  {
-   "dari": 74.36,
-   "sampai": 78.288,
-   "teks": "sampai membangun perusahaan chip<br>paling bernilai di dunia."
-  },
-  {
-   "dari": 78.288,
-   "sampai": 82.34,
-   "teks": "Jadi mungkin pelajarannya begini:<br>nggak ada pekerjaan yang terlalu rendah,"
-  },
-  {
-   "dari": 82.34,
-   "sampai": 85.108,
-   "teks": "kalau kamu sedang membangun<br>kebiasaan yang membawamu ke puncak."
-  },
-  {
-   "dari": 85.108,
-   "sampai": 88.778,
-   "teks": "Kalau kamu, kerja pertamamu dulu apa?<br>Cerita di komentar ya."
-  }
- ],
+ "sub": [],
  "sfx": [
   {
    "t": 0,
@@ -1464,312 +1557,185 @@
   },
   {
    "t": 0.0,
-   "file": "sfx/glitch_cut.mp3",
-   "gain": -16,
+   "file": "sfx_irfan/Pergantianfoto_gambarpertama.mp3",
+   "gain": 0.0,
    "pilar": "aksen",
-   "peran": "frame 0: gebrakan bunyi (Lantai D22c)"
-  },
-  {
-   "t": 0.7,
-   "file": "sfx/tick1.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
+   "peran": "gambar_pertama",
    "laju": 1.0
   },
   {
-   "t": 0.98,
-   "file": "sfx/tick2.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.96
-  },
-  {
-   "t": 2.02,
-   "file": "sfx/klik_deret.mp3",
-   "gain": -17,
-   "pilar": "transisi",
-   "peran": "petak grid membuka",
-   "laju": 1.0,
-   "sampai": 2.49
-  },
-  {
-   "t": 2.12,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
-   "laju": 1.0,
-   "sampai": 5.02
-  },
-  {
-   "t": 3.96,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
+   "t": 0.12,
+   "file": "sfx_irfan/Katapertama.mp3",
+   "gain": -3.0,
+   "pilar": "aksen",
+   "peran": "kata_pertama",
    "laju": 1.0
   },
   {
-   "t": 4.06,
-   "file": "sfx/tick3.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.04
+   "t": 1.92,
+   "file": "sfx_irfan/ES_User Interface, Glitch, Glitch Databend 04 - Epidemic Sound.mp3",
+   "gain": 0.0,
+   "pilar": "transisi",
+   "peran": "flashgrid",
+   "laju": 1.0,
+   "sampai": 2.54,
+   "mulaiFile": 0.067
   },
   {
    "t": 5.86,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 6.74,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
-   "pilar": "transisi",
-   "peran": "potong ke kanvas",
-   "laju": 1.0
-  },
-  {
-   "t": 7.12,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 8.46,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "transisi",
-   "peran": "kilat putih",
-   "laju": 1.0
-  },
-  {
-   "t": 8.56,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 9.57,
-   "file": "sfx/whoosh_airy.wav",
-   "gain": -15,
-   "pilar": "transisi",
-   "peran": "potong ke footage",
-   "laju": 1.0
-  },
-  {
-   "t": 9.79,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
-   "laju": 1.0,
-   "sampai": 12.69
-  },
-  {
-   "t": 11.28,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 11.38,
-   "file": "sfx/tick4.wav",
-   "gain": -19,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -2.0,
    "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.98
-  },
-  {
-   "t": 11.58,
-   "file": "sfx/tick1.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.02
-  },
-  {
-   "t": 12.44,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 12.54,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 13.37,
-   "file": "sfx/glitch_cut.mp3",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kilat negatif",
-   "laju": 1.0
-  },
-  {
-   "t": 13.51,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
-   "pilar": "transisi",
-   "peran": "potong ke kanvas",
-   "laju": 1.0
-  },
-  {
-   "t": 13.61,
-   "file": "sfx/tape_rewind.mp3",
-   "gain": -14,
-   "pilar": "transisi",
-   "peran": "pita diputar mundur",
+   "peran": "kunci",
    "laju": 1.0,
-   "sampai": 18.41
+   "sampai": 6.36
+  },
+  {
+   "t": 7.07,
+   "file": "sfx_irfan/Cutcontrastransision.mp3",
+   "gain": -2.0,
+   "pilar": "transisi",
+   "peran": "cut_kontras",
+   "laju": 1.0
+  },
+  {
+   "t": 8.42,
+   "file": "sfx_irfan/basmenyebar.mp3",
+   "gain": -6.0,
+   "pilar": "aksen",
+   "peran": "hero",
+   "laju": 1.0,
+   "sampai": 10.82,
+   "mulaiFile": 0.633
+  },
+  {
+   "t": 9.64,
+   "file": "sfx_irfan/Pergantianfoto.mp3",
+   "gain": 0.0,
+   "pilar": "transisi",
+   "peran": "foto_ganti",
+   "laju": 1.0,
+   "sampai": 10.06,
+   "mulaiFile": 1.2
+  },
+  {
+   "t": 12.48,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -1.5,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 0.96,
+   "sampai": 12.98
+  },
+  {
+   "t": 13.41,
+   "file": "sfx_irfan/ES_User Interface, Glitch, Glitch Databend 04 - Epidemic Sound.mp3",
+   "gain": -7.5,
+   "pilar": "transisi",
+   "peran": "flashgrid",
+   "laju": 1.0,
+   "sampai": 14.03,
+   "mulaiFile": 0.067
+  },
+  {
+   "t": 13.62,
+   "file": "sfx_irfan/pop up.mp3",
+   "gain": 0.0,
+   "pilar": "aksen",
+   "peran": "unit",
+   "laju": 1.0
+  },
+  {
+   "t": 13.74,
+   "file": "sfx_irfan/Keyboardtyping.mp3",
+   "gain": -1.0,
+   "pilar": "taktil",
+   "peran": "ketik",
+   "laju": 1.0,
+   "sampai": 14.01,
+   "mulaiFile": 0.7
   },
   {
    "t": 14.92,
-   "file": "sfx/tick2.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.0
-  },
-  {
-   "t": 15.02,
-   "file": "sfx/klik_deret.mp3",
-   "gain": -15,
-   "pilar": "tick",
-   "peran": "digit tahun berputar",
-   "laju": 1.0,
-   "sampai": 16.44
-  },
-  {
-   "t": 16.44,
-   "file": "sfx/impact_thud.wav",
-   "gain": -12,
+   "file": "sfx_irfan/Scanning dan gerak kurva.mp3",
+   "gain": 0.0,
    "pilar": "aksen",
-   "peran": "tahun mendarat",
-   "laju": 1.0
+   "peran": "garis",
+   "laju": 1.0,
+   "sampai": 16.44,
+   "mulaiFile": 0.133
   },
   {
-   "t": 18.41,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
-   "pilar": "transisi",
-   "peran": "potong ke kanvas",
-   "laju": 1.0
+   "t": 16.4,
+   "file": "sfx_irfan/basmenyebar.mp3",
+   "gain": -5.0,
+   "pilar": "aksen",
+   "peran": "hero",
+   "laju": 1.0,
+   "sampai": 18.8,
+   "mulaiFile": 0.633
+  },
+  {
+   "t": 16.58,
+   "file": "sfx_irfan/Keyboardtyping.mp3",
+   "gain": -2.0,
+   "pilar": "taktil",
+   "peran": "ketik",
+   "laju": 1.0,
+   "sampai": 17.18,
+   "mulaiFile": 0.7
   },
   {
    "t": 19.12,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 20.34,
-   "file": "sfx/whoosh_mids.wav",
-   "gain": -10,
-   "pilar": "transisi",
-   "peran": "whip-pan",
-   "laju": 1.0
-  },
-  {
-   "t": 20.44,
-   "file": "sfx/tick3.wav",
-   "gain": -19,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -10.0,
    "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.96
+   "peran": "kunci",
+   "laju": 1.04,
+   "sampai": 19.62
   },
   {
-   "t": 20.54,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
+   "t": 20.13,
+   "file": "sfx_irfan/Woosh.mp3",
+   "gain": 0.0,
    "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
+   "peran": "whip",
    "laju": 1.0,
-   "sampai": 23.42
+   "sampai": 21.28
   },
   {
-   "t": 22.44,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 22.54,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -16,
+   "t": 22.48,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -12.5,
    "pilar": "tick",
-   "peran": "kotak sorot melebar",
-   "laju": 1.0
+   "peran": "kunci",
+   "laju": 0.98,
+   "sampai": 22.98
   },
   {
-   "t": 24.08,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 24.18,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -16,
+   "t": 24.12,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -7.5,
    "pilar": "tick",
-   "peran": "kotak sorot melebar",
-   "laju": 1.0
+   "peran": "kunci",
+   "laju": 1.02,
+   "sampai": 24.62
   },
   {
-   "t": 26.1,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
+   "t": 26.35,
+   "file": "sfx_irfan/Cutcontrastransision.mp3",
+   "gain": -2.5,
    "pilar": "transisi",
-   "peran": "potong ke kanvas",
-   "laju": 1.0
-  },
-  {
-   "t": 26.4,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
+   "peran": "cut_kontras",
    "laju": 1.0
   },
   {
    "t": 27.703,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
+   "file": "sfx_irfan/Cutcontrastransision.mp3",
+   "gain": -2.0,
    "pilar": "transisi",
-   "peran": "potong ke kanvas",
+   "peran": "cut_kontras",
    "laju": 1.0
-  },
-  {
-   "t": 28.0,
-   "file": "sfx/tick4.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.04
   },
   {
    "t": 28.4,
@@ -1782,311 +1748,220 @@
   },
   {
    "t": 29.04,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 30.78,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "transisi",
-   "peran": "kilat putih",
-   "laju": 1.0
-  },
-  {
-   "t": 30.88,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 32.78,
-   "file": "sfx/whoosh_mids.wav",
-   "gain": -10,
-   "pilar": "transisi",
-   "peran": "whip-pan",
-   "laju": 1.0
-  },
-  {
-   "t": 32.98,
-   "file": "sfx/tick1.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.98
-  },
-  {
-   "t": 34.0,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 34.1,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 35.153,
-   "file": "sfx/whoosh_airy.wav",
-   "gain": -15,
-   "pilar": "transisi",
-   "peran": "potong ke footage",
-   "laju": 1.0
-  },
-  {
-   "t": 35.3,
-   "file": "sfx/tick2.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.02
-  },
-  {
-   "t": 35.92,
-   "file": "sfx/tick3.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.0
-  },
-  {
-   "t": 36.463,
-   "file": "sfx/whoosh_airy.wav",
-   "gain": -15,
-   "pilar": "transisi",
-   "peran": "potong ke footage",
-   "laju": 1.0
-  },
-  {
-   "t": 36.683,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
+   "file": "sfx_irfan/documenter.mp3",
+   "gain": 0.0,
+   "pilar": "taktil",
+   "peran": "cutout_darat",
    "laju": 1.0,
-   "sampai": 39.583
+   "sampai": 29.94,
+   "mulaiFile": 3.033
   },
   {
-   "t": 37.04,
-   "file": "sfx/tick4.wav",
-   "gain": -19,
+   "t": 29.66,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -7.5,
    "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.96
+   "peran": "kunci",
+   "laju": 1.0,
+   "sampai": 30.16
   },
   {
-   "t": 37.72,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 37.82,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
+   "t": 29.9,
+   "file": "sfx_irfan/Enter.mp3",
+   "gain": 0.0,
    "pilar": "aksen",
-   "peran": "kata kunci menghantam",
+   "peran": "kursor",
    "laju": 1.0
+  },
+  {
+   "t": 31.44,
+   "file": "sfx_irfan/basmenyebar.mp3",
+   "gain": -6.5,
+   "pilar": "aksen",
+   "peran": "hero",
+   "laju": 1.0,
+   "sampai": 33.84,
+   "mulaiFile": 0.633
+  },
+  {
+   "t": 31.86,
+   "file": "sfx_irfan/pop up.mp3",
+   "gain": 0.0,
+   "pilar": "aksen",
+   "peran": "unit",
+   "laju": 1.0
+  },
+  {
+   "t": 32.16,
+   "file": "sfx_irfan/Enter.mp3",
+   "gain": -2.0,
+   "pilar": "aksen",
+   "peran": "kursor",
+   "laju": 1.0
+  },
+  {
+   "t": 32.81,
+   "file": "sfx_irfan/Woosh.mp3",
+   "gain": 0.0,
+   "pilar": "transisi",
+   "peran": "whip",
+   "laju": 1.0,
+   "sampai": 33.96
+  },
+  {
+   "t": 34.04,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -9.0,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 0.96,
+   "sampai": 34.54
+  },
+  {
+   "t": 35.223,
+   "file": "sfx_irfan/Pergantianfoto.mp3",
+   "gain": 0.0,
+   "pilar": "transisi",
+   "peran": "foto_ganti",
+   "laju": 1.0,
+   "sampai": 35.643,
+   "mulaiFile": 1.2
+  },
+  {
+   "t": 36.533,
+   "file": "sfx_irfan/Pergantianfoto.mp3",
+   "gain": 0.0,
+   "pilar": "transisi",
+   "peran": "foto_ganti",
+   "laju": 1.0,
+   "sampai": 36.953,
+   "mulaiFile": 1.2
+  },
+  {
+   "t": 37.76,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -7.0,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 1.04,
+   "sampai": 38.26
   },
   {
    "t": 38.14,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -7.0,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 0.98,
+   "sampai": 38.64
   },
   {
    "t": 40.143,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
+   "file": "sfx_irfan/Cutcontrastransision.mp3",
+   "gain": -2.0,
    "pilar": "transisi",
-   "peran": "potong ke kanvas",
+   "peran": "cut_kontras",
    "laju": 1.0
   },
   {
-   "t": 40.32,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 42.3,
-   "file": "sfx/whoosh_mids.wav",
-   "gain": -10,
+   "t": 42.09,
+   "file": "sfx_irfan/Woosh.mp3",
+   "gain": 0.0,
    "pilar": "transisi",
-   "peran": "whip-pan",
-   "laju": 1.0
-  },
-  {
-   "t": 42.48,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
+   "peran": "whip",
    "laju": 1.0,
-   "sampai": 45.38
+   "sampai": 43.24
   },
   {
-   "t": 43.24,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 43.34,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 44.22,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 44.32,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 45.58,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
-   "pilar": "transisi",
-   "peran": "potong ke kanvas",
-   "laju": 1.0
-  },
-  {
-   "t": 45.68,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 47.1,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 48.32,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 48.958,
-   "file": "sfx/whoosh_airy.wav",
-   "gain": -15,
-   "pilar": "transisi",
-   "peran": "potong ke footage",
-   "laju": 1.0
-  },
-  {
-   "t": 49.178,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
-   "laju": 1.0,
-   "sampai": 52.078
-  },
-  {
-   "t": 49.44,
-   "file": "sfx/tick1.wav",
-   "gain": -19,
+   "t": 43.28,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -9.0,
    "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.04
+   "peran": "kunci",
+   "laju": 1.02,
+   "sampai": 43.78
   },
   {
-   "t": 51.48,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
+   "t": 44.16,
+   "file": "sfx_irfan/ES_User Interface, Glitch, Glitch Databend 04 - Epidemic Sound.mp3",
+   "gain": 0.0,
    "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
+   "peran": "flashgrid",
+   "laju": 1.0,
+   "sampai": 44.78,
+   "mulaiFile": 0.067
   },
   {
-   "t": 51.58,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
+   "t": 45.67,
+   "file": "sfx_irfan/Move.mp3",
+   "gain": 0.0,
    "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
+   "peran": "bar",
+   "laju": 1.0,
+   "mulaiFile": 3.8
+  },
+  {
+   "t": 47.19,
+   "file": "sfx_irfan/Move.mp3",
+   "gain": -7.5,
+   "pilar": "aksen",
+   "peran": "bar",
+   "laju": 1.0,
+   "mulaiFile": 3.8
+  },
+  {
+   "t": 48.41,
+   "file": "sfx_irfan/Move.mp3",
+   "gain": -8.0,
+   "pilar": "aksen",
+   "peran": "bar",
+   "laju": 1.0,
+   "mulaiFile": 3.8
+  },
+  {
+   "t": 49.028,
+   "file": "sfx_irfan/Pergantianfoto.mp3",
+   "gain": 0.0,
+   "pilar": "transisi",
+   "peran": "foto_ganti",
+   "laju": 1.0,
+   "sampai": 49.448,
+   "mulaiFile": 1.2
+  },
+  {
+   "t": 51.52,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -4.0,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 1.0,
+   "sampai": 52.02
   },
   {
    "t": 52.578,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
+   "file": "sfx_irfan/Cutcontrastransision.mp3",
+   "gain": -2.0,
    "pilar": "transisi",
-   "peran": "potong ke kanvas",
+   "peran": "cut_kontras",
    "laju": 1.0
   },
   {
-   "t": 52.92,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 54.38,
-   "file": "sfx/whoosh_mids.wav",
-   "gain": -10,
+   "t": 54.17,
+   "file": "sfx_irfan/Woosh.mp3",
+   "gain": 0.0,
    "pilar": "transisi",
-   "peran": "whip-pan",
-   "laju": 1.0
-  },
-  {
-   "t": 54.56,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
+   "peran": "whip",
    "laju": 1.0,
-   "sampai": 57.46
+   "sampai": 55.32
   },
   {
    "t": 55.02,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -5.5,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 0.96,
+   "sampai": 55.52
   },
   {
    "t": 56.8,
@@ -2098,317 +1973,217 @@
    "sampai": 85.6
   },
   {
-   "t": 57.36,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 57.46,
-   "file": "sfx/tick2.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.98
-  },
-  {
    "t": 58.14,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 59.32,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 59.42,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 60.56,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 60.66,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 61.838,
-   "file": "sfx/whoosh_mids.wav",
-   "gain": -10,
-   "pilar": "transisi",
-   "peran": "whip-pan",
-   "laju": 1.0
-  },
-  {
-   "t": 61.98,
-   "file": "sfx/tick3.wav",
-   "gain": -19,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -6.0,
    "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.02
+   "peran": "kunci",
+   "laju": 1.04,
+   "sampai": 58.64
   },
   {
-   "t": 63.5,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
+   "t": 59.36,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -10.0,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 0.98,
+   "sampai": 59.86
   },
   {
-   "t": 64.94,
-   "file": "sfx/whoosh_mids.wav",
-   "gain": -10,
+   "t": 60.6,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -4.0,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 1.02,
+   "sampai": 61.1
+  },
+  {
+   "t": 61.628,
+   "file": "sfx_irfan/Woosh.mp3",
+   "gain": 0.0,
    "pilar": "transisi",
-   "peran": "whip-pan",
-   "laju": 1.0
-  },
-  {
-   "t": 65.12,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
+   "peran": "whip",
    "laju": 1.0,
-   "sampai": 68.02
+   "sampai": 62.778
   },
   {
-   "t": 65.3,
-   "file": "sfx/tick4.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.0
-  },
-  {
-   "t": 66.42,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
+   "t": 63.45,
+   "file": "sfx_irfan/Cutcontrastransision.mp3",
+   "gain": -2.0,
    "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
+   "peran": "cut_kontras",
    "laju": 1.0
   },
   {
-   "t": 68.02,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
+   "t": 65.06,
+   "file": "sfx_irfan/documenter.mp3",
+   "gain": 0.0,
+   "pilar": "taktil",
+   "peran": "cutout_darat",
+   "laju": 1.0,
+   "sampai": 65.96,
+   "mulaiFile": 3.033
   },
   {
-   "t": 68.12,
-   "file": "sfx/tick1.wav",
-   "gain": -19,
+   "t": 66.46,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -11.5,
    "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.96
+   "peran": "kunci",
+   "laju": 1.0,
+   "sampai": 66.96
+  },
+  {
+   "t": 68.06,
+   "file": "sfx_irfan/pop up.mp3",
+   "gain": 0.0,
+   "pilar": "aksen",
+   "peran": "unit",
+   "laju": 1.0
   },
   {
    "t": 69.76,
-   "file": "sfx/tick2.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.04
-  },
-  {
-   "t": 71.0,
-   "file": "sfx/cut_kontras.mp3",
-   "gain": -12,
-   "pilar": "transisi",
-   "peran": "potong ke kanvas",
-   "laju": 1.0
-  },
-  {
-   "t": 71.1,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
+   "file": "sfx_irfan/Enter.mp3",
+   "gain": 0.0,
    "pilar": "aksen",
-   "peran": "kata kunci menghantam",
+   "peran": "kursor",
    "laju": 1.0
   },
   {
-   "t": 71.628,
-   "file": "sfx/whoosh_airy.wav",
-   "gain": -15,
-   "pilar": "transisi",
-   "peran": "potong ke footage",
-   "laju": 1.0
-  },
-  {
-   "t": 71.848,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
+   "t": 69.88,
+   "file": "sfx_irfan/Scanning dan gerak kurva.mp3",
+   "gain": -3.0,
+   "pilar": "aksen",
+   "peran": "garis",
    "laju": 1.0,
-   "sampai": 74.748
+   "sampai": 70.86,
+   "mulaiFile": 0.133
+  },
+  {
+   "t": 70.9,
+   "file": "sfx_irfan/ES_User Interface, Glitch, Glitch Databend 04 - Epidemic Sound.mp3",
+   "gain": -9.5,
+   "pilar": "transisi",
+   "peran": "flashgrid",
+   "laju": 1.0,
+   "sampai": 71.52,
+   "mulaiFile": 0.067
+  },
+  {
+   "t": 71.02,
+   "file": "sfx_irfan/basmenyebar.mp3",
+   "gain": -4.5,
+   "pilar": "aksen",
+   "peran": "hero",
+   "laju": 1.0,
+   "sampai": 73.36,
+   "mulaiFile": 0.633
+  },
+  {
+   "t": 71.8,
+   "file": "sfx_irfan/Scanning dan gerak kurva.mp3",
+   "gain": -0.5,
+   "pilar": "aksen",
+   "peran": "garis",
+   "laju": 1.0,
+   "sampai": 73.26,
+   "mulaiFile": 0.133
   },
   {
    "t": 73.26,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -16,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -8.5,
    "pilar": "tick",
-   "peran": "kotak sorot melebar",
-   "laju": 1.0
+   "peran": "kunci",
+   "laju": 0.96,
+   "sampai": 73.76
   },
   {
-   "t": 73.98,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -16,
+   "t": 73.7,
+   "file": "sfx_irfan/Scanning dan gerak kurva.mp3",
+   "gain": 0.0,
+   "pilar": "aksen",
+   "peran": "garis",
+   "laju": 1.0,
+   "sampai": 74.36,
+   "mulaiFile": 0.133
+  },
+  {
+   "t": 74.36,
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -11.0,
    "pilar": "tick",
-   "peran": "kotak sorot melebar",
-   "laju": 1.0
+   "peran": "kunci",
+   "laju": 1.04,
+   "sampai": 74.86
   },
   {
-   "t": 75.26,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 75.36,
-   "file": "sfx/whoosh_airy.wav",
-   "gain": -13,
-   "pilar": "transisi",
-   "peran": "zoom-out kembali ke jaket"
+   "t": 75.3,
+   "file": "sfx_irfan/Scanning dan gerak kurva.mp3",
+   "gain": 0.0,
+   "pilar": "aksen",
+   "peran": "garis",
+   "laju": 1.0,
+   "sampai": 76.2,
+   "mulaiFile": 0.133
   },
   {
    "t": 75.92,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
+   "file": "sfx_irfan/Lasertransision.mp3",
+   "gain": 0.0,
    "pilar": "aksen",
-   "peran": "kata kunci menghantam",
+   "peran": "ting",
    "laju": 1.0
   },
   {
-   "t": 76.74,
-   "file": "sfx/tick3.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.98
-  },
-  {
-   "t": 76.84,
-   "file": "sfx/riser_cymbal.wav",
-   "gain": -15,
-   "pilar": "aksen",
-   "peran": "riser menuju pelajaran"
-  },
-  {
-   "t": 77.44,
-   "file": "sfx/tick4.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.02
-  },
-  {
-   "t": 78.208,
-   "file": "sfx/whoosh_mids.wav",
-   "gain": -10,
+   "t": 77.998,
+   "file": "sfx_irfan/Woosh.mp3",
+   "gain": 0.0,
    "pilar": "transisi",
-   "peran": "whip-pan",
-   "laju": 1.0
-  },
-  {
-   "t": 78.36,
-   "file": "sfx/tick1.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 1.0
-  },
-  {
-   "t": 79.26,
-   "file": "sfx/swoosh_light.wav",
-   "gain": -21,
-   "pilar": "transisi",
-   "peran": "kamera pindah titik fokus",
-   "laju": 1.0
-  },
-  {
-   "t": 80.56,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "transisi",
-   "peran": "kilat putih",
-   "laju": 1.0
-  },
-  {
-   "t": 80.66,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
-  },
-  {
-   "t": 80.76,
-   "file": "sfx/sub_drop.wav",
-   "gain": -10,
-   "pilar": "aksen",
-   "peran": "pelajaran mendarat (sub drop)"
-  },
-  {
-   "t": 82.34,
-   "file": "sfx/klik_deret.mp3",
-   "gain": -17,
-   "pilar": "transisi",
-   "peran": "petak grid membuka",
+   "peran": "whip",
    "laju": 1.0,
-   "sampai": 82.81
+   "sampai": 79.148
   },
   {
-   "t": 82.44,
-   "file": "sfx/pad_low.wav",
-   "gain": -26,
-   "pilar": "transisi",
-   "peran": "gerak kamera panjang",
+   "t": 80.52,
+   "file": "sfx_irfan/basmenyebar.mp3",
+   "gain": -5.5,
+   "pilar": "aksen",
+   "peran": "hero",
    "laju": 1.0,
-   "sampai": 85.108
+   "sampai": 82.92,
+   "mulaiFile": 0.633
+  },
+  {
+   "t": 82.5,
+   "file": "sfx_irfan/ES_User Interface, Glitch, Glitch Databend 04 - Epidemic Sound.mp3",
+   "gain": -3.0,
+   "pilar": "transisi",
+   "peran": "flashgrid",
+   "laju": 1.0,
+   "sampai": 83.12,
+   "mulaiFile": 0.067
   },
   {
    "t": 84.6,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
-   "pilar": "aksen",
-   "peran": "kata kunci menghantam",
-   "laju": 1.0
+   "file": "sfx_irfan/Kinetictypography.mp3",
+   "gain": -5.0,
+   "pilar": "tick",
+   "peran": "kunci",
+   "laju": 0.98,
+   "sampai": 85.1
   },
   {
-   "t": 84.988,
-   "file": "sfx/whoosh_airy.wav",
-   "gain": -15,
+   "t": 85.058,
+   "file": "sfx_irfan/Pergantianfoto.mp3",
+   "gain": -1.0,
    "pilar": "transisi",
-   "peran": "potong ke footage",
-   "laju": 1.0
+   "peran": "foto_ganti",
+   "laju": 1.0,
+   "sampai": 85.478,
+   "mulaiFile": 1.2
   },
   {
    "t": 85.2,
@@ -2420,29 +2195,12 @@
    "sampai": 89.228
   },
   {
-   "t": 85.208,
-   "file": "sfx/pad_low.wav",
-   "gain": -27,
-   "pilar": "transisi",
-   "peran": "kamera hidup di aset jangkar",
-   "laju": 1.0,
-   "sampai": 88.108
-  },
-  {
    "t": 86.16,
-   "file": "sfx/impact_thud.wav",
-   "gain": -14,
+   "file": "sfx_irfan/Lasertransision.mp3",
+   "gain": 0.0,
    "pilar": "aksen",
-   "peran": "kata kunci menghantam",
+   "peran": "ting",
    "laju": 1.0
-  },
-  {
-   "t": 87.36,
-   "file": "sfx/tick2.wav",
-   "gain": -19,
-   "pilar": "tick",
-   "peran": "kata KT muncul",
-   "laju": 0.96
   }
  ],
  "musik": [
@@ -2450,25 +2208,28 @@
    "file": "musik/musik-freesound-51252.mp3",
    "dari": 0.0,
    "sampai": 40.14,
-   "gain": -10.1,
+   "gain": -22.4,
    "fadeIn": 0.05,
-   "fadeOut": 0.3
+   "fadeOut": 0.3,
+   "duck": -4.0
   },
   {
    "file": "musik/mixkit-driving-623.mp3",
    "dari": 40.0,
    "sampai": 71.85,
-   "gain": -10.3,
+   "gain": -21.6,
    "fadeIn": 0.25,
-   "fadeOut": 0.35
+   "fadeOut": 0.35,
+   "duck": -4.0
   },
   {
    "file": "musik/mixkit-confident-32.mp3",
    "dari": 71.7,
    "sampai": 89.228,
-   "gain": -8.4,
+   "gain": -16.6,
    "fadeIn": 0.3,
-   "fadeOut": 1.2
+   "fadeOut": 1.2,
+   "duck": -4.0
   }
  ],
  "ucapan": [
