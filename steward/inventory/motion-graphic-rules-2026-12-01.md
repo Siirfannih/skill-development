@@ -1182,3 +1182,6 @@ Pattern `WAJIB|HARUS|JANGAN|MUST|NEVER` (case-insensitive), matching lines: 171 
 | D9 | Default: hapus label "wajib" pada heading yang isinya saran (`orkestrasi.md:66`, `preset-index.md:42`) atau jadikan cek spesifik |
 
 Dicatat oleh sesi Claude Opus 5.5 (Mac, peer-qc-router). Jawaban asli Irfan di chat sesi itu.
+
+### Lanjutan · 1 Des 2026 22:54 WITA
+D6, D7, D8 **ditunda** (keputusan Irfan). Aturan-aturan itu tetap seperti sekarang (`balance_check.py` tetap di `archive/`); tidak ada alat atau gerbang baru. Alasan: hasil AGY membaik setelah masukan R11 tanpa aturan-aturan ini, dan AGY menulis kesalahan + perbaikannya langsung ke repo. Pemicu untuk membuka lagi: sesi berikutnya mengulang kelas kesalahan yang akan ditangkap salah satu aturan D6/D7, atau Irfan memintanya.
