@@ -20,6 +20,7 @@ RULES = [
     ("preset", re.compile(r"Easing\.(?:ease\b|inOut\(\s*Easing\.(?:ease|quad|cubic|sin)\b|out\(\s*Easing\.(?:ease|quad|cubic|sin)\b|in\(\s*Easing\.(?:ease|quad|cubic|sin)\b)|['\"]ease(?:-in|-out|-in-out)?['\"]|power[1-4]\.")),
     ("stagger rata", re.compile(r"\b(?:i|idx|index|k|j)\s*\*\s*(?:\d+(?:\.\d+)?|STAGGER|stagger\w*)\b")),
     ("blur masuk", re.compile(r"blur\(\s*\$?\{?[^)]*(?:1\s*-\s*|interpolate)")),
+    ("crossfade lapis", re.compile(r"(?:const\s+swap\s*=\s*interpolate\([^)]*,\s*\[0,\s*1\]|opacity:\s*swap\b|seamInBlur\b|pushBoardBlur\b)")),
 ]
 
 # easing buatan sendiri: pola kurva keluar/masuk umum dan nama kurva toolkit yang didefinisikan ulang
@@ -31,6 +32,9 @@ IMPOR_TOOLKIT = re.compile(
     r"(?:from\s+|import\s*\(?\s*|require\(\s*)['\"][^'\"]*(?:gerak/curves|/curves|toolkit)[^'\"]*['\"]"
     r"|<script[^>]+src=['\"][^'\"]*(?:toolkit\.js|curves\.js)['\"]|\bTK\.(?:move|CURVE|dur|react)\b")
 LEWAT_PATH = ("node_modules", "toolkit", "ae-primitives")
+
+PPT_ZOOM = re.compile(r"\w*(?:scale|zoom|push)\w*\s*=\s*(?:interpolate\([^)]*,\s*\[1,\s*(?:[3-9]|\d{2,})(?:\.\d+)?\]|lerp\(\s*1\s*,\s*(?:[3-9]|\d{2,})(?:\.\d+)?)", re.I)
+PPT_FADE = re.compile(r"(?:const\s+(?:uiTransition|openerGone)\s*=\s*interpolate\(|opacity:\s*(?:uiTransition|openerOpacity|1\s*-\s*openerGone)\b)")
 
 TIMING = re.compile(r"delay|start|from=|offset|fps|frame|\bt0\b|\bat\b|stagger|appear|muncul|masuk", re.I)
 
@@ -58,6 +62,12 @@ def lint(src, only=None):
                     continue  # i × konstanta untuk tata letak (posisi grid) bukan stagger waktu
                 if rx.search(line):
                     out.append(f"{f}:{n} {label}: {line.strip()[:90]}")
+        if PPT_ZOOM.search(teks):
+            for n, line in enumerate(lines, 1):
+                if "motion-ok:" in line:
+                    continue
+                if PPT_FADE.search(line):
+                    out.append(f"{f}:{n} ppt zoom fade (slide >= 3x menabrak kamera lalu fade): {line.strip()[:90]}")
     return out
 
 
