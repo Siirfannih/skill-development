@@ -22,7 +22,7 @@ Selebihnya di `guide/` adalah arah, bukan aturan: pilih bebas asal bisa jelaskan
 
 | # | Langkah | Buka | Selesai jika |
 |---|---|---|---|
-| 0 | Muat konteks | `guide/produk/FAKTA.md`, `content-ops/lanes/<jalur>.md`; untuk merek yang punya `projects/<slug>/KONTEKS.md` di ops-report juga KONTEKS itu dan `funnel-konten` (`~/.ops-report/agents/skills/marketing/funnel-konten/`) | Jalur (Jadisatu / Siirfan / affiliate), format, durasi, CTA jelas; tahap funnel dari baris `TAHAP FUNNEL` dan `CTA DIIZINKAN` di brief. Brief tanpa baris itu: tulis `tahap: tidak disebut` di draf dan pakai aturan TOFU |
+| 0 | Muat konteks | `guide/produk/FAKTA.md`, `content-ops/lanes/<jalur>.md` (jalur Jadisatu / Siirfan / affiliate); merek lain yang punya `projects/<slug>/KONTEKS.md` di ops-report (mis. Tuntunly) memakai KONTEKS itu sebagai pengganti FAKTA dan lane: fakta, larangan, voice, dan audiens. Semua merek Irfan memakai `funnel-konten` (`~/.ops-report/agents/skills/marketing/funnel-konten/`) | Jalur (Jadisatu / Siirfan / affiliate), format, durasi, CTA jelas; tahap funnel dari baris `TAHAP FUNNEL` dan `CTA DIIZINKAN` di brief. Brief tanpa baris itu: tulis `tahap: tidak disebut` di draf dan pakai aturan TOFU |
 | 1 | Riset & validasi | `guide/riset/` | Hipotesis diuji: data mendukung / membantah / campur, dengan link |
 | 2 | Gali cerita Irfan | `guide/suara/` | Hanya hal yang tidak bisa diriset; maks 3 pertanyaan berpilihan + rekomendasi |
 | 3 | Sudut & hook | `guide/audiens/`, `guide/hook/` | kandidat secukupnya (bawaan ≥ 5), digugurkan dengan alasan satu baris, 2–3 terbaik + rekomendasi |
@@ -43,15 +43,15 @@ Proyek video panjang: simpan di `projects/<proyek>/` (DECISIONS, INSIGHTS, HOOKS
 - [ ] Ada kalimat yang mengaku pengalaman/temuan yang tidak Irfan miliki? → ubah jadi hipotesis/pertanyaan.
 - [ ] Setiap fakta/angka punya sumber? Yang tidak → hapus atau tandai `[perlu data]`.
 - [ ] Hook: sudah berapa banyak konten membuka dengan kalimat serupa? Kalau "banyak" → cari sudut lain (`guide/hook/`).
-- [ ] Hook menyentuh semua audiens target (follower & non-follower; pemilik & pembangun bisnis kecil)? (`guide/audiens/`)
+- [ ] Hook menyentuh semua audiens target (follower & non-follower; di jalur Jadisatu juga pemilik & pembangun bisnis kecil; merek lain: persona/sel di brief dan KONTEKS)? (`guide/audiens/`)
 - [ ] Baca keras berurutan: ada perpindahan bagian yang putus/tiba-tiba? Tambah jembatan.
-- [ ] Fitur & penawaran sesuai `FAKTA.md`, termasuk penawaran gratis yang relevan?
+- [ ] Fitur & penawaran sesuai `FAKTA.md` (merek lain: KONTEKS), termasuk penawaran gratis yang relevan? Tahap yang belum boleh menyebut produk: nol sebutan produk.
 - [ ] Kata haram & pola AI dari `guide/suara/` dan lane terkait?
 - [ ] Mengalir seperti Irfan ngobrol, bukan fragmen bertitik? Storytelling jadi satu cerita utuh?
 - [ ] Durasi: 2,5–3 kata/dtk VO Indonesia; durasi per bagian tertulis.
 - [ ] Kartu 5W1H terisi, dan dari hook saja pembaca tahu siapa yang disasar + value-nya? (E16)
-- [ ] CTA dan sebutan produk sesuai tahap: CTA ada di daftar tahap di `funnel.yaml` dan di `CTA DIIZINKAN` brief, dan syaratnya (followers, aset gratis) terpenuhi menurut KONTEKS. Akun baru: value dulu, CTA save/follow/kirim, bukan meminta cerita atau komentar. (E18)
-- [ ] Draf membawa medan `tahap`, `merek`, `cta` (dan `cell` + `masalah_sel` bila sel bernama), lalu `python3 ~/.ops-report/agents/skills/marketing/funnel-konten/scripts/funnel_cek.py <draf.md> --merek <slug>` lolos. Hasilnya ditulis di catatan evaluasi.
+- [ ] CTA dan sebutan produk sesuai tahap: CTA ada di daftar tahap di `funnel.yaml` dan di `CTA DIIZINKAN` brief, dan syaratnya (followers, aset gratis) terpenuhi menurut KONTEKS. Akun baru: value dulu, CTA save/follow/kirim, bukan meminta cerita atau komentar. Tipe CTA dari funnel; kalimatnya tetap mengikuti `guide/suara/` (sebut value berikutnya secara spesifik, bukan "follow untuk tips"). (E18)
+- [ ] Draf membawa front matter (`---`) dengan medan `tahap`, `merek`, `cta` (dan `cell` + `masalah_sel` bila sel bernama), lalu `python3 ~/.ops-report/agents/skills/marketing/funnel-konten/scripts/funnel_cek.py <draf.md> --merek <slug>` lolos. Hasilnya ditulis di catatan evaluasi.
 - [ ] Set ide: ≥ 7 jenis konten, ≤ 3 per jenis, ≤ 20 % penawaran, maks 1 angka per konten? (E17, E19, E20)
 
 ## 5. Struktur
