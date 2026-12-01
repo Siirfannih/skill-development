@@ -1166,3 +1166,19 @@ Rule text is copied verbatim from the line (first 200 characters; `…` at the s
 ## Appendix B · grep coverage check
 
 Pattern `WAJIB|HARUS|JANGAN|MUST|NEVER` (case-insensitive), matching lines: 171 in SKILL.md + references/*.md (the ~171 floor), 220 including references/tema/*.md and RETRO.md. Lines not covered by any row: 0.
+
+## Jawaban Irfan · 1 Des 2026 22:24 WITA ("pakai default untuk semua keputusan")
+
+| Butir | Keputusan |
+|---|---|
+| D1 | Default: file tetap di `steward/inventory/` |
+| D2 | Default: usulan RETRO terbuka (R965, PKS 2 Nov, RETRO.md:14/20/26/32/50, :272) dianggap ditolak/usang |
+| D3 | Default: tema = ADVICE seluruhnya |
+| D4 | Default: SKILL.md menang atas references (`SKILL.md:19`), kecuali K10/K12 di mana tabel §14.10 menang |
+| D5 | Default: keempatnya naik jadi GATE (R115, R120 prosa, R537, R538) |
+| D6 | **Belum diputuskan** (tidak ada default; agen tidak memilih) |
+| D7 | **Belum diputuskan** (tidak ada default; agen tidak memilih) |
+| D8 | **Belum diputuskan** (tidak ada default; agen tidak memilih) |
+| D9 | Default: hapus label "wajib" pada heading yang isinya saran (`orkestrasi.md:66`, `preset-index.md:42`) atau jadikan cek spesifik |
+
+Dicatat oleh sesi Claude Opus 5.5 (Mac, peer-qc-router). Jawaban asli Irfan di chat sesi itu.
