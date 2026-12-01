@@ -50,8 +50,8 @@ Proyek video panjang: simpan di `projects/<proyek>/` (DECISIONS, INSIGHTS, HOOKS
 - [ ] Mengalir seperti Irfan ngobrol, bukan fragmen bertitik? Storytelling jadi satu cerita utuh?
 - [ ] Durasi: 2,5–3 kata/dtk VO Indonesia; durasi per bagian tertulis.
 - [ ] Kartu 5W1H terisi, dan dari hook saja pembaca tahu siapa yang disasar + value-nya? (E16)
-- [ ] CTA dan sebutan produk sesuai tahap: CTA ada di daftar tahap di `funnel.yaml` dan di `CTA DIIZINKAN` brief, dan syaratnya (followers, aset gratis) terpenuhi menurut KONTEKS. Akun baru: value dulu, CTA save/follow/kirim, bukan meminta cerita atau komentar. Tipe CTA dari funnel; kalimatnya tetap mengikuti `guide/suara/` (sebut value berikutnya secara spesifik, bukan "follow untuk tips"). (E18)
-- [ ] Draf membawa front matter (`---`) dengan medan `tahap`, `merek`, `cta` (dan `cell` + `masalah_sel` bila sel bernama), lalu `python3 ~/.ops-report/agents/skills/marketing/funnel-konten/scripts/funnel_cek.py <draf.md> --merek <slug>` lolos. Hasilnya ditulis di catatan evaluasi.
+- [ ] CTA dan sebutan produk sesuai tahap: CTA ada di `CTA DIIZINKAN` brief dan aset gratis yang dijanjikan benar-benar ada; daftar CTA per tahap dan syarat followers di `funnel.yaml` adalah default yang boleh ditinggal dengan alasan. Akun baru: value dulu, CTA save/follow/kirim, bukan meminta cerita atau komentar. Tipe CTA dari funnel; kalimatnya tetap mengikuti `guide/suara/` (sebut value berikutnya secara spesifik, bukan "follow untuk tips"). (E18)
+- [ ] Draf membawa front matter (`---`) dengan medan `tahap`, `merek`, `cta` (dan `cell` + `masalah_sel` bila sel bernama), lalu `python3 ~/.ops-report/agents/skills/marketing/funnel-konten/scripts/funnel_cek.py <draf.md> --merek <slug>` tanpa GAGAL; TANDA diperbaiki atau dijawab di medan `menyimpang` dengan alasan. Hasilnya ditulis di catatan evaluasi.
 - [ ] Set ide: ≥ 7 jenis konten, ≤ 3 per jenis, ≤ 20 % penawaran, maks 1 angka per konten? (E17, E19, E20)
 
 ## 5. Struktur

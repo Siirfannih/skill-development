@@ -89,3 +89,4 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | §4 "CTA dan sebutan produk sesuai tahap…", "Draf membawa medan `tahap`…" | Irfan 1 Des, fase 2 rencana funnel: penulisan membaca tahap dari brief dan draf dicek `funnel_cek.py` |
 | `guide/hindari/` E18 kolom pencegah, kalimat `funnel.yaml` | sama |
 | §2 langkah 0 dan §4 "merek lain memakai KONTEKS" (Tuntunly), "kalimatnya tetap mengikuti `guide/suara/`" | Uji draf per tahap Tuntunly 1 Des: worker bingung karena FAKTA, lane, dan audiens hanya untuk Jadisatu |
+| §4 "daftar CTA per tahap dan syarat followers … default", "TANDA diperbaiki atau dijawab di `menyimpang`" | Irfan 1 Des: skill adalah cara kerja, model memutuskan sendiri; yang keras hanya fakta, keamanan, dan keputusan pemilik yang eksplisit |
