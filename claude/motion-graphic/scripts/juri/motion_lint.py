@@ -33,7 +33,7 @@ IMPOR_TOOLKIT = re.compile(
     r"|<script[^>]+src=['\"][^'\"]*(?:toolkit\.js|curves\.js)['\"]|\bTK\.(?:move|CURVE|dur|react)\b")
 LEWAT_PATH = ("node_modules", "toolkit", "ae-primitives")
 
-PPT_ZOOM = re.compile(r"(?:Scale|zoom|push)\w*\s*=\s*(?:interpolate\([^)]*,\s*\[1,\s*(?:[3-9]|\d{2,})(?:\.\d+)?\]|lerp\(\s*1\s*,\s*(?:[3-9]|\d{2,})(?:\.\d+)?)")
+PPT_ZOOM = re.compile(r"\w*(?:scale|zoom|push)\w*\s*=\s*(?:interpolate\([^)]*,\s*\[1,\s*(?:[3-9]|\d{2,})(?:\.\d+)?\]|lerp\(\s*1\s*,\s*(?:[3-9]|\d{2,})(?:\.\d+)?)", re.I)
 PPT_FADE = re.compile(r"(?:const\s+(?:uiTransition|openerGone)\s*=\s*interpolate\(|opacity:\s*(?:uiTransition|openerOpacity|1\s*-\s*openerGone)\b)")
 
 TIMING = re.compile(r"delay|start|from=|offset|fps|frame|\bt0\b|\bat\b|stagger|appear|muncul|masuk", re.I)
