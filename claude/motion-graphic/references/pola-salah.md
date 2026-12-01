@@ -71,6 +71,11 @@ To build the opposite of W01/W02/W05: `bahan.md` (committed gradient, light pool
 | S-V9 | Gradient/style from one example spread across every frame | list of changed frames |
 | S-V11 | Flat video: same camera frame start to end, no push, punch-in, cutout, or motion blur on fast moves | start/middle/end stills; camera move per sentence |
 | S-V17 | Picture drifting behind voice (up to ±0.5 s) because each cut was rounded to whole frames | cut video by exact frame count on the cumulative 30 fps grid, audio separately |
+| S-V18 | Stop-start camera in mid-pan (moves, stalls abruptly, then jerks again) | inspect keyframe trajectory & replace micro-keys with `dampTrack` |
+| S-V19 | PPT-style transition: title/frame crashes into camera (`scale >= 3x`) followed by opacity fade-in to UI | `motion_lint.py` (`ppt zoom fade`) |
+| S-V20 | Cursor click lands outside target button because coordinates were guessed separately | derive target from button geometry constants + inspect still at click frame |
+| S-V21 | Headline sits far above its object across an empty gap, or sketch/writing card appears already finished before drawing starts | still composition inspection & progressive reveal |
+| S-V22 | Vector elements (shapes, circles, tool icons, cards) freeze like a flat PNG after landing with zero secondary life | per-element rotation/morph/orbit check |
 
 ## Audio
 | Code | What is audible | Check |
@@ -83,3 +88,4 @@ To build the opposite of W01/W02/W05: `bahan.md` (committed gradient, light pool
 | S-A8 | SFX in the cue sheet but inaudible on a phone | `audio_phone.py`; cue gain −4…−10 dB after peak normalisation |
 | S-A10 | Reference or SFX never listened to | `earshot describe/timeline` log |
 | S-A12 | Whoosh on a cut without visible fast motion | each whoosh points to a motion; a cut = click |
+| S-A13 | Key kinetic SFX (glitch, verdict hit, word-by-word opener ticks) buried too quietly beneath VO/BGM | `audio_phone.py` + listen directly on phone speaker curve |

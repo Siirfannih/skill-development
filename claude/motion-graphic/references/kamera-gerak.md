@@ -131,3 +131,8 @@ const T = timeline(); T.add("hero", 18); T.add("sub", 14, "<+=4");
 const heroIn = move(frame, T.at("hero"), 18, "land");
 const [cx, cy, w] = vanWijk(a, b, move(frame, T.at("jump"), 40, "heavy")); const scale = W / w;
 ```
+## Disiplin gerak lanjutan
+- Kontinuitas gerak kamera (tanpa stop-start): kamera hanya mengenal dua keadaan — bergerak menerus dalam satu kurva (`dampTrack` atau `Smooth camera` dengan carryover momentum) atau diam terencana dengan drift baca. Dilarang menggeser kamera lalu berhenti mendadak `0 px/f` di tengah perjalanan lalu menggeser lagi; hindari keyframe mikro berturut yang memicu berhenti-mulai.
+- Larangan transisi gaya PPT (slide menabrak kamera + fade-in): dilarang membesarkan teks atau frame ke arah kamera (`scale >= 3x`) lalu menggantinya dengan `opacity` fade-in/out; pakai whip pan searah gerak, match-cut ruang, atau pemindahan halaman instan tanpa fade.
+- Satu sumber geometri kursor (hitbox lock): koordinat target kursor `{x, y}` wajib diturunkan langsung dari konstanta posisi dan ukuran tombol tujuan (`x + w/2, y + h/2`), dilarang menebak koordinat terpisah; periksa still tepat di frame klik agar ujung panah berada di dalam tombol.
+- Gerak sekunder elemen vektor: karena tiap huruf, ikon alat, lingkaran, garis, dan kartu adalah elemen DOM/SVG vektor terpisah, bentuk dekorasi dan ikon alat tidak boleh membeku statis seperti PNG datar setelah mendarat; beri gerak sekunder independen (orbit halus, rotasi, napas bentuk/morph ringan, goyangan berfase beda) yang tetap patuh pada hierarki fokus utama.

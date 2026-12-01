@@ -122,3 +122,5 @@ Memakainya:
 - Efek pada huruf adalah gaya terdefinisi (mis. G8), bukan footage atau tekstur yang dimasukkan ke huruf.
 
 Dilihat per lapis: teks adalah L2 (`scripts/lihat.py`); tabrakan dengan objek diperiksa `scripts/gate/tabrakan_cek.py`. Kurva dan pegas: `kamera-gerak.md`.
+- Kedekatan optis teks–objek: tempatkan teks narasi/judul rapat bersama objek utamanya dalam satu klaster fokus agar mata menangkap teks dan objek sekaligus tanpa celah kosong lebar.
+- Pembuatan progresif: pada adegan sketsa atau penulisan kata per kata, isi kartu dan garis sketsa ditulis atau digambar bertahap selaras VO (bukan tampil jadi penuh sejak frame 0).

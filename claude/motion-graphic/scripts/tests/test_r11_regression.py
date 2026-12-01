@@ -99,6 +99,36 @@ class R11RegressionGateTest(unittest.TestCase):
         self.assertIn('if [ "$gagal_produksi" = 1 ]; then', s)
 
 
+
+    def test_motion_lint_menolak_ppt_zoom_fade_dan_meloloskan_whip_pan(self):
+        lint_script = SCRIPTS / "juri/motion_lint.py"
+        with tempfile.TemporaryDirectory() as d:
+            bad = Path(d) / "BadZoomFade.tsx"
+            bad.write_text(
+                "import { interpolate } from 'remotion';\n"
+                "import { move } from '../lib/curves';\n"
+                "const zoomThroughT = move(0, 52, 12, 'leave');\n"
+                "const uiTransition = interpolate(0, [60, 64], [0, 1]);\n"
+                "const openerScale = interpolate(zoomThroughT, [0, 1], [1, 4.2]);\n"
+                "export const X = () => <div style={{ opacity: uiTransition }} />;\n"
+            )
+            r_bad = subprocess.run([sys.executable, str(lint_script), str(d), "--ketat"], capture_output=True, text=True)
+            self.assertEqual(r_bad.returncode, 1, r_bad.stdout)
+            self.assertIn("ppt zoom fade", r_bad.stdout)
+
+            bad.unlink()
+            good = Path(d) / "GoodWhip.tsx"
+            good.write_text(
+                "import { interpolate } from 'remotion';\n"
+                "import { move } from '../lib/curves';\n"
+                "const whipT = move(0, 52, 10, 'whip');\n"
+                "const shiftX = interpolate(whipT, [0, 1], [0, -1920]);\n"
+                "export const X = () => <div style={{ transform: `translateX(${shiftX}px)` }} />;\n"
+            )
+            r_good = subprocess.run([sys.executable, str(lint_script), str(d), "--ketat"], capture_output=True, text=True)
+            self.assertEqual(r_good.returncode, 0, r_good.stdout)
+
+
 def run_real_check(args):
     ok = True
     checks = [

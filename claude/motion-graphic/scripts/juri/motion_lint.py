@@ -33,6 +33,9 @@ IMPOR_TOOLKIT = re.compile(
     r"|<script[^>]+src=['\"][^'\"]*(?:toolkit\.js|curves\.js)['\"]|\bTK\.(?:move|CURVE|dur|react)\b")
 LEWAT_PATH = ("node_modules", "toolkit", "ae-primitives")
 
+PPT_ZOOM = re.compile(r"(?:Scale|zoom|push)\w*\s*=\s*(?:interpolate\([^)]*,\s*\[1,\s*(?:[3-9]|\d{2,})(?:\.\d+)?\]|lerp\(\s*1\s*,\s*(?:[3-9]|\d{2,})(?:\.\d+)?)")
+PPT_FADE = re.compile(r"(?:const\s+(?:uiTransition|openerGone)\s*=\s*interpolate\(|opacity:\s*(?:uiTransition|openerOpacity|1\s*-\s*openerGone)\b)")
+
 TIMING = re.compile(r"delay|start|from=|offset|fps|frame|\bt0\b|\bat\b|stagger|appear|muncul|masuk", re.I)
 
 
@@ -59,6 +62,12 @@ def lint(src, only=None):
                     continue  # i × konstanta untuk tata letak (posisi grid) bukan stagger waktu
                 if rx.search(line):
                     out.append(f"{f}:{n} {label}: {line.strip()[:90]}")
+        if PPT_ZOOM.search(teks):
+            for n, line in enumerate(lines, 1):
+                if "motion-ok:" in line:
+                    continue
+                if PPT_FADE.search(line):
+                    out.append(f"{f}:{n} ppt zoom fade (slide >= 3x menabrak kamera lalu fade): {line.strip()[:90]}")
     return out
 
 
