@@ -73,28 +73,25 @@ const APPROVE_C = { x: INSPECTOR.left + 24 + 290 + 110, y: INSPECTOR.top + INSPE
 const fxB = (x: number) => x / BW;
 const fy = (y: number) => y / H;
 
-const NODE_PEGAS = { damping: 20, stiffness: 125, mass: 0.95 };
-const GLIDE_PEGAS = { damping: 22, stiffness: 90, mass: 1 };
-// f0 = pose akhir V07 (s 1.08, 1 kartu). Selama 0..455 tepi kiri kamera tetap ≥ x 660: chat Claude belum terlihat.
+const NODE_PEGAS = { damping: 28, stiffness: 82, mass: 1.1 };
+const GLIDE_PEGAS = { damping: 26, stiffness: 74, mass: 1.15 };
+// R13: gerakan kamera kontinu ber-momentum (tanpa hop 0->12 maupun keyframe mikro stop-start di MCP Drawer)
 const CAMERA_PATH: FocalKey[] = [
-  { at: 0, fx: fxB(1180), fy: fy(340), s: 1.92, drift: 0 },
-  { at: 12, fx: fxB(1180), fy: fy(345), s: 2.02, drift: 0.008, pegas: NODE_PEGAS },
-  { at: 60, fx: fxB(1535), fy: fy(345), s: 2.02, drift: 0.008, pegas: NODE_PEGAS },
-  { at: 98, fx: fxB(1180), fy: fy(835), s: 2.02, drift: 0.008, pegas: NODE_PEGAS },
-  { at: 143, fx: fxB(1535), fy: fy(835), s: 2.02, drift: 0.01, pegas: NODE_PEGAS },
-  { at: 198, fx: fxB(DRAWER.left + DRAWER.width / 2), fy: fy(452), s: 1.66, drift: 0.008, pegas: NODE_PEGAS },
-  { at: 262, fx: fxB(DRAWER.left + DRAWER.width / 2 + 12), fy: fy(432), s: 1.68, drift: 0.01, pegas: NODE_PEGAS },
-  { at: 300, fx: fxB(DRAWER.left + DRAWER.width / 2 + 12), fy: fy(448), s: 1.7, drift: 0.01, pegas: NODE_PEGAS },
-  { at: 331, fx: fxB(DRAWER.left + DRAWER.width / 2 + 12), fy: fy(466), s: 1.72, drift: 0.01, pegas: NODE_PEGAS },
-  { at: 368, fx: fxB(DRAWER.left + DRAWER.width / 2), fy: fy(450), s: 1.72, drift: 0.01, pegas: NODE_PEGAS },
+  { at: 0, fx: fxB(1180), fy: fy(345), s: 1.96, drift: 0.012 },
+  { at: 58, fx: fxB(1535), fy: fy(345), s: 2.02, drift: 0.01, pegas: NODE_PEGAS },
+  { at: 96, fx: fxB(1180), fy: fy(835), s: 2.02, drift: 0.01, pegas: NODE_PEGAS },
+  { at: 141, fx: fxB(1535), fy: fy(835), s: 2.02, drift: 0.012, pegas: NODE_PEGAS },
+  // Satu pan kontinu mulus menyapu drawer MCP (tanpa stop-start 4 langkah)
+  { at: 198, fx: fxB(DRAWER.left + DRAWER.width / 2), fy: fy(446), s: 1.66, drift: 0.01, pegas: GLIDE_PEGAS },
+  { at: 382, fx: fxB(DRAWER.left + DRAWER.width / 2 + 10), fy: fy(460), s: 1.72, drift: 0.012, pegas: GLIDE_PEGAS },
   // Copy as a prompt: Storyboard · Frame 01 dengan 2 pin catatan
-  { at: 408, fx: fxB(1100), fy: fy(822), s: 2.2, drift: 0.012, pegas: PEGAS.sigap },
-  // geser ke kiri (1.24x): chat Claude + Frame 01 mengisi viewport dengan teks >= 24px di HP
-  { at: 458, fx: fxB(645), fy: fy(645), s: 1.24, drift: 0.006, pegas: GLIDE_PEGAS },
+  { at: 408, fx: fxB(1100), fy: fy(822), s: 2.18, drift: 0.012, pegas: GLIDE_PEGAS },
+  // geser kontinu ke kiri (1.24x): chat Claude + Frame 01 mengisi viewport (>= 24px di HP)
+  { at: 458, fx: fxB(645), fy: fy(645), s: 1.24, drift: 0.008, pegas: GLIDE_PEGAS },
   // inspektor Tuntunly: design rules + taste gates
   { at: 585, fx: fxB(1310), fy: fy(815), s: 1.45, drift: 0.01, pegas: NODE_PEGAS },
-  // mundur: seluruh ruang kerja, kamu sutradaranya
-  { at: 700, fx: fxB(960), fy: 0.5, s: 1.0, drift: 0.012, pegas: PEGAS.jangkar },
+  // mundur mulus: seluruh ruang kerja, kamu sutradaranya
+  { at: 696, fx: fxB(960), fy: 0.5, s: 1.0, drift: 0.012, pegas: GLIDE_PEGAS },
 ];
 
 const HOLD = 54; // R8b: V01 = 55 f; pratinjau memakai mode preview (tanpa selam keluar)
@@ -312,7 +309,7 @@ export const V08RealCanvasSimulation: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // ================= PAPAN =================
-  const sketchDraw = move(frame, 24, 32, 'reveal');
+  const sketchDraw = move(frame, 18, 30, 'reveal');
   const wire = [move(frame, 58, 16, 'land'), move(frame, 96, 16, 'land'), move(frame, 141, 16, 'land')];
   // kartu lahir saat kabel hampir tiba (V07/f0 = 1 kartu)
   const spawn = [1, move(frame, 68, 10, 'land'), move(frame, 106, 10, 'land'), move(frame, 151, 10, 'land')];
@@ -417,7 +414,7 @@ export const V08RealCanvasSimulation: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ fontFamily: FONTS.sans, overflow: 'hidden', background: COLORS.paper }}>
-      <SpatialAnchorCamera smooth={3.6} path={CAMERA_PATH} contentWidth={BW} contentHeight={H} shutter={90} maxBlur={4} background={COLORS.paper}>
+      <SpatialAnchorCamera smooth={4.4} path={CAMERA_PATH} contentWidth={BW} contentHeight={H} shutter={90} maxBlur={4} background={COLORS.paper}>
         <div style={{ position: 'relative', width: BW, height: H, background: COLORS.paper }}>
           <LinearThemeBg variant="paper" dotGrid dotOpacity={0.8} />
 
@@ -616,24 +613,38 @@ export const V08RealCanvasSimulation: React.FC = () => {
               }}
             >
               {/* catatan tangan: kalimat + coretan pensil yang menandai huruf-alat */}
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  top: 52,
-                  textAlign: 'center',
-                  fontSize: 42,
-                  letterSpacing: '-0.03em',
-                  color: '#3A3840',
-                  transform: 'rotate(-1.5deg)',
-                }}
-              >
-                <span style={{ fontWeight: 500 }}>Every strong </span>
-                <span style={{ fontWeight: 800 }}>idea</span>
-              </div>
+              {(() => {
+                const full = 'Every strong idea';
+                const chars = Math.floor(interpolate(frame, [2, 24], [0, full.length], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+                const shown = full.slice(0, chars);
+                const p1 = shown.slice(0, 13);
+                const p2 = shown.slice(13);
+                const caretVis = chars < full.length && (frame % 10 < 6);
+                return (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: 0,
+                      right: 0,
+                      top: 52,
+                      textAlign: 'center',
+                      fontSize: 42,
+                      letterSpacing: '-0.03em',
+                      color: '#3A3840',
+                      transform: 'rotate(-1.5deg)',
+                      minHeight: 52,
+                    }}
+                  >
+                    <span style={{ fontWeight: 500 }}>{p1}</span>
+                    <span style={{ fontWeight: 800 }}>{p2}</span>
+                    {caretVis && (
+                      <span style={{ display: 'inline-block', width: 3, height: 38, marginLeft: 3, verticalAlign: '-6px', background: COLORS.accent }} />
+                    )}
+                  </div>
+                );
+              })()}
               <svg width={PREVIEW_W} height={PREVIEW_H} viewBox={`0 0 ${PREVIEW_W} ${PREVIEW_H}`} style={{ position: 'absolute', inset: 0 }}>
-                <g fill="none" stroke="#5C5A63" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                <g fill="none" stroke="#5C5A63" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" opacity={sketchDraw > 0.01 ? 1 : 0}>
                   {/* bingkai 16:9 */}
                   <path d="M18 18 L408 15 L410 222 L16 224 Z" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - sketchDraw} opacity={0.5} />
                   {/* penanda bawah "strong" -> tombol play */}

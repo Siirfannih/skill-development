@@ -28,25 +28,23 @@ export const V07MeetTuntunly: React.FC = () => {
   //       lalu kamera masuk ke kartu "Start from one sketch" (≥ 60 % tinggi frame, teks ≥ 24 px),
   //       kursor klik "+ Add a note" (107). R12 #3: f110 halaman langsung berganti (tanpa fade, tanpa blur,
   //       tanpa zoom 3.2x) ke kanvas berisi 1 kartu = V08 f0 persis; skala mendarat 1.14 → 1.08 sampai f150.
-  const ZOOM_THROUGH = { start: 52, frames: 12 };
-  const zoomThroughT = move(frame, ZOOM_THROUGH.start, ZOOM_THROUGH.frames, 'leave');
-  const uiTransition = interpolate(frame, [60, 64], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const openerGone = interpolate(frame, [61, 64], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  // R13: ganti transisi PPT (zoom 4.2x + opacity fade-in) dengan whip-pan kamera sinematik ke kanan -> UI Canvas
+  const WHIP = { start: 52, frames: 11 };
+  const whipT = move(frame, WHIP.start, WHIP.frames, 'whip');
+  const whipShiftA = -whipT * 1920;
+  const whipShiftB = (1 - whipT) * 1920;
+  const showA = frame < WHIP.start + WHIP.frames;
+  const showB = frame >= WHIP.start && frame < 110;
 
   // Kamera UI (fokus dunia fx,fy di tengah layar, skala s)
   const CARD_FOCUS = { x: 960, y: 520 };
-  const landT = move(frame, 60, 16, 'land');
+  const landT = move(frame, 55, 18, 'land');
   const pushT = move(frame, 84, 18, 'heavy');
   const uiScale = interpolate(landT, [0, 1], [1.35, 1]) * interpolate(pushT, [0, 1], [1, 2.3]);
   const focusX = lerp(960, CARD_FOCUS.x, pushT);
   const focusY = lerp(540, CARD_FOCUS.y, pushT);
-  const uiBlur = interpolate(frame, [60, 68], [8, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const whipVel = Math.sin(clamp01(whipT) * Math.PI);
+  const uiBlur = whipVel * 4.5;
   const addNotePress = buttonPress(frame, 107);
   // R12 #3: sesudah klik, kanvas baru (1 kartu Sketch · F01) = V08 f0; mendarat dari 1.055× ke 1× (dunia 1.14 → 1.08)
   const NOTE_SWAP = 110;
@@ -94,9 +92,8 @@ export const V07MeetTuntunly: React.FC = () => {
   const pressA = buttonPress(frame, 40);
   const clickA = pressA.ring;
 
-  const openerOpacity = 1 - openerGone;
-  // zoom-through ke pusat kata "Canvas" (±1255, 522)
-  const openerScale = interpolate(zoomThroughT, [0, 1], [1, 4.2]);
+  const openerYaw = whipT * -6;
+  const openerBlur = whipVel * 6;
 
   // --- F09b animations (local 60..149) ---
   // Shell UI mendarat utuh lewat zoom-through (C21): tanpa pegas masuk per elemen,
@@ -136,12 +133,11 @@ export const V07MeetTuntunly: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONTS.sans, overflow: 'hidden' }}>
       {/* F09a Layer: Light Linear Opener (NO Canvas UI yet) */}
-      {openerOpacity > 0.01 && (
+      {showA && (
         <AbsoluteFill
           style={{
-            opacity: openerOpacity,
-            transform: `scale(${openerScale})`,
-            transformOrigin: '1255px 472px', // R7c: ikut teks naik 50 px
+            transform: `translateX(${whipShiftA.toFixed(1)}px) perspective(1600px) rotateY(${openerYaw.toFixed(2)}deg)`,
+            filter: openerBlur > 0.1 ? `blur(${openerBlur.toFixed(1)}px)` : undefined,
           }}
         >
           <LinearThemeBg variant="lightBottom" dotGrid dotOpacity={0.28} />
@@ -246,9 +242,9 @@ export const V07MeetTuntunly: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      {/* F09b Layer: Authentic Tuntunly Canvas UI Shell Bouncing Into Frame */}
-      {uiTransition > 0.01 && !swapped && (
-        <AbsoluteFill style={{ opacity: uiTransition, background: COLORS.paper }}>
+      {/* F09b Layer: Authentic Tuntunly Canvas UI Shell Whip-Panned Into Frame (ZERO fade) */}
+      {showB && (
+        <AbsoluteFill style={{ transform: `translateX(${whipShiftB.toFixed(1)}px)`, background: COLORS.paper }}>
           <AbsoluteFill
             style={{
               transformOrigin: '0 0',

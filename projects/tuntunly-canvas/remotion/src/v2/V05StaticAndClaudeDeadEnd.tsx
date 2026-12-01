@@ -51,7 +51,7 @@ type PileCard = {
 const STICKY_YELLOW = COLORS.spark;
 const STICKY_PINK = COLORS.redSoft;
 const STICKY_LILAC = COLORS.lavenderSoft;
-const PILE_DY = 38; // geser tumpukan ke bawah agar tidak menabrak NarrationLine atas
+const PILE_DY = 18; // geser tumpukan ke bawah agar tidak menabrak NarrationLine atas
 
 const PILE: PileCard[] = [
   // "Most canvases leave you with": jatuh dari atas, berurutan makin rapat
@@ -304,7 +304,7 @@ const DeadConnectors: React.FC<{ frame: number }> = ({ frame }) => {
   // ujung menjuntai: osilasi teredam setelah tarikan selesai
   const dangle = (start: number, amp: number) => {
     const s = frame - start;
-    return s > 0 ? amp * Math.sin(s * 0.55) * Math.exp(-s / 12) : 0;
+    return s > 0 ? amp * Math.sin(s * 0.55) * Math.exp(-s / 14) + Math.sin(frame * 0.16 + start) * (amp * 0.45) : 0;
   };
   const a0 = portOf('font', 'r', 10);
   const A: [Pt, Pt, Pt, Pt] = [a0, { x: a0.x + 90, y: a0.y + 10 }, { x: a0.x + 90, y: a0.y - 120 }, { x: a0.x + 150 + dangle(81, 8), y: a0.y - 150 + dangle(81, 14) }];
@@ -417,7 +417,7 @@ const NarrationStaticSubBeat: React.FC<{ frame: number }> = ({ frame }) => {
         </AbsoluteFill>
         <CanvasToolbar frame={frame} />
         {/* satu baris Grok di ruang kosong atas */}
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 92, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 196, display: 'flex', justifyContent: 'center' }}>
           <NarrationLine frame={frame} words={F06A_WORDS} fontSize={60} />
         </div>
       </AbsoluteFill>

@@ -1,0 +1,63 @@
+{
+ "bed": "/home/irfan/work/wt-tuntunly-r12/projects/tuntunly-canvas/audio/sfx/ruang/ruang-freesound-625771.wav",
+ "bed_lufs": -44.0,
+ "bed_hp_hz": 160.0,
+ "music": [
+  {
+   "from": 0.0,
+   "to": 20.6,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/kandidat/epidemic/ep-constellations.mp3",
+   "offset": 123.0,
+   "db": -6.0,
+   "eq": [
+    [2400, -3.0, 1.0]
+   ]
+  },
+  {
+   "from": 20.6,
+   "to": 50.87,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/kandidat/epidemic/ep-starting-something-new.mp3",
+   "offset": 65.0,
+   "db": -6.3,
+   "eq": [
+    [2400, -3.0, 1.0]
+   ]
+  },
+  {
+   "from": 50.87,
+   "to": 69.5,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/kandidat/epidemic/ep-on-my-way.mp3",
+   "offset": 50.0,
+   "db": -6.3,
+   "eq": [
+    [2400, -3.0, 1.0]
+   ]
+  }
+ ],
+ "swells": [
+  {
+   "from": 20.15,
+   "peak": 20.85,
+   "to": 22.15,
+   "boost_db": 3.0,
+   "note": "Act 2 Meet Tuntunly Canvas awakening swell"
+  },
+  {
+   "from": 62.55,
+   "peak": 63.05,
+   "to": 63.62,
+   "boost_db": 2.4,
+   "note": "Tuntunly closing pause swell"
+  },
+  {
+   "from": 67.3,
+   "peak": 68.3,
+   "to": 69.4,
+   "boost_db": 3.5,
+   "note": "Final end-card orchestral hold swell"
+  }
+ ],
+ "duck_db": -3.5,
+ "max_music_pocket_dip_db": 1.5,
+ "sfx_speech_db": -3.5
+}

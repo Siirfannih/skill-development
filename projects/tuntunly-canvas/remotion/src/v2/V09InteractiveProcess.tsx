@@ -27,7 +27,7 @@ const PULL_LEN = 34;
 const T_RENDER_CLICK = 176;
 const T_RENDER_START = 180;
 const T_READY = 207;
-const T_PUSH = 165;
+const T_PUSH = 152;
 const T_THRU = 214;
 const THRU_LEN = 16; // 214..229
 
@@ -43,6 +43,12 @@ const THUMB = { x: RIGHT_X + 40, y: BOT_Y + 132, w: COL_W - 80 };
 const THUMB_H = (THUMB.w * 9) / 16;
 const THUMB_C = { x: THUMB.x + THUMB.w / 2, y: THUMB.y + THUMB_H / 2 };
 const RENDER_BTN = { x: RIGHT_X + COL_W - 150, y: BOT_Y + CARD_H - 70 };
+// R13 hitbox lock: seluruh koordinat kursor diturunkan langsung dari geometri widget Style & Export
+const STYLE_CARD = { right: 195, top: 160, width: 390 };
+const STYLE_LEFT = 1920 - STYLE_CARD.right - STYLE_CARD.width; // 1335
+const SEMIBOLD_BTN = { x: STYLE_LEFT + 24 + 114 + 55, y: STYLE_CARD.top + 20 + 28 + 14 + 21 }; // {1528, 243}
+const FOCUS_PILL = { x: 1920 - STYLE_CARD.right - 20 - 34, y: STYLE_CARD.top + 20 + 14 }; // {1671, 194}
+const EXPORT_TOGGLE = { x: 1920 - 195 - 20 - 14 - 24, y: 1080 - 165 - 20 - 23 }; // {1667, 872}
 // V10 lokal 0 mendarat dari skala 1.12; frame terakhir V09 thumbnail mengisi 87 % lebar layar.
 const THRU_END_SCALE = (1920 * 0.87) / THUMB.w;
 
@@ -177,20 +183,22 @@ export const V09InteractiveProcess: React.FC = () => {
   const swapOut = move(frame, T_ITER, 4, 'leave');
   const swapIn = move(frame, T_ITER + 1, 6, 'reveal');
 
-  // ---------- Kursor ----------
-  const cP1 = tactileArc(frame, 6, 30, { x: 420, y: 760 }, { x: 1455, y: 270 }, -48);
-  const cP2 = tactileArc(frame, 96, 22, { x: 1455, y: 270 }, { x: 1690, y: 845 }, 38);
-  const cP3 = tactileArc(frame, 158, 16, { x: 1690, y: 845 }, RENDER_BTN, -44);
-  const cursorWorld = frame < 96 ? cP1 : frame < 158 ? cP2 : cP3;
+  // ---------- Kursor (hitbox lock ke Semibold, Focus, Export, dan Render) ----------
+  const cP1 = tactileArc(frame, 6, 30, { x: 420, y: 760 }, SEMIBOLD_BTN, -48);
+  const cP1b = tactileArc(frame, 54, 24, SEMIBOLD_BTN, FOCUS_PILL, -18);
+  const cP2 = tactileArc(frame, 90, 22, FOCUS_PILL, EXPORT_TOGGLE, 36);
+  const cP3 = tactileArc(frame, 152, 20, EXPORT_TOGGLE, RENDER_BTN, -44);
+  const cursorWorld = frame < 54 ? cP1 : frame < 90 ? cP1b : frame < 152 ? cP2 : cP3;
   const cursorScreen = world(cursorWorld.x, cursorWorld.y, cam);
-  const cDrift = drift(frame, fps, frame < T_PULL ? 3.5 : 1.5, 4);
+  const cDrift = drift(frame, fps, frame < T_PULL ? 2.0 : 1.0, 4);
   const pStyle = buttonPress(frame, 46);
   const pFocus = buttonPress(frame, 82);
+  const pExport = buttonPress(frame, 116);
   const pRender = buttonPress(frame, T_RENDER_CLICK);
   const clickStyle = pStyle.ring;
   const clickFocus = pFocus.ring;
-  const clickExport = frame >= 116 && frame <= 128 ? clamp01((frame - 116) / 12) : 0;
-  const clickRender = frame >= T_RENDER_CLICK && frame <= T_RENDER_CLICK + 12 ? clamp01((frame - T_RENDER_CLICK) / 12) : 0;
+  const clickExport = pExport.ring;
+  const clickRender = pRender.ring;
   const clickNow =
     frame < 70 ? clickStyle : frame < 105 ? clickFocus : frame < 150 ? clickExport : clickRender;
 

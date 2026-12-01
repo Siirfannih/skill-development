@@ -243,3 +243,26 @@ $ test_r11_regression.py --r11-audio audio/render_r11 --r12-audio audio/render_r
 - Deliverable MP4: `deliver/tuntunly_canvas_r12.mp4` (28 MB, juga disalin ke `/Users/igedeirfankusumaputra/Documents/Khusus Editing/KhususAG/tuntunly_canvas_r12.mp4`)
 - Bukti visual R11 vs R12: `qc/proof_r11_vs_r12/proof_01_f608_language.jpg` s.d. `proof_04_f1240_f1315_claude.jpg`
 - Catatan akhir: keputusan **PASS/LULUS video R12 sepenuhnya milik Irfan**.
+
+## R13 · 1 Des 2026 · Perbaikan Akar Masalah di `skill-development` Pusat, Gerak Vektor Hidup, Kontinuitas Kamera, Hitbox Kursor & Penebalan SFX Kinetik
+
+### 1. Perbaikan Pusat (`perbaikan/gerbang-dari-r11` -> PR #14)
+- `references/kamera-gerak.md` (§Disiplin gerak lanjutan): kontinuitas kamera tanpa stop-start (`dampTrack`), larangan transisi PPT (`scale >= 3x + fade-in`), satu sumber geometri kursor (hitbox lock), dan gerak sekunder hidup pada elemen vektor DOM/SVG (bukan membeku seperti PNG).
+- `references/pola-salah.md`: tambah `S-V18..S-V22` dan `S-A13`; `references/teks.md`: kedekatan optis teks–objek & pembuatan progresif; `SUMBER.md`: asal-usul aturan.
+- `scripts/juri/motion_lint.py`: tambah aturan otomatis **`ppt zoom fade`** (terbukti menolak `V07MeetTuntunly.tsx` R12 `exit 1` dan meloloskan whip-pan R13 `exit 0`), ditambah tes unit baru di `scripts/tests/test_r11_regression.py` (`148 tests OK`, `tools/sumber_cek.py: 0 tanda sumber di 446 file`).
+
+### 2. Perbaikan Video `tuntunly-canvas` R13
+- **Bukti Arsitektur (Bukan PNG Datar):** Tidak ada adegan `remotion/src/v2/` yang memperlakukan frame sebagai PNG tunggal datar (satu-satunya `<Img>` hanya ikon merek kecil di `shared.tsx:162`); huruf, alat (`playhead`, `crop`, `sticky`, `select`, `play`, `pencil`, `spark`), 11 lingkaran tepi, zigzag, panah, dan burst adalah komponen DOM/SVG vektor terpisah.
+- **`V01ToolsOpener.tsx`:** Menghidupkan semua elemen vektor setelah masuk — orbit 2D & morph lingkaran <-> squircle (`DOTS`), burst biru berputar & berdenyut, panah hijau memantul elastis, zigzag bergoyang halus, plus gerak sekunder alat huruf (`playhead` scrub, `crop` napas, `sticky` goyang, `play` denyut, `pencil` menulis, dual `spark` berputar berlawanan).
+- **`V05StaticAndClaudeDeadEnd.tsx`:** Menurunkan `NarrationLine` `"A pile of disconnected boxes."` dari `top: 92` -> `196` (`PILE_DY 38 -> 18`) agar dekat menyatu dengan objeknya, serta menjaga kabel putus berayun kontinu.
+- **`V07MeetTuntunly.tsx`:** Menghapus transisi PPT (`openerScale 4.2x` + `openerOpacity` + `uiTransition` fade-in) dan menggantinya dengan **whip-pan kamera sinematik** (`frame 52..63`, `CURVE.whip` + `perspective(1600px) rotateY`).
+- **`V08RealCanvasSimulation.tsx`:** `N1 Sketch · F01` kini mulai kosong bertanda caret (`f0`) lalu menulis `"Every strong idea"` progresif (`f2..24`) & menggambar sketsa live (`f18..48`); menghapus micro-key stop-start di MCP Drawer & hop `0->12` menjadi satu aliran kamera kontinu (`smooth={4.4}`).
+- **`V09InteractiveProcess.tsx`:** Hitbox lock dari konstanta tombol widget `Style` & `Export`: klik tepat di tengah **`Semibold`** (`f46`), **`Focus`** (`f82`), **`Export`** (`f116`), dan **`Render`** (`f176`), dengan kurva mundur–dorong tumpang-tindih tanpa henti kaku.
+- **Audio R13 (`tools/audio_build_r13.py` + `audio/mix_plan_r13.json`):** Mempertahankan BGM `-24.4 LUFS` & bed `-44.0 LUFS`, menebalkan word-by-word `"Every / strong / idea"` (`f24/33/43`, `-5.8 dB`), `verdict-hit` sub bass di `"Result"` (`f496`, `-5.5 dB`), glitch `"AI slop"` kuat (`f515`, `-4.5 dB`), whip-pan `f672`, serta ketik & goresan pensil live `f770/f786`.
+
+### 3. Verifikasi R13 (Semua Exit Code 0)
+- `tsc --noEmit`: `EXIT 0` | `motion_lint.py remotion/src/v2 --ketat`: `tidak ada catatan` (`EXIT 0`)
+- `gerbang_produksi.sh . audio/render_r13`: **`RC=0`** (`audio_phone LULUS`: `harsh 0`, `VO clarity median 12.8 dB`, `BGM -25.2 LUFS`, `SFX -30.4 LUFS`, `sfx-mu -5.1 LU`, `66/138 SFX audible @50% phone`, `phone_mu_vs_vo -14.5 dB`, `silent_win 0/69`, `flatness 0.0000`; `vo_scene_sync LULUS (11 adegan)`; `sfx_density --ketat: tidak ada catatan`)
+- `delivery_probe.py deliver/tuntunly_canvas_r13.mp4`: **`RC=0`** (`h264/High`, `yuv420p`, `bt709/bt709/bt709/tv`, `faststart`, `aac 48000 Hz`, `I -14.8 LUFS`, `TP -1.6 dBTP`)
+- `voice_level.py`: **`PASS` (`RC=0`)** | `audio_qa.py`: **`RC=0`** (`abrupt_drops 12`) | `test_r11_regression.py` (R11 vs R13): **`RC=0`**
+- Deliverable MP4: `deliver/tuntunly_canvas_r13.mp4` (`28M`, disalin ke `/Users/igedeirfankusumaputra/Documents/Khusus Editing/KhususAG/tuntunly_canvas_r13.mp4`) & bukti `qc/proof_r12_vs_r13/*.jpg`.

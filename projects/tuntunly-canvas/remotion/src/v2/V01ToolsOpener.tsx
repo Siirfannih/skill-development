@@ -75,7 +75,7 @@ const Spark: React.FC<{ size: number; fill: string; style?: React.CSSProperties 
   </svg>
 );
 
-const ToolBehind: React.FC<{ tool?: Tool; t: number; active: number }> = ({ tool, t, active }) => {
+const ToolBehind: React.FC<{ tool?: Tool; t: number; active: number; frame?: number }> = ({ tool, t, active, frame = 0 }) => {
   if (!tool || t <= 0) return null;
   if (tool === 'sticky') {
     return (
@@ -89,7 +89,7 @@ const ToolBehind: React.FC<{ tool?: Tool; t: number; active: number }> = ({ tool
           background: COLORS.spark,
           borderRadius: '0.035em',
           boxShadow: '0 0.03em 0.06em rgba(20,20,20,0.12)',
-          transform: `translateY(${(1 - t) * -0.35}em) rotate(${lerp(-16, -6, t)}deg)`,
+          transform: `translateY(${(1 - t) * -0.35}em) rotate(${lerp(-16, -6, t) + (t > 0.7 ? Math.sin(frame * 0.14) * 2.4 : 0)}deg)`,
           opacity: clamp01(t * 2),
         }}
       />
@@ -141,7 +141,7 @@ const ToolFront: React.FC<{ tool?: Tool; t: number; frame: number }> = ({ tool, 
   if (!tool || t <= 0) return null;
   if (tool === 'playhead') {
     return (
-      <div style={{ position: 'absolute', left: '46%', top: '0.02em', height: '1.04em', width: 0 }}>
+      <div style={{ position: 'absolute', left: `${46 + (t > 0.6 ? Math.sin(frame * 0.16) * 4.5 : 0)}%`, top: '0.02em', height: '1.04em', width: 0 }}>
         <div
           style={{
             position: 'absolute',
@@ -192,7 +192,7 @@ const ToolFront: React.FC<{ tool?: Tool; t: number; frame: number }> = ({ tool, 
           right: '-0.04em',
           top: '0.3em',
           bottom: '0.02em',
-          transform: `scale(${k})`,
+          transform: `scale(${k + (t > 0.7 ? Math.sin(frame * 0.18) * 0.035 : 0)})`,
           opacity: clamp01(t * 2),
         }}
       >
@@ -257,7 +257,7 @@ const ToolFront: React.FC<{ tool?: Tool; t: number; frame: number }> = ({ tool, 
           marginTop: `${-d / 2}em`,
           borderRadius: '50%',
           background: COLORS.ink,
-          transform: `scale(${lerp(0.4, 1, t) + Math.sin(clamp01(t) * Math.PI) * 0.12})`,
+          transform: `scale(${lerp(0.4, 1, t) + Math.sin(clamp01(t) * Math.PI) * 0.12 + (t > 0.7 ? Math.sin(frame * 0.2) * 0.045 : 0)})`,
         }}
       >
         <svg viewBox="0 0 20 20" style={{ position: 'absolute', inset: '26%', width: '48%', height: '48%', overflow: 'visible' }}>
@@ -278,7 +278,7 @@ const ToolFront: React.FC<{ tool?: Tool; t: number; frame: number }> = ({ tool, 
           height: '0.9em',
           marginLeft: '-0.085em',
           overflow: 'visible',
-          transform: `translateY(${(1 - t) * -0.5}em) rotate(${(1 - t) * 18}deg)`,
+          transform: `translateY(${(1 - t) * -0.5}em) rotate(${(1 - t) * 18 + (t > 0.6 ? Math.sin(frame * 0.28) * 4.2 : 0)}deg)`,
           transformOrigin: '50% 100%',
           opacity: clamp01(t * 2),
         }}
@@ -297,8 +297,8 @@ const ToolFront: React.FC<{ tool?: Tool; t: number; frame: number }> = ({ tool, 
     const tw = 1 + Math.sin(frame * 0.18) * 0.06;
     return (
       <>
-        <Spark size={SIZE * 0.24 * s * tw} fill={COLORS.accent} style={{ right: '-0.2em', top: '0.08em', transform: `rotate(${(1 - t) * 90}deg)` }} />
-        <Spark size={SIZE * 0.11 * s} fill={COLORS.spark} style={{ right: '-0.3em', top: '0.36em' }} />
+        <Spark size={SIZE * 0.24 * s * tw} fill={COLORS.accent} style={{ right: '-0.2em', top: '0.08em', transform: `rotate(${(1 - t) * 90 + frame * 2.1}deg)` }} />
+        <Spark size={SIZE * 0.11 * s} fill={COLORS.spark} style={{ right: '-0.3em', top: '0.36em', transform: `rotate(${-frame * 3.1}deg)` }} />
       </>
     );
   }
@@ -325,29 +325,37 @@ const EdgeDoodles: React.FC<{ frame: number }> = ({ frame }) => {
   const scribT = move(frame, 4, 26, 'reveal');
   const arrowT = move(frame, 16, 14, 'land');
   const burstT = move(frame, 10, 16, 'land');
+  const arrowHop = arrowT > 0.8 ? Math.sin(frame * 0.18) * 10 : 0;
+  const arrowSquash = arrowT > 0.8 ? 1 + Math.sin(frame * 0.18) * 0.06 : 1;
+  const scribTilt = Math.sin(frame * 0.09) * 1.8;
   return (
     <>
       {DOTS.map((d, i) => {
         const t = move(frame, d.at, 14, 'land');
-        const bob = Math.sin(frame * 0.05 + i * 1.7) * 4; // motion-ok: subtle organic phase offset for edge dots
+        // motion-ok: orbit 2D, napas skala, dan morph bentuk ringan independen per elemen vektor
+        const orbX = Math.sin(frame * 0.075 + i * 2.1) * (d.r > 40 ? 9 : 6); // motion-ok: phase per circle
+        const orbY = Math.cos(frame * 0.065 + i * 1.7) * (d.r > 40 ? 11 : 7); // motion-ok: phase per circle
+        const morph = i % 3 === 0 ? 50 - 15 * (0.5 + 0.5 * Math.sin(frame * 0.11 + i)) : 50; // motion-ok: circle-to-squircle morph
+        const spin = i % 3 === 0 ? Math.sin(frame * 0.06 + i) * 18 : 0; // motion-ok: organic rotation
+        const pulse = 1 + Math.sin(frame * 0.11 + i * 1.3) * 0.06; // motion-ok: breathing scale
         return (
           <div
             key={i}
             style={{
               position: 'absolute',
-              left: d.x - d.r,
-              top: d.y - d.r + bob,
+              left: d.x - d.r + orbX,
+              top: d.y - d.r + orbY,
               width: d.r * 2,
               height: d.r * 2,
-              borderRadius: '50%',
+              borderRadius: `${morph.toFixed(1)}%`,
               background: d.fill,
-              transform: `scale(${t + Math.sin(clamp01(t) * Math.PI) * 0.15})`,
+              transform: `rotate(${spin.toFixed(1)}deg) scale(${(t + Math.sin(clamp01(t) * Math.PI) * 0.15) * pulse})`,
             }}
           />
         );
       })}
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-        {/* coretan zigzag kiri-bawah */}
+        {/* coretan zigzag kiri-bawah dengan goyangan organik sesudah tergambar */}
         <path
           d="M40 1060 L190 830 L120 1080 L300 850 L250 1090 L420 900"
           fill="none"
@@ -358,10 +366,11 @@ const EdgeDoodles: React.FC<{ frame: number }> = ({ frame }) => {
           pathLength={1}
           strokeDasharray={1}
           strokeDashoffset={1 - scribT}
+          style={{ transform: `rotate(${scribTilt.toFixed(2)}deg)`, transformOrigin: '220px 960px' }}
         />
-        {/* panah naik */}
+        {/* panah naik hidup dengan pantulan ringan */}
         <g
-          transform={`translate(560 ${lerp(1010, 930, arrowT)})`}
+          transform={`translate(560 ${lerp(1010, 930, arrowT) + arrowHop}) scale(${(2 - arrowSquash).toFixed(3)} ${arrowSquash.toFixed(3)})`}
           opacity={clamp01(arrowT * 2)}
           stroke={GREEN}
           strokeWidth={14}
@@ -372,17 +381,20 @@ const EdgeDoodles: React.FC<{ frame: number }> = ({ frame }) => {
           <path d="M0 70 L0 -40" />
           <path d="M-34 -6 L0 -40 L34 -6" />
         </g>
-        {/* ledakan garis kanan-bawah */}
-        <g transform="translate(1880 640)" stroke={BLUE} strokeWidth={10} strokeLinecap="round" opacity={clamp01(burstT * 2)}>
-          {[-60, -30, 0, 30, 60].map((a) => (
-            <line
-              key={a}
-              x1={-Math.cos((a * Math.PI) / 180) * 40}
-              y1={Math.sin((a * Math.PI) / 180) * 40}
-              x2={-Math.cos((a * Math.PI) / 180) * lerp(40, 110, burstT)}
-              y2={Math.sin((a * Math.PI) / 180) * lerp(40, 110, burstT)}
-            />
-          ))}
+        {/* ledakan garis kanan-bawah berputar + denyut sinar */}
+        <g transform={`translate(1880 640) rotate(${(frame * 1.4).toFixed(1)})`} stroke={BLUE} strokeWidth={10} strokeLinecap="round" opacity={clamp01(burstT * 2)}>
+          {[-60, -30, 0, 30, 60].map((a, idx) => {
+            const reach = lerp(40, 110, burstT) + Math.sin(frame * 0.22 + idx * 1.1) * 10; // motion-ok: ray pulse
+            return (
+              <line
+                key={a}
+                x1={-Math.cos((a * Math.PI) / 180) * 40}
+                y1={Math.sin((a * Math.PI) / 180) * 40}
+                x2={-Math.cos((a * Math.PI) / 180) * reach}
+                y2={Math.sin((a * Math.PI) / 180) * reach}
+              />
+            );
+          })}
         </g>
       </svg>
     </>
@@ -551,7 +563,7 @@ export const V01ToolsOpener: React.FC<{ preview?: boolean }> = ({ preview = fals
                     margin: l.tool === 'card' || l.tool === 'sticky' ? '0 0.14em' : l.tool === 'pencil' ? '0 0.06em' : undefined,
                   }}
                 >
-                  <ToolBehind tool={l.tool} t={toolT} active={0} />
+                  <ToolBehind frame={frame} tool={l.tool} t={toolT} active={0} />
                   <span style={{ display: 'inline-block', overflow: 'hidden', position: 'relative', padding: '0 0.04em 0.18em', margin: '0 -0.04em -0.18em' }}>
                     <span
                       style={{
