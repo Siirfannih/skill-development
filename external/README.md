@@ -1,6 +1,6 @@
 # Skill eksternal
 
-Repo pihak ketiga, dipasang sebagai **git submodule** dan dikunci di commit tertentu. Isinya tidak disalin ke `claude/`, supaya lisensi dan asal tetap utuh dan pembaruan bisa ditarik kapan saja.
+Repo pihak ketiga, dipasang sebagai **git submodule** dan dikunci di commit tertentu (kecuali `emilkowalski-skills/`: salinan subset, lihat `emilkowalski-skills/SOURCE.md`). Isinya tidak disalin ke `claude/`, supaya lisensi dan asal tetap utuh dan pembaruan bisa ditarik kapan saja.
 
 | Folder | Sumber | Versi terkunci | Dipakai untuk |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Repo pihak ketiga, dipasang sebagai **git submodule** dan dikunci di commit tert
 | `awesome-design-md/` | github.com/VoltAgent/awesome-design-md | `3b60532` | Prinsip desain: 84 contoh `DESIGN.md` dari sistem desain merek nyata |
 | `remotion-skills/` | github.com/remotion-dev/skills | `6c67adc` | Agent Skills resmi Remotion (12): best-practices, create, render, studio, interactivity, multimedia, upgrade, dll. **Lisensi belum tercantum di repo**: dipakai sebagai acuan, jangan didistribusikan ulang |
 | `earshot/` | github.com/Leonxlnx/earshot | v0.4.0 (`591fa3e`) | "Telinga" untuk agent: describe, rank, match, critique audio/film terhadap film referensi; dipakai kit `claude/motion-graphic/scripts/audio/` (sfx_comfort, QA). Pasang: `cd external/earshot && python3 -m venv .venv && .venv/bin/pip install -e .`, lalu `EARSHOT=external/earshot/.venv/bin/earshot` |
+| `emilkowalski-skills/` | github.com/emilkowalski/skills (MIT) | `cdc447a`, **salinan subset, bukan submodule** | Unit fitur `board` Tuntunly Canvas: desain layar UI dan geraknya (animate, choreograph, review-animations, apple-design, cheatsheet). Alasan simpan/buang dan patch di `emilkowalski-skills/SOURCE.md`; ukuran token dan `requires` per unit di `emilkowalski-skills/UNITS.md` |
 
 ## Peta pemakaian
 
