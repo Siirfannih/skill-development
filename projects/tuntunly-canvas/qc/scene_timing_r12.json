@@ -1,0 +1,100 @@
+{
+  "project": "tuntunly-canvas",
+  "round": "R12",
+  "vo": "vo/words_v5.json",
+  "vo_start_frame": 24,
+  "fps": 30,
+  "time_map": "V06 TimeMap 123 f keluar ← 135 f src: global = 495 + src × 123/135",
+  "scenes": [
+    {
+      "id": "V01",
+      "label": "Tools opener \"Every strong idea\"",
+      "start_frame": 0,
+      "end_frame": 55,
+      "last_word": "idea",
+      "last_word_index": 2
+    },
+    {
+      "id": "V02",
+      "label": "\"starts messy\"",
+      "start_frame": 55,
+      "end_frame": 94,
+      "last_word": "messy",
+      "last_word_index": 4
+    },
+    {
+      "id": "V03",
+      "label": "Empty surfaces",
+      "start_frame": 85,
+      "end_frame": 178,
+      "last_word": "prompt.",
+      "last_word_index": 14
+    },
+    {
+      "id": "V04",
+      "label": "Bounce between five tools",
+      "start_frame": 178,
+      "end_frame": 281,
+      "last_word": "move.",
+      "last_word_index": 26
+    },
+    {
+      "id": "V05",
+      "label": "Static canvases + chat AI dead end",
+      "start_frame": 281,
+      "end_frame": 495,
+      "last_word": "video",
+      "last_word_index": 47
+    },
+    {
+      "id": "V06",
+      "label": "AI slop + \"Your tools don't speak the same language.\"",
+      "start_frame": 495,
+      "end_frame": 618,
+      "last_word": "language.",
+      "last_word_index": 60
+    },
+    {
+      "id": "F08a",
+      "label": "Your tools don't speak the same language.",
+      "start_frame": 545.1,
+      "end_frame": 618,
+      "last_word": "language.",
+      "last_word_index": 60,
+      "text_exit_frame": 611.6,
+      "note": "R12: T.lineExit 128 (src) → teks penuh sampai g611.6, sesudah 'language.' selesai g609.6; keluar src 128–131"
+    },
+    {
+      "id": "V07",
+      "label": "Meet Tuntunly Canvas",
+      "start_frame": 618,
+      "end_frame": 768,
+      "last_word": "final",
+      "last_word_index": 71
+    },
+    {
+      "id": "V08",
+      "label": "Real canvas simulation",
+      "start_frame": 768,
+      "end_frame": 1526,
+      "last_word": "director.",
+      "last_word_index": 134
+    },
+    {
+      "id": "V09",
+      "label": "Your process / iterations / control",
+      "start_frame": 1526,
+      "end_frame": 1756,
+      "last_word": "start.",
+      "last_word_index": 149
+    },
+    {
+      "id": "V10",
+      "label": "Closing typography + CTA",
+      "start_frame": 1756,
+      "end_frame": 2085,
+      "last_word": "tuntunly.com.",
+      "last_word_index": 168
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "project": "tuntunly-canvas",
+  "audio_file": "vo/tuntunly_canvas_vo_megan_v3.mp3",
+  "voice": {
+    "name": "Megan - Warm & Trusted Training",
+    "id": "1FmDfZG0Nx2dCk793S1a",
+    "model": "eleven_v3"
+  },
+  "fps": 30,
+  "duration_s": 62.198,
+  "total_frames": 1866,
+  "word_count_tokens": 156,
+  "beat_count": 28,
+  "avg_beat_s": 2.22,
+  "beats": [
+    {
+      "id": "B01",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        1,
+        5
+      ],
+      "spoken": "Every strong idea starts messy",
+      "start_s": 0.0,
+      "end_s": 2.04,
+      "dur_s": 2.04,
+      "start_f": 0,
+      "end_f": 61,
+      "dur_f": 61,
+      "focus_type": "Buddy + Caret Opener",
+      "on_screen_text": "Open canvas.",
+      "single_visual_focus": "Plan buddy peeks over clean #F9F7F3 prompt pill; cursor enters & clicks; zero clutter",
+      "camera_mechanic": "C19 Drift -> C03 Push"
+    },
+    {
+      "id": "B02",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        7,
+        9
+      ],
+      "spoken": "a quick sketch,",
+      "start_s": 2.04,
+      "end_s": 3.04,
+      "dur_s": 1.0,
+      "start_f": 61,
+      "end_f": 91,
+      "dur_f": 30,
+      "focus_type": "Kinetic / Micro Sketch",
+      "on_screen_text": "a quick sketch",
+      "single_visual_focus": "Single crisp vector freedraw stroke draws across center paper",
+      "camera_mechanic": "C04 Pan L->R"
+    },
+    {
+      "id": "B03",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        10,
+        12
+      ],
+      "spoken": "a rough note,",
+      "start_s": 3.04,
+      "end_s": 3.853,
+      "dur_s": 0.813,
+      "start_f": 91,
+      "end_f": 116,
+      "dur_f": 25,
+      "focus_type": "Single Object Card",
+      "on_screen_text": "a rough note",
+      "single_visual_focus": "Morph/slide to 1 white Note card only (`X01` match card)",
+      "camera_mechanic": "X07 Motion seam"
+    },
+    {
+      "id": "B04",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        13,
+        15
+      ],
+      "spoken": "an open thought.",
+      "start_s": 3.853,
+      "end_s": 4.824,
+      "dur_s": 0.971,
+      "start_f": 116,
+      "end_f": 145,
+      "dur_f": 29,
+      "focus_type": "Single Object Card",
+      "on_screen_text": "an open thought.",
+      "single_visual_focus": "1 prompt pill pops cleanly beside `Plan` buddy (`surprised`)",
+      "camera_mechanic": "C20 Punch 1.15x"
+    },
+    {
+      "id": "B05",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        16,
+        22
+      ],
+      "spoken": "Then you bounce between five different tools",
+      "start_s": 4.824,
+      "end_s": 7.208,
+      "dur_s": 2.384,
+      "start_f": 145,
+      "end_f": 216,
+      "dur_f": 71,
+      "focus_type": "Macro Action",
+      "on_screen_text": "5 tools.",
+      "single_visual_focus": "Cursor darts across stacked app tabs (Notes/Figma/Chat/Timeline/Render) trying to drag card",
+      "camera_mechanic": "C08 Lateral truck"
+    },
+    {
+      "id": "B06",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        23,
+        27
+      ],
+      "spoken": "just to make it move.",
+      "start_s": 7.208,
+      "end_s": 8.504,
+      "dur_s": 1.296,
+      "start_f": 216,
+      "end_f": 255,
+      "dur_f": 39,
+      "focus_type": "Kinetic Center Beat",
+      "on_screen_text": "just to make it move.",
+      "single_visual_focus": "Tabs freeze apart on broken dashed gap; centered display text owns frame",
+      "camera_mechanic": "C06 Snap hold"
+    },
+    {
+      "id": "B07",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        28,
+        36
+      ],
+      "spoken": "Most canvases stop at static moodboards and disconnected nodes.",
+      "start_s": 8.504,
+      "end_s": 12.44,
+      "dur_s": 3.936,
+      "start_f": 255,
+      "end_f": 373,
+      "dur_f": 118,
+      "focus_type": "Single UI Node Failure",
+      "on_screen_text": "Static stops here.",
+      "single_visual_focus": "Push onto 1 frozen grey moodboard node; cursor clicks disabled Play -> zero response (`research` thinking)",
+      "camera_mechanic": "C03 Push-in 1.25x"
+    },
+    {
+      "id": "B08",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        37,
+        42
+      ],
+      "spoken": "Not because the idea is weak",
+      "start_s": 12.44,
+      "end_s": 14.78,
+      "dur_s": 2.34,
+      "start_f": 373,
+      "end_f": 443,
+      "dur_f": 70,
+      "focus_type": "Kinetic Center Beat",
+      "on_screen_text": "Not the idea.",
+      "single_visual_focus": "Centered pure typography (`Not the idea.`), wide `#F9F7F3` whitespace",
+      "camera_mechanic": "X07 Clean cut"
+    },
+    {
+      "id": "B09",
+      "act": "Act 1 \u00b7 Problem",
+      "word_range": [
+        44,
+        49
+      ],
+      "spoken": "the system just stops too early.",
+      "start_s": 14.78,
+      "end_s": 17.112,
+      "dur_s": 2.332,
+      "start_f": 443,
+      "end_f": 513,
+      "dur_f": 70,
+      "focus_type": "Kinetic + Wiping Action",
+      "on_screen_text": "The system stops early.",
+      "single_visual_focus": "Cursor sweeps right wiping dead nodes off frame; centered `#141414` type + `#7B5CE1` rail snaps in",
+      "camera_mechanic": "X08 Shape/cursor wipe"
+    },
+    {
+      "id": "B10",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        50,
+        52
+      ],
+      "spoken": "Meet Tuntunly Canvas.",
+      "start_s": 17.112,
+      "end_s": 19.08,
+      "dur_s": 1.968,
+      "start_f": 513,
+      "end_f": 572,
+      "dur_f": 59,
+      "focus_type": "Brand / Buddy Reveal",
+      "on_screen_text": "Meet Tuntunly Canvas.",
+      "single_visual_focus": "`Tuntunly` mark + `Plan` buddy (`proud`) center lockup on clean `#F9F7F3`",
+      "camera_mechanic": "C05 Zoom-through entry"
+    },
+    {
+      "id": "B11",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        53,
+        59
+      ],
+      "spoken": "It takes you end-to-end in one canvas",
+      "start_s": 19.08,
+      "end_s": 22.08,
+      "dur_s": 3.0,
+      "start_f": 572,
+      "end_f": 662,
+      "dur_f": 90,
+      "focus_type": "Kinetic Center Beat",
+      "on_screen_text": "One canvas.",
+      "single_visual_focus": "Centered scale reveal: `One canvas.` (`Geist 700`), `1.0x -> 1.08x` calm drift",
+      "camera_mechanic": "C19 Calm drift"
+    },
+    {
+      "id": "B12",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        61,
+        63
+      ],
+      "spoken": "notes and sketches,",
+      "start_s": 22.08,
+      "end_s": 23.213,
+      "dur_s": 1.133,
+      "start_f": 662,
+      "end_f": 696,
+      "dur_f": 34,
+      "focus_type": "Camera Node 1 (Papan)",
+      "on_screen_text": "Notes & sketches",
+      "single_visual_focus": "2D camera tracks right along `#7B5CE1` bezier wire onto Sketch+Note node (`L2/L3` parallax)",
+      "camera_mechanic": "C04 Bezier pan"
+    },
+    {
+      "id": "B13",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        64,
+        66
+      ],
+      "spoken": "to structured design,",
+      "start_s": 23.213,
+      "end_s": 24.744,
+      "dur_s": 1.531,
+      "start_f": 696,
+      "end_f": 742,
+      "dur_f": 46,
+      "focus_type": "Camera Node 2 (Papan)",
+      "on_screen_text": "Structured design",
+      "single_visual_focus": "Continuous wire pan lands on structured typography/layout card (`Research` checking)",
+      "camera_mechanic": "C04 Bezier pan"
+    },
+    {
+      "id": "B14",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        67,
+        69
+      ],
+      "spoken": "live React storyboards,",
+      "start_s": 24.744,
+      "end_s": 26.32,
+      "dur_s": 1.576,
+      "start_f": 742,
+      "end_f": 790,
+      "dur_f": 48,
+      "focus_type": "Camera Node 3 (Papan)",
+      "on_screen_text": "Live React storyboards",
+      "single_visual_focus": "Wire arrives into Storyboard strip (`01..04`) showing real `<Scene />` TSX badge",
+      "camera_mechanic": "C04 Bezier pan"
+    },
+    {
+      "id": "B15",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        70,
+        73
+      ],
+      "spoken": "and rendered motion video.",
+      "start_s": 26.32,
+      "end_s": 27.88,
+      "dur_s": 1.56,
+      "start_f": 790,
+      "end_f": 836,
+      "dur_f": 46,
+      "focus_type": "UI Placeholder Node 4",
+      "on_screen_text": "Rendered motion video",
+      "single_visual_focus": "Dive `C05` into `PREVIEW \u00b7 LIVE MOTION` placeholder card (`1.5px dashed #D6D2CA`) scrubbing playhead",
+      "camera_mechanic": "C05 Dive-in -> C21"
+    },
+    {
+      "id": "B16",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        74,
+        81
+      ],
+      "spoken": "Driven by the AI you already pay for",
+      "start_s": 27.88,
+      "end_s": 30.728,
+      "dur_s": 2.848,
+      "start_f": 836,
+      "end_f": 922,
+      "dur_f": 86,
+      "focus_type": "Kinetic Statement",
+      "on_screen_text": "The AI you pay for.",
+      "single_visual_focus": "Pull back to clean centered statement on `#F9F7F3` (`Your own AI.`)",
+      "camera_mechanic": "C06 Pull-out"
+    },
+    {
+      "id": "B17",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        83,
+        94
+      ],
+      "spoken": "plug in Claude, ChatGPT, or your own coding agent directly through MCP.",
+      "start_s": 30.728,
+      "end_s": 35.64,
+      "dur_s": 4.912,
+      "start_f": 922,
+      "end_f": 1069,
+      "dur_f": 147,
+      "focus_type": "Macro MCP Connection",
+      "on_screen_text": "Plug in through MCP.",
+      "single_visual_focus": "Zoom onto 1 `MCP Connect` node as `Claude`, `ChatGPT`, `Agent CLI` snap into `#7B5CE1` bus",
+      "camera_mechanic": "C03 Push onto dock"
+    },
+    {
+      "id": "B18",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        95,
+        100
+      ],
+      "spoken": "Copy any card as a prompt,",
+      "start_s": 35.64,
+      "end_s": 37.6,
+      "dur_s": 1.96,
+      "start_f": 1069,
+      "end_f": 1128,
+      "dur_f": 59,
+      "focus_type": "Macro Cursor Click",
+      "on_screen_text": "Copy as prompt.",
+      "single_visual_focus": "Tight macro crop on 1 selected card + cursor clicking `Copy as prompt` black pill",
+      "camera_mechanic": "C20 Cut zoom macro"
+    },
+    {
+      "id": "B19",
+      "act": "Act 2 \u00b7 System & USP",
+      "word_range": [
+        101,
+        108
+      ],
+      "spoken": "with no extra AI subscription or token markup.",
+      "start_s": 37.6,
+      "end_s": 40.747,
+      "dur_s": 3.147,
+      "start_f": 1128,
+      "end_f": 1222,
+      "dur_f": 94,
+      "focus_type": "Zero Markup / Calm Beat",
+      "on_screen_text": "Zero token markup.",
+      "single_visual_focus": "Card resolves cleanly updated; `Build` buddy (`proud`) + zero-markup pill centered",
+      "camera_mechanic": "X01 Object resolve"
+    },
+    {
+      "id": "B20",
+      "act": "Act 3 \u00b7 Taste & Control",
+      "word_range": [
+        109,
+        118
+      ],
+      "spoken": "Built-in design rules and taste gates keep every frame cohesive",
+      "start_s": 40.747,
+      "end_s": 44.787,
+      "dur_s": 4.04,
+      "start_f": 1222,
+      "end_f": 1344,
+      "dur_f": 122,
+      "focus_type": "UI Placeholder Gate",
+      "on_screen_text": "Built-in taste gates.",
+      "single_visual_focus": "Close-up on `PREVIEW \u00b7 AI REVIEW` placeholder: `Hierarchy \u00b7 Contrast \u00b7 Spacing` flip to `#237A55 PASS`",
+      "camera_mechanic": "C04 Lateral check"
+    },
+    {
+      "id": "B21",
+      "act": "Act 3 \u00b7 Taste & Control",
+      "word_range": [
+        120,
+        124
+      ],
+      "spoken": "so you stay the director.",
+      "start_s": 44.787,
+      "end_s": 46.472,
+      "dur_s": 1.685,
+      "start_f": 1344,
+      "end_f": 1394,
+      "dur_f": 50,
+      "focus_type": "Kinetic Center Beat",
+      "on_screen_text": "You stay the director.",
+      "single_visual_focus": "Bold centered statement (`You stay the director.`) with `Review` buddy (`proud`) tiny badge below",
+      "camera_mechanic": "C20 Authority punch"
+    },
+    {
+      "id": "B22",
+      "act": "Act 3 \u00b7 Taste & Control",
+      "word_range": [
+        125,
+        126
+      ],
+      "spoken": "Your process.",
+      "start_s": 46.472,
+      "end_s": 47.576,
+      "dur_s": 1.104,
+      "start_f": 1394,
+      "end_f": 1427,
+      "dur_f": 33,
+      "focus_type": "Interactive Widget 1",
+      "on_screen_text": "Your process.",
+      "single_visual_focus": "`janengtran` beat: cursor clicks top-left `Notes + Sketch` widget; center text snaps `Your process.`",
+      "camera_mechanic": "C09 Micro-pop 1.04x"
+    },
+    {
+      "id": "B23",
+      "act": "Act 3 \u00b7 Taste & Control",
+      "word_range": [
+        127,
+        128
+      ],
+      "spoken": "Your iterations.",
+      "start_s": 47.576,
+      "end_s": 49.048,
+      "dur_s": 1.472,
+      "start_f": 1427,
+      "end_f": 1471,
+      "dur_f": 44,
+      "focus_type": "Interactive Widget 2",
+      "on_screen_text": "Your iterations.",
+      "single_visual_focus": "Cursor hops top-right to toggle `Copy as prompt`; center text flips `Your iterations.` + `Build` buddy",
+      "camera_mechanic": "Instant swap in place"
+    },
+    {
+      "id": "B24",
+      "act": "Act 3 \u00b7 Taste & Control",
+      "word_range": [
+        129,
+        130
+      ],
+      "spoken": "Your control.",
+      "start_s": 49.048,
+      "end_s": 50.04,
+      "dur_s": 0.992,
+      "start_f": 1471,
+      "end_f": 1501,
+      "dur_f": 30,
+      "focus_type": "Interactive Widget 3",
+      "on_screen_text": "Your control.",
+      "single_visual_focus": "Cursor clicks bottom-right `Export MP4`; `#7B5CE1` focus ring locks `Your control.`",
+      "camera_mechanic": "C03 Tight settle"
+    },
+    {
+      "id": "B25",
+      "act": "Act 4 \u00b7 Crescendo & CTA",
+      "word_range": [
+        131,
+        139
+      ],
+      "spoken": "One living workspace, built to finish what you start.",
+      "start_s": 50.04,
+      "end_s": 53.286,
+      "dur_s": 3.246,
+      "start_f": 1501,
+      "end_f": 1599,
+      "dur_f": 98,
+      "focus_type": "Wide Papan Reveal",
+      "on_screen_text": "Built to finish.",
+      "single_visual_focus": "Wide `0.45x` reveal-out over connected `Papan` world (`Notes -> Design -> Storyboard -> Video`)",
+      "camera_mechanic": "C06 Wide reveal-out"
+    },
+    {
+      "id": "B26",
+      "act": "Act 4 \u00b7 Crescendo & CTA",
+      "word_range": [
+        140,
+        144
+      ],
+      "spoken": "Canvas for Builder. Educator. Student.",
+      "start_s": 53.286,
+      "end_s": 56.64,
+      "dur_s": 3.354,
+      "start_f": 1599,
+      "end_f": 1699,
+      "dur_f": 100,
+      "focus_type": "Kinetic Cursor Grid",
+      "on_screen_text": "Builder. Educator. Student.",
+      "single_visual_focus": "Rapid rhythmic sweep on dot grid (`Builder` `0.43s` -> `Educator` `1.13s` -> `Student` `0.39s`) + 3 buddies",
+      "camera_mechanic": "C18 Follow cursor"
+    },
+    {
+      "id": "B27",
+      "act": "Act 4 \u00b7 Crescendo & CTA",
+      "word_range": [
+        145,
+        151
+      ],
+      "spoken": "Tuntunly. The work behind your best work.",
+      "start_s": 56.64,
+      "end_s": 60.03,
+      "dur_s": 3.39,
+      "start_f": 1699,
+      "end_f": 1801,
+      "dur_f": 102,
+      "focus_type": "Brand Lockup",
+      "on_screen_text": "Tuntunly.",
+      "single_visual_focus": "Clean `#F9F7F3` lockup: `Plan` buddy (`celebrate`) + `Tuntunly` wordmark + `The work behind your best work.`",
+      "camera_mechanic": "X07 Calm resolve"
+    },
+    {
+      "id": "B28",
+      "act": "Act 4 \u00b7 Crescendo & CTA",
+      "word_range": [
+        152,
+        156
+      ],
+      "spoken": "Try it now at tuntunly.com.",
+      "start_s": 60.03,
+      "end_s": 62.198,
+      "dur_s": 2.168,
+      "start_f": 1801,
+      "end_f": 1866,
+      "dur_f": 65,
+      "focus_type": "Final CTA Hold",
+      "on_screen_text": "tuntunly.com",
+      "single_visual_focus": "Cursor glides and clicks solid black `#141414` pill `tuntunly.com` (`canvas.jadisatu.cloud` mono subline)",
+      "camera_mechanic": "C19 Hold + tail"
+    }
+  ]
+}

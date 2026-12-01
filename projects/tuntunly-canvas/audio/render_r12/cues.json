@@ -1,0 +1,2109 @@
+{
+ "fps": 30,
+ "vo_start_frame": 24,
+ "vo_lufs": -14.9,
+ "cues": [
+  {
+   "t": 0.067,
+   "frame": 2,
+   "peran": "mekanik-snap",
+   "pilar": "tick",
+   "file": "light-switch-flick-rounded-single-45b2f66a.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -11.5,
+   "rate": 1.0,
+   "alasan": "pembuka: artboard FRAME 01 \u00b7 CANVAS mengunci seketika",
+   "dengar": "crisp mechanical snap lock"
+  },
+  {
+   "t": 0.167,
+   "frame": 5,
+   "peran": "whoosh-light",
+   "pilar": "transisi",
+   "file": "swoosh-designed-light-c52cf22f.wav",
+   "potong": [
+    0.3,
+    0.534
+   ],
+   "db_rel_vo": -12.5,
+   "rate": 1.0,
+   "alasan": "kursor meluncur menuju titik ketik",
+   "dengar": "light sleek wire/camera swoosh",
+   "sampai": 0.401
+  },
+  {
+   "t": 0.633,
+   "frame": 19,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "kursor klik menempatkan caret ketik aktif",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 0.8,
+   "frame": 24,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kata Every / strong / idea ditulis di onset VO",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 1.1,
+   "frame": 33,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 0.97,
+   "alasan": "kata Every / strong / idea ditulis di onset VO",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 1.267,
+   "frame": 38,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -11.5,
+   "rate": 1.0,
+   "alasan": "sticky note kuning muncul di huruf s",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 1.433,
+   "frame": 43,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.03,
+   "alasan": "kata Every / strong / idea ditulis di onset VO",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 1.667,
+   "frame": 50,
+   "peran": "whoosh-mid",
+   "pilar": "transisi",
+   "file": "whoosh-mids-16bb9f7c_trim.wav",
+   "potong": [
+    0.0,
+    0.65
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "kamera menyelam ke idea melintasi starts",
+   "dengar": "bold mid-presence whoosh transition",
+   "sampai": 2.317
+  },
+  {
+   "t": 1.867,
+   "frame": 56,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "kata starts mendarat di V02",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 2.267,
+   "frame": 68,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "kata messy terungkap di V02",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 2.867,
+   "frame": 86,
+   "peran": "ting",
+   "pilar": "transisi",
+   "file": "Lasertransision.mp3",
+   "potong": [
+    0.0,
+    0.334
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.0,
+   "alasan": "titik messy membuka mask sketsa (X02)",
+   "dengar": "clean glass transition ting",
+   "sampai": 3.2
+  },
+  {
+   "t": 3.033,
+   "frame": 91,
+   "peran": "kertas-slide",
+   "pilar": "taktil",
+   "file": "paper-sheet-laminated-slide-01-91b5b50b.wav",
+   "potong": [
+    0.0,
+    0.65
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "pensil menggambar sketsa cepat di artboard (kertas nyata)",
+   "dengar": "pencil/sketch slide on paper",
+   "sampai": 3.667
+  },
+  {
+   "t": 3.2,
+   "frame": 96,
+   "peran": "kertas-drop",
+   "pilar": "taktil",
+   "file": "paper-letter-drop-on-table-02-cda39aae.wav",
+   "potong": [
+    0.04,
+    0.39
+   ],
+   "db_rel_vo": -11.5,
+   "rate": 1.0,
+   "alasan": "judul A quick sketch mendarat",
+   "dengar": "paper card drop on table"
+  },
+  {
+   "t": 3.767,
+   "frame": 113,
+   "peran": "whoosh-soft",
+   "pilar": "transisi",
+   "file": "designed-whoosh-soft-airy-073cf199_trim.wav",
+   "potong": [
+    0.0,
+    0.46
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "morph container F03a artboard ke F03b note",
+   "dengar": "soft airy whoosh transition",
+   "sampai": 4.1
+  },
+  {
+   "t": 4.0,
+   "frame": 120,
+   "peran": "ketik",
+   "pilar": "tick",
+   "file": "Keyboardtyping.mp3",
+   "potong": [
+    0.42,
+    1.04
+   ],
+   "db_rel_vo": -6.5,
+   "rate": 1.0,
+   "alasan": "catatan A rough note diketik",
+   "dengar": "keyboard typing sequence",
+   "sampai": 4.6
+  },
+  {
+   "t": 4.8,
+   "frame": 144,
+   "peran": "whoosh-light",
+   "pilar": "transisi",
+   "file": "swoosh-designed-light-c52cf22f.wav",
+   "potong": [
+    0.3,
+    0.72
+   ],
+   "db_rel_vo": -8.0,
+   "rate": 1.0,
+   "alasan": "morph container F03b dokumen ke F03c prompt pill",
+   "dengar": "light sleek wire/camera swoosh",
+   "sampai": 5.1
+  },
+  {
+   "t": 4.9,
+   "frame": 147,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.03,
+   "alasan": "judul An empty prompt mendarat",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 5.033,
+   "frame": 151,
+   "peran": "ketik",
+   "pilar": "tick",
+   "file": "Keyboardtyping.mp3",
+   "potong": [
+    0.42,
+    1.0
+   ],
+   "db_rel_vo": -6.5,
+   "rate": 0.97,
+   "alasan": "prompt Make me a launch video diketik",
+   "dengar": "keyboard typing sequence",
+   "sampai": 5.6
+  },
+  {
+   "t": 5.633,
+   "frame": 169,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -9.2,
+   "rate": 0.97,
+   "alasan": "tombol kirim prompt ditekan",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 5.867,
+   "frame": 176,
+   "peran": "whoosh-mid",
+   "pilar": "transisi",
+   "file": "whoosh-mids-16bb9f7c_trim.wav",
+   "potong": [
+    0.0,
+    0.383
+   ],
+   "db_rel_vo": -7.8,
+   "rate": 1.0,
+   "alasan": "selam lembut ke cahaya menuju V04",
+   "dengar": "bold mid-presence whoosh transition",
+   "sampai": 6.1
+  },
+  {
+   "t": 6.067,
+   "frame": 182,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "kata Then you / bounce masuk",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 6.433,
+   "frame": 193,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "kata Then you / bounce masuk",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 6.967,
+   "frame": 209,
+   "peran": "whoosh-wind",
+   "pilar": "transisi",
+   "file": "ep-air-whoosh-wind-a951b5b5_trim.wav",
+   "potong": [
+    0.0,
+    0.45
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "seam vertikal ke papan alat Figma",
+   "dengar": "sweeping kinetic air whoosh",
+   "sampai": 7.233
+  },
+  {
+   "t": 7.1,
+   "frame": 213,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.03,
+   "alasan": "kamera fokus five / different / tools",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 7.3,
+   "frame": 219,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kamera fokus five / different / tools",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 7.667,
+   "frame": 230,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 0.97,
+   "alasan": "kamera fokus five / different / tools",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 7.867,
+   "frame": 236,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -11.0,
+   "rate": 0.97,
+   "alasan": "komentar Figma + chip warna muncul",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 8.267,
+   "frame": 248,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -11.0,
+   "rate": 1.03,
+   "alasan": "toolbar + menu export muncul",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 8.5,
+   "frame": 255,
+   "peran": "knob-tick",
+   "pilar": "tick",
+   "file": "button-tv-knob-channel-631334fa.wav",
+   "potong": [
+    0.0,
+    0.111
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "logo alat gelombang 1 masuk",
+   "dengar": "tactile mode toggle tick"
+  },
+  {
+   "t": 8.833,
+   "frame": 265,
+   "peran": "knob-tick",
+   "pilar": "tick",
+   "file": "button-tv-knob-channel-631334fa.wav",
+   "potong": [
+    0.0,
+    0.111
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "logo alat gelombang 2 masuk",
+   "dengar": "tactile mode toggle tick"
+  },
+  {
+   "t": 9.2,
+   "frame": 276,
+   "peran": "whoosh-mid",
+   "pilar": "transisi",
+   "file": "whoosh-mids-16bb9f7c_trim.wav",
+   "potong": [
+    0.0,
+    0.416
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "pan ke kanvas gelap F06a",
+   "dengar": "bold mid-presence whoosh transition",
+   "sampai": 9.467
+  },
+  {
+   "t": 9.5,
+   "frame": 285,
+   "peran": "kertas-drop",
+   "pilar": "taktil",
+   "file": "paper-letter-drop-on-table-02-cda39aae.wav",
+   "potong": [
+    0.04,
+    0.39
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kartu sticky jatuh menumpuk (kertas nyata)",
+   "dengar": "paper card drop on table"
+  },
+  {
+   "t": 10.233,
+   "frame": 307,
+   "peran": "kertas-drop",
+   "pilar": "taktil",
+   "file": "paper-letter-drop-on-table-02-cda39aae.wav",
+   "potong": [
+    0.04,
+    0.39
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kartu sticky jatuh menumpuk (kertas nyata)",
+   "dengar": "paper card drop on table"
+  },
+  {
+   "t": 10.633,
+   "frame": 319,
+   "peran": "kertas-drop",
+   "pilar": "taktil",
+   "file": "paper-letter-drop-on-table-02-cda39aae.wav",
+   "potong": [
+    0.04,
+    0.39
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kartu sticky jatuh menumpuk (kertas nyata)",
+   "dengar": "paper card drop on table"
+  },
+  {
+   "t": 11.067,
+   "frame": 332,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -11.0,
+   "rate": 1.0,
+   "alasan": "kartu samping masuk (1)",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 11.267,
+   "frame": 338,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.03,
+   "alasan": "kata pile / disconnected / boxes muncul",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 11.467,
+   "frame": 344,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -11.0,
+   "rate": 0.97,
+   "alasan": "kartu samping masuk (2)",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 11.7,
+   "frame": 351,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "kata pile / disconnected / boxes muncul",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 11.833,
+   "frame": 355,
+   "peran": "cut-kontras",
+   "pilar": "taktil",
+   "file": "Cutcontrastransision.mp3",
+   "potong": [
+    0.0,
+    0.334
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "konektor ditarik lalu terputus",
+   "dengar": "clean contrast cut click",
+   "sampai": 12.167
+  },
+  {
+   "t": 12.367,
+   "frame": 371,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "kata pile / disconnected / boxes muncul",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 13.1,
+   "frame": 393,
+   "peran": "whoosh-soft",
+   "pilar": "transisi",
+   "file": "designed-whoosh-soft-airy-073cf199_trim.wav",
+   "potong": [
+    0.0,
+    0.48
+   ],
+   "db_rel_vo": -7.2,
+   "rate": 1.0,
+   "alasan": "whip tumpukan kartu ke Dark Mode Claude",
+   "dengar": "soft airy whoosh transition",
+   "sampai": 13.367
+  },
+  {
+   "t": 13.3,
+   "frame": 399,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -11.0,
+   "rate": 1.03,
+   "alasan": "pesan user muncul di chat Claude",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 13.533,
+   "frame": 406,
+   "peran": "ai-balas",
+   "pilar": "tick",
+   "file": "ResponAI:AIpopup.mp3",
+   "potong": [
+    0.0,
+    0.641
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "balasan Claude muncul",
+   "dengar": "kalimba AI response chime",
+   "sampai": 14.167
+  },
+  {
+   "t": 13.8,
+   "frame": 414,
+   "peran": "ai-sukses",
+   "pilar": "tick",
+   "file": "Popup user interface : AI.mp3",
+   "potong": [
+    0.0,
+    0.668
+   ],
+   "db_rel_vo": -11.0,
+   "rate": 1.0,
+   "alasan": "pratinjau video AI muncul",
+   "dengar": "AI success chime",
+   "sampai": 14.467
+  },
+  {
+   "t": 14.567,
+   "frame": 437,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -9.2,
+   "rate": 1.03,
+   "alasan": "kursor tekan tombol play video slop",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 16.333,
+   "frame": 490,
+   "peran": "riser-build",
+   "pilar": "aksen",
+   "file": "ep-riser-short-fast-build-up-f49e5a72_trim.wav",
+   "potong": [
+    1.15,
+    1.97
+   ],
+   "db_rel_vo": -8.5,
+   "rate": 1.0,
+   "alasan": "push-through menuju vonis Result",
+   "dengar": "short fast suspense riser",
+   "sampai": 16.533
+  },
+  {
+   "t": 16.533,
+   "frame": 496,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.03,
+   "alasan": "kata Result menghantam",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 17.033,
+   "frame": 511,
+   "peran": "slam",
+   "pilar": "aksen",
+   "file": "ep-impact-crunchy-hits-01-95b31582.wav",
+   "potong": [
+    0.0,
+    0.95
+   ],
+   "db_rel_vo": -6.8,
+   "rate": 1.0,
+   "alasan": "kata AI slop menghantam",
+   "dengar": "punchy cinematic impact hit",
+   "sampai": 17.983
+  },
+  {
+   "t": 17.167,
+   "frame": 515,
+   "peran": "glitch-hit",
+   "pilar": "aksen",
+   "file": "ep-glitch-transition-glitch-01-11112a76.wav",
+   "potong": [
+    0.0,
+    0.52
+   ],
+   "db_rel_vo": -9.2,
+   "rate": 1.0,
+   "alasan": "glitch RGB split AI slop",
+   "dengar": "controlled digital glitch hit",
+   "sampai": 17.687
+  },
+  {
+   "t": 17.767,
+   "frame": 533,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "kolase slop + stiker masuk (2)",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 18.167,
+   "frame": 545,
+   "peran": "whoosh-mid",
+   "pilar": "transisi",
+   "file": "whoosh-mids-16bb9f7c_trim.wav",
+   "potong": [
+    0.0,
+    0.449
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "dolly menuju Your tools don't speak the same language",
+   "dengar": "bold mid-presence whoosh transition",
+   "sampai": 18.467
+  },
+  {
+   "t": 18.6,
+   "frame": 558,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "kalimat tools don't speak the same language sinkron R12",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 18.933,
+   "frame": 568,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "kalimat tools don't speak the same language sinkron R12",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 19.167,
+   "frame": 575,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.03,
+   "alasan": "kalimat tools don't speak the same language sinkron R12",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 19.5,
+   "frame": 585,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "kalimat tools don't speak the same language sinkron R12",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 19.733,
+   "frame": 592,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "kalimat tools don't speak the same language sinkron R12",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 19.9,
+   "frame": 597,
+   "peran": "riser-glass",
+   "pilar": "aksen",
+   "file": "riser-cinematic-reverse-glass-01-e53d5089.wav",
+   "potong": [
+    0.0,
+    0.6
+   ],
+   "db_rel_vo": -9.2,
+   "rate": 1.0,
+   "alasan": "reverse glass riser menuju merge kilat",
+   "dengar": "reverse glass light riser",
+   "sampai": 20.433
+  },
+  {
+   "t": 20.4,
+   "frame": 612,
+   "peran": "flash-shimmer",
+   "pilar": "aksen",
+   "file": "stinger-aggressive-hard-impact-shimmer-7e9ac634.wav",
+   "potong": [
+    0.0,
+    0.483
+   ],
+   "db_rel_vo": -8.2,
+   "rate": 1.0,
+   "alasan": "burst cahaya kilat bintang Figma x Video",
+   "dengar": "crystalline light flash shimmer burst",
+   "sampai": 20.867
+  },
+  {
+   "t": 20.7,
+   "frame": 621,
+   "peran": "ketik",
+   "pilar": "tick",
+   "file": "Keyboardtyping.mp3",
+   "potong": [
+    0.42,
+    1.24
+   ],
+   "db_rel_vo": -6.5,
+   "rate": 1.03,
+   "alasan": "Meet Tuntunly Canvas diketik (local 3..27)",
+   "dengar": "keyboard typing sequence",
+   "sampai": 21.496
+  },
+  {
+   "t": 20.933,
+   "frame": 628,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -11.0,
+   "rate": 0.97,
+   "alasan": "Buddy muncul di lockup",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 21.933,
+   "frame": 658,
+   "peran": "konfirmasi",
+   "pilar": "tick",
+   "file": "ES_User Interface, Click, UI Buttons, Confirm, Menu - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    0.636
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.0,
+   "alasan": "kursor klik kata Canvas",
+   "dengar": "soft UI confirm ding"
+  },
+  {
+   "t": 22.633,
+   "frame": 679,
+   "peran": "whoosh-soft",
+   "pilar": "transisi",
+   "file": "designed-whoosh-soft-airy-073cf199_trim.wav",
+   "potong": [
+    0.0,
+    0.48
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "zoom-through ke shell UI Tuntunly",
+   "dengar": "soft airy whoosh transition",
+   "sampai": 22.9
+  },
+  {
+   "t": 24.133,
+   "frame": 724,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -8.8,
+   "rate": 1.0,
+   "alasan": "klik taktil + Add a note (local 107)",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 24.3,
+   "frame": 729,
+   "peran": "menu",
+   "pilar": "tick",
+   "file": "ES_User Interface, Click, Sci Fi Games, UI Menu, Very Short, Open 08 - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    2.114
+   ],
+   "db_rel_vo": -9.2,
+   "rate": 1.0,
+   "alasan": "halaman kanvas baru terbuka langsung (local 110)",
+   "dengar": "UI drawer/page open click"
+  },
+  {
+   "t": 26.4,
+   "frame": 792,
+   "peran": "kertas-slide",
+   "pilar": "taktil",
+   "file": "paper-sheet-laminated-slide-01-91b5b50b.wav",
+   "potong": [
+    0.0,
+    0.95
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "coretan pensil digambar di node Sketch (kertas nyata)",
+   "dengar": "pencil/sketch slide on paper",
+   "sampai": 27.333
+  },
+  {
+   "t": 27.433,
+   "frame": 823,
+   "peran": "shutter-snap",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.24
+   ],
+   "db_rel_vo": -9.2,
+   "rate": 1.0,
+   "alasan": "klik port keluar node Sketch",
+   "dengar": "magnetic port snap click"
+  },
+  {
+   "t": 27.8,
+   "frame": 834,
+   "peran": "whoosh-light",
+   "pilar": "transisi",
+   "file": "swoosh-designed-light-c52cf22f.wav",
+   "potong": [
+    0.3,
+    0.78
+   ],
+   "db_rel_vo": -8.5,
+   "rate": 1.0,
+   "alasan": "kabel elastis ditarik ke node Design",
+   "dengar": "light sleek wire/camera swoosh",
+   "sampai": 28.1
+  },
+  {
+   "t": 28.067,
+   "frame": 842,
+   "peran": "ting-pluck",
+   "pilar": "taktil",
+   "file": "ping-string-pluck-02-203cc987.wav",
+   "potong": [
+    0.0,
+    0.36
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.98,
+   "alasan": "node Design muncul & kabel terkunci (nada 1)",
+   "dengar": "warm string pluck wire lock",
+   "sampai": 28.434
+  },
+  {
+   "t": 29.067,
+   "frame": 872,
+   "peran": "whoosh-light",
+   "pilar": "transisi",
+   "file": "swoosh-designed-light-c52cf22f.wav",
+   "potong": [
+    0.3,
+    0.78
+   ],
+   "db_rel_vo": -8.5,
+   "rate": 1.0,
+   "alasan": "kabel elastis ditarik ke node Storyboard",
+   "dengar": "light sleek wire/camera swoosh",
+   "sampai": 29.367
+  },
+  {
+   "t": 29.333,
+   "frame": 880,
+   "peran": "ting-pluck",
+   "pilar": "taktil",
+   "file": "ping-string-pluck-02-203cc987.wav",
+   "potong": [
+    0.0,
+    0.36
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.02,
+   "alasan": "node Storyboard muncul & kabel terkunci (nada 2)",
+   "dengar": "warm string pluck wire lock",
+   "sampai": 29.686
+  },
+  {
+   "t": 30.567,
+   "frame": 917,
+   "peran": "whoosh-light",
+   "pilar": "transisi",
+   "file": "swoosh-designed-light-c52cf22f.wav",
+   "potong": [
+    0.3,
+    0.78
+   ],
+   "db_rel_vo": -8.5,
+   "rate": 1.0,
+   "alasan": "kabel elastis ditarik ke node Video",
+   "dengar": "light sleek wire/camera swoosh",
+   "sampai": 30.867
+  },
+  {
+   "t": 30.833,
+   "frame": 925,
+   "peran": "ting-pluck",
+   "pilar": "taktil",
+   "file": "ping-string-pluck-02-203cc987.wav",
+   "potong": [
+    0.0,
+    0.36
+   ],
+   "db_rel_vo": -10.2,
+   "rate": 1.05,
+   "alasan": "node Video muncul & kabel terkunci (nada 3)",
+   "dengar": "warm string pluck wire lock",
+   "sampai": 31.176
+  },
+  {
+   "t": 31.0,
+   "frame": 930,
+   "peran": "ai-sukses",
+   "pilar": "tick",
+   "file": "Popup user interface : AI.mp3",
+   "potong": [
+    0.0,
+    0.809
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 0.97,
+   "alasan": "render node Video 100% selesai",
+   "dengar": "AI success chime",
+   "sampai": 31.833
+  },
+  {
+   "t": 32.067,
+   "frame": 962,
+   "peran": "menu",
+   "pilar": "tick",
+   "file": "ES_User Interface, Click, Sci Fi Games, UI Menu, Very Short, Open 08 - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    2.114
+   ],
+   "db_rel_vo": -8.8,
+   "rate": 0.97,
+   "alasan": "drawer Connect AI / MCP terbuka",
+   "dengar": "UI drawer/page open click"
+  },
+  {
+   "t": 32.167,
+   "frame": 965,
+   "peran": "whoosh-light",
+   "pilar": "transisi",
+   "file": "swoosh-designed-light-c52cf22f.wav",
+   "potong": [
+    0.3,
+    0.76
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kamera pan ke drawer Connect AI / MCP",
+   "dengar": "light sleek wire/camera swoosh",
+   "sampai": 32.627
+  },
+  {
+   "t": 33.667,
+   "frame": 1010,
+   "peran": "garis-sorot",
+   "pilar": "taktil",
+   "file": "v17_glide_2.mp3",
+   "potong": [
+    0.0,
+    0.6
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "garis sorot lengkung SVG 'you already pay for' digores",
+   "dengar": "clean tactile pen/highlighter glide",
+   "sampai": 34.267
+  },
+  {
+   "t": 35.133,
+   "frame": 1054,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 0.97,
+   "alasan": "klik Connect Claude",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 35.333,
+   "frame": 1060,
+   "peran": "flash-tone",
+   "pilar": "taktil",
+   "file": "glockenspiel-single-tone-c3-f93cc6c3.wav",
+   "potong": [
+    0.0,
+    0.49
+   ],
+   "db_rel_vo": -13.2,
+   "rate": 0.98,
+   "alasan": "Claude terhubung (triad nada C)",
+   "dengar": "crystalline triad chime",
+   "sampai": 35.833
+  },
+  {
+   "t": 36.167,
+   "frame": 1085,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.03,
+   "alasan": "klik Connect ChatGPT",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 36.367,
+   "frame": 1091,
+   "peran": "flash-tone",
+   "pilar": "taktil",
+   "file": "glockenspiel-single-tone-c3-f93cc6c3.wav",
+   "potong": [
+    0.0,
+    0.508
+   ],
+   "db_rel_vo": -13.2,
+   "rate": 1.015,
+   "alasan": "ChatGPT terhubung (triad nada D)",
+   "dengar": "crystalline triad chime",
+   "sampai": 36.867
+  },
+  {
+   "t": 37.2,
+   "frame": 1116,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.0,
+   "alasan": "klik Connect coding agent",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 37.4,
+   "frame": 1122,
+   "peran": "flash-tone",
+   "pilar": "taktil",
+   "file": "glockenspiel-single-tone-c3-f93cc6c3.wav",
+   "potong": [
+    0.0,
+    0.55
+   ],
+   "db_rel_vo": -13.0,
+   "rate": 1.05,
+   "alasan": "coding agent terhubung (triad nada E)",
+   "dengar": "crystalline triad chime",
+   "sampai": 37.924
+  },
+  {
+   "t": 38.8,
+   "frame": 1164,
+   "peran": "notif",
+   "pilar": "tick",
+   "file": "Notif.mp3",
+   "potong": [
+    0.0,
+    0.657
+   ],
+   "db_rel_vo": -9.8,
+   "rate": 1.0,
+   "alasan": "URL MCP menyala: 3 connected",
+   "dengar": "UI notification chime"
+  },
+  {
+   "t": 39.133,
+   "frame": 1174,
+   "peran": "whoosh-mid",
+   "pilar": "transisi",
+   "file": "whoosh-mids-16bb9f7c_trim.wav",
+   "potong": [
+    0.0,
+    0.48
+   ],
+   "db_rel_vo": -7.8,
+   "rate": 1.0,
+   "alasan": "kamera pan keluar drawer menuju Storyboard Frame 01",
+   "dengar": "bold mid-presence whoosh transition",
+   "sampai": 39.5
+  },
+  {
+   "t": 39.867,
+   "frame": 1196,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -8.8,
+   "rate": 0.97,
+   "alasan": "klik Copy as a prompt (local 428)",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 40.0,
+   "frame": 1200,
+   "peran": "pesan",
+   "pilar": "tick",
+   "file": "ES_User Interface, Alert, Notification, Message, Text - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    1.144
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.0,
+   "alasan": "toast Prompt + 2 notes copied muncul",
+   "dengar": "UI message toast chime"
+  },
+  {
+   "t": 40.867,
+   "frame": 1226,
+   "peran": "whoosh-soft",
+   "pilar": "transisi",
+   "file": "designed-whoosh-soft-airy-073cf199_trim.wav",
+   "potong": [
+    0.0,
+    0.5
+   ],
+   "db_rel_vo": -7.5,
+   "rate": 1.0,
+   "alasan": "kamera bergeser ke kiri menampakkan chat Claude (local 458)",
+   "dengar": "soft airy whoosh transition",
+   "sampai": 41.267
+  },
+  {
+   "t": 41.133,
+   "frame": 1234,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.03,
+   "alasan": "prompt ditempel ke composer claude.ai (local 466)",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 41.333,
+   "frame": 1240,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.03,
+   "alasan": "kursor tekan tombol kirim Claude (local 472)",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 41.8,
+   "frame": 1254,
+   "peran": "ai-balas",
+   "pilar": "tick",
+   "file": "ResponAI:AIpopup.mp3",
+   "potong": [
+    0.0,
+    0.62
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 0.97,
+   "alasan": "Claude memanggil tuntunly_mcp dan merevisi Frame 01",
+   "dengar": "kalimba AI response chime",
+   "sampai": 42.439
+  },
+  {
+   "t": 42.0,
+   "frame": 1260,
+   "peran": "label",
+   "pilar": "tick",
+   "file": "ES_User Interface, Click, Pops, Glass, UI, Pops - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    0.663
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.0,
+   "alasan": "pill No extra AI subscription di papan Tuntunly",
+   "dengar": "clean glass label pop"
+  },
+  {
+   "t": 43.667,
+   "frame": 1310,
+   "peran": "label",
+   "pilar": "tick",
+   "file": "ES_User Interface, Click, Pops, Glass, UI, Pops - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    0.663
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 0.97,
+   "alasan": "pill 0% token markup di papan Tuntunly",
+   "dengar": "clean glass label pop"
+  },
+  {
+   "t": 45.067,
+   "frame": 1352,
+   "peran": "menu",
+   "pilar": "tick",
+   "file": "ES_User Interface, Click, Sci Fi Games, UI Menu, Very Short, Open 08 - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    2.114
+   ],
+   "db_rel_vo": -9.5,
+   "rate": 1.03,
+   "alasan": "panel Inspektor Design Rules & Taste Gates membuka",
+   "dengar": "UI drawer/page open click"
+  },
+  {
+   "t": 45.433,
+   "frame": 1363,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 0.96,
+   "alasan": "aturan desain tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 45.733,
+   "frame": 1372,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 0.99,
+   "alasan": "aturan desain tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 46.033,
+   "frame": 1381,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.02,
+   "alasan": "aturan desain tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 46.333,
+   "frame": 1390,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.05,
+   "alasan": "aturan desain tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 46.533,
+   "frame": 1396,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.0,
+   "alasan": "klik Review with AI",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 47.133,
+   "frame": 1414,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 0.96,
+   "alasan": "taste gate tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 47.433,
+   "frame": 1423,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 0.99,
+   "alasan": "taste gate tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 47.733,
+   "frame": 1432,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.02,
+   "alasan": "taste gate tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 48.133,
+   "frame": 1444,
+   "peran": "centang",
+   "pilar": "tick",
+   "file": "camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "potong": [
+    0.0,
+    0.22
+   ],
+   "db_rel_vo": -10.0,
+   "rate": 1.05,
+   "alasan": "taste gate tercentang",
+   "dengar": "crisp single shutter tick"
+  },
+  {
+   "t": 48.467,
+   "frame": 1454,
+   "peran": "ai-sukses",
+   "pilar": "tick",
+   "file": "Popup user interface : AI.mp3",
+   "potong": [
+    0.0,
+    0.7
+   ],
+   "db_rel_vo": -9.8,
+   "rate": 1.03,
+   "alasan": "Taste gates 12/12 PASS",
+   "dengar": "AI success chime",
+   "sampai": 49.146
+  },
+  {
+   "t": 49.2,
+   "frame": 1476,
+   "peran": "whoosh-light",
+   "pilar": "transisi",
+   "file": "swoosh-designed-light-c52cf22f.wav",
+   "potong": [
+    0.3,
+    0.82
+   ],
+   "db_rel_vo": -8.2,
+   "rate": 1.0,
+   "alasan": "kamera mundur mengungkap ruang kerja & You \u00b7 director",
+   "dengar": "light sleek wire/camera swoosh",
+   "sampai": 49.633
+  },
+  {
+   "t": 49.8,
+   "frame": 1494,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 0.97,
+   "alasan": "klik Approve",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 50.067,
+   "frame": 1502,
+   "peran": "konfirmasi",
+   "pilar": "tick",
+   "file": "ES_User Interface, Click, UI Buttons, Confirm, Menu - Epidemic Sound.mp3",
+   "potong": [
+    0.0,
+    0.636
+   ],
+   "db_rel_vo": -9.8,
+   "rate": 0.97,
+   "alasan": "status Approved (reward chime)",
+   "dengar": "soft UI confirm ding"
+  },
+  {
+   "t": 50.733,
+   "frame": 1522,
+   "peran": "whoosh-wind",
+   "pilar": "transisi",
+   "file": "ep-air-whoosh-wind-a951b5b5_trim.wav",
+   "potong": [
+    0.0,
+    0.48
+   ],
+   "db_rel_vo": -7.2,
+   "rate": 1.0,
+   "alasan": "whip ke Your process V09",
+   "dengar": "sweeping kinetic air whoosh",
+   "sampai": 51.033
+  },
+  {
+   "t": 50.933,
+   "frame": 1528,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.03,
+   "alasan": "Your process muncul",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 52.267,
+   "frame": 1568,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kata berganti Your iterations",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 52.4,
+   "frame": 1572,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.03,
+   "alasan": "klik Style widget",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 52.533,
+   "frame": 1576,
+   "peran": "knob-tick",
+   "pilar": "tick",
+   "file": "button-tv-knob-channel-631334fa.wav",
+   "potong": [
+    0.0,
+    0.111
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.03,
+   "alasan": "strip versi v1/v2 muncul",
+   "dengar": "tactile mode toggle tick"
+  },
+  {
+   "t": 52.767,
+   "frame": 1583,
+   "peran": "knob-tick",
+   "pilar": "tick",
+   "file": "button-tv-knob-channel-631334fa.wav",
+   "potong": [
+    0.0,
+    0.111
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "strip versi v3 aktif",
+   "dengar": "tactile mode toggle tick"
+  },
+  {
+   "t": 53.6,
+   "frame": 1608,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.0,
+   "alasan": "klik Focus widget",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 53.733,
+   "frame": 1612,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 0.97,
+   "alasan": "kata berganti Your control + kotak seleksi",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 54.733,
+   "frame": 1642,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 0.97,
+   "alasan": "klik Export toggle menuju workspace",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 55.533,
+   "frame": 1666,
+   "peran": "whoosh-mid",
+   "pilar": "transisi",
+   "file": "whoosh-mids-16bb9f7c_trim.wav",
+   "potong": [
+    0.0,
+    0.62
+   ],
+   "db_rel_vo": -7.6,
+   "rate": 1.0,
+   "alasan": "kamera mundur mengungkap 4 kartu workspace",
+   "dengar": "bold mid-presence whoosh transition",
+   "sampai": 56.153
+  },
+  {
+   "t": 56.733,
+   "frame": 1702,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "Enter.mp3",
+   "potong": [
+    0.0,
+    0.193
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.03,
+   "alasan": "klik tombol Render",
+   "dengar": "crisp UI enter key click"
+  },
+  {
+   "t": 56.867,
+   "frame": 1706,
+   "peran": "render-swell",
+   "pilar": "aksen",
+   "file": "pad-short-warm-low-deep-cc2269a9.wav",
+   "potong": [
+    0.3,
+    1.202
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.0,
+   "alasan": "progres render berjalan 0->100%",
+   "dengar": "warm deep progress swell",
+   "sampai": 57.767
+  },
+  {
+   "t": 57.767,
+   "frame": 1733,
+   "peran": "ai-sukses",
+   "pilar": "tick",
+   "file": "Popup user interface : AI.mp3",
+   "potong": [
+    0.0,
+    0.534
+   ],
+   "db_rel_vo": -9.8,
+   "rate": 1.0,
+   "alasan": "render selesai Ready",
+   "dengar": "AI success chime",
+   "sampai": 58.3
+  },
+  {
+   "t": 58.267,
+   "frame": 1748,
+   "peran": "whoosh-soft",
+   "pilar": "transisi",
+   "file": "designed-whoosh-soft-airy-073cf199_trim.wav",
+   "potong": [
+    0.0,
+    0.5
+   ],
+   "db_rel_vo": -7.2,
+   "rate": 1.0,
+   "alasan": "push-through ke thumbnail render V10",
+   "dengar": "soft airy whoosh transition",
+   "sampai": 58.7
+  },
+  {
+   "t": 58.6,
+   "frame": 1758,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.03,
+   "alasan": "A canvas for mendarat",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 59.067,
+   "frame": 1772,
+   "peran": "variasi",
+   "pilar": "transisi",
+   "file": "Variasitransisiataucut.mp3",
+   "potong": [
+    0.0,
+    0.271
+   ],
+   "db_rel_vo": -11.2,
+   "rate": 1.0,
+   "alasan": "kolom kata persona membuka",
+   "dengar": "soft slot swap UI scroll",
+   "sampai": 59.333
+  },
+  {
+   "t": 59.333,
+   "frame": 1780,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kata persona builders / educators / students / anyone",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 60.0,
+   "frame": 1800,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 0.97,
+   "alasan": "kata persona builders / educators / students / anyone",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 61.167,
+   "frame": 1835,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.03,
+   "alasan": "kata persona builders / educators / students / anyone",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 61.633,
+   "frame": 1849,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.5,
+   "rate": 1.0,
+   "alasan": "kata persona builders / educators / students / anyone",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 62.433,
+   "frame": 1873,
+   "peran": "logo",
+   "pilar": "aksen",
+   "file": "stinger-bass-impact-musical-tone-09-9a006d86.wav",
+   "potong": [
+    0.0,
+    0.86
+   ],
+   "db_rel_vo": -8.5,
+   "rate": 1.0,
+   "alasan": "Buddy + wordmark Tuntunly mendarat",
+   "dengar": "warm bass musical tone stinger",
+   "sampai": 63.293
+  },
+  {
+   "t": 63.5,
+   "frame": 1905,
+   "peran": "variasi",
+   "pilar": "transisi",
+   "file": "Variasitransisiataucut.mp3",
+   "potong": [
+    0.0,
+    0.28
+   ],
+   "db_rel_vo": -12.0,
+   "rate": 1.0,
+   "alasan": "slot swap logo keluar -> tagline masuk",
+   "dengar": "soft slot swap UI scroll",
+   "sampai": 63.78
+  },
+  {
+   "t": 63.633,
+   "frame": 1909,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "tagline The / behind / best / work mengikuti VO",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 64.3,
+   "frame": 1929,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-laptop-key-press-single-f94a21b7.wav",
+   "potong": [
+    0.0,
+    0.18
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.03,
+   "alasan": "tagline The / behind / best / work mengikuti VO",
+   "dengar": "single laptop key press"
+  },
+  {
+   "t": 64.867,
+   "frame": 1946,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "keyboard-apple-key-press-single-d58cda3c.wav",
+   "potong": [
+    0.0,
+    0.16
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "tagline The / behind / best / work mengikuti VO",
+   "dengar": "single key press clean apple"
+  },
+  {
+   "t": 65.2,
+   "frame": 1956,
+   "peran": "kata-tick",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 0.97,
+   "alasan": "tagline The / behind / best / work mengikuti VO",
+   "dengar": "soft plastic mechanical press"
+  },
+  {
+   "t": 65.633,
+   "frame": 1969,
+   "peran": "variasi",
+   "pilar": "transisi",
+   "file": "Variasitransisiataucut.mp3",
+   "potong": [
+    0.0,
+    0.28
+   ],
+   "db_rel_vo": -11.5,
+   "rate": 1.0,
+   "alasan": "slot swap tagline keluar -> CTA masuk",
+   "dengar": "soft slot swap UI scroll",
+   "sampai": 65.913
+  },
+  {
+   "t": 65.833,
+   "frame": 1975,
+   "peran": "pop",
+   "pilar": "tick",
+   "file": "ep-ui-pops-digital-cute-d04f7b98.wav",
+   "potong": [
+    0.0,
+    0.706
+   ],
+   "db_rel_vo": -10.8,
+   "rate": 1.0,
+   "alasan": "pil tuntunly.com muncul",
+   "dengar": "soft ui pop bubble click"
+  },
+  {
+   "t": 67.067,
+   "frame": 2012,
+   "peran": "klik",
+   "pilar": "tick",
+   "file": "led-plastic-button-press-single-ab33e364.wav",
+   "potong": [
+    0.0,
+    0.2
+   ],
+   "db_rel_vo": -8.8,
+   "rate": 1.0,
+   "alasan": "kursor klik tuntunly.com",
+   "dengar": "tactile UI button click"
+  },
+  {
+   "t": 67.467,
+   "frame": 2024,
+   "peran": "cta-sparkle",
+   "pilar": "aksen",
+   "file": "ES_Particle Emission - Soundpembuka.mp3",
+   "potong": [
+    0.0,
+    0.48
+   ],
+   "db_rel_vo": -9.0,
+   "rate": 1.0,
+   "alasan": "chime sparkle penutup setelah klik CTA",
+   "dengar": "warm crystalline closing sparkle chime",
+   "sampai": 67.947
+  },
+  {
+   "t": 0.0,
+   "frame": 0,
+   "peran": "bed",
+   "pilar": "bed",
+   "dur": 69.5,
+   "file": "ruang-freesound-625771.wav",
+   "db_rel_vo": -29.1,
+   "alasan": "room tone studio ultra-halus tanpa crackle/mesin (Lantai 5 Pilar)",
+   "dengar": "clean low-level studio room tone (Freesound 625771)"
+  }
+ ]
+}

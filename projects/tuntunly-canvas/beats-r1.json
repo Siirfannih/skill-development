@@ -1,0 +1,574 @@
+{
+  "project": "Tuntunly Canvas Launch Video (v2 Redesign)",
+  "version": "r1",
+  "format": {
+    "w": 1920,
+    "h": 1080,
+    "fps": 30,
+    "duration_sec": 71.0,
+    "total_frames": 2130
+  },
+  "audio": {
+    "language": "en",
+    "target_wpm": 140,
+    "written_words": 151,
+    "spoken_words": 153,
+    "pure_speech_sec": 65.57,
+    "pause_buffer_sec": 5.43,
+    "cta_spoken": "tuntunly.com",
+    "cta_secondary_url": "canvas.jadisatu.cloud"
+  },
+  "arah": {
+    "register": "calm, narrative, non-salesy product launch (Addxstudio restraint + HeyClicky interactive buddy/cursor + janengtran responsive widget beat)",
+    "kata_karakter": [
+      "calm",
+      "tactile",
+      "directed"
+    ],
+    "detail_khas": "TuntunlyBuddy (plan/research/build/review SVG mascot) reacting alongside an interactive cursor across a warm paper #F9F7F3 canvas",
+    "design_tokens": {
+      "paper": "#F9F7F3",
+      "ink": "#141414",
+      "accent_primary": "#7B5CE1",
+      "hairline": "#E8E4E9",
+      "buddy_plan": "#7B5CE1",
+      "buddy_research": "#7EBB3C",
+      "buddy_build": "#E85D2A",
+      "buddy_review": "#141414",
+      "font_display": "Geist",
+      "font_mono": "JetBrains Mono"
+    },
+    "sumber_gaya": "Irfan 28 Nov brief + addxstudio.mp4 (Addxstudio/Researchly pacing) + media_1795856783486_24e72baf.mp4 (HeyClicky opener/closer + janengtran widget beat)"
+  },
+  "babak": [
+    {
+      "id": "ACT1",
+      "nama": "Universal Creative Problem",
+      "t": [0.0, 21.2],
+      "scenes": ["S01", "S02"],
+      "musik": {
+        "peran": "subtle warm ambient pulse, minimal piano/pluck",
+        "alasan": "calm, non-salesy opening like Addxstudio; builds empathy before revealing the product"
+      }
+    },
+    {
+      "id": "ACT2",
+      "nama": "End-to-End Canvas & BYO AI (MCP)",
+      "t": [21.2, 47.0],
+      "scenes": ["S03", "S04"],
+      "musik": {
+        "peran": "clean rhythmic lift with soft marimba/percussive groove",
+        "alasan": "signals transition from fragmented tools into one unified canvas + MCP flow"
+      }
+    },
+    {
+      "id": "ACT3",
+      "nama": "Taste Gates & Interactive Control",
+      "t": [47.0, 57.3],
+      "scenes": ["S05"],
+      "musik": {
+        "peran": "tight rhythmic lock synced to cursor clicks",
+        "alasan": "punctuates taste-gate PASS checks and the janengtran-style 3-beat widget crescendo"
+      }
+    },
+    {
+      "id": "ACT4",
+      "nama": "Persona Crescendo & CTA",
+      "t": [57.3, 71.0],
+      "scenes": ["S06"],
+      "musik": {
+        "peran": "warm, resolved chord lift into clean final chime",
+        "alasan": "gives weight to 'Canvas for Builder. Educator. Student.' and the tuntunly.com lockup"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "babak": "ACT1",
+      "title": "Open Canvas & Fragmented Handoffs",
+      "t": [0.0, 11.4],
+      "frames": [0, 342],
+      "beats": ["B01", "B02"],
+      "keyframes": [
+        {
+          "id": "S01-kf1",
+          "t": 0.0,
+          "frame": 0,
+          "description": "Warm #F9F7F3 BoardCanvas opens; TuntunlyBuddy (plan, idle) sits top-center as cursor taps its greeting pill and places the first sketch stroke and Note card."
+        },
+        {
+          "id": "S01-kf2",
+          "t": 4.2,
+          "frame": 126,
+          "description": "Additional rough notes and prompt scraps enter; TuntunlyBuddy shifts to 'surprised' as cursor drags a card toward the right boundary."
+        },
+        {
+          "id": "S01-kf3",
+          "t": 8.8,
+          "frame": 264,
+          "description": "Five separated app tabs (Notes, Figma, Chat, Timeline, Render) drift apart along dashed unlinked lines; TuntunlyBuddy switches to 'thinking' under 'Too many handoffs.'"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "babak": "ACT1",
+      "title": "Where Static Canvases Stop",
+      "t": [11.4, 21.2],
+      "frames": [342, 636],
+      "beats": ["B03", "B04"],
+      "keyframes": [
+        {
+          "id": "S02-kf1",
+          "t": 11.4,
+          "frame": 342,
+          "description": "Camera pushes 1.00x->1.08x onto a generic static moodboard & node cluster; cursor hovers a disabled Play badge while TuntunlyBuddy (research, thinking) inspects it."
+        },
+        {
+          "id": "S02-kf2",
+          "t": 15.6,
+          "frame": 468,
+          "description": "Cursor clicks the dead node — nothing animates; TuntunlyBuddy shifts to 'pointing' toward the empty track ahead as static boxes dim to 35% opacity."
+        },
+        {
+          "id": "S02-kf3",
+          "t": 19.0,
+          "frame": 570,
+          "description": "Cursor sweeps left-to-right clearing grey nodes; a crisp #7B5CE1 baseline rail enters from bottom as TuntunlyBuddy (build, idle) lands above 'Built to finish.'"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "babak": "ACT2",
+      "title": "Meet Tuntunly Canvas: End-to-End Flow",
+      "t": [21.2, 31.9],
+      "frames": [636, 957],
+      "beats": ["B05", "B06"],
+      "keyframes": [
+        {
+          "id": "S03-kf1",
+          "t": 21.2,
+          "frame": 636,
+          "description": "Cursor double-clicks center pill to expand the real Tuntunly Canvas header (Board / Sketch / Storyboard tabs); TuntunlyBuddy (plan, proud) anchors 'Tuntunly Canvas.'"
+        },
+        {
+          "id": "S03-kf2",
+          "t": 25.0,
+          "frame": 750,
+          "description": "Camera glides horizontally as Note card and Excalidraw sketch connect via #7B5CE1 connector into a structured design frame ('Notes to motion.')."
+        },
+        {
+          "id": "S03-kf3",
+          "t": 28.8,
+          "frame": 864,
+          "description": "Workspace switches to Storyboard mode; TuntunlyBuddy (build, working) tracks as a live React storyboard frame scrubs directly into rendered motion playback ('Live React storyboard.')."
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "babak": "ACT2",
+      "title": "Bring Your Own AI via MCP & Copy as Prompt",
+      "t": [31.9, 47.0],
+      "frames": [957, 1410],
+      "beats": ["B07", "B08"],
+      "keyframes": [
+        {
+          "id": "S04-kf1",
+          "t": 31.9,
+          "frame": 957,
+          "description": "Camera zooms 1.00x->1.10x onto the 'Connect AI' pill in the Canvas bar; cursor clicks it as TuntunlyBuddy (research, pointing) opens the MCP rail."
+        },
+        {
+          "id": "S04-kf2",
+          "t": 36.5,
+          "frame": 1095,
+          "description": "Claude, ChatGPT, and Coding Agent badges travel along #7B5CE1 lines and lock into 'MCP Connected' ('Your own AI.')."
+        },
+        {
+          "id": "S04-kf3",
+          "t": 42.5,
+          "frame": 1275,
+          "description": "Cursor clicks 'Copy as prompt' on a selected card, drops the prompt chip into the connected agent bar, and watches the frame refine live with zero credit/markup UI ('Copy as prompt.')."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "babak": "ACT3",
+      "title": "Taste Gates & Interactive Process Beat",
+      "t": [47.0, 57.3],
+      "frames": [1410, 1719],
+      "beats": ["B09", "B10"],
+      "keyframes": [
+        {
+          "id": "S05-kf1",
+          "t": 47.0,
+          "frame": 1410,
+          "description": "TuntunlyBuddy (review, checking) inspects an unbalanced frame; built-in taste gate card flags spacing & type scale, then snaps elements into clean alignment."
+        },
+        {
+          "id": "S05-kf2",
+          "t": 50.8,
+          "frame": 1524,
+          "description": "Hierarchy, Contrast, and Spacing pills flip to green #7EBB3C PASS checks; TuntunlyBuddy shifts to 'proud' beside 'Stay the director.'"
+        },
+        {
+          "id": "S05-kf3",
+          "t": 53.8,
+          "frame": 1614,
+          "description": "janengtran-style interactive triplet: cursor clicks 3 live Canvas widgets in tight sync with 'Your process.' (Board/Sketch), 'Your iterations.' (MCP/Prompt), and 'Your control.' (Gate/Render) while TuntunlyBuddy cycles plan -> build -> review."
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "babak": "ACT4",
+      "title": "Closing Crescendo & CTA",
+      "t": [57.3, 71.0],
+      "frames": [1719, 2130],
+      "beats": ["B11", "B12", "B13", "B14"],
+      "keyframes": [
+        {
+          "id": "S06-kf1",
+          "t": 57.3,
+          "frame": 1719,
+          "description": "Camera pulls back wide (1.12x->0.96x) revealing the entire connected Canvas pipeline (Notes -> Design -> Storyboard -> Video) under 'Built to finish.'"
+        },
+        {
+          "id": "S06-kf2",
+          "t": 61.4,
+          "frame": 1842,
+          "description": "HeyClicky-style crescendo: Builder (build buddy), Educator (research buddy), and Student (plan buddy) cards pop sequentially as cursor sweeps left-to-right."
+        },
+        {
+          "id": "S06-kf3",
+          "t": 65.5,
+          "frame": 1965,
+          "description": "Clean #F9F7F3 lockup: TuntunlyBuddy (plan, celebrate) above 'Tuntunly.' wordmark and 'The work behind your best work.'; cursor clicks solid #141414 'tuntunly.com' pill CTA (with subtle 'canvas.jadisatu.cloud' sub-note) and holds."
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "B01",
+      "scene": "S01",
+      "babak": "ACT1",
+      "t": [0.0, 6.1],
+      "frames": [0, 183],
+      "vo": "Every strong idea starts messy — a quick sketch, a rough note, an open thought.",
+      "written_words": 14,
+      "spoken_words": 14,
+      "layar": "Ideas start messy.",
+      "buddy": {
+        "role": "plan",
+        "expression": "idle -> surprised"
+      },
+      "cursor": "Enters bottom-right, taps TuntunlyBuddy greeting pill, draws first Excalidraw sketch stroke on #F9F7F3 paper.",
+      "ui_surface": "Warm #F9F7F3 BoardCanvas grid with Excalidraw freedraw stroke, Note card ('Launch hook'), Prompt card ('Draft beat 1').",
+      "kamera": "Gentle pull-back 1.04x -> 1.00x revealing scattered early fragments.",
+      "sfx": [
+        { "t": 0.2, "peran": "soft cursor click", "alasan": "cursor taps TuntunlyBuddy pill" },
+        { "t": 1.6, "peran": "paper sketch brush", "alasan": "freedraw stroke lands on canvas" }
+      ]
+    },
+    {
+      "id": "B02",
+      "scene": "S01",
+      "babak": "ACT1",
+      "t": [6.1, 11.4],
+      "frames": [183, 342],
+      "vo": "Then you bounce between five different tools just to make it move.",
+      "written_words": 12,
+      "spoken_words": 12,
+      "layar": "Too many handoffs.",
+      "buddy": {
+        "role": "plan",
+        "expression": "thinking"
+      },
+      "cursor": "Darts rapidly across 5 floating unlinked tool tabs trying to carry an asset.",
+      "ui_surface": "Five crisp 1px-bordered white window tabs (Notes, Figma, Chat, Timeline, Render) separated by dashed unlinked lines.",
+      "kamera": "Lateral pan following cursor right-to-left across disconnected tool gaps.",
+      "sfx": [
+        { "t": 6.8, "peran": "soft UI hover ticks", "alasan": "cursor bounces between unlinked tabs" }
+      ]
+    },
+    {
+      "id": "B03",
+      "scene": "S02",
+      "babak": "ACT1",
+      "t": [11.4, 15.6],
+      "frames": [342, 468],
+      "vo": "Most canvases stop at static moodboards and disconnected nodes.",
+      "written_words": 9,
+      "spoken_words": 9,
+      "layar": "Static stops early.",
+      "buddy": {
+        "role": "research",
+        "expression": "thinking -> pointing"
+      },
+      "cursor": "Hovers and clicks a disabled Play icon on a static moodboard node.",
+      "ui_surface": "Generic node-graph cluster with grey static moodboard boxes and an unplayable frame node on #F9F7F3.",
+      "kamera": "Slow push 1.00x -> 1.08x onto the frozen node.",
+      "sfx": [
+        { "t": 13.0, "peran": "muted tap", "alasan": "disabled Play icon fails to animate" }
+      ]
+    },
+    {
+      "id": "B04",
+      "scene": "S02",
+      "babak": "ACT1",
+      "t": [15.6, 21.2],
+      "frames": [468, 636],
+      "vo": "Not because the idea is weak — the system just stops too early.",
+      "written_words": 12,
+      "spoken_words": 12,
+      "layar": "Built to finish.",
+      "buddy": {
+        "role": "build",
+        "expression": "idle"
+      },
+      "cursor": "Sweeps left-to-right clearing dead grey nodes off the board.",
+      "ui_surface": "Clean #F9F7F3 transition state; grey nodes slide clear as a single #7B5CE1 baseline rail enters from bottom.",
+      "kamera": "Settles center-frame 1.08x -> 1.00x with crisp ease-out.",
+      "sfx": [
+        { "t": 18.8, "peran": "clean paper whoosh", "alasan": "cursor clears dead nodes and baseline rail locks" }
+      ]
+    },
+    {
+      "id": "B05",
+      "scene": "S03",
+      "babak": "ACT2",
+      "t": [21.2, 23.0],
+      "frames": [636, 690],
+      "vo": "Meet Tuntunly Canvas.",
+      "written_words": 3,
+      "spoken_words": 3,
+      "layar": "Tuntunly Canvas.",
+      "buddy": {
+        "role": "plan",
+        "expression": "proud"
+      },
+      "cursor": "Double-clicks center pill to expand the full Tuntunly Canvas workspace.",
+      "ui_surface": "Real Tuntunly Canvas top header ('T' avatar, board title, mode switch: Board / Sketch / Storyboard) + TuntunlyBuddy badge.",
+      "kamera": "Crisp 0.96x -> 1.00x snap-in framing the workspace header.",
+      "sfx": [
+        { "t": 21.3, "peran": "warm harmonic snap", "alasan": "Tuntunly Canvas workspace expands into focus" }
+      ]
+    },
+    {
+      "id": "B06",
+      "scene": "S03",
+      "babak": "ACT2",
+      "t": [23.0, 31.9],
+      "frames": [690, 957],
+      "vo": "It takes you end-to-end in one canvas — notes and sketches, to structured design, live React storyboards, and rendered motion video.",
+      "written_words": 20,
+      "spoken_words": 20,
+      "layar": "Notes to motion. / Live React storyboard.",
+      "buddy": {
+        "role": "plan -> build",
+        "expression": "pointing -> working"
+      },
+      "cursor": "Connects Note + Excalidraw Sketch card -> switches to Storyboard tab -> scrubs preview playhead.",
+      "ui_surface": "Real Canvas BoardCanvas cards + #7B5CE1 Connector -> structured design card -> Storyboard 16:9 frame + Direction panel + React code placeholder badge + rendered motion player.",
+      "kamera": "Continuous horizontal glide left-to-right across all 4 connected stages.",
+      "sfx": [
+        { "t": 24.5, "peran": "connector snap", "alasan": "cards link along #7B5CE1 path" },
+        { "t": 28.8, "peran": "storyboard scrub click", "alasan": "live React storyboard plays rendered motion preview" }
+      ]
+    },
+    {
+      "id": "B07",
+      "scene": "S04",
+      "babak": "ACT2",
+      "t": [31.9, 40.7],
+      "frames": [957, 1221],
+      "vo": "Driven by the AI you already pay for — plug in Claude, ChatGPT, or your own coding agent directly through MCP.",
+      "written_words": 20,
+      "spoken_words": 20,
+      "layar": "Your own AI.",
+      "buddy": {
+        "role": "research",
+        "expression": "pointing -> working"
+      },
+      "cursor": "Clicks 'Connect AI' button and activates MCP endpoint rail.",
+      "ui_surface": "Real Canvas 'Connect AI' control + MCP connection status pill linking Claude, ChatGPT, and Coding Agent icons into the active board.",
+      "kamera": "Smooth zoom-in 1.00x -> 1.10x onto the Connect AI / MCP rail.",
+      "sfx": [
+        { "t": 33.2, "peran": "UI toggle click", "alasan": "Connect AI opens MCP bridge" },
+        { "t": 37.0, "peran": "3 soft dock chimes", "alasan": "Claude, ChatGPT, and Coding Agent dock to MCP" }
+      ]
+    },
+    {
+      "id": "B08",
+      "scene": "S04",
+      "babak": "ACT2",
+      "t": [40.7, 47.0],
+      "frames": [1221, 1410],
+      "vo": "Copy any card as a prompt, with no extra AI subscription or token markup.",
+      "written_words": 14,
+      "spoken_words": 14,
+      "layar": "Copy as prompt.",
+      "buddy": {
+        "role": "build",
+        "expression": "proud"
+      },
+      "cursor": "Selects a Canvas card, clicks 'Copy as prompt', pastes into agent bar; card updates immediately.",
+      "ui_surface": "Selected Canvas card toolbar ('Copy as prompt' action) + prompt payload chip + updated storyboard frame card (no token/credit meter).",
+      "kamera": "Pull-back 1.10x -> 1.00x showing prompt round-trip completing on canvas.",
+      "sfx": [
+        { "t": 41.5, "peran": "copy pop", "alasan": "'Copy as prompt' copies structured card context" },
+        { "t": 44.5, "peran": "soft card update tick", "alasan": "agent applies edit cleanly to canvas card" }
+      ]
+    },
+    {
+      "id": "B09",
+      "scene": "S05",
+      "babak": "ACT3",
+      "t": [47.0, 53.8],
+      "frames": [1410, 1614],
+      "vo": "Built-in design rules and taste gates keep every frame cohesive — so you stay the director.",
+      "written_words": 15,
+      "spoken_words": 15,
+      "layar": "Stay the director.",
+      "buddy": {
+        "role": "review",
+        "expression": "checking -> proud"
+      },
+      "cursor": "Adjusts frame while taste-gate inspector verifies Hierarchy, Contrast, and Spacing into green PASS.",
+      "ui_surface": "Storyboard frame + compact 'AI Review' / Taste Gate checklist card showing Hierarchy, Contrast, Spacing flipping to #7EBB3C PASS pills.",
+      "kamera": "Tighten 1.00x -> 1.05x as checks lock PASS, then hold steady.",
+      "sfx": [
+        { "t": 49.5, "peran": "triple soft check ticks", "alasan": "Hierarchy, Contrast, Spacing pass taste gates" }
+      ]
+    },
+    {
+      "id": "B10",
+      "scene": "S05",
+      "babak": "ACT3",
+      "t": [53.8, 57.3],
+      "frames": [1614, 1719],
+      "vo": "Your process. Your iterations. Your control.",
+      "written_words": 6,
+      "spoken_words": 6,
+      "layar": "Your process. / Your iterations. / Your control.",
+      "buddy": {
+        "role": "plan -> build -> review",
+        "expression": "pointing -> working -> checking"
+      },
+      "cursor": "janengtran-style live clicks across 3 responsive Canvas widgets synced to each phrase.",
+      "ui_surface": "3 crisp modular Canvas widgets on a hairline grid: [1] Board & Sketch tile, [2] MCP & Prompt toggle, [3] Taste Gate & Render switch.",
+      "kamera": "Rhythmic micro-push 1.00x -> 1.04x on each click.",
+      "sfx": [
+        { "t": 53.9, "peran": "crisp click 1", "alasan": "'Your process.' widget engages" },
+        { "t": 55.0, "peran": "crisp click 2", "alasan": "'Your iterations.' widget engages" },
+        { "t": 56.1, "peran": "crisp click 3", "alasan": "'Your control.' widget locks" }
+      ]
+    },
+    {
+      "id": "B11",
+      "scene": "S06",
+      "babak": "ACT4",
+      "t": [57.3, 61.4],
+      "frames": [1719, 1842],
+      "vo": "One living workspace, built to finish what you start.",
+      "written_words": 9,
+      "spoken_words": 9,
+      "layar": "Built to finish.",
+      "buddy": {
+        "role": "build",
+        "expression": "proud"
+      },
+      "cursor": "Zooms out across the full completed project board.",
+      "ui_surface": "Wide bird's-eye view of the unified Canvas board showing Notes -> Design -> Storyboard -> Rendered Video connected cleanly.",
+      "kamera": "Smooth wide pull-back 1.12x -> 0.96x.",
+      "sfx": [
+        { "t": 57.5, "peran": "warm breath swell", "alasan": "camera pulls back to reveal full workspace" }
+      ]
+    },
+    {
+      "id": "B12",
+      "scene": "S06",
+      "babak": "ACT4",
+      "t": [61.4, 64.2],
+      "frames": [1842, 1926],
+      "vo": "Canvas for Builder. Educator. Student.",
+      "written_words": 5,
+      "spoken_words": 5,
+      "layar": "Builder. / Educator. / Student.",
+      "buddy": {
+        "role": "build + research + plan",
+        "expression": "proud / celebrate"
+      },
+      "cursor": "Sweeps smoothly across 3 persona cards popping sequentially left-to-right.",
+      "ui_surface": "Centered #F9F7F3 stage with 3 clean pill/card badges: Builder (build buddy), Educator (research buddy), Student (plan buddy).",
+      "kamera": "Centered step-in 0.96x -> 1.00x.",
+      "sfx": [
+        { "t": 62.1, "peran": "3 ascending soft pops", "alasan": "Builder, Educator, Student badges appear sequentially" }
+      ]
+    },
+    {
+      "id": "B13",
+      "scene": "S06",
+      "babak": "ACT4",
+      "t": [64.2, 67.6],
+      "frames": [1926, 2028],
+      "vo": "Tuntunly. The work behind your best work.",
+      "written_words": 7,
+      "spoken_words": 7,
+      "layar": "Tuntunly.",
+      "buddy": {
+        "role": "plan",
+        "expression": "proud"
+      },
+      "cursor": "Settles calmly beside the Tuntunly wordmark.",
+      "ui_surface": "Official Tuntunly wordmark (#141414 on #F9F7F3) + tagline 'The work behind your best work.' + TuntunlyBuddy.",
+      "kamera": "Static centered lockup with subtle buddy breath.",
+      "sfx": [
+        { "t": 64.3, "peran": "clean brand resolve chord", "alasan": "wordmark and tagline settle" }
+      ]
+    },
+    {
+      "id": "B14",
+      "scene": "S06",
+      "babak": "ACT4",
+      "t": [67.6, 71.0],
+      "frames": [2028, 2130],
+      "vo": "Try it now at tuntunly.com.",
+      "written_words": 5,
+      "spoken_words": 7,
+      "layar": "tuntunly.com",
+      "buddy": {
+        "role": "plan",
+        "expression": "celebrate"
+      },
+      "cursor": "Clicks the solid #141414 'tuntunly.com' pill CTA button, triggering subtle #7B5CE1 ring pulse.",
+      "ui_surface": "Solid #141414 pill CTA button ('tuntunly.com') with crisp #7B5CE1 click pulse and subtle secondary caption 'canvas.jadisatu.cloud'.",
+      "kamera": "Static hold through final 18-frame tail.",
+      "sfx": [
+        { "t": 68.8, "peran": "decisive final CTA click + soft chime", "alasan": "cursor clicks tuntunly.com CTA button" }
+      ]
+    }
+  ],
+  "strategic_flags": [
+    {
+      "topic": "BYO AI differentiation",
+      "conflict": "positioning/REPORT.md warns BYO-AI via MCP is table stakes (Wonder, Paper, pen.dev, Doop, Excalidraw+, tldraw already offer it).",
+      "resolution": "Act 2 leads with end-to-end storyboard -> live React -> rendered motion video as the primary white space, framing BYO-AI (MCP + Copy as prompt) as the frictionless engine."
+    },
+    {
+      "topic": "Three personas vs focused launch wedge",
+      "conflict": "positioning/REPORT.md recommends leading with builders/creators rather than front-loading 3 personas.",
+      "resolution": "Opening & body focus on the creator/builder workflow; 'Canvas for Builder. Educator. Student.' is placed at the Act 4 closing crescendo (01:01.4)."
+    },
+    {
+      "topic": "Domain routing & render bridge readiness",
+      "conflict": "merge-audit/REPORT.md notes tuntunly.com currently serves Pandu (paid keys), canvas.jadisatu.cloud was down on 28 Nov morning, and the Canvas->Remotion converter is ~35% complete.",
+      "resolution": "VO stays optimistic on benefits without naming limitations; flag to unify tuntunly.com / canvas.jadisatu.cloud routing before launch."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "bed": "/home/irfan/sfx/Epidemic/ruang/phonograph-vinyl-noise-crackle-turntable-01-408c4ead.wav",
+ "bed_lufs": -38.0,
+ "bed_hp_hz": 150.0,
+ "music": [
+  {
+   "from": 0.0,
+   "to": 20.6,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/kandidat/epidemic/ep-radar-focus.mp3",
+   "offset": 10.0,
+   "db": -11.5,
+   "eq": [
+    [
+     2200,
+     -4.0,
+     0.9
+    ],
+    [
+     1000,
+     -3.5,
+     1.1
+    ],
+    [
+     480,
+     -2.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "from": 20.6,
+   "to": 50.87,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/kandidat/epidemic/ep-starting-something-new.mp3",
+   "offset": 65.0,
+   "db": -11.5,
+   "eq": [
+    [
+     2200,
+     -4.0,
+     0.9
+    ],
+    [
+     1000,
+     -3.5,
+     1.1
+    ],
+    [
+     480,
+     -2.5,
+     1.2
+    ]
+   ]
+  },
+  {
+   "from": 50.87,
+   "to": 69.5,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/kandidat/epidemic/ep-on-my-way.mp3",
+   "offset": 50.0,
+   "db": -11.3,
+   "eq": [
+    [
+     2200,
+     -4.5,
+     0.9
+    ],
+    [
+     1000,
+     -3.5,
+     1.1
+    ],
+    [
+     480,
+     -2.5,
+     1.2
+    ]
+   ]
+  }
+ ],
+ "duck_db": -5.5,
+ "sfx_speech_db": -2.5
+}

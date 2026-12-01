@@ -1,0 +1,90 @@
+{
+ "roles": {
+  "whip": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/air/designed-whoosh-soft-airy-073cf199_trim.wav",
+  "push": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/air/ep-air-whoosh-wind-a951b5b5_trim.wav",
+  "seam": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/air/air-mixkit-1465_trim.wav",
+  "pan": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/air/whoosh-mids-16bb9f7c_trim.wav",
+  "mask": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/riser/riser-cymbal-reverse-crescendo-02-566b642a_trim.wav",
+  "riser": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/riser/ep-riser-short-fast-build-up-f49e5a72_trim.wav",
+  "slam": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/impact/ep-impact-crunchy-hits-01-95b31582.wav",
+  "hard-cut": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/glitch/ep-glitch-interface-lag-05-f37df555.wav",
+  "flash-riser": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/riser/riser-mixkit-1492_trim.wav",
+  "logo": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/impact/impact-freesound-648732_trim.wav",
+  "card-drop": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/taktil/notepad-page-turn-single-ffd6737b.wav",
+  "card-pile": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/taktil/paper-sheet-laminated-slide-01-91b5b50b.wav",
+  "snap": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/taktil/taktil-freesound-828802.wav",
+  "kt-tick": [
+   "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/mekanik/camera-sony-alpha-shutter-click-d8dd8d3d.wav",
+   "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/mekanik/mekanik-mixkit-1430_trim.wav"
+  ],
+  "ui-pop": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/ui/ep-ui-pops-digital-cute-d04f7b98.wav",
+  "ui-click": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/mekanik/led-plastic-button-press-single-ab33e364.wav",
+  "ui-success": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/ui/ep-ui-pops-digital-cute-d04f7b98.wav",
+  "check": [
+   "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/mekanik/keyboard-apple-key-press-single-d58cda3c.wav"
+  ]
+ },
+ "bed": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/sfx/ruang/ruang-freesound-329569.wav",
+ "music": [
+  {
+   "from": 0.0,
+   "to": 21.1,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/pakai/ep-constellations.mp3",
+   "offset": 123,
+   "db": -14,
+   "eq": [
+    [
+     2500,
+     -3.0,
+     0.9
+    ],
+    [
+     4000,
+     -1.0,
+     1.4
+    ]
+   ]
+  },
+  {
+   "from": 21.1,
+   "to": 51.6,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/pakai/ep-thu.mp3",
+   "offset": 44,
+   "db": -14,
+   "eq": [
+    [
+     2500,
+     -3.0,
+     0.9
+    ],
+    [
+     630,
+     -2.0,
+     1.4
+    ]
+   ]
+  },
+  {
+   "from": 51.6,
+   "to": 70.2,
+   "file": "/home/irfan/work/skill-development/projects/tuntunly-canvas/audio/music/pakai/ep-seaside-siesta.mp3",
+   "offset": 102,
+   "db": -14,
+   "eq": [
+    [
+     2500,
+     -3.0,
+     0.9
+    ],
+    [
+     800,
+     -2.6,
+     1.4
+    ]
+   ]
+  }
+ ],
+ "duck_db": -6.0,
+ "mix_lufs": -15.0,
+ "sfx_speech_db": -2.0
+}

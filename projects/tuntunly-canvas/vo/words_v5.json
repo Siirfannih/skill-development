@@ -1,0 +1,852 @@
+{
+ "audio_file": "vo/tuntunly_canvas_vo_megan_v5.mp3",
+ "voice": "1FmDfZG0Nx2dCk793S1a",
+ "model": "eleven_v3",
+ "words": [
+  {
+   "word": "Every",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "word": "strong",
+   "start": 0.286,
+   "end": 0.56
+  },
+  {
+   "word": "idea",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "word": "starts",
+   "start": 1.017,
+   "end": 1.36
+  },
+  {
+   "word": "messy",
+   "start": 1.427,
+   "end": 1.76
+  },
+  {
+   "word": "\u2014",
+   "start": 2.0,
+   "end": 2.24
+  },
+  {
+   "word": "a",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "word": "quick",
+   "start": 2.427,
+   "end": 2.56
+  },
+  {
+   "word": "sketch,",
+   "start": 2.629,
+   "end": 3.2
+  },
+  {
+   "word": "a",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "word": "rough",
+   "start": 3.32,
+   "end": 3.52
+  },
+  {
+   "word": "note,",
+   "start": 3.6,
+   "end": 4.0
+  },
+  {
+   "word": "an",
+   "start": 4.053,
+   "end": 4.16
+  },
+  {
+   "word": "empty",
+   "start": 4.2,
+   "end": 4.4
+  },
+  {
+   "word": "prompt.",
+   "start": 4.469,
+   "end": 5.04
+  },
+  {
+   "word": "Then",
+   "start": 5.136,
+   "end": 5.52
+  },
+  {
+   "word": "you",
+   "start": 5.54,
+   "end": 5.6
+  },
+  {
+   "word": "bounce",
+   "start": 5.634,
+   "end": 5.84
+  },
+  {
+   "word": "between",
+   "start": 5.89,
+   "end": 6.24
+  },
+  {
+   "word": "five",
+   "start": 6.288,
+   "end": 6.48
+  },
+  {
+   "word": "different",
+   "start": 6.512,
+   "end": 6.8
+  },
+  {
+   "word": "tools",
+   "start": 6.88,
+   "end": 7.28
+  },
+  {
+   "word": "just",
+   "start": 7.328,
+   "end": 7.52
+  },
+  {
+   "word": "to",
+   "start": 7.547,
+   "end": 7.6
+  },
+  {
+   "word": "make",
+   "start": 7.632,
+   "end": 7.76
+  },
+  {
+   "word": "it",
+   "start": 7.787,
+   "end": 7.84
+  },
+  {
+   "word": "move.",
+   "start": 7.936,
+   "end": 8.36
+  },
+  {
+   "word": "Most",
+   "start": 8.576,
+   "end": 9.28
+  },
+  {
+   "word": "canvases",
+   "start": 9.344,
+   "end": 9.92
+  },
+  {
+   "word": "leave",
+   "start": 9.947,
+   "end": 10.08
+  },
+  {
+   "word": "you",
+   "start": 10.1,
+   "end": 10.16
+  },
+  {
+   "word": "with",
+   "start": 10.192,
+   "end": 10.32
+  },
+  {
+   "word": "a",
+   "start": 10.36,
+   "end": 10.4
+  },
+  {
+   "word": "pile",
+   "start": 10.48,
+   "end": 10.8
+  },
+  {
+   "word": "of",
+   "start": 10.827,
+   "end": 10.88
+  },
+  {
+   "word": "disconnected",
+   "start": 10.929,
+   "end": 11.52
+  },
+  {
+   "word": "boxes.",
+   "start": 11.627,
+   "end": 12.24
+  },
+  {
+   "word": "Ask",
+   "start": 12.36,
+   "end": 12.72
+  },
+  {
+   "word": "any",
+   "start": 12.76,
+   "end": 12.88
+  },
+  {
+   "word": "chat",
+   "start": 12.944,
+   "end": 13.2
+  },
+  {
+   "word": "AI",
+   "start": 13.333,
+   "end": 13.6
+  },
+  {
+   "word": "to",
+   "start": 13.627,
+   "end": 13.68
+  },
+  {
+   "word": "turn",
+   "start": 13.728,
+   "end": 13.92
+  },
+  {
+   "word": "a",
+   "start": 13.96,
+   "end": 14.0
+  },
+  {
+   "word": "Figma",
+   "start": 14.04,
+   "end": 14.32
+  },
+  {
+   "word": "file",
+   "start": 14.384,
+   "end": 14.64
+  },
+  {
+   "word": "into",
+   "start": 14.672,
+   "end": 14.8
+  },
+  {
+   "word": "video",
+   "start": 14.88,
+   "end": 15.28
+  },
+  {
+   "word": "\u2014",
+   "start": 15.48,
+   "end": 15.68
+  },
+  {
+   "word": "and",
+   "start": 15.7,
+   "end": 15.76
+  },
+  {
+   "word": "you",
+   "start": 15.78,
+   "end": 15.84
+  },
+  {
+   "word": "get",
+   "start": 15.9,
+   "end": 16.08
+  },
+  {
+   "word": "AI",
+   "start": 16.24,
+   "end": 16.56
+  },
+  {
+   "word": "slop.",
+   "start": 16.66,
+   "end": 17.2
+  },
+  {
+   "word": "Your",
+   "start": 17.376,
+   "end": 17.76
+  },
+  {
+   "word": "tools",
+   "start": 17.813,
+   "end": 18.08
+  },
+  {
+   "word": "don't",
+   "start": 18.12,
+   "end": 18.32
+  },
+  {
+   "word": "speak",
+   "start": 18.36,
+   "end": 18.56
+  },
+  {
+   "word": "the",
+   "start": 18.58,
+   "end": 18.64
+  },
+  {
+   "word": "same",
+   "start": 18.688,
+   "end": 18.88
+  },
+  {
+   "word": "language.",
+   "start": 18.942,
+   "end": 19.52
+  },
+  {
+   "word": "Meet",
+   "start": 19.792,
+   "end": 20.56
+  },
+  {
+   "word": "Tuntunly",
+   "start": 20.68,
+   "end": 21.28
+  },
+  {
+   "word": "Canvas.",
+   "start": 21.371,
+   "end": 22.0
+  },
+  {
+   "word": "It",
+   "start": 22.267,
+   "end": 22.64
+  },
+  {
+   "word": "takes",
+   "start": 22.68,
+   "end": 22.88
+  },
+  {
+   "word": "you",
+   "start": 22.9,
+   "end": 22.96
+  },
+  {
+   "word": "from",
+   "start": 23.008,
+   "end": 23.2
+  },
+  {
+   "word": "first",
+   "start": 23.267,
+   "end": 23.6
+  },
+  {
+   "word": "note",
+   "start": 23.68,
+   "end": 24.0
+  },
+  {
+   "word": "to",
+   "start": 24.053,
+   "end": 24.16
+  },
+  {
+   "word": "final",
+   "start": 24.227,
+   "end": 24.56
+  },
+  {
+   "word": "video",
+   "start": 24.627,
+   "end": 24.96
+  },
+  {
+   "word": "in",
+   "start": 25.04,
+   "end": 25.2
+  },
+  {
+   "word": "one",
+   "start": 25.28,
+   "end": 25.52
+  },
+  {
+   "word": "canvas",
+   "start": 25.611,
+   "end": 26.16
+  },
+  {
+   "word": "\u2014",
+   "start": 26.36,
+   "end": 26.56
+  },
+  {
+   "word": "sketches,",
+   "start": 26.631,
+   "end": 27.28
+  },
+  {
+   "word": "structured",
+   "start": 27.324,
+   "end": 27.76
+  },
+  {
+   "word": "design,",
+   "start": 27.84,
+   "end": 28.56
+  },
+  {
+   "word": "live",
+   "start": 28.608,
+   "end": 28.8
+  },
+  {
+   "word": "React",
+   "start": 28.867,
+   "end": 29.2
+  },
+  {
+   "word": "storyboards,",
+   "start": 29.267,
+   "end": 30.08
+  },
+  {
+   "word": "and",
+   "start": 30.1,
+   "end": 30.16
+  },
+  {
+   "word": "rendered",
+   "start": 30.204,
+   "end": 30.56
+  },
+  {
+   "word": "motion.",
+   "start": 30.629,
+   "end": 31.56
+  },
+  {
+   "word": "Powered",
+   "start": 31.625,
+   "end": 32.08
+  },
+  {
+   "word": "by",
+   "start": 32.133,
+   "end": 32.24
+  },
+  {
+   "word": "the",
+   "start": 32.28,
+   "end": 32.4
+  },
+  {
+   "word": "AI",
+   "start": 32.533,
+   "end": 32.8
+  },
+  {
+   "word": "you",
+   "start": 32.86,
+   "end": 33.04
+  },
+  {
+   "word": "already",
+   "start": 33.09,
+   "end": 33.44
+  },
+  {
+   "word": "pay",
+   "start": 33.5,
+   "end": 33.68
+  },
+  {
+   "word": "for",
+   "start": 33.76,
+   "end": 34.0
+  },
+  {
+   "word": "\u2014",
+   "start": 34.24,
+   "end": 34.48
+  },
+  {
+   "word": "plug",
+   "start": 34.528,
+   "end": 34.72
+  },
+  {
+   "word": "in",
+   "start": 34.773,
+   "end": 34.88
+  },
+  {
+   "word": "Claude,",
+   "start": 34.949,
+   "end": 35.52
+  },
+  {
+   "word": "ChatGPT,",
+   "start": 35.584,
+   "end": 36.56
+  },
+  {
+   "word": "or",
+   "start": 36.613,
+   "end": 36.72
+  },
+  {
+   "word": "your",
+   "start": 36.752,
+   "end": 36.88
+  },
+  {
+   "word": "own",
+   "start": 36.92,
+   "end": 37.04
+  },
+  {
+   "word": "coding",
+   "start": 37.086,
+   "end": 37.36
+  },
+  {
+   "word": "agent",
+   "start": 37.413,
+   "end": 37.68
+  },
+  {
+   "word": "through",
+   "start": 37.71,
+   "end": 37.92
+  },
+  {
+   "word": "MCP.",
+   "start": 38.08,
+   "end": 38.72
+  },
+  {
+   "word": "Copy",
+   "start": 38.896,
+   "end": 39.6
+  },
+  {
+   "word": "any",
+   "start": 39.68,
+   "end": 39.92
+  },
+  {
+   "word": "card",
+   "start": 39.984,
+   "end": 40.24
+  },
+  {
+   "word": "as",
+   "start": 40.267,
+   "end": 40.32
+  },
+  {
+   "word": "a",
+   "start": 40.36,
+   "end": 40.4
+  },
+  {
+   "word": "prompt.",
+   "start": 40.469,
+   "end": 41.16
+  },
+  {
+   "word": "No",
+   "start": 41.253,
+   "end": 41.44
+  },
+  {
+   "word": "extra",
+   "start": 41.493,
+   "end": 41.76
+  },
+  {
+   "word": "AI",
+   "start": 41.867,
+   "end": 42.08
+  },
+  {
+   "word": "subscription.",
+   "start": 42.129,
+   "end": 42.8
+  },
+  {
+   "word": "No",
+   "start": 42.933,
+   "end": 43.2
+  },
+  {
+   "word": "token",
+   "start": 43.267,
+   "end": 43.6
+  },
+  {
+   "word": "markup.",
+   "start": 43.669,
+   "end": 44.12
+  },
+  {
+   "word": "Built-in",
+   "start": 44.293,
+   "end": 45.12
+  },
+  {
+   "word": "design",
+   "start": 45.177,
+   "end": 45.52
+  },
+  {
+   "word": "rules",
+   "start": 45.573,
+   "end": 45.84
+  },
+  {
+   "word": "and",
+   "start": 45.86,
+   "end": 45.92
+  },
+  {
+   "word": "taste",
+   "start": 45.987,
+   "end": 46.32
+  },
+  {
+   "word": "gates",
+   "start": 46.373,
+   "end": 46.64
+  },
+  {
+   "word": "keep",
+   "start": 46.688,
+   "end": 46.88
+  },
+  {
+   "word": "every",
+   "start": 46.947,
+   "end": 47.28
+  },
+  {
+   "word": "frame",
+   "start": 47.333,
+   "end": 47.6
+  },
+  {
+   "word": "cohesive",
+   "start": 47.671,
+   "end": 48.24
+  },
+  {
+   "word": "\u2014",
+   "start": 48.36,
+   "end": 48.48
+  },
+  {
+   "word": "so",
+   "start": 48.533,
+   "end": 48.64
+  },
+  {
+   "word": "you",
+   "start": 48.7,
+   "end": 48.88
+  },
+  {
+   "word": "stay",
+   "start": 48.928,
+   "end": 49.12
+  },
+  {
+   "word": "the",
+   "start": 49.16,
+   "end": 49.28
+  },
+  {
+   "word": "director.",
+   "start": 49.333,
+   "end": 49.84
+  },
+  {
+   "word": "Your",
+   "start": 50.064,
+   "end": 50.64
+  },
+  {
+   "word": "process.",
+   "start": 50.72,
+   "end": 51.36
+  },
+  {
+   "word": "Your",
+   "start": 51.456,
+   "end": 51.84
+  },
+  {
+   "word": "iterations.",
+   "start": 51.913,
+   "end": 52.88
+  },
+  {
+   "word": "Your",
+   "start": 52.928,
+   "end": 53.12
+  },
+  {
+   "word": "control.",
+   "start": 53.2,
+   "end": 53.84
+  },
+  {
+   "word": "One",
+   "start": 54.39,
+   "end": 54.72
+  },
+  {
+   "word": "living",
+   "start": 54.777,
+   "end": 55.12
+  },
+  {
+   "word": "workspace,",
+   "start": 55.184,
+   "end": 55.96
+  },
+  {
+   "word": "built",
+   "start": 55.993,
+   "end": 56.16
+  },
+  {
+   "word": "to",
+   "start": 56.213,
+   "end": 56.32
+  },
+  {
+   "word": "finish",
+   "start": 56.366,
+   "end": 56.64
+  },
+  {
+   "word": "what",
+   "start": 56.672,
+   "end": 56.8
+  },
+  {
+   "word": "you",
+   "start": 56.84,
+   "end": 56.96
+  },
+  {
+   "word": "start.",
+   "start": 57.027,
+   "end": 57.44
+  },
+  {
+   "word": "A",
+   "start": 57.72,
+   "end": 57.92
+  },
+  {
+   "word": "canvas",
+   "start": 57.977,
+   "end": 58.32
+  },
+  {
+   "word": "for",
+   "start": 58.36,
+   "end": 58.48
+  },
+  {
+   "word": "builders.",
+   "start": 58.542,
+   "end": 59.12
+  },
+  {
+   "word": "Educators.",
+   "start": 59.2,
+   "end": 60.32
+  },
+  {
+   "word": "Students.",
+   "start": 60.356,
+   "end": 60.72
+  },
+  {
+   "word": "Anyone.",
+   "start": 60.823,
+   "end": 61.48
+  },
+  {
+   "word": "Tuntunly.",
+   "start": 61.84,
+   "end": 62.8
+  },
+  {
+   "word": "The",
+   "start": 62.9,
+   "end": 63.2
+  },
+  {
+   "word": "work",
+   "start": 63.264,
+   "end": 63.52
+  },
+  {
+   "word": "behind",
+   "start": 63.577,
+   "end": 63.92
+  },
+  {
+   "word": "your",
+   "start": 63.952,
+   "end": 64.08
+  },
+  {
+   "word": "best",
+   "start": 64.144,
+   "end": 64.4
+  },
+  {
+   "word": "work.",
+   "start": 64.464,
+   "end": 64.88
+  },
+  {
+   "word": "Try",
+   "start": 65.02,
+   "end": 65.44
+  },
+  {
+   "word": "it",
+   "start": 65.493,
+   "end": 65.6
+  },
+  {
+   "word": "now",
+   "start": 65.68,
+   "end": 65.92
+  },
+  {
+   "word": "at",
+   "start": 66.027,
+   "end": 66.24
+  },
+  {
+   "word": "tuntunly.com.",
+   "start": 66.28,
+   "end": 67.68
+  }
+ ]
+}
