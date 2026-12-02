@@ -5,7 +5,10 @@ MG = os.path.join(os.path.dirname(__file__), "..", "..")
 BERKAS = ["cookbook/00-core-invariants.md", "cookbook/05-audio-sfx-pacing/A01-five-pillars-and-natural-level.md",
           "cookbook/INDEX.md", "references/dunia-visual.md", "guide/referensi/jefferson-fisher.md", "references/audio.md",
           "guide/sfx/FAMILI.md"]
-DILARANG = [r"5 Pilar", r"lima pilar", r"Bed ambien tetap ada", r"bed ambient sangat tipis", r"drone/room tone"]
+import glob
+BERKAS += sorted(os.path.relpath(f, MG) for f in glob.glob(os.path.join(MG, "references/tema/*.md")))
+BERKAS += ["cookbook/CATALOG.md", "cookbook/POLA.md"]
+DILARANG = [r"5 Pilar", r"lima pilar", r"Five Pillars", r"bed ambien tetap", r"bed \+ room tone", r"bed musik ±20", r"(?<!tanpa )bed ruang", r"Bed ambien tetap ada", r"bed ambient sangat tipis", r"drone/room tone"]
 
 
 class BedOpsional(unittest.TestCase):

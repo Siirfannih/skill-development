@@ -37,7 +37,7 @@ Folder: `../../guide/referensi/sheets/keyframes/`
 
 **SD2 Bentuk bunyi = panjang gerak.** Perubahan ≤ 2 f → klik mekanik ≤ 135 ms, −0,5…+1 f; sapuan 8–24 f → swell rendah sepanjang gestur; batas babak → dentum ≤ 0,5 dtk. Potong keras = klik atau senyap; whoosh hanya untuk gerak cepat terlihat. → Niat: telinga membaca bobot gerak. → Frame: tidak ada bunyi di frame diam. → Penonton (hipotesis): gerak terasa berbobot. → Gagal bila ekor dipotong tanpa fade (koreksi user). → Bukti: 93, 94-k13, 23. Belum didengar.
 
-**SD3 Energi lewat lapisan musik.** Musik konstan di bawah VO; babak baru = instrumen masuk (bass di kata pertama, drum di babak akhir), bukan riser. Pemicu: sebelum klik kirim/logo, stem musik turun 0,3–0,8 dtk; bed ambien tetap. → Niat: naik-turun organik tanpa mencekik VO. → Frame: klimaks punya ruang. → Penonton (hipotesis): merasakan babak tanpa diberi tahu. → Gagal bila riser di tiap kalimat. → Bukti: 93, 65, 23; stop-down 07, 35, 49, 94-k13. Belum didengar.
+**SD3 Energi lewat lapisan musik.** Musik konstan di bawah VO; babak baru = instrumen masuk (bass di kata pertama, drum di babak akhir), bukan riser. Pemicu: sebelum klik kirim/logo, stem musik turun 0,3–0,8 dtk; tanpa bed ambien (kecuali pemilik memintanya). → Niat: naik-turun organik tanpa mencekik VO. → Frame: klimaks punya ruang. → Penonton (hipotesis): merasakan babak tanpa diberi tahu. → Gagal bila riser di tiap kalimat. → Bukti: 93, 65, 23; stop-down 07, 35, 49, 94-k13. Belum didengar.
 
 ## 6. Anti-contoh (`../../cookbook/contoh-gagal/`)
 - `04-builder-trap-biru-gelap.jpg`: navy + kotak biru melayang. Kondisi: dunia digelapkan seragam agar "terasa tech"; tidak ada pemisahan bidang.

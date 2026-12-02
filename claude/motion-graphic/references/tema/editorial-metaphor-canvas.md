@@ -52,7 +52,7 @@ Folder: `../../guide/referensi/sheets/keyframes/`
 ## 7. Contoh kerja (9:16, 1080×1920)
 **A. Jadisatu, hook "Posting tiap hari, tapi yang beli tetap sepi?"**
 Sebelum (uji F6): gelap; bel garis 626 px, pusat y 1190; garis meja y 1450; titik biru di tombol; 3 kotak postingan 96 px redup; kalimat 104 px, "sepi?" 250 px. Cue: denyut f0, foley kertas di kotak.
-Sesudah: garis meja dan kotak dibuang; bel 640 px, pusat y 1180; dasar teks 50 px di atas puncak bel; kalimat 96 px redup→putih per kata, "sepi?" 240 px (2,5×) sendirian; titik biru satu-satunya aksen. Cue: bed + room tone sejak f0, denyut rendah saat bel mendarat, tanpa foley, bel tak berbunyi.
+Sesudah: garis meja dan kotak dibuang; bel 640 px, pusat y 1180; dasar teks 50 px di atas puncak bel; kalimat 96 px redup→putih per kata, "sepi?" 240 px (2,5×) sendirian; titik biru satu-satunya aksen. Cue: tanpa bed/room tone (kecuali pemilik memintanya), suara dari f0, denyut rendah saat bel mendarat, tanpa foley, bel tak berbunyi.
 Alasan: 5 kelompok elemen vs 2–4 di referensi; kotak merebut mata dan butuh cue kedua; "tiap hari" sudah di VO. Bel diam = makna; bunyinya menjawab pertanyaan yang harus menggantung. VO 10 kata = 4,3 dtk → jendela diperpanjang.
 
 **B. Soalnya Gini, "Tahu belum tentu paham"**
