@@ -59,7 +59,36 @@ class LantaiVoSangatBising(unittest.TestCase):
         vo, mu, fx, sr, _ = mix_check._sintetis(floor_db=-75.0)
         g, info = mix_check.cek_bising(vo, fx, sr)
         self.assertEqual(g, [])
-        self.assertNotIn("p10_vo_dbfs", info)
+
+    def test_lantai_lebih_dari_minus_55_di_jeda_selalu_gagal(self):
+        """Uji tepi AUDIT-S0-R3: amp 0,15 dan 0,10, lantai −30…−40 dBFS (dulu −36/−38 false-pass, tak monoton)."""
+        for amp in (0.15, 0.10):
+            for floor in (-30, -32, -34, -36, -38, -40, -45, -50):
+                rng = np.random.default_rng(5); t = np.arange(40 * SR) / SR
+                gate = ((t % 1.0) < 0.6).astype(float)
+                vo = amp * np.sin(2 * np.pi * 180 * t) * gate + rng.standard_normal(len(t)) * 10 ** (floor / 20)
+                g, _ = mix_check.cek_bising(vo, np.zeros_like(vo), SR)
+                self.assertTrue(any("lantai bising" in x for x in g), (amp, floor, g))
+
+    def test_lantai_di_bawah_minus_55_lulus(self):
+        for floor in (-60, -70, -80):
+            rng = np.random.default_rng(5); t = np.arange(40 * SR) / SR
+            gate = ((t % 1.0) < 0.6).astype(float)
+            vo = 0.15 * np.sin(2 * np.pi * 180 * t) * gate + rng.standard_normal(len(t)) * 10 ** (floor / 20)
+            self.assertEqual(mix_check.cek_bising(vo, np.zeros_like(vo), SR)[0], [], floor)
+
+    def test_vo_bersih_potong_rapat_tanpa_jeda_tidak_false_fail(self):
+        """Uji tepi AUDIT-S0-R3 (E23): bicara kontinu, tanpa jeda ≥ 300 ms, dinamika suku kata; dulu p10 −31 gagal palsu."""
+        rng = np.random.default_rng(9); t = np.arange(40 * SR) / SR
+        seg = rng.uniform(0.02, 1.0, int(40 / 0.1) + 1)               # amplitudo acak per 100 ms (jeda dangkal, tak ada gerombol)
+        env = np.repeat(seg, int(0.1 * SR))[:len(t)]
+        vo = 0.3 * env * np.sin(2 * np.pi * 180 * t) + rng.standard_normal(len(t)) * 10 ** (-65 / 20)
+        self.assertEqual(mix_check.cek_bising(vo, np.zeros_like(vo), SR)[0], [])
+
+    def test_sinus_kontinu_tanpa_jeda_tidak_diukur(self):
+        vo = 0.3 * np.sin(2 * np.pi * 180 * np.arange(10 * SR) / SR)
+        self.assertIsNone(mix_check.lantai_klaster(vo, SR))
+        self.assertEqual(mix_check.cek_bising(vo, np.zeros_like(vo), SR)[0], [])
 
 
 class KlasifikasiWhoosh(unittest.TestCase):
