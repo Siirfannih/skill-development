@@ -130,12 +130,12 @@ def validate_voice(audio, words, source_words, cut_map, voice_source, warisan=Fa
     return evidence
 
 
-def validate_sfx(state, cues, objects, ref_density=0.0, warisan=False):
+def validate_sfx(state, cues, objects, ref_density=0.0, warisan=False, bed=False):
     visual = state["stages"].get("visual")
     if not visual:
         raise SystemExit("FAIL: SFX disusun dari event visual; kunci visual dulu")
     if warisan and not objects:
-        cmd = [sys.executable, str(HERE / "sfx_density.py"), visual["file"], cues]
+        cmd = [sys.executable, str(HERE / "sfx_density.py"), visual["file"], cues] + (["--bed"] if bed else [])
         run_gate(cmd, "spam atau palet terlarang (video lama: daftar objek belum ada)")
         return
     if not objects or not Path(objects).exists():
@@ -143,6 +143,8 @@ def validate_sfx(state, cues, objects, ref_density=0.0, warisan=False):
     cmd = [sys.executable, str(HERE / "sfx_density.py"), visual["file"], cues, "--objects", objects]
     if ref_density > 0:
         cmd += ["--ref-density", str(ref_density)]
+    if bed:
+        cmd.append("--bed")   # pemilik meminta bed untuk proyek ini
     run_gate(cmd, "objek tanpa SFX, peran tidak konsisten, spam, atau palet terlarang")
 
 
@@ -163,6 +165,7 @@ def main():
     ap.add_argument("--guard-exceptions", default="", help="JSON pengecualian guard 50 ms bernama-berbukti (cut_check --guard-exceptions)")
     ap.add_argument("--terima-pelan", default="", help="alasan tertulis menerima level sumber (voice_level --terima-pelan); hanya lulus bila gain bersih tidak mungkin")
     ap.add_argument("--voice-source", default="", help="stem suara sumber sebelum proses (bukti level tidak diturunkan)")
+    ap.add_argument("--bed", action="store_true", help="pemilik meminta bed ambien untuk proyek ini (diteruskan ke sfx_density --bed; tersimpan di kunci sfx)")
     ap.add_argument("--objects", default="", help="objects.json: objek/visual yang muncul atau bergerak")
     ap.add_argument("--warisan", action="store_true", help="check video lama (qc/revisi.json): bukti yang belum ada di aturan "
                     "lama (voice_source, objects) tidak diwajibkan selama lapisan itu tidak dikunci ulang")
@@ -197,7 +200,7 @@ def main():
             evidence = validate_voice(f, a.words, a.source_words, a.cut_map, a.voice_source, guard_exceptions=a.guard_exceptions, terima_pelan=a.terima_pelan)
             accepted = evidence.pop("_terima_pelan", None)
         if st == "sfx":
-            validate_sfx(s, f, a.objects, a.ref_density)
+            validate_sfx(s, f, a.objects, a.ref_density, bed=a.bed)
             evidence = {"objects": {"file": str(Path(a.objects).resolve()), "sha": sha(a.objects)}}
         if st == "musik":
             if not a.peran.strip() or not a.alasan.strip():
@@ -213,6 +216,7 @@ def main():
             rec["terima_pelan"] = accepted
         if st == "sfx":
             rec["ref_density"] = a.ref_density
+            rec["bed"] = bool(a.bed)
         if st == "musik":
             rec.update(peran=a.peran, alasan=a.alasan, didengar=a.didengar)
         # mengunci ulang tahap awal membuat tahap sesudahnya basi (dilaporkan oleh check), tidak dihapus diam-diam
@@ -252,7 +256,7 @@ def main():
     if sfx and not fails:
         try:
             validate_sfx(s, sfx["file"], sfx.get("evidence", {}).get("objects", {}).get("file", ""),
-                         float(sfx.get("ref_density", 0)), warisan=a.warisan)
+                         float(sfx.get("ref_density", 0)), warisan=a.warisan, bed=bool(sfx.get("bed")))
         except SystemExit as error:
             fails.append(str(error))
     print(f"mode {s['mode']}: " + " -> ".join(f"{x}{'✓' if x in s['stages'] else '·'}" for x in seq))

@@ -161,6 +161,42 @@ class AudioPhoneGate(unittest.TestCase):
             self.assertNotEqual(run(sys.executable, PHONE, "--root", d, "--gate").returncode, 0)
 
 
+class GerbangProduksiIzinBed(unittest.TestCase):
+    """Bed atas permintaan pemilik harus bisa lolos lewat gerbang resmi (IZINKAN_BED=1 atau qc/izinkan_bed); tanpa izin gagal."""
+    def siap(self, d):
+        os.makedirs(f"{d}/proyek/audio"); AudioPhoneGate().tulis(f"{d}/proyek/audio")
+        sf.write(f"{d}/proyek/audio/stem_bed_ruang.wav", np.zeros(SR), SR)
+        return f"{d}/proyek"
+
+    def test_bed_tanpa_izin_gagal_dengan_pesan_mix_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = run("bash", PRODUKSI, self.siap(d), "", sys.executable)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertIn("bed/ambien tanpa izin", r.stdout); self.assertIn("mix_check", r.stdout)
+
+    def test_bed_dengan_izin_env_atau_berkas_lulus(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.siap(d)
+            r = run("bash", PRODUKSI, p, "", sys.executable, env={**os.environ, "IZINKAN_BED": "1"})
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            os.makedirs(f"{p}/qc"); open(f"{p}/qc/izinkan_bed", "w").close()
+            r = run("bash", PRODUKSI, p, "", sys.executable)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+class AudioOrderTerusBed(unittest.TestCase):
+    def test_validate_sfx_meneruskan_bed(self):
+        sys.path.insert(0, str(S / "gate"))
+        import audio_order
+        from unittest import mock
+        st = {"stages": {"visual": {"file": "v.mp4"}}}
+        with mock.patch.object(audio_order, "run_gate") as rg, mock.patch.object(audio_order.Path, "exists", return_value=True):
+            audio_order.validate_sfx(st, "c.json", "o.json", bed=True)
+            self.assertIn("--bed", rg.call_args[0][0])
+            audio_order.validate_sfx(st, "c.json", "o.json")
+            self.assertNotIn("--bed", rg.call_args[0][0])
+
+
 class SfxComfortGate(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory(); d = self.t.name; sr = 44100; t = np.arange(sr) / sr
@@ -285,7 +321,7 @@ class GerbangProduksi(unittest.TestCase):
     def test_stem_tanpa_mix_memblokir(self):
         for n in ("stem_vo", "stem_music", "stem_sfx"):
             sf.write(str(self.p / f"qc/{n}.wav"), np.zeros(SR), SR)
-        r = self.jalan(); self.assertEqual(r.returncode, 1); self.assertIn("GAGAL gerbang speaker HP", r.stdout)
+        r = self.jalan(); self.assertEqual(r.returncode, 1); self.assertIn("GAGAL gerbang audio", r.stdout)
 
     @unittest.skipUnless(FONT, "tidak ada font TTF sistem")
     def test_komposisi_gagal_memblokir(self):

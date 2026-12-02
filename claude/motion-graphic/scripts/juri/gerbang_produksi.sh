@@ -20,6 +20,8 @@
 #              kontras APCA, warna nanggung. Node atau node_modules hilang = GAGAL (fail-closed). Lewati hanya dengan alasan tertulis
 #              di qc/warna_lewati.txt (>= 20 huruf selain komentar #); laporan JSON: qc/warna.json.
 #   POTONG     sfx_potong.json di folder audio terkunci, <proyek>/audio, atau <proyek>/qc -> audio/sfx_potong.py --laporan.
+#   BED        bed ambien hanya atas permintaan pemilik: IZINKAN_BED=1 atau file <proyek>/qc/izinkan_bed (diteruskan ke
+#              audio_phone.py --izinkan-bed). Tanpa izin, stem bed/ambien/ruang atau bed konstan = GAGAL.
 #   HP         stem_vo.wav + stem_music.wav + stem_sfx.wav di salah satu folder itu -> audio/audio_phone.py --gate
 #              (mix.wav dan cues.json wajib ada di folder yang sama).
 set -uo pipefail
@@ -29,6 +31,7 @@ for a in "$@"; do if [ "$a" = "--ketat" ]; then FLAG_KETAT=1; else ARGS+=("$a");
 [ "${#ARGS[@]}" -ge 1 ] || { sed -n '2,20p' "$0"; exit 1; }
 P="$(cd "${ARGS[0]}" && pwd)" || exit 1; AUDIO_DIR="${ARGS[1]:-$P/audio}"; PY="${ARGS[2]:-python3}"
 R="$P/remotion"; QC="$P/qc"; gagal=0; KETAT=(); WAJIB=0
+BED=(); { [ "${IZINKAN_BED:-0}" = "1" ] || [ -f "$QC/izinkan_bed" ]; } && BED=(--izinkan-bed)
 
 if [ "$FLAG_KETAT" = 1 ]; then KETAT=(--ketat); WAJIB=1; echo "komposisi ketat: semua tanda memblokir (flag --ketat)"
 elif [ -f "$QC/ketat" ]; then
@@ -90,8 +93,8 @@ for d in "$AUDIO_DIR" "$P/audio" "$QC"; do
       || { echo "GAGAL gerbang potong SFX ($d/sfx_potong.json): potong di jeda sunyi atau fade 150-300 ms yang selesai di batas objek."; gagal=1; }
   fi
   if [ -f "$d/stem_vo.wav" ] && [ -f "$d/stem_music.wav" ] && [ -f "$d/stem_sfx.wav" ]; then
-    "$PY" "$HERE/../audio/audio_phone.py" --root "$d" --gate \
-      || { echo "GAGAL gerbang speaker HP ($d): SFX harsh harus 0 dan median VO clarity >= 8 dB (audio_phone.py --root $d --list)."; gagal=1; }
+    "$PY" "$HERE/../audio/audio_phone.py" --root "$d" --gate "${BED[@]}" \
+      || { echo "GAGAL gerbang audio ($d): SFX harsh 0, median VO clarity >= 8 dB, dan mix_check (musik terdengar, lantai VO <= -55 dBFS, tanpa bed liar, whoosh halus); rincian per cek ada di baris di atas (audio_phone.py --root $d --list)."; gagal=1; }
   fi
 done
 exit "$gagal"
