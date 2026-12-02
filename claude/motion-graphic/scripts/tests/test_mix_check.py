@@ -180,5 +180,22 @@ class BerkasHilang(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
 
 
+    def test_audio_phone_gate_t_infinity_tidak_overflow(self):
+        """Uji tepi AUDIT-S0-R3: t = Infinity/NaN (JSON longgar) dulu OverflowError di audio_phone.py."""
+        import subprocess, sys as _s
+        ap = os.path.join(os.path.dirname(mix_check.__file__), "audio_phone.py")
+        vo, mu, fx, sr, _ = mix_check._sintetis()
+        import soundfile as sf
+        with tempfile.TemporaryDirectory() as d:
+            for n, x in (("stem_vo.wav", vo), ("stem_music.wav", mu), ("stem_sfx.wav", fx), ("mix.wav", vo + mu + fx)):
+                sf.write(os.path.join(d, n), x, 48000)
+            with open(os.path.join(d, "cues.json"), "w") as f:
+                f.write('[{"kind": "whoosh", "t": Infinity}, {"kind": "whoosh", "t": NaN}]')
+            r = subprocess.run([_s.executable, ap, "--root", d, "--gate"], capture_output=True, text=True)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertNotIn("OverflowError", r.stderr + r.stdout)
+        self.assertIn("2 cue", r.stdout)
+        self.assertEqual(r.returncode, 1)
+
 if __name__ == "__main__":
     unittest.main()
