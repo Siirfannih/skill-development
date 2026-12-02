@@ -308,21 +308,21 @@ class SfxPolicyTests(unittest.TestCase):
     BED = dict(t=0.0, dur=6.0, pilar="bed", peran="bed_ruang", alasan="pilar 1: tanpa hening digital",
                file="/sfx/room-tone.wav", dengar="quiet room tone")
 
-    def _catat(self, cues, bed=True):
+    def _catat(self, cues, bed=False, wajib_bed=False):
         """Temuan sfx_density = CATATAN: keluar 0 bawaan, keluar 1 dengan --ketat. Mengembalikan keluaran bawaan."""
-        code, output = self._run_gate(cues, bed)
+        code, output = self._run_gate(cues, bed, wajib_bed=wajib_bed)
         self.assertEqual(code, 0, output); self.assertIn("CATATAN", output)
-        code_k, _ = self._run_gate(cues, bed, ketat=True)
+        code_k, _ = self._run_gate(cues, bed, ketat=True, wajib_bed=wajib_bed)
         self.assertEqual(code_k, 1)
         return output
 
-    def _run_gate(self, cues, bed=True, ketat=False):
+    def _run_gate(self, cues, bed=False, ketat=False, wajib_bed=False):
         cues = ([dict(self.BED)] if bed else []) + list(cues)
         with tempfile.TemporaryDirectory() as folder:
             cue_path = Path(folder) / "cues.json"
             cue_path.write_text(json.dumps(cues))
             output = io.StringIO()
-            with patch.object(sfx_density.sys, "argv", ["sfx_density.py", "unused.mp4", str(cue_path)] + (["--ketat"] if ketat else [])), \
+            with patch.object(sfx_density.sys, "argv", ["sfx_density.py", "unused.mp4", str(cue_path)] + (["--ketat"] if ketat else []) + (["--bed"] if wajib_bed else [])), \
                     patch.object(sfx_density, "visual_events", return_value=(np.array([]), 6.0)), \
                     redirect_stdout(output), self.assertRaises(SystemExit) as exited:
                 sfx_density.main()
@@ -350,12 +350,18 @@ class SfxPolicyTests(unittest.TestCase):
         output = self._catat(cues)
         self.assertIn("bunyi per kata", output)
 
-    def test_missing_or_short_bed_fails(self):
-        output = self._catat(self._cues([1.0, 3.0]), bed=False)
+    def test_bed_is_optional_and_only_measured_when_requested(self):
+        code, output = self._run_gate(self._cues([1.0, 3.0]), bed=False)
+        self.assertEqual(code, 0, output); self.assertNotIn("pilar bed", output)
+        output = self._catat(self._cues([1.0, 3.0]), bed=False, wajib_bed=True)
         self.assertIn("pilar bed", output)
         short = dict(self.BED, dur=2.0)
-        output = self._catat([short] + self._cues([1.0, 3.0]), bed=False)
+        output = self._catat([short] + self._cues([1.0, 3.0]), bed=False, wajib_bed=True)
         self.assertIn("pilar bed", output)
+
+    def test_bed_without_permission_is_noted(self):
+        output = self._catat(self._cues([1.0, 3.0]), bed=True)
+        self.assertIn("tanpa --bed", output)
 
     def test_wood_tick_dicatat_sebagai_informasi(self):
         output = self._catat(self._ticks(4, files=("/sfx/soft-wood-tap.wav", "/sfx/key-b.wav")))

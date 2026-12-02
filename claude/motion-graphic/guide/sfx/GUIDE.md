@@ -1,6 +1,6 @@
-# SFX: lima pilar sound design, satu cue untuk setiap objek/visual penting
+# SFX: pilar sound design, satu cue untuk setiap objek/visual penting
 
-**Tujuan.** Video terdengar seperti satu ruang yang hidup: bed ambien konstan di bawah semuanya, dan setiap objek atau visual yang muncul/bergerak punya satu bunyi dari pilarnya: transisi kamera & split, tick KT & UI (mode per proyek, bervariasi), foley taktil, aksen & riser (Lantai E24, `FAMILI.md` §0). Bunyi yang sama selalu berarti hal yang sama, dan jaraknya dijaga supaya tidak menjadi lapisan klik yang melelahkan.
+**Tujuan.** Setiap objek atau visual yang muncul/bergerak punya satu bunyi dari pilarnya: transisi kamera & split, tick KT & UI (mode per proyek, bervariasi), foley taktil, aksen & riser (Lantai E24, `FAMILI.md` §0). Bunyi yang sama selalu berarti hal yang sama, dan jaraknya dijaga supaya tidak menjadi lapisan klik yang melelahkan.
 
 ## Bagus itu seperti apa
 - Kiblat 55 (Storytelling with footage): ±30 SFX berlabel dalam 46 dtk (±0,65/dtk). Hantaman di frame 0, pop saat foto muncul, whoosh di gerak kamera besar, snare + glitch di judul bab, riser menuju jawaban, sub drop di punchline.
@@ -35,7 +35,7 @@
 
 ## Cek cepat
 - `scripts/audio/sfx_span.py --video silent.mp4 --sfx stems/sfx.wav --cues cues.json`: tidak ada HABIS; tiap SENYAP sudah dilihat di lembar kontak dan diberi bunyi atau alasan senyap.
-- `scripts/gate/sfx_density.py render.mp4 cues.json --objects objects.json`: FAIL bila tidak ada bed (`pilar: bed` + `dur`) yang menutupi ≥ 90 % durasi, objek/visual penting tanpa SFX (kecuali `senyap` + `alasan`), tick tanpa variasi atau `rate` di luar 0,95–1,05, bunyi per kata yang tidak berlabel `pilar: tick`, satu peran non-tick > 1 file atau satu file > 1 peran, dua bunyi < 100 ms, > 5 event non-tick atau > 8 tick dalam 2 dtk, cue tanpa `dengar`, atau palet terlarang (kayu/thock/felt, koin/logam, kartun/langkah kaki, 8-bit, noise/sinus sintetis, rope-creak); palet terlarang adalah bawaan, dan REF-SPEC/kiblat yang memakai famili itu membukanya (`--izinkan-palet <label,...>`). Kepadatan kiblat hanya dilaporkan (Lantai E24).
+- `scripts/gate/sfx_density.py render.mp4 cues.json --objects objects.json`: bed ambien hanya dengan izin pemilik (`--bed` mewajibkan dan mengukurnya; tanpa `--bed`, cue `pilar: bed` dicatat), FAIL bila objek/visual penting tanpa SFX (kecuali `senyap` + `alasan`), tick tanpa variasi atau `rate` di luar 0,95–1,05, bunyi per kata yang tidak berlabel `pilar: tick`, satu peran non-tick > 1 file atau satu file > 1 peran, dua bunyi < 100 ms, > 5 event non-tick atau > 8 tick dalam 2 dtk, cue tanpa `dengar`, atau palet terlarang (kayu/thock/felt, koin/logam, kartun/langkah kaki, 8-bit, noise/sinus sintetis, rope-creak); palet terlarang adalah bawaan, dan REF-SPEC/kiblat yang memakai famili itu membukanya (`--izinkan-palet <label,...>`). Kepadatan kiblat hanya dilaporkan (Lantai E24).
 - Dengar 10 detik paling padat dengan mata tertutup: ada lapisan klik yang terus-menerus? Hapus.
 - Dengar di speaker HP 50 %: tiap bunyi momen terdengar, tidak ada yang tajam (`audio_phone.py`, `sfx_comfort.py`).
 - Jeda bicara bersih: `scripts/gate/pause_clean.py` (Lantai E23).

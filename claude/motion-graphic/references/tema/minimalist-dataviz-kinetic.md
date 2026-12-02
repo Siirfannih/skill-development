@@ -39,7 +39,7 @@ Folder: `../../guide/referensi/sheets/keyframes/`
 
 **S2 Build singkat, satu hantaman.** Riser ≤ 0,5 dtk, hantaman terkeras tepat di frame nilai pemenang, isi 150–450 Hz untuk HP; bunyi lain lebih pelan. → Niat: satu puncak punya arti. → Frame: klimaks data = klimaks bunyi. → Penonton (hipotesis): ingat angka pemenang. → Gagal bila tiap angka dihantam setara. → Bukti: 56 (riser → drop → stab +14 dB), 67 (riser → stab +30 dB).
 
-**S3 Musik turun 0,4 dtk menjelang cut.** Hanya stem musik; bed ambien tetap. → Niat: memberi engsel antar-babak. → Frame: cut terasa disiapkan. → Penonton (hipotesis): sadar babak baru. → Gagal bila hening digital. → Bukti: 58 (0,5 dtk dan 0,4 dtk sebelum cut), 33 (lintas tema).
+**S3 Musik turun 0,4 dtk menjelang cut.** Hanya stem musik. → Niat: memberi engsel antar-babak. → Frame: cut terasa disiapkan. → Penonton (hipotesis): sadar babak baru. → Gagal bila hening digital. → Bukti: 58 (0,5 dtk dan 0,4 dtk sebelum cut), 33 (lintas tema).
 
 **S4 Mode suara dari narator.** Tanpa VO: musik ber-ketukan jelas (±110 bpm) memimpin, cut di ketukan. Dengan VO: bed lemah-ketukan (±90 bpm); layar hanya menahan angka yang diucapkan. Whoosh hanya untuk panel besar bergeser/zoom-through, bukan di cut diam (S-A12). → Niat: satu pemimpin ritme. → Frame: cut ikut ketukan/ucapan. → Penonton (hipotesis): ritme tak bertabrakan. → Bukti: 56, 67 tanpa VO; 58 ber-VO; whoosh 67 di geser panel.
 

@@ -7,9 +7,9 @@ Baca hanya di gerbang audio (setelah script dan storyboard final) dan saat QA au
 Ringkasan butir LANTAI E, dengan alasannya; bunyi lengkap ada di bagian §14 di bawah (peta butir lama: `MIGRASI-LANTAI.md`). Ini bacaan wajib di langkah Audio `SKILL.md` dan sebelum mengunci suara.
 
 - **E23 Suara utuh** (NEGATIF 9). Suara tidak dipercepat, jedanya bersih, tak ada fonem yang digunting; tempo dirapatkan dengan memotong jeda mati. Kata sampah (eee, emm, tuh) dan diam saat berpikir dibuang di tahap potong. Rencana cut divalidasi terhadap transkrip take sumber: kata isi tidak teriris > 20 ms, tiap batas punya guard 50 ms, durasi kata hasil ≥ 85 %, urutan ASR tetap sama (jumlah entri JSON bukan bukti suara utuh). Jeda tidak diisi room tone kotor: stem suara di jeda ≤ -50 dBFS (`gate/pause_clean.py`). Level suara asli tidak diturunkan, di-loudness-kan, atau di-limit: hanya peredam noise, lalu gain naik bersih ke ±-16 LUFS bila sumber terlalu pelan; musik dan SFX yang menyesuaikan ke suara. Alasan: ini penolakan audio yang paling sering. Cek: `audio_order.py lock suara ...`, `cut_check.py`, `gate/voice_level.py suara_sumber.wav suara_hasil.wav`.
-- **E24 Sound design lima pilar, satu cue satu pilar, dengan jarak** (`guide/sfx/FAMILI.md` §0): (1) bed ambien rekaman konstan ±-36 LUFS supaya tidak ada hening digital; (2) transisi kamera dan split: udara/kain low-pass atau thud teredam, puncak di kecepatan tertinggi gerak; (3) tick KT dan UI: per kata KT hanya bila proyek memilih `kt_tick: per-word` (selain itu `accent-only`: kata penekanan dan event visual) dan per elemen UI yang berubah, 2-4 varian berputar; (4) foley taktil untuk objek fisik; (5) aksen dan riser menuju aksen, satu sampai dua per babak. Jarak: dua bunyi ≥ 100 ms, whoosh ≥ 1 dtk, maksimal 5 event non-tick dan 8 tick dalam 2 dtk. SFX mulai di level alami `0 dB` dan ditempatkan relatif VO (-2...-6 dB transisi/aksen, -12...-18 dB tick/foley). Palet terlarang: kayu/thock/felt, koin/logam, kartun/langkah kaki, 8-bit, noise/sinus sintetis, rope-creak. Alasan: tiap penolakan SFX user lahir dari bunyi tanpa sebab atau tanpa jarak. Cek: `gate/sfx_density.py render.mp4 cues.json --objects objects.json`, `sfx_vet.py`.
-- **E25 Musik mengikuti tempo dan suasana**, per babak (bukan satu track dari awal sampai akhir), tidak bolong, tidak melawan emosi ucapan; kategori dari tempo video (`scripts/audio/pace_read.py`), dipilih dengan `scripts/audio/music_fit.py`. Bed ada sejak frame 0. Duck dengan automation (turun saat dialog, naik halus di jeda ≥ 0,3 dtk lewat ramp ≥ 250 ms), bukan kompresor.
-- **E25a SFX terdengar, nyaman, dan diuji di speaker HP.** Stem SFX diukur di bagian padat aksi; SFX yang berdesis atau tajam ditolak, tidak dikeraskan dengan saturasi (bed ambien boleh berdesis lembut asal ≤ -35 LUFS dan tanpa distorsi). `scripts/audio/audio_phone.py` dan `scripts/audio_qa.py --module5` lulus sebelum render final.
+- **E24 Sound design: pilar wajib suara, musik, SFX; satu cue satu pilar, dengan jarak** (`guide/sfx/FAMILI.md` §0). Bed ambien/room tone/dengung proyektor tidak dipasang kecuali pemilik memintanya untuk proyek itu, dan tidak pernah dengung mesin konstan di bawah suara manusia (terdengar sebagai kipas). Pilar SFX: (2) transisi kamera dan split: udara/kain low-pass atau thud teredam, puncak di kecepatan tertinggi gerak; (3) tick KT dan UI: per kata KT hanya bila proyek memilih `kt_tick: per-word` (selain itu `accent-only`: kata penekanan dan event visual) dan per elemen UI yang berubah, 2-4 varian berputar; (4) foley taktil untuk objek fisik; (5) aksen dan riser menuju aksen, satu sampai dua per babak. Jarak: dua bunyi ≥ 100 ms, whoosh ≥ 1 dtk, maksimal 5 event non-tick dan 8 tick dalam 2 dtk. SFX mulai di level alami `0 dB` dan ditempatkan relatif VO (-2...-6 dB transisi/aksen, -12...-18 dB tick/foley). Palet terlarang: kayu/thock/felt, koin/logam, kartun/langkah kaki, 8-bit, noise/sinus sintetis, rope-creak. Alasan: tiap penolakan SFX user lahir dari bunyi tanpa sebab atau tanpa jarak. Cek: `gate/sfx_density.py render.mp4 cues.json --objects objects.json`, `sfx_vet.py`.
+- **E25 Musik mengikuti tempo dan suasana**, per babak (bukan satu track dari awal sampai akhir), tidak bolong, tidak melawan emosi ucapan; kategori dari tempo video (`scripts/audio/pace_read.py`), dipilih dengan `scripts/audio/music_fit.py`. Musik ada sejak frame 0, level mengikuti §14.10. Naik di jeda dengan automation (ramp ≥ 400 ms), bukan kompresor.
+- **E25a SFX terdengar, nyaman, dan diuji di speaker HP.** Stem SFX diukur di bagian padat aksi; SFX yang berdesis atau tajam ditolak, tidak dikeraskan dengan saturasi (bed ambien, bila pemilik memintanya, boleh berdesis lembut asal ≤ -35 LUFS dan tanpa distorsi). `scripts/audio/audio_phone.py` dan `scripts/audio_qa.py --module5` lulus sebelum render final.
 
 ## 14. Audio
 
@@ -137,7 +137,7 @@ Aturan:
 ### 14.1 Hierarki mix
 1. **VO pemilik panggung**: VO narator kompresi ringan, +2 dB di 3 kHz. Suara sumber klip yang terukur bersih tidak diproses; rekaman sendiri di kamar dibersihkan jedanya (§14.6).
 2. **SFX penekan**: SFX besar jatuh di sela kata; dynamic EQ 200–500 Hz pada SFX saat VO; HPF 40 Hz bus SFX.
-3. **Musik pembangun emosi & level SFX alami**: musik diletakkan tetap di bawah VO sebagai bed emosi (±−16…−22 dB di bawah ucapan, bukan −4 dB yang menenggelamkan SFX), −4 dB di 3 kHz. SFX momen/gerakan dimulai pada level alaminya (`0 dB` dasar) dan baru disesuaikan bila mengalahkan VO. **Dynamic ducking lewat automation, bukan kompresor**: musik turun saat dialog dan naik halus di jeda ≥ 0,3 dtk dan transisi visual, dengan ramp ≥ 250 ms dan lookahead ±250 ms; level di §14.10. Tidak naik-turun per kata, karena pompaan cepat terdengar.
+3. **Musik pembangun emosi & level SFX alami**: musik diletakkan tetap di bawah VO sebagai bed emosi (8–10 dB di bawah ucapan, angka di §14.10; bukan −4 dB yang menenggelamkan SFX), −4 dB di 3 kHz. SFX momen/gerakan dimulai pada level alaminya (`0 dB` dasar) dan baru disesuaikan bila mengalahkan VO. **Naik di jeda lewat automation, bukan kompresor**: musik naik halus di jeda ≥ 0,3 dtk dan transisi visual, dengan ramp ≥ 400 ms dan lookahead ±250 ms; level di §14.10. Tidak ada duck dalam (−20 dB); musik harus tetap terdengar saat dialog. Tidak naik-turun per kata, karena pompaan cepat terdengar.
 4. **Semua angka level ada di satu tempat: tabel §14.10.** Bagian lain tidak menulis angka level sendiri.
 
 ### 14.2 Musik: beberapa cue sesuai babak (tidak pernah satu bed dari awal sampai akhir)
@@ -233,12 +233,12 @@ Berlaku untuk klip eksternal (berita, wawancara, konferensi, podcast) yang **ter
 **Rekaman sendiri (talking head di kamar).** Ukur dulu dengan `scripts/gate/pause_clean.py stem_suara.wav words.json`. Bila lantai jeda > −50 dBFS atau ada bunyi tajam di jeda (piring, klik, benturan): high-pass 70 Hz + `afftdn` sangat ringan (nr 3, nf −55; nr 8 mengikis udara > 9 kHz, `voice_fidelity.py` FAIL), lalu jeda antarkata ≥ 0,15 dtk diredam −36 dB dengan ramp 25 ms, rentang ucapan dilindungi [awal − 0,06; akhir + 0,12] dtk (resep: `projects/builder-trap-r2/audio/voice_clean.py`). Jangan mengisi jeda antarpotongan dengan room tone dari kamar yang sama. Gate yang dilarang di bawah ini berlaku untuk klip narasumber bergema, bukan untuk jeda rekaman sendiri.
 
 ```
-ffmpeg -y -i klip_mentah.mp4 -vn -af "pan=mono|c0=0.5*c0+0.5*c1,highpass=f=120:poles=2,equalizer=f=320:t=q:w=1.8:g=-5.0,equalizer=f=3200:t=q:w=1.4:g=2.5,lowpass=f=9000:poles=2,afftdn=nf=-25,volume=<gain_naik>dB" -ar 48000 -ac 2 klip_bersih.wav
+ffmpeg -y -i klip_mentah.mp4 -vn -af "pan=mono|c0=0.5*c0+0.5*c1,highpass=f=120:poles=2,equalizer=f=320:t=q:w=1.8:g=-5.0,equalizer=f=3200:t=q:w=1.4:g=2.5,lowpass=f=9000:poles=2,afftdn=nr=12:nf=-25,volume=<gain_naik>dB" -ar 48000 -ac 2 klip_bersih.wav
 ```
 - **mono**: side/mid = 0, menghapus gema fase ruangan;
 - **HPF 120 + mud cut −5 dB @320 Hz**: anti-boxy;
 - **+2,5 dB @3,2 kHz**: kejelasan;
-- **afftdn** meredam noise; **tanpa kompresor, limiter, atau loudnorm** pada suara asli (Lantai E23).
+- **Peredam bising ringan** (DeepFilterNet atau setara; dengan ffmpeg `afftdn=nr=12:nf=-25`): atenuasi ≤ 12 dB, tanpa artefak (dengar bagian napas dan akhir kata). Bising dibereskan di VO, bukan dikejar dengan loudness; **tanpa kompresor, limiter, atau loudnorm** pada suara asli (Lantai E23).
 - **Level**: gain linear NAIK saja (`volume=+X dB`), dihitung supaya suara ±−16 LUFS; tidak pernah diturunkan. Bila puncak akan > −1 dBFS, target gain diturunkan sedikit, bukan ditutup limiter. Bukti: `scripts/gate/voice_level.py`.
   - **Sumber rekaman sendiri pelan dengan puncak terpotong saat rekam** (headroom < gain yang dibutuhkan): terima level sumber lewat `voice_level.py --terima-pelan "<alasan>"`; suara tetap tanpa limiter, kompresor, atau declip. Suara harus jelas dan bersih dari peredam noise + EQ di atas; musik/SFX yang turun menyesuaikan.
   - Limiter hanya untuk stem musik/SFX, tidak pernah untuk suara.
@@ -310,9 +310,9 @@ Satu peran memakai **satu bunyi yang sama sepanjang video**, sama seperti aturan
 
 ### 14.9b Resep mix yang terbukti
 Dicek setiap mix:
-- **Tidak ada auto-gain atau kompresor yang menaikkan bed musik di jeda bicara**. Bed dibuat rata per babak dengan gain tetap; kenaikan di jeda panjang atau antarbabak hanya lewat automation tetap ber-ramp ≥ 250 ms (§14.1 butir 3), besarnya di tabel §14.10.
-- **Kejernihan suara dicapai dengan musik yang turun saat dialog lewat automation** (§14.1 butir 3), bukan kompresor sidechain: ramp ≥ 250 ms, tidak per kata, naik lagi hanya di jeda ≥ 0,3 dtk dan transisi visual.
-- **Urutan proses**: normalisasi loudness musik dulu, baru envelope/duck. Bila duck dipasang sebelum normalisasi, normalisasi mengembalikan level yang di-duck (v2 awal: duck −6 dB hilang, gain musik −7,3 → −4,0).
+- **Tidak ada auto-gain atau kompresor yang menaikkan bed musik di jeda bicara**. Musik dibuat rata per babak dengan gain tetap; kenaikan di jeda panjang atau antarbabak hanya lewat automation tetap ber-ramp ≥ 400 ms (§14.1 butir 3), besarnya di tabel §14.10.
+- **Kejernihan suara dicapai dengan musik yang duduk 8–10 dB di bawah VO** (§14.10) dan naik hanya di jeda ≥ 0,3 dtk dan transisi visual (ramp ≥ 400 ms), bukan kompresor sidechain dan bukan duck dalam; tidak per kata.
+- **Urutan proses**: normalisasi loudness musik dulu, baru envelope. Bila envelope dipasang sebelum normalisasi, normalisasi mengembalikan levelnya.
 - **SFX diratakan di puncak bunyinya** (`align: peak` default): file dengan awalan sunyi (`pin.mp3` 0,41 dtk, `basmenyebar` memuncak di 1,27 dtk) berbunyi terlambat bila ditaruh di onset.
 - **Boom sub-bass tidak terdengar di speaker HP** (high-pass ±300 Hz): untuk momen yang harus terdengar di HP, pilih hit yang punya isi 300 Hz–3 kHz; sub murni hanya "terasa" di headphone.
 - **Stem ditulis float** (`subtype='FLOAT'`): WAV 16-bit memotong suara yang di-gain di atas 0 dBFS, lalu alat QA membaca clipping palsu.
@@ -327,17 +327,17 @@ Lulus bila semua terpenuhi:
 
 | Cek | Ambang |
 |---|---|
-| Integrated | mengikuti suara (suara ±−16 LUFS, mix biasanya −14…−16); **tidak dikejar dengan loudnorm/limiter global** |
+| Integrated | mengikuti VO (±−16…−14 LUFS dicapai lewat gain VO setelah peredam bising §14.6); **tanpa loudnorm/limiter/normalisasi master global**, karena itu menaikkan lantai bising VO |
 | True peak | ≤ −1 dBTP |
 | Pita spektral | **dibandingkan dengan referensi segenre (video ber-VO), bukan angka tetap.** The Gap: sub 14 % / low-mid 63 %. Emotion: sub 18 % / low-mid 64 %. Jangan memakai sub 25–55 % / low-mid < 42 %: angka itu dari referensi musik tanpa VO dan mendorong penambahan sub-pad sinus. |
 | Abrupt cutoff (> 18 dB/50 ms) di ujung klip narasumber | tidak ada celah mati: di potongan antar pembicara selalu ada jembatan (whoosh + musik/room tone), jendela 100 ms < −45 dBFS = 0. Penurunan di akhir kata VO kering itu normal (The Gap 46). |
-| Kepadatan & level SFX (demucs no_vocals, `refaudit/sfx_profile.py`) | event menonjol ±1,8–2,1/dtk; puncak SFX median ±−9…−10 dB dari puncak VO; bed −13…−15 dB di bawah VO (The Gap: 2,05/dtk, −10 dB, −14,8 dB) |
+| Kepadatan & level SFX (demucs no_vocals, `refaudit/sfx_profile.py`) | event menonjol ±1,8–2,1/dtk; puncak SFX median ±−9…−10 dB dari puncak VO; (The Gap: 2,05/dtk, −10 dB) |
 | Gema VO | energi ekor 40–150 ms setelah kata ≤ −25 dB dari kata (`scripts/audio/vo_echo.py`) |
 | VO / suara asli per blok | ≥ −17 LUFS, tidak pernah lebih pelan dari sumbernya, crest turun ≤ 2 dB (`gate/voice_level.py`) |
 | Klip narasumber per blok | sama dengan baris di atas; antarnarasumber disamakan dengan gain naik, bukan turun |
-| Musik di bawah VO | −22…−25 LUFS |
-| Musik di jeda ≥ 0,3 dtk / transisi visual | naik +3…+6 dB dari level saat dialog lewat automation ramp ≥ 250 ms, lookahead ±250 ms (titik awal: gain 0,12 saat dialog → 0,25 di jeda); referensi terukur: median +0,6 dB, jangkauan −8,9…+6,0 (`guide/sfx/FAMILI.md` §4) |
-| Bed ambien (pilar 1) | rekaman room tone/projector hum/vinyl/tape, konstan sepanjang video, ±−36 LUFS di mix (titik awal: file −20 LUFS × gain 0,10); tanpa clipping/distorsi (`sfx_vet.py --famili ruang`) |
+| Musik saat dialog | **8–10 dB di bawah VO** (short-term LUFS 3 dtk stem musik vs stem VO pada bagian bicara; median −12…−6 lulus gerbang `mix_check.py`) |
+| Musik di jeda ≥ 0,3 dtk / transisi visual | naik +3…+5 dB dari level saat dialog lewat automation ramp ≥ 400 ms, lookahead ±250 ms; referensi terukur: median +0,6 dB, jangkauan −8,9…+6,0 (`guide/sfx/FAMILI.md` §4) |
+| Bed ambien (opsional) | hanya bila pemilik memintanya; rekaman nyata ±−36 LUFS, tanpa clipping/distorsi (`sfx_vet.py --famili ruang`); tanpa permintaan, tidak ada stem bed (`mix_check.py`) |
 | Gain SFX setelah normalisasi puncak | −4…−10 dB (lantai −10; −33 dB tidak terdengar) |
 | Sebaran RMS bed musik per 3 dtk | ≤ 4 dB, tanpa lubang (Behindwork 1,1–3,2 dB) |
 | Median puncak SFX UI per kelas | −16…−20 dBFS |

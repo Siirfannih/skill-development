@@ -57,7 +57,7 @@ Bukti: 97 (0 SFX, 0 musik), 98 (label senyap, swish median 19,7 dB di bawah VO),
 **SD2 · Whoosh hanya untuk gerak yang terlihat.** Hard cut dan swap kata tanpa whoosh; wipe/push nyata boleh satu bunyi udara sangat pelan, jarak ≥ 1 dtk.
 Niat: pindah dunia vs ganti ide di tempat harus terdengar beda → ritme: cut statis kering → penonton: alur jernih di HP (hipotesis) → gagal: whoosh menambal cut statis.
 Bukti: 97 (nol whoosh), 98-k5 (hard cut), 98-k1 (swish di wipe, sinkron belum terbukti), 02 (whoosh rapat, kontra).
-**SD3 · Musik = lantai di bawah VO.** Default: bed kontinu ±20 dB di bawah VO, energi berubah per babak. Pemicu: refleksi personal → boleh tanpa musik, jeda VO jadi tanda baca, bed ruang tetap. Puncak ≤ −1 dBTP.
+**SD3 · Musik = lantai di bawah VO.** Default: musik kontinu 8–10 dB di bawah VO (§14.10 `audio.md`), energi berubah per babak. Pemicu: refleksi personal → boleh tanpa musik, jeda VO jadi tanda baca. Puncak ≤ −1 dBTP.
 Niat: aset sudah padat → ritme: ganti babak terdengar dari energi → penonton: suara intim (hipotesis) → gagal: musik melawan VO; clip.
 Bukti: 98 (bed 21,7 dB di bawah VO), 97 (0 musik), 02 (turun per babak, clip +0,1 dBFS), 31.
 

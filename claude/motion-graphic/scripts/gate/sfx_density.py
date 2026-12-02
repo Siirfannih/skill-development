@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Pengukur Lantai E24 (5 Pilar Sound Design, guide/sfx/FAMILI.md §0): SFX menandai momen cerita dan gerak
+"""Pengukur Lantai E24 (pilar sound design, guide/sfx/FAMILI.md §0): SFX menandai momen cerita dan gerak
 yang terlihat, tiap cue berlabel `pilar` (bed, transisi, tick, taktil, aksen), tanpa spam.
 
 Semua temuan di bawah dicetak sebagai CATATAN (informasi; selera dan bentuk isian ada di telinga dan mata) dan keluar 0.
 Keluar 1 hanya untuk masukan rusak (berkas cue/video tak terbaca). --ketat (atau KETAT=1) mengembalikan keluar 1 bila ada catatan.
 
 CATATAN dicetak bila:
-  - pilar bed  : tidak ada cue `pilar: bed` dengan `dur`, atau bed menutupi < 90 % durasi video
+  - pilar bed  : hanya dengan --bed (pemilik memintanya): tidak ada cue `pilar: bed` dengan `dur`, atau bed menutupi < 90 % durasi.
+                 Tanpa --bed, bed tidak diwajibkan; cue `pilar: bed` tanpa --bed dicatat sebagai bed tanpa izin
   - tick       : cue `pilar: tick` (klik per kata KT/UI) tanpa variasi (>= 2 file varian atau playbackRate berbeda),
                  `rate` di luar 0,95–1,05, atau > 8 tick dalam 2 dtk
   - kepadatan  : cue/dtk > --max-density (default 1,2) atau > 1,5 x --ref-density (SFX berlabel di kiblat, bukan onset musiknya)
@@ -91,9 +92,11 @@ FORBIDDEN_SFX = [
 ]
 
 
-def bed_issues(cues, dur):
-    """Pilar 1: bed ambien rekaman konstan menutupi >= 90 % durasi (tanpa hening digital)."""
+def bed_issues(cues, dur, diminta=False):
+    """Pilar 1 opsional: bed hanya bila pemilik memintanya (--bed); lalu harus menutupi >= 90 % durasi."""
     beds = [c for c in cues if c.get("pilar") == "bed"]
+    if not diminta:
+        return ["cue `pilar: bed` ada tanpa --bed: bed ambien hanya atas permintaan pemilik proyek"] if beds else []
     if not beds:
         return ["pilar bed tidak ada (cue `pilar: bed` + `dur`, mis. room tone/projector hum, sepanjang video)"]
     spans = sorted((c["t"], c["t"] + c.get("dur", 0.0)) for c in beds)
@@ -217,6 +220,7 @@ def main():
     ap.add_argument("--min-coverage", type=float, default=0.0)
     ap.add_argument("--max-gap", type=float, default=0.0, help="0 = celah hanya dilaporkan")
     ap.add_argument("--izinkan-palet", default="", help="label palet terlarang yang dibuka keputusan proyek, dipisah koma (mis. \"kayu/woodblock,koin\")")
+    ap.add_argument("--bed", action="store_true", help="pemilik meminta bed ambien untuk proyek ini: wajibkan dan ukur cakupannya")
     ap.add_argument("--json")
     ap.add_argument("--ketat", action="store_true", help="catatan membuat keluar 1 (juga KETAT=1)")
     a = ap.parse_args()
@@ -263,7 +267,7 @@ def main():
     if spam:
         fails.append(f"{len(spam)} spam SFX: " + "; ".join(spam[:4]))
     roles = role_issues(ev_rows)
-    fails += bed_issues(all_rows, dur)
+    fails += bed_issues(all_rows, dur, a.bed)
     fails += tick_issues(cue_rows)
     if roles:
         fails.append(f"{len(roles)} peran tidak konsisten: " + "; ".join(roles[:3]))

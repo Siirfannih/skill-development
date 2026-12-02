@@ -116,7 +116,7 @@ Batas per frame:
 | Teks ucapan vs demo UI butuh perhatian | Beat dimodekan VISUAL (NEGATIF 6); teks hanya bila isi UI-nya sendiri. Tidak menumpuk di UI |
 | Kartu referensi campur gaya huruf dalam satu frasa vs A6 | A6 menang; pengecualian hanya bila tertulis di RESEP |
 | Tick per kata vs referensi senyap | Mode di RESEP/EDITING menang (E24); default tema hanya saran |
-| Vakum pra-klimaks vs larangan celah sunyi (S-A3) | Vakum hanya di stem musik; bed ambien tetap |
+| Vakum pra-klimaks vs larangan celah sunyi (S-A3) | Vakum hanya di stem musik |
 | Teknik kartu vs kondisi footage user | Kondisi footage menang; ganti teknik (§1.1) |
 | Video produksi internal lama sebagai contoh | Hanya boleh sebagai contoh salah; pembanding positif hanya keyframe eksternal |
 
