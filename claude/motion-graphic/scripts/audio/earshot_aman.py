@@ -47,6 +47,19 @@ def real_exe():
     return None
 
 
+def earshot_ada():
+    """True bila modul `earshot` bisa diimpor oleh interpreter yang dipakai pembungkus ini (bukan sekadar CLI di PATH)."""
+    exe = real_exe()
+    if not exe:
+        return False
+    py = os.path.join(os.path.dirname(exe), "python")
+    try:
+        return subprocess.run([py if os.path.exists(py) else sys.executable, "-c", "import earshot"],
+                              capture_output=True, timeout=120).returncode == 0
+    except Exception:
+        return False
+
+
 def decoded_dir(exe):
     if os.environ.get("EARSHOT_HOME"):
         return os.path.join(os.environ["EARSHOT_HOME"], "decoded")

@@ -12,8 +12,8 @@ Pakai:
 
 Profil: ../../references/music-profiles.json. Keluaran: peringkat, skor 0-100, dan alasan per fitur.
 Lulus pakai = skor >= 70 DAN snr_min terpenuhi DAN bpm/onset di dalam rentang kategori (di luar = GUGUR, bukan
-penalti). earshot rank dipakai bila terpasang; tanpa earshot skrip tetap memberi peringkat dari ukuran dan mencetak
-TANPA-DENGAR (gerbang DENGAR = NOT RUN: laporan menulis "belum didengar alat", bukan PASS).
+penalti). earshot rank WAJIB: tanpa earshot (modul tidak bisa diimpor atau rank gagal) skrip keluar kode 2.
+`--no-earshot` hanya untuk uji alat dan menandai laporan TANPA-DENGAR (tidak sah untuk Delivery Gate).
 Kumpulan kandidat di bawah bawaan (--min-kandidat, 20 file dari >= 2 folder; REF-SPEC/proyek boleh mengubah) = peringatan, bukan FAIL.
 Telinga Irfan tetap hakim terakhir.
 """
@@ -144,19 +144,25 @@ def pool_peringatan(files, minimal=20):
     return out
 
 
+def gagal_earshot(alasan):
+    print(f"GAGAL (kode 2): {alasan}. Peringkat tanpa dengar tidak sah; --no-earshot hanya untuk uji alat.", file=sys.stderr)
+    sys.exit(2)
+
+
 def earshot_rank(query, paths):
-    """z per file dari `earshot rank`; None bila earshot tidak terpasang atau gagal (peringkat tetap jalan dari ukuran)."""
-    if shutil.which("earshot") is None:
-        return None
+    """z per file dari `earshot rank`. earshot wajib: tidak terpasang atau gagal = keluar kode 2 (bukan lolos diam-diam)."""
+    sys.path.insert(0, HERE)
+    from earshot_aman import earshot_ada
+    if not earshot_ada():
+        gagal_earshot("modul earshot tidak bisa diimpor oleh interpreter earshot_aman.py (set EARSHOT_REAL=/path/earshot atau pasang di ~/work/mg-venv)")
     try:
         # lewat earshot_aman.py: gerbang disk, maks 2 earshot bersamaan, cache decoded dipangkas (orkestrasi.md §7)
-        aman = os.path.join(os.path.dirname(os.path.abspath(__file__)), "earshot_aman.py")
-        out = subprocess.run([aman, "rank", query, *paths, "--json"], capture_output=True, text=True, timeout=900)
+        out = subprocess.run([os.path.join(HERE, "earshot_aman.py"), "rank", query, *paths, "--json"], capture_output=True, text=True, timeout=900)
         res = json.loads(out.stdout)
         items = res.get("results") or res.get("ranked") or []
         return {os.path.abspath(r.get("path", r.get("file", ""))): r.get("z") for r in items}
-    except Exception:
-        return None
+    except Exception as ex:
+        gagal_earshot(f"earshot rank gagal ({str(ex)[:80]})")
 
 
 def main():
@@ -197,7 +203,7 @@ def main():
     voice = load(a.voice, 180) if a.voice else None
     pool_fail = pool_peringatan(a.files, a.min_kandidat)
     es = {} if a.no_earshot else earshot_rank(prof["query"], [os.path.abspath(f) for f in a.files])
-    tanpa_alat = es is None
+    tanpa_alat = False  # earshot_rank keluar kode 2 bila tidak ada
     es = es or {}
     rows = []
     for f in a.files:
@@ -214,8 +220,6 @@ def main():
         print("PERINGATAN kumpulan kandidat: " + "; ".join(pool_fail) + " (tambah dari sumber berlisensi bila bisa)")
     if a.no_earshot:
         print("TANPA-DENGAR: earshot dimatikan dengan --no-earshot; laporan ini tidak sah untuk Delivery Gate")
-    elif tanpa_alat:
-        print("TANPA-DENGAR: earshot tidak terpasang atau gagal; peringkat dari ukuran saja. Tulis \"belum didengar alat\" di laporan kirim (gerbang DENGAR NOT RUN, bukan PASS)")
     print(f"Kategori: {a.category} ({prof['arti']}) · profil {'terkalibrasi ' + str(prof['kalibrasi']['n']) + ' ref' if prof.get('kalibrasi') else 'awal (belum dikalibrasi)'}")
     print(f"{'#':>2} {'skor':>4} {'snr':>5}  {'bpm':>5} {'onset':>5} {'cent':>5} {'build':>5} {'dyn':>4} {'mode':>5}  file")
     for i, r in enumerate(rows, 1):
