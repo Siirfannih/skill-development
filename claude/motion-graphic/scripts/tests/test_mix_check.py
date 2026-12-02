@@ -45,6 +45,23 @@ def sfx_dengan_cue(cue_extra, dur=10):
     return vo, fx, [dict({"t": 5.0}, **cue_extra)]
 
 
+class LantaiVoSangatBising(unittest.TestCase):
+    def test_lantai_minus_30_tidak_false_pass(self):
+        rng = np.random.default_rng(2); t = np.arange(40 * SR) / SR
+        gate = ((t % 1.0) < 0.6).astype(float)
+        vo = 0.05 * np.sin(2 * np.pi * 180 * t) * gate + rng.standard_normal(len(t)) * 10 ** (-30 / 20)   # bicara hampir tenggelam di bising −30 dBFS
+        fx, sr = np.zeros_like(vo), SR
+        self.assertIsNone(mix_check.lantai_jeda(vo, sr))
+        g, _ = mix_check.cek_bising(vo, fx, sr)
+        self.assertTrue(any("lantai bising" in x for x in g), g)
+
+    def test_vo_bersih_tidak_kena_cadangan(self):
+        vo, mu, fx, sr, _ = mix_check._sintetis(floor_db=-75.0)
+        g, info = mix_check.cek_bising(vo, fx, sr)
+        self.assertEqual(g, [])
+        self.assertNotIn("p10_vo_dbfs", info)
+
+
 class KlasifikasiWhoosh(unittest.TestCase):
     def test_cue_bukan_whoosh_tidak_dihukum(self):
         for extra in ({"kind": "ting", "pilar": "transisi"}, {"kind": "cut_kontras", "peran": "transisi"},

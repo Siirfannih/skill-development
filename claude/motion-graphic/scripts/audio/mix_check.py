@@ -7,7 +7,7 @@ Dipanggil juga oleh `audio_phone.py --gate`. Keluar 1 bila ada cek gagal.
 
 Cek (angka di references/audio.md §14.10):
   musik   median selisih short-term LUFS (3 dtk) musik vs VO pada bagian bicara harus −12…−6 dB; lubang musik > 4 dtk di tengah video gagal.
-  bising  di bagian VO diam (bukan diam digital hasil potong) RMS stem VO ≤ −55 dBFS; stem bed/ambien konstan tanpa izin gagal
+  bising  di bagian VO diam (bukan diam digital hasil potong) RMS stem VO ≤ −55 dBFS (bila tak ada jeda terukur dan rentang p10–p95 < 20 dB: persentil 10 level VO ≤ −35 dBFS); stem bed/ambien konstan tanpa izin gagal
           (nama file `bed|ambien|ruang`, atau stem SFX sepanjang durasi dengan RMS rata dan spektrum datar).
   sfx     tiap cue whoosh/swoosh/swish/whip (kind, peran, atau file): fade-in ≥ 30 ms dan puncak ≤ puncak VO − 6 dB.
 """
@@ -16,6 +16,7 @@ import numpy as np
 
 LUFS_MUSIK = (-12.0, -6.0)
 LANTAI_DBFS = -55.0
+P10_CADANGAN_DBFS = -35.0   # cadangan bila tak ada jeda terukur: persentil 10 level 50 ms VO di atas ini = lantai bising
 LUBANG_DTK = 4.0
 FADE_MIN_MS = 30.0
 SFX_DI_BAWAH_VO_DB = 6.0   # satu angka dengan audio.md §14.3 (whoosh/swoosh/whip ≤ puncak VO −6 dB); median referensi −9…−10 ada di bawahnya
@@ -95,9 +96,25 @@ def lantai_jeda(vo, sr, min_jeda=0.3, tepi=0.1):
     return float(np.median(v)) if len(v) else None
 
 
+def p10_vo(vo, sr):
+    """(persentil 10, persentil 95) level jendela 50 ms (dBFS), diam digital (< −90) tidak ikut. None bila VO kosong."""
+    f = int(0.05 * sr)
+    r = np.array([db(vo[i:i + f]) for i in range(0, len(vo) - f, f)])
+    r = r[r > -90.0]
+    return (float(np.percentile(r, 10)), float(np.percentile(r, 95))) if len(r) else None
+
+
 def cek_bising(vo, sfx, sr, root=None, izinkan_bed=False):
     out, info = [], {}
     lantai = lantai_jeda(vo, sr)
+    if lantai is None:   # VO sangat bising: tak ada jeda < bicara−20 dB, jadi cek lantai biasa terlewat (false-pass); pakai cadangan
+        pp = p10_vo(vo, sr)
+        # hanya bila bicara dan "jeda" tak terpisah (selisih < 20 dB, ciri lantai bising); bicara tanpa jeda tapi dinamis tidak kena
+        if pp is not None and pp[1] - pp[0] < 20.0:
+            p10 = pp[0]
+            info["p10_vo_dbfs"] = round(p10, 1)
+            if p10 > P10_CADANGAN_DBFS:
+                out.append(f"lantai bising VO tak terpisah dari bicara: persentil 10 level {p10:.1f} dBFS > {P10_CADANGAN_DBFS:.0f}: beri peredam bising (§14.6), bukan loudness")
     if lantai is not None:
         info["lantai_vo_dbfs"] = round(lantai, 1)
         if lantai > LANTAI_DBFS:
