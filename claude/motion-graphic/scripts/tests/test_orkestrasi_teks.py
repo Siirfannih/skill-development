@@ -14,6 +14,11 @@ class OrkestrasiKonsisten(unittest.TestCase):
         self.assertNotRegex(baca("templates/roles/pemeriksa-frame.md"), r"Buka semua `tahan")
         self.assertIn("≤ ±20", baca("templates/roles/pemeriksa-frame.md"))
 
+    def test_pemeriksa_audio_tidak_membuka_semua_lembar(self):
+        t = baca("templates/roles/pemeriksa-audio.md")
+        self.assertNotRegex(t, r"Buka SEMUA")
+        self.assertIn("≤ ±20", t)
+
     def test_tanpa_pemantauan_berkala(self):
         self.assertNotRegex(baca("references/orkestrasi.md"), r"tiap ±10 menit")
 

@@ -8,7 +8,7 @@ Prompt (isi `<…>`):
 
 > Kamu pemeriksa audio untuk video `<proyek>`, potongan `<qc/audio_audit/cNN_…>` (detik <a>–<b>). Gambar sudah disetujui; jangan menilai gaya atau posisi.
 > 1. Baca `INFO.md` (kata yang diucapkan + detiknya, cue SFX, tanda otomatis).
-> 2. Buka SEMUA `s*.jpg`. Tiap lembar = 1 detik = 30 frame berurutan + strip energi (biru suara, hijau musik, oranye SFX).
+> 2. Buka `s*.jpg` hanya untuk detik bertanda skrip (INFO.md) dan contoh dari tiap babak/cue, total ≤ ±20 gambar per ronde (`references/orkestrasi.md` §4); sisanya dinilai di ronde berikut atau lewat angka skrip, jangan membuka semuanya sekaligus. Tiap lembar = 1 detik = 30 frame berurutan + strip energi (biru suara, hijau musik, oranye SFX).
 > 3. Nilai per detik:
 >    - tiap gerak yang bercerita (objek/kartu masuk, pop, mendarat, klik, ketik, ganti adegan, gerak kamera) punya cue dalam ±2 frame dari frame geraknya; bila tidak, tulis apakah perlu bunyi atau sengaja hening;
 >    - tidak ada cue tanpa gerak yang terlihat; kata yang muncul per kata berbunyi hanya bila proyek memilih `kt_tick: per-word`;
