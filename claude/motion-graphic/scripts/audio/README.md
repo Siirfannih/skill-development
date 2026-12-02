@@ -6,6 +6,7 @@ Untuk proyek baru: cue sheet ada di `render/cues.json` (list of `{t, kind, db, v
 | Skrip | Fungsi | Aturan skill |
 |---|---|---|
 | `vo_gaps.py vo.json vodir` | daftar semua jeda diam di VO (diukur di audio, −42 dB) | 33 |
+| `filler_scan.py suara.wav words.json` (`--selftest`) | kandidat potong: filler bersuara yang dibuang Whisper (≥ 120 ms di sela kata), kata eee/emm, diam > 0,35 dtk di tengah kalimat | 23 |
 | `vo_echo.py vo.wav words.json` | gema VO: ekor 40–150 ms setelah kata relatif ke kata (lulus ≤ −25 dB) | §14.10 |
 | `tighten.py` | Padatkan jeda VO (tempo terkunci 1,0: VO tidak pernah dipercepat), tulis vo.json baru — sesuaikan `CH`/`OVR`/`CHUNK_GAP` per proyek | 33 |
 | `pace_read.py video.mp4 [--words w.json]` | tempo video: cut/menit, event visual, laju bicara → kategori suasana + rentang bpm musik | 45 |

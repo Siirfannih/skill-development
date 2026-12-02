@@ -22,6 +22,7 @@ def main():
     ap.add_argument('--model', default=None, help='faster-whisper model name or local path (default: small / small.en)')
     ap.add_argument('--language', default=None, help='spoken language code, e.g. en; omit to auto-detect')
     ap.add_argument('--threads', type=int, default=8)
+    ap.add_argument('--prompt', default=None, help='initial_prompt; bawaan untuk bahasa id memuat contoh disfluensi supaya eee/emm tidak dibuang Whisper')
     a = ap.parse_args()
     cfg = project_config(a.project)
     import numpy as np
@@ -32,7 +33,8 @@ def main():
     with wave.open(os.path.join(cfg['project_dir'], 'analysis', 'audio16k.wav'), 'rb') as w:
         audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     segs, info = model.transcribe(audio, language=a.language, beam_size=5, word_timestamps=True,
-                                  vad_filter=False, condition_on_previous_text=False)
+                                  vad_filter=False, condition_on_previous_text=False,
+                                  initial_prompt=a.prompt or ("Eee, jadi, emm, hmm, ehh, apa ya, gitu, ya kan," if a.language == 'id' else None))
     res = []
     for s in segs:
         res.append(dict(start=s.start, end=s.end, text=s.text,

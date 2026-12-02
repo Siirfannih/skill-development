@@ -47,7 +47,8 @@ def muat_kata(p):
 def transkrip(audio, model):
     from faster_whisper import WhisperModel
     m = WhisperModel(model, device="cpu", compute_type="int8")
-    seg, _ = m.transcribe(audio, language="id", word_timestamps=True, vad_filter=False)
+    seg, _ = m.transcribe(audio, language="id", word_timestamps=True, vad_filter=False,
+                          initial_prompt="Eee, jadi, emm, hmm, ehh, apa ya, gitu, ya kan,")  # contoh disfluensi: Whisper tidak membuang eee/emm
     return [(t, w.start, w.end) for s in seg for w in s.words for t in norm(w.word)]
 
 
