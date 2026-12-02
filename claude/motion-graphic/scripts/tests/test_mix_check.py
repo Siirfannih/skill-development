@@ -53,7 +53,8 @@ class KlasifikasiWhoosh(unittest.TestCase):
             self.assertEqual(mix_check.cek_sfx(vo, fx, SR, cues), [], extra)
 
     def test_whoosh_mendadak_tetap_gagal(self):
-        for extra in ({"kind": "whoosh"}, {"peran": "swoosh_slide"}, {"kind": "x", "file": "v17_whoosh_1.wav"}):
+        for extra in ({"kind": "whoosh"}, {"peran": "swoosh_slide"}, {"kind": "x", "file": "v17_whoosh_1.wav"},
+                      {"kind": "whip"}, {"peran": "whip_transisi"}, {"kind": "x", "file": "v17_whip_1.wav"}):
             vo, fx, cues = sfx_dengan_cue(extra)
             self.assertTrue(any("fade-in" in x for x in mix_check.cek_sfx(vo, fx, SR, cues)), extra)
 

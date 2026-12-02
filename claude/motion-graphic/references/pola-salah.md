@@ -72,7 +72,7 @@ To build the opposite of W01/W02/W05: `bahan.md` (committed gradient, light pool
 | S-V8 | Repeated chart with identical framing | side-by-side stills |
 | S-V9 | Gradient/style from one example spread across every frame | list of changed frames |
 | S-V11 | Flat video: same camera frame start to end, no push, punch-in, cutout, or motion blur on fast moves; a static speaker camera held > 2 s | always a slow move (zoom/pan/punch) with ease in-out on the speaker; start/middle/end stills, and no 2 s window with identical framing |
-| S-V36 | Fast slide transition (< 12 f) with a loud whoosh | transition eased in-out ≥ 12 f and a soft SFX that follows the motion; check frames of the move and `mix_check.py` (whoosh fade-in ≥ 30 ms, peak ≤ VO − 10 dB) |
+| S-V36 | Fast slide transition (< 12 f) with a loud whoosh | transition eased in-out ≥ 12 f and a soft SFX that follows the motion; check frames of the move and `mix_check.py` (whoosh fade-in ≥ 30 ms, peak ≤ VO − 6 dB) |
 | S-V17 | Picture drifting behind voice (up to ±0.5 s) because each cut was rounded to whole frames | cut video by exact frame count on the cumulative 30 fps grid, audio separately |
 
 ## Audio
@@ -83,6 +83,6 @@ To build the opposite of W01/W02/W05: `bahan.md` (committed gradient, light pool
 | S-A3 | Slow fade-in backing track or total silence mid-video | 0.5 s RMS of the music stem |
 | S-A4 / S-A11 | Objects, text or motion without SFX (unless silence is the written choice); SFX spam (whoosh > 1 per second, same file < 1 s apart, cues without a role) | `gate/sfx_density.py` |
 | S-A5 / S-A6 | Woodblock, felt, 8-bit sine, raw noise whoosh; two layered sounds for one event | cue sheet: one event, one file |
-| S-A8 | SFX in the cue sheet but inaudible on a phone | `audio_phone.py`; cue gain −4…−10 dB after peak normalisation |
+| S-A8 | SFX in the cue sheet but inaudible on a phone | `audio_phone.py`; cue gain −4…−10 dB after peak normalisation (whoosh/swoosh/whip stay ≤ VO peak − 6 dB) |
 | S-A10 | Reference or SFX never listened to | `earshot describe/timeline` log |
 | S-A12 | Whoosh on a cut without visible fast motion | each whoosh points to a motion; a cut = click |

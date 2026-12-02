@@ -9,7 +9,7 @@ Cek (angka di references/audio.md §14.10):
   musik   median selisih short-term LUFS (3 dtk) musik vs VO pada bagian bicara harus −12…−6 dB; lubang musik > 4 dtk di tengah video gagal.
   bising  di bagian VO diam (bukan diam digital hasil potong) RMS stem VO ≤ −55 dBFS; stem bed/ambien konstan tanpa izin gagal
           (nama file `bed|ambien|ruang`, atau stem SFX sepanjang durasi dengan RMS rata dan spektrum datar).
-  sfx     tiap cue whoosh/swoosh/swish (kind, peran, atau file): fade-in ≥ 30 ms dan puncak ≤ puncak VO − 6 dB.
+  sfx     tiap cue whoosh/swoosh/swish/whip (kind, peran, atau file): fade-in ≥ 30 ms dan puncak ≤ puncak VO − 6 dB.
 """
 import argparse, glob, json, os, re, sys
 import numpy as np
@@ -18,8 +18,8 @@ LUFS_MUSIK = (-12.0, -6.0)
 LANTAI_DBFS = -55.0
 LUBANG_DTK = 4.0
 FADE_MIN_MS = 30.0
-SFX_DI_BAWAH_VO_DB = 6.0   # satu angka dengan audio.md §14.9 (whoosh ≤ puncak VO −6 dB); median referensi −9…−10 ada di bawahnya
-WHOOSH = re.compile(r"whoosh|woosh|swoosh|swish", re.I)   # hanya bunyi whoosh; ting/cut/foto_ganti tidak ikut
+SFX_DI_BAWAH_VO_DB = 6.0   # satu angka dengan audio.md §14.3 (whoosh/swoosh/whip ≤ puncak VO −6 dB); median referensi −9…−10 ada di bawahnya
+WHOOSH = re.compile(r"whoosh|woosh|swoosh|swish|whip", re.I)   # sama dengan sfx_density.py; hanya bunyi whoosh; ting/cut/foto_ganti tidak ikut
 
 
 def db(x):
