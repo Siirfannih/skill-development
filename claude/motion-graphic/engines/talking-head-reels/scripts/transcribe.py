@@ -16,6 +16,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import project_config, save_json  # noqa: E402
 
 
+PROMPT_ID = "Eee, jadi, emm, hmm, ehh, apa ya, gitu, ya kan,"   # contoh disfluensi: Whisper tidak membuang eee/emm
+
+
+def pilih_prompt(model, audio, language, prompt):
+    """--prompt eksplisit menang. Bahasa id (eksplisit atau terdeteksi dari audio) -> prompt disfluensi; bahasa lain -> tanpa prompt."""
+    if prompt:
+        return prompt
+    lang = language
+    if lang is None:
+        try:
+            lang = model.detect_language(audio)[0]
+        except Exception:
+            lang = None
+    return PROMPT_ID if lang == 'id' else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project')
@@ -34,7 +50,7 @@ def main():
         audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     segs, info = model.transcribe(audio, language=a.language, beam_size=5, word_timestamps=True,
                                   vad_filter=False, condition_on_previous_text=False,
-                                  initial_prompt=a.prompt or ("Eee, jadi, emm, hmm, ehh, apa ya, gitu, ya kan," if a.language == 'id' else None))
+                                  initial_prompt=pilih_prompt(model, audio, a.language, a.prompt))
     res = []
     for s in segs:
         res.append(dict(start=s.start, end=s.end, text=s.text,
