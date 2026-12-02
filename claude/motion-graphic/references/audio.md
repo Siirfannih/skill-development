@@ -332,7 +332,7 @@ Lulus bila semua terpenuhi:
 | True peak | ≤ −1 dBTP |
 | Pita spektral | **dibandingkan dengan referensi segenre (video ber-VO), bukan angka tetap.** The Gap: sub 14 % / low-mid 63 %. Emotion: sub 18 % / low-mid 64 %. Jangan memakai sub 25–55 % / low-mid < 42 %: angka itu dari referensi musik tanpa VO dan mendorong penambahan sub-pad sinus. |
 | Abrupt cutoff (> 18 dB/50 ms) di ujung klip narasumber | tidak ada celah mati: di potongan antar pembicara selalu ada jembatan (whoosh + musik/room tone), jendela 100 ms < −45 dBFS = 0. Penurunan di akhir kata VO kering itu normal (The Gap 46). |
-| Kepadatan & level SFX (demucs no_vocals, `refaudit/sfx_profile.py`) | event menonjol ±1,8–2,1/dtk; puncak SFX median ±−9…−10 dB dari puncak VO (The Gap: 2,05/dtk, −10 dB); batas keras tiap whoosh/swoosh ≤ puncak VO −6 dB (§14.3, `mix_check.py`) |
+| Kepadatan & level SFX (demucs no_vocals, `refaudit/sfx_profile.py`) | event menonjol ±1,8–2,1/dtk; puncak SFX median ±−9…−10 dB dari puncak VO (The Gap: 2,05/dtk, −10 dB); batas keras tiap whoosh/swoosh/whip ≤ puncak VO −6 dB (§14.3, `mix_check.py`) |
 | Gema VO | energi ekor 40–150 ms setelah kata ≤ −25 dB dari kata (`scripts/audio/vo_echo.py`) |
 | VO / suara asli per blok | ≥ −17 LUFS, tidak pernah lebih pelan dari sumbernya, crest turun ≤ 2 dB (`gate/voice_level.py`) |
 | Klip narasumber per blok | sama dengan baris di atas; antarnarasumber disamakan dengan gain naik, bukan turun |

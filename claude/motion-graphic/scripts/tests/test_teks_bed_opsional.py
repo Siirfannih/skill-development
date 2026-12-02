@@ -7,7 +7,7 @@ BERKAS = ["cookbook/00-core-invariants.md", "cookbook/05-audio-sfx-pacing/A01-fi
           "guide/sfx/FAMILI.md"]
 import glob
 BERKAS += sorted(os.path.relpath(f, MG) for f in glob.glob(os.path.join(MG, "references/tema/*.md")))
-BERKAS += ["cookbook/CATALOG.md", "cookbook/POLA.md"]
+BERKAS += ["cookbook/CATALOG.md", "cookbook/POLA.md", "guide/sfx/GUIDE.md", "guide/audio/GUIDE.md", "references/alur-teknis.md"]
 DILARANG = [r"5 Pilar", r"lima pilar", r"Five Pillars", r"bed ambien tetap", r"bed \+ room tone", r"bed musik ±20", r"(?<!tanpa )bed ruang", r"Bed ambien tetap ada", r"bed ambient sangat tipis", r"drone/room tone"]
 
 
@@ -22,6 +22,15 @@ class BedOpsional(unittest.TestCase):
                     if re.search(r"tidak|bukan|dulu|lama|tanpa", ctx, re.I):
                         continue
                     self.fail(f"{b}: '{m.group(0)}' ...{ctx}...")
+
+    def test_musik_satu_angka_dan_earshot_wajib(self):
+        """Musik 8–10 dB di bawah VO (mix_check −12…−6), bukan −16…−22; music_fit.py wajib earshot (keluar kode 2)."""
+        for b in ("guide/sfx/GUIDE.md", "guide/audio/GUIDE.md", "references/audio.md", "references/alur-teknis.md"):
+            s = open(os.path.join(MG, b), encoding="utf-8").read()
+            self.assertNotRegex(s, r"−16…−22 dB di bawah bicara", b)
+            self.assertNotRegex(s, r"tanpa itu: `music_fit\.py`", b)
+        s = open(os.path.join(MG, "references/audio.md"), encoding="utf-8").read()
+        self.assertNotRegex(s, r"whoosh/swoosh ≤", "audio.md: angka puncak SFX harus whoosh/swoosh/whip")
 
 
 if __name__ == "__main__":
