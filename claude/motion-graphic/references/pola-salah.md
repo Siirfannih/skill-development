@@ -48,6 +48,8 @@ To build the opposite of W01/W02/W05: `bahan.md` (committed gradient, light pool
 | S-V28 | Every frame a centred medium shot with uniform scale and tiny UI (slides) while the reference varies shot size | `banding.py` (focus area) vs REF-SPEC §3 |
 | S-V30 | Sparse frame: focus area < ~12 % without a text band; a series with > 10 % sparse frames needs the beat's real object at readable size, or merged beats | `banding.py <frame>`, `banding.py --seri` |
 | S-V31 | Same composition (e.g. one small object centred on a gradient) in > ~25 % of frames or 3+ in a row | `banding.py --seri` + eye |
+| S-V34 | Small card in a corner while a large whitespace sits beside the speaker; unreadable on a phone | put it in the whitespace: width ≥ 35–45 % of the frame, text ≥ 44 px @1080p; measure card width and letter height on the 100 % still |
+| S-V35 | Separate full-screen graphic for an idea that fits beside the speaker | combine speaker + graphic in one frame; full screen only for a UI demo that needs the size; list full-screen beats and ask of each "does it fit beside the speaker?" |
 | S-V29 | Overcorrection to the opposite pole after "too heavy/crowded" | `revisi.md` §Revision direction |
 
 ## Text
@@ -69,7 +71,8 @@ To build the opposite of W01/W02/W05: `bahan.md` (committed gradient, light pool
 | S-V7 | Negative/RGB split sprinkled without an event | beat table: effects bound to events |
 | S-V8 | Repeated chart with identical framing | side-by-side stills |
 | S-V9 | Gradient/style from one example spread across every frame | list of changed frames |
-| S-V11 | Flat video: same camera frame start to end, no push, punch-in, cutout, or motion blur on fast moves | start/middle/end stills; camera move per sentence |
+| S-V11 | Flat video: same camera frame start to end, no push, punch-in, cutout, or motion blur on fast moves; a static speaker camera held > 2 s | always a slow move (zoom/pan/punch) with ease in-out on the speaker; start/middle/end stills, and no 2 s window with identical framing |
+| S-V36 | Fast slide transition (< 12 f) with a loud whoosh | transition eased in-out ≥ 12 f and a soft SFX that follows the motion; check frames of the move and `mix_check.py` (whoosh fade-in ≥ 30 ms, peak ≤ VO − 10 dB) |
 | S-V17 | Picture drifting behind voice (up to ±0.5 s) because each cut was rounded to whole frames | cut video by exact frame count on the cumulative 30 fps grid, audio separately |
 
 ## Audio
