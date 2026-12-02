@@ -9,7 +9,7 @@ Cek (angka di references/audio.md §14.10):
   musik   median selisih short-term LUFS (3 dtk) musik vs VO pada bagian bicara harus −12…−6 dB; lubang musik > 4 dtk di tengah video gagal.
   bising  di bagian VO diam (bukan diam digital hasil potong) RMS stem VO ≤ −55 dBFS; stem bed/ambien konstan tanpa izin gagal
           (nama file `bed|ambien|ruang`, atau stem SFX sepanjang durasi dengan RMS rata dan spektrum datar).
-  sfx     tiap cue whoosh/swoosh/swish/transisi: fade-in ≥ 30 ms dan puncak ≤ puncak VO − 10 dB.
+  sfx     tiap cue whoosh/swoosh/swish (kind, peran, atau file): fade-in ≥ 30 ms dan puncak ≤ puncak VO − 10 dB.
 """
 import argparse, glob, json, os, re, sys
 import numpy as np
@@ -19,7 +19,7 @@ LANTAI_DBFS = -55.0
 LUBANG_DTK = 4.0
 FADE_MIN_MS = 30.0
 SFX_DI_BAWAH_VO_DB = 10.0
-WHOOSH = re.compile(r"whoosh|woosh|swoosh|swish|sapuan|transisi", re.I)
+WHOOSH = re.compile(r"whoosh|woosh|swoosh|swish", re.I)   # hanya bunyi whoosh; ting/cut/foto_ganti tidak ikut
 
 
 def db(x):
@@ -127,7 +127,7 @@ def cek_sfx(vo, sfx, sr, cues):
     puncak_vo = 20 * np.log10(np.max(np.abs(vo)) + 1e-12)
     k = max(1, int(0.005 * sr)); kern = np.ones(k) / k
     for c in cues:
-        label = " ".join(str(c.get(x, "")) for x in ("peran", "kind", "file", "pilar", "dengar"))
+        label = " ".join(str(c.get(x, "")) for x in ("kind", "peran", "file"))   # bukan pilar/dengar: itu kategori, bukan jenis bunyi
         if not WHOOSH.search(label):
             continue
         t = float(c["t"]); i, j = int(max(0, t - 0.6) * sr), int(min(len(sfx) / sr, t + 0.8) * sr)

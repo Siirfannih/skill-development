@@ -38,5 +38,25 @@ class LantaiBising(unittest.TestCase):
         self.assertIsNone(mix_check.lantai_jeda(vo, SR))
 
 
+def sfx_dengan_cue(cue_extra, dur=10):
+    """VO puncak 0,3 dan satu bunyi mendadak (1 ms) di t=5 pada stem SFX."""
+    vo = 0.3 * np.sin(2 * np.pi * 180 * np.arange(dur * SR) / SR)
+    fx = np.zeros(dur * SR); fx[5 * SR:5 * SR + 200] = 0.01
+    return vo, fx, [dict({"t": 5.0}, **cue_extra)]
+
+
+class KlasifikasiWhoosh(unittest.TestCase):
+    def test_cue_bukan_whoosh_tidak_dihukum(self):
+        for extra in ({"kind": "ting", "pilar": "transisi"}, {"kind": "cut_kontras", "peran": "transisi"},
+                      {"kind": "foto_ganti", "pilar": "transisi", "file": "foto.wav"}, {"kind": "kinetik-cincin", "dengar": "transisi halus"}):
+            vo, fx, cues = sfx_dengan_cue(extra)
+            self.assertEqual(mix_check.cek_sfx(vo, fx, SR, cues), [], extra)
+
+    def test_whoosh_mendadak_tetap_gagal(self):
+        for extra in ({"kind": "whoosh"}, {"peran": "swoosh_slide"}, {"kind": "x", "file": "v17_whoosh_1.wav"}):
+            vo, fx, cues = sfx_dengan_cue(extra)
+            self.assertTrue(any("fade-in" in x for x in mix_check.cek_sfx(vo, fx, SR, cues)), extra)
+
+
 if __name__ == "__main__":
     unittest.main()
