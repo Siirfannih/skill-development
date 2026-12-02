@@ -1,0 +1,42 @@
+"""mix_check.py: lantai bising diukur di jeda VO nyata, klasifikasi whoosh, ambang puncak SFX, stem hilang."""
+import os, sys, tempfile, unittest
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "audio"))
+import mix_check  # noqa: E402
+
+SR = 16000
+
+
+def vo_ber_ekor(floor_db=-80.0, dur=30):
+    """Bicara 0,6 dtk + ekor peluruhan 0,4 dtk (−6 dB per 50 ms) lalu jeda 1,0 dtk bersih di lantai `floor_db`."""
+    rng = np.random.default_rng(3)
+    x = rng.standard_normal(dur * SR) * 10 ** (floor_db / 20)
+    t0 = 0
+    while t0 + int(2 * SR) <= len(x):
+        n = int(0.6 * SR); tt = np.arange(n) / SR
+        x[t0:t0 + n] += 0.3 * np.sin(2 * np.pi * 180 * tt)
+        m = int(0.4 * SR); x[t0 + n:t0 + n + m] += 0.3 * np.sin(2 * np.pi * 180 * np.arange(m) / SR) * 10 ** (-np.arange(m) / (0.05 * SR) * 6 / 20)
+        t0 += int(2 * SR)
+    return x
+
+
+class LantaiBising(unittest.TestCase):
+    def test_vo_bersih_dengan_ekor_kata_tidak_false_fail(self):
+        vo = vo_ber_ekor(-80.0)
+        lantai = mix_check.lantai_jeda(vo, SR)
+        self.assertIsNotNone(lantai)
+        self.assertLess(lantai, -70.0, f"ekor kata ikut terukur: {lantai}")
+        self.assertEqual(mix_check.cek_bising(vo, np.zeros_like(vo), SR)[0], [])
+
+    def test_vo_bising_tetap_gagal(self):
+        vo = vo_ber_ekor(-40.0)
+        self.assertTrue(any("lantai bising" in x for x in mix_check.cek_bising(vo, np.zeros_like(vo), SR)[0]))
+
+    def test_tanpa_jeda_nyata_tidak_diukur(self):
+        vo = 0.3 * np.sin(2 * np.pi * 180 * np.arange(10 * SR) / SR)
+        self.assertIsNone(mix_check.lantai_jeda(vo, SR))
+
+
+if __name__ == "__main__":
+    unittest.main()

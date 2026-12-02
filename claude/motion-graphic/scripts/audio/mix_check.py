@@ -70,17 +70,38 @@ def cek_musik(vo, mu, sr):
     return out, info
 
 
-def cek_bising(vo, sfx, sr, root=None, izinkan_bed=False):
-    out, info = [], {}
+def lantai_jeda(vo, sr, min_jeda=0.3, tepi=0.1):
+    """Median level (dBFS, jendela 50 ms) hanya di jeda VO nyata: run ≥ 300 ms di bawah bicara−20 dB, tepi 100 ms dibuang
+    (ekor kata dan awal kata tidak ikut), diam digital (< −90) tidak ikut. None bila tidak ada jeda."""
     f = int(0.05 * sr)
     r = np.array([db(vo[i:i + f]) for i in range(0, len(vo) - f, f)])
-    if len(r):
-        bicara = np.percentile(r, 95) - 20.0
-        diam = r[(r > -90.0) & (r < bicara)]   # bukan diam digital hasil potong, bukan bicara
-        if len(diam):
-            lantai = float(np.median(diam)); info["lantai_vo_dbfs"] = round(lantai, 1)
-            if lantai > LANTAI_DBFS:
-                out.append(f"lantai bising VO {lantai:.1f} dBFS > {LANTAI_DBFS:.0f}: beri peredam bising (§14.6), bukan loudness")
+    if not len(r):
+        return None
+    rendah = r < np.percentile(r, 95) - 20.0
+    n_min, n_tepi = int(round(min_jeda / 0.05)), int(round(tepi / 0.05))
+    pakai, i = [], 0
+    while i < len(r):
+        if not rendah[i]:
+            i += 1; continue
+        j = i
+        while j < len(r) and rendah[j]:
+            j += 1
+        if j - i >= n_min and j - i - 2 * n_tepi > 0:
+            pakai.append(r[i + n_tepi:j - n_tepi])
+        i = j
+    if not pakai:
+        return None
+    v = np.concatenate(pakai); v = v[v > -90.0]
+    return float(np.median(v)) if len(v) else None
+
+
+def cek_bising(vo, sfx, sr, root=None, izinkan_bed=False):
+    out, info = [], {}
+    lantai = lantai_jeda(vo, sr)
+    if lantai is not None:
+        info["lantai_vo_dbfs"] = round(lantai, 1)
+        if lantai > LANTAI_DBFS:
+            out.append(f"lantai bising VO {lantai:.1f} dBFS > {LANTAI_DBFS:.0f}: beri peredam bising (§14.6), bukan loudness")
     if not izinkan_bed:
         if root:
             for p in glob.glob(os.path.join(root, "*")):
