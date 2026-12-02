@@ -148,6 +148,10 @@ def cek_sfx(vo, sfx, sr, cues):
     return out
 
 
+def _t_valid(t):
+    return isinstance(t, (int, float)) and not isinstance(t, bool) and np.isfinite(t)
+
+
 def baca(root):
     import soundfile as sf
     m = lambda x: x.mean(1) if x.ndim > 1 else x
@@ -172,9 +176,9 @@ def jalankan(root, izinkan_bed=False):
     gagal, info = [], {}
     for fn, args in ((cek_musik, (vo, mu, sr)), (cek_bising, (vo, fx, sr, root, izinkan_bed))):
         g, i = fn(*args); gagal += g; info.update(i)
-    cues_ok = [c for c in cues if isinstance(c, dict) and "t" in c]
+    cues_ok = [c for c in cues if isinstance(c, dict) and _t_valid(c.get("t"))]
     if len(cues_ok) < len(cues):
-        gagal.append(f"{len(cues) - len(cues_ok)} cue di cues.json tanpa kunci 't' (waktu detik); tidak bisa dicek")
+        gagal.append(f"{len(cues) - len(cues_ok)} cue di cues.json tanpa 't' berupa angka (waktu detik); tidak bisa dicek")
     gagal += cek_sfx(vo, fx, sr, cues_ok)
     print("mix_check:", json.dumps(info, ensure_ascii=False))
     print("GERBANG mix_check: " + ("GAGAL: " + "; ".join(gagal) if gagal else "LULUS (musik terdengar, lantai VO bersih, tanpa bed liar, whoosh halus)"))

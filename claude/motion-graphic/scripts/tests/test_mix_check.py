@@ -103,7 +103,34 @@ class BerkasHilang(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 rc = mix_check.jalankan(d)
         self.assertEqual(rc, 1)
-        self.assertIn("tanpa kunci 't'", buf.getvalue())
+        self.assertIn("tanpa 't' berupa angka", buf.getvalue())
+
+    def test_cue_t_null_atau_bukan_angka_dilaporkan(self):
+        import contextlib, io, json
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("stem_vo.wav", "stem_music.wav", "stem_sfx.wav", "mix.wav"):
+                self._tulis(d, n)
+            json.dump([{"kind": "whoosh", "t": None}, {"kind": "whoosh", "t": "3"}], open(os.path.join(d, "cues.json"), "w"))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = mix_check.jalankan(d)
+        self.assertEqual(rc, 1)
+        self.assertIn("2 cue", buf.getvalue())
+
+    def test_audio_phone_gate_cue_tanpa_t_tidak_keyerror(self):
+        import json, subprocess, sys as _s
+        ap = os.path.join(os.path.dirname(mix_check.__file__), "audio_phone.py")
+        vo, mu, fx, sr, _ = mix_check._sintetis()
+        import soundfile as sf
+        with tempfile.TemporaryDirectory() as d:
+            for n, x in (("stem_vo.wav", vo), ("stem_music.wav", mu), ("stem_sfx.wav", fx), ("mix.wav", vo + mu + fx)):
+                sf.write(os.path.join(d, n), x, 48000)
+            json.dump([{"kind": "whoosh"}, {"kind": "whoosh", "t": None}], open(os.path.join(d, "cues.json"), "w"))
+            r = subprocess.run([_s.executable, ap, "--root", d, "--gate"], capture_output=True, text=True)
+        self.assertNotIn("KeyError", r.stderr + r.stdout)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertIn("tanpa 't' berupa angka", r.stdout)
+        self.assertEqual(r.returncode, 1)
 
 
 if __name__ == "__main__":

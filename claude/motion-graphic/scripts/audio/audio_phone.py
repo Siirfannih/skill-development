@@ -40,6 +40,8 @@ db = lambda x: 10 * np.log10(np.mean(x ** 2) + 1e-14)
 CAL = 92 - 14 - db(mix) - 14  # maps full-scale RMS of this mix to its LUFS-ish level
 cues = json.load(open(f'{ROOT}/cues.json'))
 cues = cues.get('cues') or cues.get('placed') or [] if isinstance(cues, dict) else cues
+# cue tanpa 't' angka tidak bisa diukur di sini; mix_check.py (jalur --gate) melaporkannya dengan pesan rapi
+cues = [c for c in cues if isinstance(c, dict) and isinstance(c.get('t'), (int, float)) and not isinstance(c.get('t'), bool)]
 for c in cues:
     c.setdefault('kind', c.get('peran', '?')); c.setdefault('visual', c.get('alasan', ''))
 VOL = {'100%': 0, '50%': -12, '20%': -26}
