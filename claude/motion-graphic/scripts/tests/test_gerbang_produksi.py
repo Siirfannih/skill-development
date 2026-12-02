@@ -131,7 +131,7 @@ class AudioPhoneGate(unittest.TestCase):
         rng = np.random.default_rng(1); n = SR * 6; t = np.arange(n) / SR
         vo = bicara(n, rng)
         mu = (0.2 * ss.sosfilt(ss.butter(4, [300, 3000], "band", fs=SR, output="sos"), rng.standard_normal(n)) if musik_keras
-              else 0.01 * np.sin(2 * np.pi * 440 * t))
+              else 0.015 * np.sin(2 * np.pi * 440 * t))  # ≈ −11,6 dB di bawah VO: terdengar (mix_check) tapi VO tetap jelas (≥ 8 dB)
         fx = np.zeros(n); i = SR * 2; w = int(0.16 * SR); env = np.hanning(w)
         fx[i:i + w] = (0.9 * np.sin(2 * np.pi * 4000 * t[:w]) if harsh else 0.05 * np.sin(2 * np.pi * 700 * t[:w])) * env
         for nama, y in (("stem_vo", vo), ("stem_music", mu), ("stem_sfx", fx), ("mix", vo + mu + fx)):
