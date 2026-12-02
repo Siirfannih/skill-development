@@ -93,7 +93,7 @@ for d in "$AUDIO_DIR" "$P/audio" "$QC"; do
       || { echo "GAGAL gerbang potong SFX ($d/sfx_potong.json): potong di jeda sunyi atau fade 150-300 ms yang selesai di batas objek."; gagal=1; }
   fi
   if [ -f "$d/stem_vo.wav" ] && [ -f "$d/stem_music.wav" ] && [ -f "$d/stem_sfx.wav" ]; then
-    "$PY" "$HERE/../audio/audio_phone.py" --root "$d" --gate "${BED[@]}" \
+    "$PY" "$HERE/../audio/audio_phone.py" --root "$d" --gate ${BED[@]+"${BED[@]}"} \
       || { echo "GAGAL gerbang audio ($d): SFX harsh 0, median VO clarity >= 8 dB, dan mix_check (musik terdengar, lantai VO <= -55 dBFS, tanpa bed liar, whoosh halus); rincian per cek ada di baris di atas (audio_phone.py --root $d --list)."; gagal=1; }
   fi
 done

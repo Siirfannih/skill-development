@@ -197,6 +197,42 @@ class AudioOrderTerusBed(unittest.TestCase):
             self.assertNotIn("--bed", rg.call_args[0][0])
 
 
+class AudioOrderCliBed(unittest.TestCase):
+    """CLI sungguhan: lock sfx --bed -> ORDER.json -> check meneruskan --bed ke sfx_density (stub merekam argumen)."""
+    def test_lock_sfx_bed_tersimpan_dan_check_meneruskan(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t); g = t / "gate"; g.mkdir()
+            shutil.copy(S / "gate/audio_order.py", g / "audio_order.py")
+            (g / "sfx_density.py").write_text("import sys\nopen(sys.argv[0] + '.log', 'a').write(' '.join(sys.argv[1:]) + '\\n')\n")
+            for n in ("track.mp3", "v.mp4", "cues.json", "objects.json"):
+                (t / n).write_bytes(n.encode())
+            ao = [sys.executable, str(g / "audio_order.py")]; dd = ["--dir", str(t / "audio")]
+            def go(*a):
+                r = subprocess.run(ao + list(a) + dd, capture_output=True, text=True, cwd=t)
+                return r
+            self.assertEqual(go("init", "--mode", "musik").returncode, 0)
+            self.assertEqual(go("lock", "musik", str(t / "track.mp3"), "--peran", "x", "--alasan", "y").returncode, 0)
+            self.assertEqual(go("lock", "visual", str(t / "v.mp4")).returncode, 0)
+            r = go("lock", "sfx", str(t / "cues.json"), "--objects", str(t / "objects.json"), "--bed")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertTrue(json.loads((t / "audio/ORDER.json").read_text())["stages"]["sfx"]["bed"])
+            r = go("check")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            log = (g / "sfx_density.py.log").read_text().splitlines()
+            self.assertEqual(len(log), 2)
+            self.assertTrue(all(l.endswith("--bed") for l in log), log)
+
+
+class GerbangProduksiBash32(unittest.TestCase):
+    def test_array_bed_aman_untuk_set_u_bash32(self):
+        src = PRODUKSI.read_text()
+        import re
+        # bash 3.2 (macOS): array kosong di bawah set -u = unbound variable; ekspansi telanjang dilarang
+        self.assertIsNone(re.search(r'(?<!\+)"\$\{BED\[@\]\}"', src))
+        self.assertIn('${BED[@]+"${BED[@]}"}', src)
+
+
 class SfxComfortGate(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory(); d = self.t.name; sr = 44100; t = np.arange(sr) / sr
