@@ -161,6 +161,10 @@ def baca(root):
 
 
 def jalankan(root, izinkan_bed=False):
+    hilang = [n for n in ("stem_vo.wav", "stem_music.wav", "stem_sfx.wav", "mix.wav") if not os.path.exists(os.path.join(root, n))]
+    if hilang:
+        print(f"GERBANG mix_check: GAGAL: berkas hilang di {root}: {', '.join(hilang)} (butuh stem_vo/stem_music/stem_sfx.wav dan mix.wav)")
+        return 1
     vo, mu, fx, sr = baca(root)
     cp = os.path.join(root, "cues.json"); cues = []
     if os.path.exists(cp):
@@ -168,7 +172,10 @@ def jalankan(root, izinkan_bed=False):
     gagal, info = [], {}
     for fn, args in ((cek_musik, (vo, mu, sr)), (cek_bising, (vo, fx, sr, root, izinkan_bed))):
         g, i = fn(*args); gagal += g; info.update(i)
-    gagal += cek_sfx(vo, fx, sr, cues)
+    cues_ok = [c for c in cues if isinstance(c, dict) and "t" in c]
+    if len(cues_ok) < len(cues):
+        gagal.append(f"{len(cues) - len(cues_ok)} cue di cues.json tanpa kunci 't' (waktu detik); tidak bisa dicek")
+    gagal += cek_sfx(vo, fx, sr, cues_ok)
     print("mix_check:", json.dumps(info, ensure_ascii=False))
     print("GERBANG mix_check: " + ("GAGAL: " + "; ".join(gagal) if gagal else "LULUS (musik terdengar, lantai VO bersih, tanpa bed liar, whoosh halus)"))
     return 1 if gagal else 0

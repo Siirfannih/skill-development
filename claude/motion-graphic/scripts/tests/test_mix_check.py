@@ -77,5 +77,34 @@ class AmbangPuncakSfx(unittest.TestCase):
         self.assertTrue(any("puncak" in x for x in self._whoosh(4.0)))
 
 
+class BerkasHilang(unittest.TestCase):
+    def _tulis(self, d, nama):
+        import soundfile as sf
+        sf.write(os.path.join(d, nama), np.zeros(SR * 2), SR)
+
+    def test_stem_hilang_pesan_jelas_bukan_traceback(self):
+        import contextlib, io
+        with tempfile.TemporaryDirectory() as d:
+            self._tulis(d, "stem_vo.wav")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = mix_check.jalankan(d)
+        self.assertEqual(rc, 1)
+        self.assertIn("berkas hilang", buf.getvalue())
+        self.assertIn("stem_music.wav", buf.getvalue())
+
+    def test_cue_tanpa_t_dilaporkan_bukan_keyerror(self):
+        import contextlib, io, json
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("stem_vo.wav", "stem_music.wav", "stem_sfx.wav", "mix.wav"):
+                self._tulis(d, n)
+            json.dump([{"kind": "whoosh"}], open(os.path.join(d, "cues.json"), "w"))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = mix_check.jalankan(d)
+        self.assertEqual(rc, 1)
+        self.assertIn("tanpa kunci 't'", buf.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
