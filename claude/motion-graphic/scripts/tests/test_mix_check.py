@@ -58,5 +58,24 @@ class KlasifikasiWhoosh(unittest.TestCase):
             self.assertTrue(any("fade-in" in x for x in mix_check.cek_sfx(vo, fx, SR, cues)), extra)
 
 
+class AmbangPuncakSfx(unittest.TestCase):
+    """Satu angka: whoosh ≤ puncak VO −6 dB (audio.md); median referensi −9…−10 tidak boleh gagal."""
+    def _whoosh(self, db_bawah_vo):
+        vo = 0.5 * np.sin(2 * np.pi * 180 * np.arange(10 * SR) / SR)
+        L = int(0.5 * SR); amp = 0.5 * 10 ** (-db_bawah_vo / 20)
+        w = np.sin(2 * np.pi * 900 * np.arange(L) / SR) * amp * np.sin(np.pi * np.arange(L) / L) ** 2
+        fx = np.zeros(10 * SR); fx[int(4.75 * SR):int(4.75 * SR) + L] = w
+        return mix_check.cek_sfx(vo, fx, SR, [{"t": 5.0, "kind": "whoosh"}])
+
+    def test_minus_9_lulus(self):
+        self.assertEqual(self._whoosh(9.0), [])
+
+    def test_minus_7_lulus(self):
+        self.assertEqual(self._whoosh(7.0), [])
+
+    def test_minus_4_gagal(self):
+        self.assertTrue(any("puncak" in x for x in self._whoosh(4.0)))
+
+
 if __name__ == "__main__":
     unittest.main()
