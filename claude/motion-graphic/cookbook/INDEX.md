@@ -15,7 +15,7 @@
 | **P02** | `02-typography-talking-head/` | KT wajah, slab belakang kepala, orbit, cutaway | ~3.350 |
 | **P03** | `03-documentary-story-narrative/` | Arsip, spotlight, grading, naskah `S01–S12` | ~4.720 |
 | **P04** | `04-ui-cutout-dataviz-visuals/` | UI SaaS, cutout kolase, stiker, diagram, dataviz | ~3.720 |
-| **P05** | `05-audio-sfx-pacing/` | 5 Pilar SFX, tick mode, sting, VO, musik | ~1.670 |
+| **P05** | `05-audio-sfx-pacing/` | Pilar SFX, tick mode, sting, VO, musik | ~1.670 |
 | **P06** | `06-qc-and-verification/` | Pre-build, anti-slop, frame audit, audio HP, token | ~2.860 |
 | **Static** | `../../vibedesign/cookbook/` | 6 kartu statis carousel/poster PNG 2× | ~3.290 |
 

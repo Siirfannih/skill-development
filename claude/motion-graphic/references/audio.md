@@ -184,7 +184,7 @@ Aturan:
 - Sinkron: hit bunyi vs onset visual ±1–2 f (±45 ms), dicek per cue dari render.
 
 ### 14.4 Titik balik: turun, bukan hilang
-Penekanan di titik balik dibuat dengan **musik turun ke drone/room tone** (stop-down ≤ 0,5 dtk), lalu hantaman atau drop di kata pivot. Tidak ada hening total (digital silence), dan musik tidak pernah 0 di bawah klip narasumber (§14.7). Alasan: hening total terdengar seperti audio rusak dan memutus perhatian (Lantai E25). Panjang turunnya mengikuti nada di `pacing-map.md`, bukan resep frame tetap.
+Penekanan di titik balik dibuat dengan **musik turun ke level rendah, bukan nol** (stop-down ≤ 0,5 dtk), lalu hantaman atau drop di kata pivot. Tidak ada hening total (digital silence), dan musik tidak pernah 0 di bawah klip narasumber (§14.7). Alasan: hening total terdengar seperti audio rusak dan memutus perhatian (Lantai E25). Panjang turunnya mengikuti nada di `pacing-map.md`, bukan resep frame tetap.
 
 ### 14.5 Standar "Nyaman, jelas, tanpa ear-fatigue"
 **Acuannya palet yang terbukti lulus** (`projects/jadisatu-60s/remotion/tools/audio_build.py`). Bunyi thock/felt/wood ber-LPF 1,5–2,5 kHz tidak dipakai: hasilnya palet gelap seperti ketukan kayu.

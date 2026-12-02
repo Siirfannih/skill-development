@@ -153,7 +153,7 @@ Caption container: `position:absolute; left:50%; top: card.y + card.h*0.52; tran
 | Caption **bold kapital** | Font layar bersih & ramping, bukan weight berat | **A (disarankan):** Inter/SF Pro **Semibold 600**, tetap kapital, tracking +1 % — mempertahankan rasa "label" tanpa berat. B: sentence case Medium 500 (lebih lembut, kehilangan ketegasan). |
 | Tanda baca di layar ("A DIFFERENCE?") | Teks layar tanpa tanda baca | Buang "?" — intonasi tanya sudah dibawa VO. |
 | Caption 2 baris | Satu baris per kalimat | Pecah frasa jadi segmen ≤ 3 kata satu baris (J-T2 tanpa turun baris). |
-| Tanpa musik, jeda senyap | Backsound tanpa jeda senyap mendadak; satu palet akustik | **A:** bed ambient sangat tipis (−28…−32 dB di bawah VO) supaya tidak ada lubang senyap, tetap terasa "bersih". B: tanpa musik bila konten murni percakapan nyata — sebutkan sebagai pengecualian sadar. |
+| Tanpa musik, jeda senyap | Backsound tanpa jeda senyap mendadak; satu palet akustik | **A:** musik tetap ada dengan jeda senyap ditutup ramp, tanpa bed ambien (bed hanya atas permintaan pemilik). B: tanpa musik bila konten murni percakapan nyata — sebutkan sebagai pengecualian sadar. |
 | Footage pembicara pria | VO narator perempuan | Berlaku untuk VO narasi buatan; footage interview asli tidak terpengaruh. |
 
 ---
