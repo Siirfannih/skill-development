@@ -55,7 +55,7 @@ Satu baris per pola di dalam Domain Packs. Buka kartunya untuk detail Invariant,
 
 | ID | Nama pola | Trigger | Kartu |
 |---|---|---|---|
-| A01 | Five Pillars & Relative Mix Standard | merancang seluruh lapisan audio dari nol dan menyeimbangkan level SFX, bed, dan VO agar lolos speaker HP | 05-audio-sfx-pacing/A01-five-pillars-and-natural-level.md |
+| A01 | Five Pillars & Relative Mix Standard | merancang seluruh lapisan audio dari nol dan menyeimbangkan level SFX, musik, dan VO agar lolos speaker HP | 05-audio-sfx-pacing/A01-five-pillars-and-natural-level.md |
 | A02 | VO Tightening & Music Pacing | memadatkan jeda VO untuk retensi tanpa mempercepat bicara, membersihkan noise, dan memilih musik per babak | 05-audio-sfx-pacing/A02-vo-tightening-and-music-pacing.md |
 | M21 | Change-Marked SFX & Pop Mapping | setiap perubahan visual/gestur/KT memicu bunyi sesuai bentuk gerak; kepadatan SFX invers terhadap bicara | 05-audio-sfx-pacing/M21-change-marked-sfx-and-pop-mapping.md |
 | M22 | Vacuum-Before-Hit Sting & Sonic Bed | pembuka/penutup merek atau pivot gelap→terang butuh hantaman tunggal mahal sesudah jeda vakum | 05-audio-sfx-pacing/M22-vacuum-hit-sting-and-sonic-bed.md |
