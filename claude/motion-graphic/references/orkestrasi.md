@@ -8,7 +8,7 @@
 - Revisi kecil saja bisa menunggu render 1–2 jam.
 - Disk sempit membuat render crash. Pembersihan cache bisa membebaskan lebih dari 8 GB, tapi sesi sebelumnya tidak melakukannya.
 
-Audit semua frame per detik sebelum render final, tanpa sampling, tetap wajib. **Penilainya satu, yaitu kamu**, dan caranya melihat: frame tahan (satu per detik) di semua potongan, lembar 30 frame hanya di detik bertanda otomatis. Token dihemat dengan tidak memakai penilai kedua, bukan dengan tidak melihat.
+Audit frame per detik sebelum render final tetap wajib, tetapi **dijalankan skrip** (`frame_audit.py`), yang mengembalikan daftar frame bertanda (LOMPAT/KEDIP/BEKU) di `INDEX.md`. **Penilainya satu, yaitu kamu**, dan kamu membuka paling banyak ±20 gambar per ronde: lembar kontak ≤ 960 px (`SELURUH.jpg` dan kontak tiap potongan) ditambah frame bertanda; tidak pernah semua frame. Token dihemat dengan tidak memakai penilai kedua dan tidak memasukkan ribuan gambar ke konteks.
 
 ## 1. Peran (bila mendelegasikan)
 Bawaan satu model: kamu sutradara, pembangun, dan QC; pekerjaan yang berulang dikerjakan script. Bila ada pekerja lain (subagen) dan itu mempercepat: kamu merancang, menulis perintah yang tepat dan lengkap, lalu menilai hasilnya; tabel ini membagi pekerjaannya. Pekerja yang tidak ada = kolom Bagianmu menjadi bagianmu juga.
@@ -19,7 +19,7 @@ Bawaan satu model: kamu sutradara, pembangun, dan QC; pekerjaan yang berulang di
 | Render still/draft/frames/final, `frame_audit.py`, mix, cek mekanis | Script (`render.sh`, runner) | — | Jalankan perintahnya saja, baca ≤ 20 baris log terakhir |
 | Cari file, ringkas log, eksplorasi kode, cek diff baris per baris | Subagen `model: haiku` / `sonnet` | — | Tidak |
 | Riset aset/referensi | Model riset lain bila tersedia | — | Tidak |
-| Juri still vs referensi (R6), **menilai semua frame tahan** terhadap kiblat dan contoh gagal + solusi desain dari kartu (§4), devil's advocate, putusan konflik, `DECISIONS.md`, Delivery Gate, bicara denganku | — | — | **Ya, ini inti kerjamu** |
+| Juri still vs referensi (R6), **menilai lembar kontak dan frame bertanda (≤ ±20 gambar per ronde)** terhadap kiblat dan contoh gagal + solusi desain dari kartu (§4), devil's advocate, putusan konflik, `DECISIONS.md`, Delivery Gate, bicara denganku | — | — | **Ya, ini inti kerjamu** |
 
 
 Pembuat menilai hasilnya lewat putaran terpisah: bila ada pekerja, ia yang membangun dan kamu yang menilai; bila tidak, kamu membangun, lalu menilai dari gambar sebelum membaca catatan buildmu.
@@ -57,18 +57,21 @@ Saat menilai hasil pekerja, baca `REPORT` + `git diff --stat` + paling banyak 3 
 ## 4. Menilai frame: satu penilai
 Caranya ada di `templates/roles/pemeriksa-frame.md`; alatnya `scripts/juri/frame_audit.py`. Dijalankan setelah visual selesai dan sebelum SFX/musik disusun; audio dinilai terpisah sesudah SFX dikunci (`frame_audit.py --fase audio`, `templates/roles/pemeriksa-audio.md`).
 1. `render.sh <proyek> frames` → `frame_audit.py`. Hasilnya per potongan ≤ 10 dtk: `tahan/t<detik>_f<frame>.jpg` (satu frame tenang per detik, ukuran besar), `s<detik>.jpg` (30 frame kecil), plus `INFO.md`.
-2. Buka frame kunci kiblat dan `cookbook/contoh-gagal/`, lalu semua frame tahan. Lihat, katakan apa yang salah, dan beri solusi desain dari kartu untuk frame yang lemah.
-3. Lembar 30 frame dibuka hanya di detik bertanda otomatis (LOMPAT/KEDIP/BEKU) atau yang geraknya kamu ragukan.
+2. Buka frame kunci kiblat dan `cookbook/contoh-gagal/`, lalu lembar kontak ≤ 960 px dan frame bertanda dari `INDEX.md` (≤ ±20 gambar per ronde; sisanya dinilai lewat ronde berikut atau lewat angka skrip). Lihat, katakan apa yang salah, dan beri solusi desain dari kartu untuk frame yang lemah.
+3. Lembar 30 frame dibuka hanya di detik bertanda otomatis (LOMPAT/KEDIP/BEKU) atau yang geraknya kamu ragukan, dan terhitung dalam batas ±20 gambar.
 4. Tulis `VERDICT.md` tiap potongan, baris terakhir `PUTUSAN: LULUS` atau `PUTUSAN: GAGAL` (format yang dibaca `render.sh final`). Baris GAGAL menjadi TASK pekerja.
 5. Tidak ada pemeriksa lain di depan atau di belakangmu. Bila kuotamu sempit dan ada subagen, serahkan penilaian satu video utuh ke **satu** subagen dengan brief yang sama, dan pakai hasilnya langsung. Tanpa subagen, nilai sendiri dari gambar, sebelum membaca catatan buildmu.
 6. Potongan yang isinya tidak berubah sejak putusan terakhir **tidak dinilai ulang** selama ronde kerja. Pengecualian: (a) bila user berkomentar tentang video itu, proteksi frame identik gugur untuk semua potongan yang terkena komentarnya (komentar user tentang hal lintas adegan berarti seluruh video); (b) putaran akhir sebelum `final` memakai `frame_audit.py --akhir`, yang menandai semua potongan `perlu periksa` walau HASH sama dan menyimpan putusan lama di `VERDICT.prev.md`. `frame_audit.py` mengikat setiap VERDICT ke `HASH:` isi potongan dan menandai di `INDEX.md` mana yang `dipakai ulang` dan mana yang `perlu periksa`; `VERDICT.prev.md` memuat temuan ronde sebelumnya. `render.sh final` menolak LULUS yang HASH-nya tidak cocok dengan isi sekarang.
 
 ## 5. Anggaran token (wajib)
-- Yang kamu buka: still juri R6, semua frame tahan (satu per detik), dan lembar 30 frame hanya di detik bertanda otomatis (§4.3). Lembar 30 frame lainnya tidak dibuka.
+- **Gambar**: still juri R6, lembar kontak ≤ 960 px, dan frame bertanda skrip, total ≤ ±20 per ronde (§4). Frame tahan lain dan lembar 30 frame lainnya tidak dibuka; bila perlu lebih, jalankan skrip dengan ambang lain, jangan membuka gambar tambahan.
+- **Kode dan brief ditulis sebagai file**, tidak pernah di dalam string perintah shell (`run_command`): brief → `handoff/TASK-*.md` (§3), kode adegan → ditulis pekerja (§1) lewat alat tulis file. String shell yang berisi TSX/brief membengkakkan konteks tiap giliran.
+- **Mendengar = earshot + metrik skrip** (`music_fit.py`, `audio_phone.py --gate` yang memanggil `mix_check.py`). File audio tidak masuk konteksmu kecuali potongan ≤ 20 dtk yang ditandai gagal; 135 JPG + 40 MP3 di konteks adalah pola yang dilarang.
+- **Konteks > 150 ribu token**: tulis HANDOFF singkat (`STATUS.md`: tujuan, keadaan, langkah berikut, path) dan lanjutkan di sesi baru, bukan terus menambah giliran di konteks yang membengkak.
 - Gambar maks 960 px. Untuk hal yang terlihat (gaya, posisi, keterbacaan, keseimbangan), gambar dulu; angka skrip hanya untuk yang tidak terlihat di gambar (sinkron frame, level audio).
 - Baca skill hanya cabang yang relevan. `RETRO.md` jangan dibaca utuh: pakai `grep` untuk topik beat yang sedang dikerjakan.
 - Render dan ffmpeg dijalankan di latar belakang. Baca ≤ 20 baris log terakhir.
-- Menunggu job panjang tanpa polling: `tools/tunggu.sh jalan <nama> -- <perintah>`, kerjakan hal lain, lalu **satu** panggilan `tools/tunggu.sh tunggu <nama> 1500` (timeout alat ≥ 1500 dtk). Jangan mengecek status berulang: tiap cek membangunkan model dengan seluruh konteksnya.
+- **Tidak ada polling.** Job panjang: `tools/tunggu.sh jalan <nama> -- <perintah>` (atau notifikasi selesai), kerjakan hal lain, lalu **satu** `tools/tunggu.sh tunggu <nama> 1500` (timeout alat ≥ 1500 dtk) dan baca ringkasannya. Tanpa `schedule`/`manage_task` berulang atau cek status berkala: tiap cek membangunkan model dengan seluruh konteksnya (±30 % biaya sesi pernah habis di sini).
 - Subagen dan pekerja menerima brief ramping (§3), bukan disuruh "baca repo".
 - Bila memakai subagen: isi `model` secara eksplisit; satu pekerja maksimal 60 turns dan 10 pembacaan gambar; still digabung dulu ke satu contact sheet sebelum dibaca.
 - Video sumber panjang jangan ditonton. Transkrip Whisper (`words.json`; faster-whisper lokal, atau di PC server bila ada) → pilih segmen dari teks → `yt-dlp --download-sections` hanya untuk segmen itu.
