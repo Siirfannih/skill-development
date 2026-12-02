@@ -322,6 +322,7 @@ Dicek setiap mix:
 ```
 python3 claude/motion-graphic/scripts/audio_qa.py mix_master.wav --module5 <stem_dir> timeline.json placed.json
 python3 claude/motion-graphic/scripts/audio_qa.py mix.mp4 ref1.mp4 ref2.mp4   # bandingkan dengan referensi segenre
+python3 claude/motion-graphic/scripts/audio/audio_phone.py --root <folder stem> --gate   # kejelasan VO + mix_check.py (musik terdengar, lantai VO, bed liar, whoosh)
 ```
 Lulus bila semua terpenuhi:
 

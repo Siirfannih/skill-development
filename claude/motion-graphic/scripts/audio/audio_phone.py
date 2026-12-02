@@ -8,7 +8,8 @@ An SFX cue counts as audible when, in its 160 ms window on the phone model,
   (a) it is no more than 6 dB under the music and 15 dB under a word at that moment (masking), and
   (b) its own level is ≥ 30 dB SPL (quiet-room threshold for a short mid-band sound).
 Usage: python3 audio_phone.py --root <folder> [--list] [--fix] [--gate]
-  --gate: keluar 1 bila ada SFX harsh (> 0) atau median VO clarity < 8 dB (dipanggil render.sh final). Tanpa --gate hanya laporan.
+  --gate: keluar 1 bila ada SFX harsh (> 0), median VO clarity < 8 dB, atau mix_check.py gagal (musik tak terdengar, lantai bising VO,
+          bed tanpa izin, whoosh mendadak/terlalu keras; tambah --izinkan-bed bila pemilik memintanya). Dipanggil render.sh final. Tanpa --gate hanya laporan.
   <folder> berisi stem_vo.wav, stem_music.wav, stem_sfx.wav, mix.wav, cues.json (list {t, peran|kind, alasan|visual}).
   Tanpa --root: $MG_ROOT/render (cara lama)."""
 import json, sys, numpy as np, soundfile as sf, scipy.signal as ss
@@ -101,5 +102,10 @@ if '--gate' in sys.argv:
     med = float(np.median(s_)); alasan = []
     if harsh: alasan.append(f'{len(harsh)} SFX harsh (harus 0)')
     if med < 8: alasan.append(f'median VO clarity {med:.1f} dB (minimal 8)')
-    print('GERBANG audio_phone: ' + ('GAGAL: ' + '; '.join(alasan) if alasan else f'LULUS (harsh 0, median VO clarity {med:.1f} dB)'))
+    import subprocess
+    mc = subprocess.run([sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'mix_check.py'), '--root', ROOT]
+                        + (['--izinkan-bed'] if '--izinkan-bed' in sys.argv else []), capture_output=True, text=True)
+    print(mc.stdout.strip() or mc.stderr.strip()[-300:])
+    if mc.returncode: alasan.append('mix_check gagal (rincian di atas)')
+    print('GERBANG audio_phone: ' + ('GAGAL: ' + '; '.join(alasan) if alasan else f'LULUS (harsh 0, median VO clarity {med:.1f} dB, mix_check lulus)'))
     sys.exit(1 if alasan else 0)
