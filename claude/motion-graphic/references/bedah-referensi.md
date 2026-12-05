@@ -39,7 +39,7 @@ Petakan setiap beat ke satu strategi konkret: beat abstrak → tipografi kinetik
 
 Isi bidang yang terlihat di referensi; sisanya tulis "tidak terlihat". Bidang yang diisi membawa nilai, **Alasan** satu kalimat, dan **Toleransi** bila dibandingkan dengan `banding.py`.
 
-```markdown
+````markdown
 # REF-SPEC · <proyek>
 
 ## 0. Peran tiap referensi
@@ -80,7 +80,22 @@ Isi bidang yang terlihat di referensi; sisanya tulis "tidak terlihat". Bidang ya
 ## 8. Diadopsi / ditolak
 - Bentuk referensi yang diadopsi: alasan berlaku di proyek ini karena ...
 - Ditolak: tidak ada alasan yang bisa diucapkan / alasan tidak berlaku karena ...
+
+## 9. Gerbang final (mesin-baca; dibaca scripts/lego/gerbang.py, path relatif ke folder REF-SPEC)
+```gerbang
+talking_head: ya                 # ya | tidak. ya = cek kartu vs wajah + kamera diam (hanya video lego)
+kamera_diam_maks: 2.0            # dtk; kamera diam terpanjang di kiblat. Wajib bila talking_head: ya
+musik: ya                        # ya | tidak
+musik_rencana: audio/music_plan.json   # {cues: [{file, t0, t1}]}. Wajib bila musik: ya
+musik_profil: fokus              # kategori references/music-profiles.json yang dikalibrasi dari stem kiblat
+musik_vo: audio/stem_vo.wav      # opsional: suara untuk cek benturan
+sfx_cue: audio/cue_sfx.json      # cue SFX final, atau `tidak ada`
+sfx_max_gap: 8                   # dtk; celah tanpa SFX terpanjang di kiblat. Video tenang boleh besar, bukan 0
+seragam_maks_dtk: 1.0            # opsional (bawaan 1,0): frame hitam/putih polos terlama yang sah
 ```
+````
+
+Kunci wajib tidak ditulis = gerbang gagal dengan pesan "nyatakan di REF-SPEC"; gerbang tidak menebak. Nilainya diukur dari kiblat (kamera, celah SFX, stem musik), bukan dari selera brief.
 
 Tanpa referensi: isi REF-SPEC dari profil merek + tema, dengan alasan yang sama.
 

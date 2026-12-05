@@ -14,6 +14,7 @@ Kamu hanya melihat frame, bukan menonton video: tiap langkah desain berakhir den
 - **Skill ini cara kerja dan bahan pertimbangan, bukan hukum langkah demi langkah.** Sesuaikan dengan kondisi dan utamakan mutu hasil; yang tetap: maunya user, butir [mutlak], gerbang pemilik (naskah, storyboard, biaya).
 - **Baca folder proyek dulu**: `projects/<proyek>/` (`DECISIONS.md`, `RESEP.md`, `STATUS.md`, aset) menang atas ingatan dan moodboard.
 - **Tidak yakin = tanya** setelah file proyek dan skill buntu: maks 3 pertanyaan berpilihan + rekomendasi, bersama naskah/keyframe pertama.
+- **Koreksi teknis baru dianggap dipelajari bila menjadi cek di gerbang final** (`scripts/lego/gerbang.py`). Bila tidak bisa dijadikan cek, ia tetap catatan proyek di `DECISIONS.md` dan tidak masuk prosa skill.
 - **Koreksi user berlaku untuk frame yang ia sebut.** Sebut frame yang berubah sebelum mengubah massal; catat di `DECISIONS.md`.
 - **Biaya = keputusan pemilik.** Tidak ada generate berbayar sebelum gerbang terbuka dan biaya disebut.
 - **Urutan otoritas**: kalimat eksplisit user di sesi ini, NEGATIF [mutlak] (tidak pernah dibuka), REF-SPEC (referensi pilihan user = kebenaran), brief/proyek, profil merek (`huruf_kedua` dengan peran + frekuensi sah), tema/kartu, references. Yang awal menang.
@@ -46,7 +47,7 @@ Teknik sah bila lolos tiga pertanyaan: **makna** (membawa apa dari naskah), **si
 7. **Audio sesudah visual dikunci** (`references/audio.md`, bagian atas wajib). Selesai bila: R2-R4 hijau (`references/build.md` §4).
 8. **Deliver.** `render.sh <proyek> final` lalu render 1, satu ronde masukan, render 2 (`references/revisi.md`, `references/delivery-gate.md`). Revisi "terlalu berat/ramai" atau "lebih lega/besar" = geser ke tengah; ukur `banding.py --sebelum`. Kirim setelah juri lulus.
 
-**Hukum besi:** lihat tiap frame di resolusi penuh dan bandingkan dengan referensi user/REF-SPEC sebelum menyerahkannya; skrip cek adalah indera, bukan hakim: hasil merah = lihat sendiri, perbaiki atau tulis alasannya. Penilaian akhir di kamu dan user.
+**Hukum besi:** lihat tiap frame di resolusi penuh dan bandingkan dengan referensi user/REF-SPEC sebelum menyerahkannya; skrip cek adalah indera, bukan hakim: hasil merah = lihat sendiri, perbaiki atau tulis alasannya. Penilaian akhir di kamu dan user. Pengecualian: gerbang final teknis (`scripts/lego/compose.py --gerbang`, parameter dari blok `gerbang` REF-SPEC) gagal = video tidak dikirim.
 
 ## Profil merek
 

@@ -31,6 +31,12 @@ Pakai:
   python3 compose.py lego.json            # tulis video final
   python3 compose.py lego.json --cek      # hanya validasi (file ada, waktu dalam durasi, lapisan tidak di luar frame)
   python3 compose.py lego.json --rentang 10 14   # rakit rentang saja untuk QC cepat
+  python3 compose.py --gerbang lego.json --video final.mp4 --refspec REF-SPEC.md   # gerbang final pada render yang ada
+  python3 compose.py --gerbang --video final.mp4 --refspec REF-SPEC.md             # gerbang final, video bukan lego
+Render penuh (tanpa --rentang) berakhir dengan gerbang final (gerbang.py: frame seragam, kartu vs wajah, lapisan tampil
+sesuai rencana, musik PAKAI, celah SFX; parameter dari blok ```gerbang di REF-SPEC.md). PASS hanya bila durasi cocok DAN
+gerbang lulus; selain itu keluar 1. Tidak ada sakelar untuk melewatinya (Irfan 5 Des 2026, audit case01).
+--refspec bawaan: REF-SPEC.md di folder lego.json atau 1-2 tingkat di atasnya.
 Klip dasar harus >= 2 frame pada fps lego (validate menolak). Ukur pts frame dasar: base_pts.py; ukur frame tampil
 tiap lapisan ber-alpha terhadap rencana: cek_master.py.
 """
@@ -144,9 +150,24 @@ def build_cmd(L, base_dir, rng=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("lego"); ap.add_argument("--cek", action="store_true")
+    ap.add_argument("lego", nargs="?"); ap.add_argument("--cek", action="store_true")
     ap.add_argument("--rentang", nargs=2, type=float)
+    ap.add_argument("--gerbang", action="store_true", help="jalankan gerbang final saja pada --video (tanpa render)")
+    ap.add_argument("--video"); ap.add_argument("--refspec"); ap.add_argument("--kerja"); ap.add_argument("--json")
     a = ap.parse_args()
+    if a.gerbang:
+        import gerbang
+        if not a.lego and not a.video:
+            ap.error("--gerbang butuh lego.json dan/atau --video")
+        video = a.video
+        if a.lego and not video:
+            L = json.load(open(a.lego, encoding="utf-8"))
+            video = os.path.join(os.path.dirname(os.path.abspath(a.lego)), L.get("keluar", "out/final.mp4"))
+        ref = a.refspec or gerbang.cari_refspec(os.path.dirname(os.path.abspath(a.lego or video)))
+        ok, _ = gerbang.jalankan(video, ref, a.lego, a.kerja, a.json)
+        sys.exit(0 if ok else 1)
+    if not a.lego:
+        ap.error("lego.json wajib")
     L = json.load(open(a.lego, encoding="utf-8"))
     base = os.path.dirname(os.path.abspath(a.lego))
     errs, total = validate(L, base)
@@ -163,7 +184,14 @@ def main():
     got = ffprobe_dur(out) or 0
     want = (a.rentang[1] - a.rentang[0]) if a.rentang else total
     print(f"{out} · {got:.2f} dtk (target {want:.2f})")
-    print("PASS" if abs(got - want) <= 1.5 / L["fps"] + 0.05 else "FAIL: durasi tidak cocok")
+    if abs(got - want) > 1.5 / L["fps"] + 0.05:
+        print("FAIL: durasi tidak cocok"); sys.exit(1)
+    if a.rentang:
+        print("PASS (rentang; gerbang final berjalan pada render penuh)"); return
+    import gerbang
+    ok, _ = gerbang.jalankan(out, a.refspec or gerbang.cari_refspec(base), a.lego, a.kerja, a.json)
+    print("PASS" if ok else "FAIL: gerbang final")
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":

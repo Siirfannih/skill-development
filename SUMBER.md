@@ -113,6 +113,7 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 ## `AGENTS.md` invarian 4 · LANTAI.md pembuka · MOTION-CORE.md invarian 4
 
 - Aturan = praktik terbaik, penyesuaian kondisi video/suara/frame menang, gerbang boleh tidak dijalankan dengan satu baris alasan: Irfan 25 Nov 2026 (memilih "penuh fleksibel" setelah K-05/K-07 test Soalnya Gini menunjukkan aturan mutlak membuat jalan buntu). Bunyi lama invarian 4: "Gerbang mekanis Kelas H tidak dilewati atau diedit selama sesi produksi video".
+- Pengecualian, ditambahkan tanpa menghapus butir di atas: lima cek teknis gerbang final (`claude/motion-graphic/scripts/lego/compose.py --gerbang` = `gerbang.py`: frame seragam, kartu vs wajah + kamera diam, lapisan tampil sesuai rencana, musik PAKAI, celah SFX) tidak bisa dilewati, tanpa KETAT, parameter dari blok `gerbang` REF-SPEC; penilaian selera tetap fleksibel. Irfan 5 Des 2026 (Tier 2, Fix 2 audit case01 `siirfan_claude_edit_v3_final.mp4`: 8/8 kelas kegagalan berulang punya aturan prosa, 0/8 punya cek yang menolak di jalur final). Juga `AGENTS.md` invarian 5, `claude/motion-graphic/SKILL.md` Hukum besi + baris "Koreksi teknis baru dianggap dipelajari bila menjadi cek di gerbang final", `scripts/juri/render.sh` (frame_audit tidak lagi wajib; base_pts/cek_master pindah ke gerbang final).
 
 ## `AGENTS.md` §Cara membaca butir 2(a) · `claude/motion-graphic/LANTAI.md` E24 tick
 

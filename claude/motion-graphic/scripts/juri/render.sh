@@ -9,8 +9,12 @@
 #                                                                        (scripts/lego/; jalur utama untuk video berfootage)
 #
 # <proyek> berisi RESEP.md dan folder remotion/ (src/index.ts). Bundle dibuat sekali dan dipakai ulang sampai src berubah.
-# Gerbang `final` (temuan dicetak sebagai informasi dan render lanjut; KETAT=1 menolak bila ada yang gagal. Keluar keras hanya bila render mustahil:
-#   src, Python audio, atau folder audio tidak ada):
+# Gerbang `final` sebelum render (temuan dicetak sebagai informasi dan render lanjut; KETAT=1 menolak bila ada yang gagal. Keluar keras hanya bila
+#   render mustahil: src, Python audio, atau folder audio tidak ada). Butir di bawah = selera dan proses, tetap fleksibel (SUMBER.md).
+# Gerbang final SETELAH render penuh (lego dan Remotion): scripts/lego/compose.py --gerbang (gerbang.py) — lima cek teknis
+#   (frame seragam, kartu vs wajah + kamera diam, lapisan tampil sesuai rencana, musik PAKAI, celah SFX) dengan parameter
+#   dari blok ```gerbang di REF-SPEC.md. Gagal = render.sh keluar 1. Tidak ada KETAT dan tidak bisa dilewati (Irfan 5 Des 2026,
+#   audit case01). Render rentang: gerbang dijalankan pada video sambungan sebelum dikirim.
 #   0. audio/ORDER.json lulus audio_order.py check; bukti potongan sumber, jeda, palet SFX, dan urutan lapisan diuji ulang
 #   1. RESEP.md lulus resep_check.py
 #   2. SEMUA still di qc/stills/ lebih baru daripada perubahan terakhir di remotion/src (still paling lama yang dinilai)
@@ -18,12 +22,12 @@
 #   4. qc/JURI.md lebih baru daripada sanding dan baris terakhirnya "PUTUSAN: LULUS"
 #   5. gaya, posisi, dan keseimbangan (Lantai C17) dinilai dengan mata di qc/JURI.md (cookbook/README.md §Juri 2); tanpa skor skrip
 #   6. draft gerak sudah dilihat: qc/draft.mp4 (penuh) atau qc/draft_<awal-akhir>.mp4 (rentang yang sama) lebih baru daripada src
-# 8. audit visual semua frame: qc/frame_audit/INDEX.md lebih baru daripada src dan setiap
-#      potongan punya VERDICT.md berakhir 'PUTUSAN: LULUS' (Sutradara melihat frame tahan tiap detik; scripts/juri/frame_audit.py)
+# 8. (opsional, tidak lagi wajib sejak 5 Des 2026) audit frame per frame: render.sh frames -> frame_audit.py -> agen pemeriksa.
+#      Mahal dan dicabut di lapangan; cek teknis frame kini di gerbang final setelah render.
 #  10. gerbang produksi (gerbang_produksi.sh), tiap butir berlaku bila filenya ada di proyek dan menolak render bila gagal:
 #      data episode + aset.json lulus gate/cek_komposisi.py (WAJAH, INSET, TEPI, ASET; <proyek>/qc/ketat menambah tanda);
 #      sfx_potong.json lulus audio/sfx_potong.py --laporan; stem vo/music/sfx lulus audio/audio_phone.py --gate
-#   9. mode lego saja: lego/base_pts.py dan lego/cek_master.py lulus (pts dasar tanpa ganda; lapisan tampil di frame rencana)
+#   9. (pindah ke gerbang final compose.py --gerbang, cek 3) base_pts.py + cek_master.py
 #   7. setiap catatan Irfan berstatus Aktif di DECISIONS.md (R-NNN / D-NNN) disebut di qc/JURI.md dengan buktinya
 #
 # Revisi satu adegan: perbarui still adegan itu, sanding, JURI, lalu `final` dengan rentang frame adegan itu saja
@@ -216,19 +220,6 @@ case "$MODE" in
       miss=$( { grep -oE '^\| [RD]-[0-9]+ \|.*\| Aktif \|' "$P/DECISIONS.md" || true; } | { grep -oE '^\| [RD]-[0-9]+' || true; } | tr -d '| ' | while read -r id; do grep -q "$id" "$QC/JURI.md" 2>/dev/null || printf '%s ' "$id"; done)
       [ -z "$miss" ] || { echo "GAGAL gerbang: catatan Irfan aktif belum diperiksa di qc/JURI.md: $miss"; gagal=1; }
     fi
-    FA="$QC/frame_audit"
-    if [ ! -f "$FA/INDEX.md" ] || [ "$(mtime "$FA/INDEX.md")" -lt "$ns" ]; then echo "GAGAL gerbang: audit frame per frame belum dibuat dari src terbaru (render.sh frames → frame_audit.py → agen pemeriksa per potongan)."; gagal=1
-    else
-      # LULUS hanya berlaku untuk isi potongan yang dinilai: HASH di VERDICT harus sama dengan .hash potongan sekarang.
-      bad=$(for v in "$FA"/c*/VERDICT.md; do d="$(dirname "$v")"
-        { tail -n 3 "$v" | grep -q '^PUTUSAN: LULUS' && grep -qx "HASH: $(cat "$d/.hash" 2>/dev/null)" "$v"; } || printf '%s ' "$(basename "$d")"; done)
-      [ -z "$bad" ] || { echo "GAGAL gerbang: potongan belum LULUS di audit frame: $bad"; gagal=1; }
-    fi
-    if [ "$MODE" = lego ]; then
-      # Sinkron lego: pts frame dasar tidak boleh ganda/bergeser, dan tiap lapisan ber-alpha harus tampil di frame rencananya.
-      "$PYTHON_BIN" "$HERE/../lego/base_pts.py" "$LEGO" || { echo "GAGAL gerbang: pts frame dasar lego ganda/bergeser (base_pts.py); gabungkan klip dasar pendek ke tetangga."; gagal=1; }
-      "$PYTHON_BIN" "$HERE/../lego/cek_master.py" "$LEGO" || { echo "GAGAL gerbang: lapisan tampil di frame berbeda dari rencana (cek_master.py)."; gagal=1; }
-    fi
     if [ "$gagal" != 0 ]; then
       if [ "${KETAT:-0}" = 1 ]; then echo "Render penuh ditolak (KETAT=1)."; exit 1; fi
       echo "CATATAN: butir GAGAL di atas adalah informasi, bukan putusan. Lihat sendiri tiap butir, perbaiki yang memang masalah, tulis sisanya dengan alasan di qc/JURI.md. Render dilanjutkan (KETAT=1 untuk menolak)."
@@ -237,14 +228,17 @@ case "$MODE" in
     [ "${free_mb:-0}" -ge 8000 ] || echo "PERINGATAN: disk kosong ${free_mb} MB (< 8 GB). Render penuh memakai sampai ±3,6 GB di puncaknya dan proses lain di PC bersama bisa naik-turun 2–3 GB; kehabisan ruang muncul sebagai halaman render crash (builder-trap-r2 v2 14 Nov; v3 15 Nov dua kali, disk 561 MB saat crash). Bebaskan ruang dulu."
     if [ "$MODE" = lego ]; then
       # Rakit lego: lapisan sudah dirender terpisah (scripts/lego/lapisan.py, cache); di sini hanya ffmpeg sekali.
-      "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO" --cek && "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO"
-      echo "final(lego) $(date '+%F %T') $LEGO" >> "$QC/render.log"; exit $?
+      # compose.py render penuh diakhiri gerbang final (gerbang.py); kodenya diteruskan (dulu `exit $?` memakai kode echo = selalu 0).
+      rc=0; "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO" --cek && "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO" --refspec "$P/REF-SPEC.md" || rc=$?
+      echo "final(lego) $(date '+%F %T') rc=$rc $LEGO" >> "$QC/render.log"; exit "$rc"
     fi
     heavy_lock
     bundle; n=$(( $(grep -c '^final' "$QC/render.log" 2>/dev/null || true) + 1 ))
     echo "final $(date '+%F %T') ke-$n ${RANGE:-penuh} -> $OUT" >> "$QC/render.log"
     [ "$n" -le 2 ] || echo "PERINGATAN: ini render penuh ke-$n untuk video ini. Revisi cukup rentang yang berubah (argumen awal-akhir)."
     jalankan "$FINAL_MAKS" "$COMP" npx remotion render "$QC/.bundle" "$COMP" "$OUT" --concurrency="$K" $GLARG ${RANGE:+--frames=$RANGE} --log=error
-    echo "final $OUT" ;;
+    echo "final $OUT"
+    if [ -n "$RANGE" ]; then echo "GERBANG FINAL belum dijalankan (render rentang $RANGE): sambung dulu, lalu compose.py --gerbang --video <sambungan.mp4> --refspec $P/REF-SPEC.md sebelum dikirim."
+    else "$PYTHON_BIN" "$HERE/../lego/compose.py" --gerbang --video "$OUT" --refspec "$P/REF-SPEC.md" || exit 1; fi ;;
   *) echo "mode tidak dikenal: $MODE (still | draft | frames | final | lego)"; exit 1 ;;
 esac

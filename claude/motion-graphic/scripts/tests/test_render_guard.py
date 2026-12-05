@@ -268,8 +268,10 @@ class GerbangFinalInformasi(Dasar):
         if subprocess.run(["flock", "-n", GLOBAL_LOCK, "true"]).returncode != 0:
             self.skipTest("kunci render global sedang dipegang proses lain")
         r = self.final(False); out = r.stdout + r.stderr
-        self.assertIn("GAGAL gerbang audio", out); self.assertIn("informasi, bukan putusan", out); self.assertEqual(r.returncode, 0, out)
+        self.assertIn("GAGAL gerbang audio", out); self.assertIn("informasi, bukan putusan", out)
         self.assertIn("final ", out)
+        # gerbang final teknis setelah render (compose.py --gerbang) tidak advisory: tanpa REF-SPEC berblok gerbang = keluar 1
+        self.assertIn("GERBANG FINAL: GAGAL", out); self.assertIn("nyatakan di REF-SPEC", out); self.assertEqual(r.returncode, 1, out)
 
     def test_ketat_menolak(self):
         r = self.final(True); out = r.stdout + r.stderr
