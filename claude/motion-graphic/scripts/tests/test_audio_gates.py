@@ -778,6 +778,8 @@ class Rules16NovTests(unittest.TestCase):
             L = {"fps": 30, "w": 320, "h": 180, "dasar": [{"src": "edit/a.mp4", "in": 0, "dur": 2}],
                  "lapisan": [{"id": "B", "src": "lego/b.mov", "t": 1.0, "x": 100, "y": 60}], "keluar": "out/f.mp4"}
             (root / "lego.json").write_text(json.dumps(L))
+            # render penuh diakhiri gerbang final; parameternya wajib dinyatakan di REF-SPEC (5 Des 2026)
+            (root / "REF-SPEC.md").write_text("```gerbang\ntalking_head: tidak\nmusik: tidak\nsfx_cue: tidak ada\nsfx_max_gap: 60\n```\n")
             r = subprocess.run([os.sys.executable, str(ROOT / "scripts/lego/compose.py"), str(root / "lego.json")],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
