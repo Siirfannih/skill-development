@@ -88,10 +88,11 @@ kamera_diam_maks: 2.0            # dtk; kamera diam terpanjang di kiblat. Wajib 
 kartu_wajah: *                   # pola id lapisan yang menjauh 40 px dari wajah (b*,kt_*), atau `tidak ada` bila kiblat membungkus wajah dengan teks. Wajib bila talking_head: ya
 musik: ya                        # ya | tidak
 musik_rencana: audio/music_plan.json   # {cues: [{file, t0, t1}]}. Wajib bila musik: ya
-musik_profil: fokus              # kategori references/music-profiles.json yang dikalibrasi dari stem kiblat
+musik_profil: fokus              # kategori di musik_profil_berkas. Wajib bila musik: ya
+musik_profil_berkas: audio/music-profil.json   # profil PROYEK: salinan references/music-profiles.json, dikalibrasi dari stem musik kiblat (music_fit.py --calibrate fokus --profiles audio/music-profil.json <stem>). Global tidak dipakai/ditimpa. Wajib bila musik: ya
 musik_vo: audio/stem_vo.wav      # opsional: suara untuk cek benturan
 sfx_cue: audio/cue_sfx.json      # cue SFX final, atau `tidak ada`
-sfx_max_gap: 8                   # dtk; celah tanpa SFX terpanjang di kiblat. Video tenang boleh besar, bukan 0
+sfx_max_gap: 8                   # dtk; celah tanpa SFX terpanjang di kiblat. Video tenang boleh besar, bukan 0. Saran (bukan penentu): scripts/audio/sfx_profile.py -> saran_sfx_max_gap
 seragam_maks_dtk: 1.0            # opsional (bawaan 1,0): frame hitam/putih polos terlama yang sah
 ```
 ````

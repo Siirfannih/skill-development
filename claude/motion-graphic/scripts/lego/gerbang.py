@@ -16,8 +16,11 @@ Cek (alat yang sudah ada, dirangkai; parameter dari blok ```gerbang di REF-SPEC.
                Hanya lego (lapisan terpisah); bukan lego = INFO "tidak berlaku" dengan alasan tercetak (bukan lulus diam-diam).
   3 lapisan  : base_pts.py + cek_master.py; jumlah frame src tiap lapisan = durasi di lapisan.json (rencana render);
                frame yang direncanakan tertutup lapisan harus tertutup di master. Hanya lego.
-  4 musik    : `musik: ya` -> tiap trek di `musik_rencana` PAKAI (atau PAKAI + EQ) pada `musik_profil` (music_fit.py,
-               earshot wajib); profil tanpa `kalibrasi` (belum dari stem kiblat) = temuan.
+  4 musik    : `musik: ya` -> tiap trek di `musik_rencana` PAKAI (atau PAKAI + EQ) pada kategori `musik_profil` di
+               `musik_profil_berkas` = profil PROYEK yang dikalibrasi dari stem musik kiblat (music_fit.py --calibrate
+               --profiles <berkas proyek>; Irfan 6 Des 2026). references/music-profiles.json global tidak dipakai gerbang
+               dan tidak ditimpa: profil satu proyek tidak boleh mengubah proyek lain. Berkas tidak ada / tanpa `kalibrasi`
+               = temuan berisi perintah kalibrasinya.
   5 sfx      : sfx_density.py pada video komposit, `--max-gap sfx_max_gap` dari kiblat (nilai besar sah untuk video tenang),
                cue `sfx_cue` (`tidak ada` = video tanpa SFX). Celah > max-gap yang berisi gerak = temuan.
 Parameter wajib tidak dinyatakan = temuan "nyatakan di REF-SPEC", bukan dilewati.
@@ -105,10 +108,13 @@ def parameter(refspec):
         if not k: hilang("kartu_wajah", "pola id lapisan kartu yang wajib menjauh 40 px dari wajah, mis. `*` atau `b*,kt_*`; `tidak ada` bila kiblat membungkus wajah dengan teks; wajib bila talking_head: ya")
         cfg["kartu_wajah"] = None if (k or "").strip().lower() in ("tidak ada", "-", "tidak") else [p.strip() for p in (k or "").split(",") if p.strip()]
     if cfg.get("musik"):
-        for k, arti in (("musik_rencana", "path rencana musik, mis. music_plan.json"), ("musik_profil", "kategori music-profiles.json yang dikalibrasi dari stem kiblat")):
+        for k, arti in (("musik_rencana", "path rencana musik, mis. music_plan.json"),
+                        ("musik_profil", "kategori di profil musik proyek, mis. fokus"),
+                        ("musik_profil_berkas", "profil musik PROYEK yang dikalibrasi dari stem kiblat, mis. audio/music-profil.json")):
             if not raw.get(k): hilang(k, arti + "; wajib bila musik: ya")
         cfg["musik_rencana"] = jalur(raw["musik_rencana"]) if raw.get("musik_rencana") else None
         cfg["musik_profil"] = raw.get("musik_profil")
+        cfg["musik_profil_berkas"] = jalur(raw["musik_profil_berkas"]) if raw.get("musik_profil_berkas") else None
         cfg["musik_vo"] = jalur(raw["musik_vo"]) if raw.get("musik_vo") else None
     s = raw.get("seragam_maks_dtk")
     cfg["seragam_maks_dtk"] = _angka(s) if s else SERAGAM_MAKS
@@ -196,15 +202,30 @@ def _rentang_int(xs):
 
 
 # ---------- cek 4: musik ----------
+GLOBAL_PROFIL = os.path.normpath(os.path.join(SCRIPTS, "..", "references", "music-profiles.json"))
+
+
+def perintah_kalibrasi(p, berkas):
+    mf = os.path.join(SCRIPTS, "audio", "music_fit.py")
+    salin = "" if os.path.exists(berkas) else f"cp {GLOBAL_PROFIL} {berkas} && "
+    return (f"{salin}python3 {mf} --calibrate {p} --profiles {berkas} <stem musik kiblat ...> "
+            "(stem: demucs -n htdemucs --two-stems=vocals <kiblat> -> no_vocals.wav; satu kiblat: potong 15 dtk, "
+            "ffmpeg -f segment -segment_time 15, agar rentang tidak nol)")
+
+
 def cek_musik(cfg, kerja):
     temuan = []
-    prof_path = os.path.normpath(os.path.join(SCRIPTS, "..", "references", "music-profiles.json"))
-    profil = json.load(open(prof_path))
-    p = cfg["musik_profil"]
+    p, berkas = cfg["musik_profil"], cfg["musik_profil_berkas"]
+    if os.path.realpath(berkas) == os.path.realpath(GLOBAL_PROFIL):
+        return [T("cek4-musik", f"musik_profil_berkas menunjuk profil global {GLOBAL_PROFIL}; gerbang hanya memakai profil "
+                                f"proyek (profil satu proyek tidak boleh mengubah proyek lain): {perintah_kalibrasi(p, os.path.join('<proyek>', 'audio', 'music-profil.json'))}")]
+    if not os.path.exists(berkas):
+        return [T("cek4-musik", f"profil musik proyek belum ada ({berkas}): {perintah_kalibrasi(p, berkas)}")]
+    profil = json.load(open(berkas, encoding="utf-8"))
     if p not in profil or p.startswith("_"):
-        return [T("cek4-musik", f"musik_profil `{p}` tidak ada di references/music-profiles.json")]
+        return [T("cek4-musik", f"musik_profil `{p}` tidak ada di {berkas}")]
     if not profil[p].get("kalibrasi"):
-        temuan.append(T("cek4-musik", f"profil `{p}` belum dikalibrasi dari stem kiblat (music_fit.py --calibrate {p} <stem kiblat>)"))
+        return [T("cek4-musik", f"profil `{p}` di {berkas} belum dikalibrasi dari stem kiblat: {perintah_kalibrasi(p, berkas)}")]
     rp = cfg["musik_rencana"]
     if not os.path.exists(rp):
         return temuan + [T("cek4-musik", f"rencana musik tidak ada: {rp}")]
@@ -224,7 +245,7 @@ def cek_musik(cfg, kerja):
     ada = [f for f in files if f not in hilang]
     if not ada: return temuan
     js = os.path.join(kerja, "music_fit.json")
-    args = [os.path.join(SCRIPTS, "audio", "music_fit.py"), "--category", p, "--min-kandidat", "1", "--json", js, *ada]
+    args = [os.path.join(SCRIPTS, "audio", "music_fit.py"), "--category", p, "--profiles", berkas, "--min-kandidat", "1", "--json", js, *ada]
     if cfg.get("musik_vo"):
         if os.path.exists(cfg["musik_vo"]): args[1:1] = ["--voice", cfg["musik_vo"]]
         else: temuan.append(T("cek4-musik", f"musik_vo tidak ada: {cfg['musik_vo']}"))
@@ -289,7 +310,7 @@ def jalankan(video, refspec, lego=None, kerja=None, json_out=None):
                     info.append("cek2-kartu-wajah tidak berlaku: bukan lego (kartu dan wajah sudah satu gambar Remotion; kotak kartu tidak terukur terpisah)")
             elif cfg.get("talking_head") is False:
                 info.append("cek2-kartu-wajah tidak berlaku: REF-SPEC talking_head: tidak")
-            if cfg.get("musik") and cfg.get("musik_rencana") and cfg.get("musik_profil"):
+            if cfg.get("musik") and cfg.get("musik_rencana") and cfg.get("musik_profil") and cfg.get("musik_profil_berkas"):
                 tugas["4"] = ex.submit(cek_musik, cfg, kerja)
             elif cfg.get("musik") is False:
                 info.append("cek4-musik tidak berlaku: REF-SPEC musik: tidak")

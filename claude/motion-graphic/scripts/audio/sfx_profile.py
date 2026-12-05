@@ -51,6 +51,10 @@ def run(nm):
                                hi6=round(float(np.median([e['hi6'] for e in E])), 3), dur=round(float(np.median([e['dur'] for e in E])), 2),
                                rel_vo=round(float(np.median([e['rel_vo'] for e in E if e['rel_vo'] is not None] or [np.nan])), 1))
     gaps = np.diff([e['t'] for e in ev]); res['min_gap_p10'] = round(float(np.percentile(gaps, 10)), 2) if len(gaps) else None
+    # saran `sfx_max_gap` REF-SPEC (bukan penentu; Irfan 6 Des 2026): celah terpanjang antar-transien kiblat. `impact`
+    # (pita rendah) sering ketukan musik, jadi angka tanpa impact biasanya yang lebih dekat ke celah SFX sebenarnya.
+    celah = lambda ts: round(float(np.diff(ts).max()), 1) if len(ts) > 1 else None
+    res['saran_sfx_max_gap'] = dict(semua=celah([e['t'] for e in ev]), tanpa_impact=celah([e['t'] for e in ev if e['cls'] != 'impact']))
     json.dump(dict(summary=res, events=ev), open(f'prof_{nm}.json', 'w'), indent=0)
     print(json.dumps(res, ensure_ascii=False))
 
