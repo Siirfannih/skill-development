@@ -197,5 +197,19 @@ class BerkasHilang(unittest.TestCase):
         self.assertIn("2 cue", r.stdout)
         self.assertEqual(r.returncode, 1)
 
+class MusikDenganPetaBeat(unittest.TestCase):
+    """Dengan peta_beat.json, level/lubang musik mengikuti niat cue (gerbang final cek 4): mix_check hanya melaporkan."""
+    def jalan(self, peta):
+        import soundfile as sf
+        vo, mu, fx, sr, cues = mix_check._sintetis(lubang=True)
+        with tempfile.TemporaryDirectory() as d:
+            for n, x in (("stem_vo", vo), ("stem_music", mu), ("stem_sfx", fx), ("mix", vo + mu + fx)): sf.write(os.path.join(d, n + ".wav"), x, sr)
+            if peta: open(os.path.join(d, "peta_beat.json"), "w").write("{}")
+            return mix_check.jalankan(d)
+
+    def test_lubang_gagal_tanpa_peta_lulus_dengan_peta(self):
+        self.assertEqual(self.jalan(False), 1); self.assertEqual(self.jalan(True), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

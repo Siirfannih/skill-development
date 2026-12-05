@@ -15,6 +15,7 @@ talking_head: tidak        # full motion graphic
 musik: tidak
 sfx_cue: tidak ada
 sfx_max_gap: 12,5
+peta_beat: peta.json
 ```
 """
 
@@ -28,7 +29,7 @@ def tulis(d, teks, nama="REF-SPEC.md"):
 class ParserBlok(unittest.TestCase):
     def test_blok_dibaca_komentar_dibuang(self):
         raw = gerbang.baca_blok(LENGKAP)
-        self.assertEqual(raw, {"talking_head": "tidak", "musik": "tidak", "sfx_cue": "tidak ada", "sfx_max_gap": "12,5"})
+        self.assertEqual(raw, {"talking_head": "tidak", "musik": "tidak", "sfx_cue": "tidak ada", "sfx_max_gap": "12,5", "peta_beat": "peta.json"})
 
     def test_tanpa_blok_none(self):
         self.assertIsNone(gerbang.baca_blok("# REF-SPEC\n```yaml\nmusik: ya\n```\n"))
@@ -80,53 +81,13 @@ class ParameterHilangGagal(unittest.TestCase):
             cfg, t = gerbang.parameter(tulis(d, th)); self.assertEqual(t, []); self.assertEqual(cfg["kartu_wajah"], ["b*", "kt_*"])
             cfg, t = gerbang.parameter(tulis(d, th.replace('"b*, kt_*"', "tidak ada"))); self.assertEqual(t, []); self.assertIsNone(cfg["kartu_wajah"])
 
-    def test_musik_ya_butuh_rencana_dan_profil(self):
+    def test_musik_ya_butuh_rencana_stem_vo(self):
         p = self.pesan(LENGKAP.replace("musik: tidak", "musik: ya"))
-        self.assertIn("`musik_rencana`", p); self.assertIn("`musik_profil`", p); self.assertIn("`musik_profil_berkas`", p)
+        for k in ("musik_rencana", "musik_stem", "musik_vo"): self.assertIn(f"`{k}`", p)
+        self.assertNotIn("musik_profil", p)
 
     def test_nilai_bukan_ya_tidak(self):
         self.assertIn("bukan ya/tidak", self.pesan(LENGKAP.replace("musik: tidak", "musik: mungkin")))
-
-
-class ProfilMusikProyek(unittest.TestCase):
-    """Cek 4 hanya memakai profil musik PROYEK yang dikalibrasi dari stem kiblat (Irfan 6 Des 2026, keputusan (a))."""
-    def cfg(self, d, berkas):
-        return {"musik_profil": "fokus", "musik_profil_berkas": berkas, "musik_rencana": os.path.join(d, "tidak-ada.json"), "musik_vo": None}
-
-    def test_berkas_belum_ada_memberi_perintah_kalibrasi(self):
-        with tempfile.TemporaryDirectory() as d:
-            b = os.path.join(d, "music-profil.json")
-            t = gerbang.cek_musik(self.cfg(d, b), d)
-        self.assertEqual(len(t), 1, t)
-        self.assertIn("belum ada", t[0]["pesan"]); self.assertIn("--calibrate fokus --profiles " + b, t[0]["pesan"]); self.assertIn("cp ", t[0]["pesan"])
-
-    def test_belum_dikalibrasi_gagal_dengan_perintah(self):
-        with tempfile.TemporaryDirectory() as d:
-            b = os.path.join(d, "music-profil.json")
-            prof = json.load(open(gerbang.GLOBAL_PROFIL)); prof["fokus"]["kalibrasi"] = None
-            json.dump(prof, open(b, "w"))
-            t = gerbang.cek_musik(self.cfg(d, b), d)
-        self.assertEqual(len(t), 1, t)
-        self.assertIn("belum dikalibrasi", t[0]["pesan"]); self.assertIn("--profiles " + b, t[0]["pesan"]); self.assertNotIn("cp ", t[0]["pesan"])
-
-    def test_profil_global_ditolak(self):
-        with tempfile.TemporaryDirectory() as d:
-            t = gerbang.cek_musik(self.cfg(d, gerbang.GLOBAL_PROFIL), d)
-        self.assertEqual(len(t), 1, t); self.assertIn("profil global", t[0]["pesan"])
-
-    def test_terkalibrasi_lanjut_ke_rencana(self):
-        with tempfile.TemporaryDirectory() as d:
-            b = os.path.join(d, "music-profil.json")
-            prof = json.load(open(gerbang.GLOBAL_PROFIL)); prof["fokus"]["kalibrasi"] = {"sumber": ["stem.wav"], "n": 1}
-            json.dump(prof, open(b, "w"))
-            t = gerbang.cek_musik(self.cfg(d, b), d)
-        self.assertEqual([x["pesan"][:21] for x in t], ["rencana musik tidak a"])
-
-    def test_path_berkas_relatif_ke_refspec(self):
-        with tempfile.TemporaryDirectory() as d:
-            teks = LENGKAP.replace("musik: tidak", "musik: ya\nmusik_rencana: a/plan.json\nmusik_profil: fokus\nmusik_profil_berkas: audio/music-profil.json")
-            cfg, t = gerbang.parameter(tulis(d, teks))
-            self.assertEqual(t, []); self.assertEqual(cfg["musik_profil_berkas"], os.path.join(d, "audio", "music-profil.json"))
 
 
 class GerbangVideo(unittest.TestCase):
@@ -134,6 +95,7 @@ class GerbangVideo(unittest.TestCase):
     def setUpClass(cls):
         cls.t = tempfile.TemporaryDirectory(); cls.d = cls.t.name
         cls.v = os.path.join(cls.d, "v.mp4")
+        json.dump({"versi": 1, "beat": [{"t": 0.5, "sebab": "kata pembuka"}]}, open(os.path.join(cls.d, "peta.json"), "w"))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=160x90:r=30:d=2", "-f", "lavfi", "-i", "color=white:s=160x90:r=30:d=1.6",
                         "-f", "lavfi", "-i", "color=black:s=160x90:r=30:d=0.5", "-filter_complex", "[0][1][2][0]concat=n=4,format=yuv420p",
                         cls.v], check=True)

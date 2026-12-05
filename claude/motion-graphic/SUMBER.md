@@ -392,7 +392,9 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | §13.1 Pola layout yang dilarang · "13.1 Pola layout yang dilarang (Irfan,…" | Irfan, 26 Okt |
 | "Dilarang: teks atau elemen biru di latar gelap" | The Gap v3, 26 Okt |
 
-## `references/hybrid-motion-standard.md`
+## `references/hybrid-motion-standard.md` (dihapus 6 Des 2026)
+
+Dihapus pada Tahap 2 audit case01: satu kurva/kamera agresif untuk semua beat bertentangan dengan metode peta beat (variasi dari jenis beat, gerak = perpindahan fokus); bagian audionya sudah dicabut sebelumnya. Riwayat aturannya:
 
 | Aturan | Asal-usul |
 |---|---|

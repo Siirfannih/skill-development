@@ -6,7 +6,9 @@ Pakai: python3 mix_check.py --root <folder berisi stem_vo.wav stem_music.wav ste
 Dipanggil juga oleh `audio_phone.py --gate`. Keluar 1 bila ada cek gagal.
 
 Cek (angka di references/audio.md §14.10):
-  musik   median selisih short-term LUFS (3 dtk) musik vs VO pada bagian bicara harus −12…−6 dB; lubang musik > 4 dtk di tengah video gagal.
+  musik   tanpa peta beat: median selisih short-term LUFS (3 dtk) musik vs VO pada bagian bicara −12…−6 dB; lubang musik > 4 dtk gagal.
+          Dengan peta_beat.json (di folder stem atau dua tingkat di atasnya, atau --peta): angka ini hanya informasi, karena level
+          dan diam musik mengikuti niat cue dan diukur gerbang final cek 4 (references/audio.md §14.2).
   bising  di bagian VO diam (bukan diam digital hasil potong) RMS stem VO ≤ −55 dBFS (bila jeda tak terukur: lantai gerombol level 50 ms terendah, ±1 dB, ≥ 10 % jendela, yang sama ambang −55 dBFS); stem bed/ambien konstan tanpa izin gagal
           (nama file `bed|ambien|ruang`, atau stem SFX sepanjang durasi dengan RMS rata dan spektrum datar).
   sfx     tiap cue whoosh/swoosh/swish/whip (kind, peran, atau file): fade-in ≥ 30 ms dan puncak ≤ puncak VO − 6 dB.
@@ -184,7 +186,12 @@ def baca(root):
     return vo * g, mu * g, fx * g, sr
 
 
-def jalankan(root, izinkan_bed=False):
+def cari_peta(root, peta=None):
+    calon = [peta] if peta else [os.path.join(root, *[".."] * k, "peta_beat.json") for k in range(3)]
+    return next((os.path.normpath(c) for c in calon if c and os.path.exists(c)), None)
+
+
+def jalankan(root, izinkan_bed=False, peta=None):
     hilang = [n for n in ("stem_vo.wav", "stem_music.wav", "stem_sfx.wav", "mix.wav") if not os.path.exists(os.path.join(root, n))]
     if hilang:
         print(f"GERBANG mix_check: GAGAL: berkas hilang di {root}: {', '.join(hilang)} (butuh stem_vo/stem_music/stem_sfx.wav dan mix.wav)")
@@ -195,7 +202,10 @@ def jalankan(root, izinkan_bed=False):
         cues = json.load(open(cp)); cues = (cues.get("cues") or cues.get("placed") or []) if isinstance(cues, dict) else cues
     gagal, info = [], {}
     for fn, args in ((cek_musik, (vo, mu, sr)), (cek_bising, (vo, fx, sr, root, izinkan_bed))):
-        g, i = fn(*args); gagal += g; info.update(i)
+        g, i = fn(*args); info.update(i)
+        if fn is cek_musik and cari_peta(root, peta):
+            info["musik_info_saja"] = g; info["peta_beat"] = cari_peta(root, peta); continue
+        gagal += g
     cues_ok = [c for c in cues if isinstance(c, dict) and _t_valid(c.get("t"))]
     if len(cues_ok) < len(cues):
         gagal.append(f"{len(cues) - len(cues_ok)} cue di cues.json tanpa 't' berupa angka (waktu detik); tidak bisa dicek")
@@ -258,10 +268,10 @@ def selftest():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root"); ap.add_argument("--izinkan-bed", action="store_true", help="pemilik meminta bed ambien untuk proyek ini")
-    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--selftest", action="store_true"); ap.add_argument("--peta", help="peta_beat.json proyek (bawaan: dicari dari --root)")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(selftest())
     if not a.root:
         sys.exit("FAIL: beri --root <folder stem> atau --selftest")
-    sys.exit(jalankan(a.root, a.izinkan_bed))
+    sys.exit(jalankan(a.root, a.izinkan_bed, a.peta))

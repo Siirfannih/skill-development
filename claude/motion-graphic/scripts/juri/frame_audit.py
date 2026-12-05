@@ -23,7 +23,7 @@ Keluaran per potongan `cNN_<a>-<b>s/`:
   `s<detik>.jpg`                 30 frame 6×5 berukuran kecil: hanya untuk gerak, transisi, dan jarak antar-frame
                                  (frame bertanda diberi bingkai merah; fase audio menambah strip energi audio)
   `INFO.md` (tanda otomatis, kata yang diucapkan; fase audio: cue SFX), `VERDICT.md` (diisi penilai),
-  dan `INDEX.md` (ringkasan + cara pemeriksaan). `render.sh final` menolak bila ada VERDICT tanpa `PUTUSAN: LULUS`.
+  dan `INDEX.md` (ringkasan + cara pemeriksaan). `render.sh final` tidak membaca VERDICT (audit ini opsional sejak 5 Des 2026).
   Setiap VERDICT terikat `HASH:` isi potongannya. Verdict tanpa HASH wajib diperiksa sekali lagi, tanpa adopsi
   berdasarkan waktu file. Ronde berikutnya: potongan yang isinya sama memakai ulang verdict-nya; yang berubah diperiksa
   ulang dan verdict lamanya jadi `VERDICT.prev.md`.

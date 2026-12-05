@@ -4,17 +4,17 @@ Baca hanya di gerbang audio (setelah script dan storyboard final) dan saat QA au
 
 ## Aturan inti (Lantai E23-E25a): baca ini dulu
 
-Ringkasan butir LANTAI E, dengan alasannya; bunyi lengkap ada di bagian §14 di bawah (peta butir lama: `MIGRASI-LANTAI.md`). Ini bacaan wajib di langkah Audio `SKILL.md` dan sebelum mengunci suara.
+Ringkasan butir LANTAI E, dengan alasannya; bunyi lengkap ada di bagian §14 di bawah (peta butir lama: `MIGRASI-LANTAI.md`). Dibaca di langkah Audio `SKILL.md` dan sebelum mengunci suara.
 
 - **E23 Suara utuh** (NEGATIF 9). Suara tidak dipercepat, jedanya bersih, tak ada fonem yang digunting; tempo dirapatkan dengan memotong jeda mati. Kata sampah (eee, emm, tuh) dan diam saat berpikir dibuang di tahap potong. Rencana cut divalidasi terhadap transkrip take sumber: kata isi tidak teriris > 20 ms, tiap batas punya guard 50 ms, durasi kata hasil ≥ 85 %, urutan ASR tetap sama (jumlah entri JSON bukan bukti suara utuh). Jeda tidak diisi room tone kotor: stem suara di jeda ≤ -50 dBFS (`gate/pause_clean.py`). Level suara asli tidak diturunkan, di-loudness-kan, atau di-limit: hanya peredam noise, lalu gain naik bersih ke ±-16 LUFS bila sumber terlalu pelan; musik dan SFX yang menyesuaikan ke suara. Alasan: ini penolakan audio yang paling sering. Cek: `audio_order.py lock suara ...`, `cut_check.py`, `gate/voice_level.py suara_sumber.wav suara_hasil.wav`.
 - **E24 Sound design: pilar wajib suara, musik, SFX; satu cue satu pilar, dengan jarak** (`guide/sfx/FAMILI.md` §0). Bed ambien/room tone/dengung proyektor tidak dipasang kecuali pemilik memintanya untuk proyek itu, dan tidak pernah dengung mesin konstan di bawah suara manusia (terdengar sebagai kipas). Pilar SFX: (2) transisi kamera dan split: udara/kain low-pass atau thud teredam, puncak di kecepatan tertinggi gerak; (3) tick KT dan UI: per kata KT hanya bila proyek memilih `kt_tick: per-word` (selain itu `accent-only`: kata penekanan dan event visual) dan per elemen UI yang berubah, 2-4 varian berputar; (4) foley taktil untuk objek fisik; (5) aksen dan riser menuju aksen, satu sampai dua per babak. Jarak: dua bunyi ≥ 100 ms, whoosh ≥ 1 dtk, maksimal 5 event non-tick dan 8 tick dalam 2 dtk. SFX mulai di level alami `0 dB` dan ditempatkan relatif puncak VO (-6...-10 dB whoosh/swoosh/whip transisi, batas keras ≤ -6 dB di `mix_check.py`; -2...-6 dB aksen/impact; -12...-18 dB tick/foley). Palet terlarang: kayu/thock/felt, koin/logam, kartun/langkah kaki, 8-bit, noise/sinus sintetis, rope-creak. Alasan: tiap penolakan SFX user lahir dari bunyi tanpa sebab atau tanpa jarak. Cek: `gate/sfx_density.py render.mp4 cues.json --objects objects.json`, `sfx_vet.py`.
-- **E25 Musik mengikuti tempo dan suasana**, per babak (bukan satu track dari awal sampai akhir), tidak bolong, tidak melawan emosi ucapan; kategori dari tempo video (`scripts/audio/pace_read.py`), dipilih dengan `scripts/audio/music_fit.py`. Musik ada sejak frame 0, level mengikuti §14.10. Naik di jeda dengan automation (ramp ≥ 400 ms), bukan kompresor.
+- **E25 Musik = underscoring per beat**, bukan satu bed rata dari awal sampai akhir: tiap cue mengikuti niat emosi di peta beat (naik, turun, tahan, diam), tidak melawan emosi ucapan, tidak di-loop diam-diam; level dan ducking mengikuti VO lewat automasi, bukan kompresor. Alasan: bed statis 8–10 dB di bawah suara terdengar sebagai musik tempelan (audit case01). Metode §14.2; cek: gerbang final cek 4 (`peta_beat.json`) + `scripts/audio/music_map.py`.
 - **E25a SFX terdengar, nyaman, dan diuji di speaker HP.** Stem SFX diukur di bagian padat aksi; SFX yang berdesis atau tajam ditolak, tidak dikeraskan dengan saturasi (bed ambien, bila pemilik memintanya, boleh berdesis lembut asal ≤ -35 LUFS dan tanpa distorsi). `scripts/audio/audio_phone.py` dan `scripts/audio_qa.py --module5` lulus sebelum render final.
 
 ## 14. Audio
 
-### 14.0A Kategori suasana dulu, baru cari audio
-Sebelum memilih musik atau SFX apa pun, tulis di brief **satu kategori suasana per babak** (juga untuk klip podcast: musik per babak, Lantai E25). Kategori diturunkan dari **tempo video**, bukan selera siapa pun: video cepat (cut rapat, bicara cepat) butuh musik cepat yang menyaingi tempo; video tenang butuh musik tenang. Ukur dulu: `python3 scripts/audio/pace_read.py video.mp4 [--words words.json]` (cut/menit, event visual, laju bicara → usulan kategori + rentang bpm). Lalu cek isi: masalah/ancaman → `tegang`, harapan/CTA → `hangat`. Tulis alasannya satu baris.
+### 14.0A Suasana per cue, lalu cari audio
+Sebelum memilih musik atau SFX, tulis **kategori suasana tiap cue** di peta beat (§14.2), diturunkan dari tempo video dan isi ucapan, bukan selera: video cepat (cut rapat, bicara cepat) butuh musik yang menyaingi tempo, video tenang butuh musik tenang (`python3 scripts/audio/pace_read.py video.mp4 [--words words.json]`: cut/menit, event visual, laju bicara → usulan kategori). Isi: masalah/ancaman → `tegang`, harapan/CTA → `hangat`. Tulis alasannya satu baris.
 
 | Kategori | Kapan | Musik (profil terukur di `music-profiles.json`) | Karakter SFX (jumlah dari kiblat, Lantai E24) |
 |---|---|---|---|
@@ -24,22 +24,14 @@ Sebelum memilih musik atau SFX apa pun, tulis di brief **satu kategori suasana p
 | `tegang` | masalah, ancaman, investigasi | sedang-cepat, berdenyut, minor | tick/pulse, satu hit terbesar di engsel |
 | `hangat` | harapan, solusi, penutup/CTA | sedang, mayor, terang secukupnya | lembut, aksen terbesar di CTA |
 
-Lalu **ukur, jangan percaya label**. Kata "lofi" atau "EDM" di nama file, tag situs, atau mood dari earshot sering salah (earshot `docs/LIMITS.md`: mood musik top-1 keliru ±18 %). Keputusan diambil dari:
-```
-python3 scripts/audio/music_fit.py --category fokus --voice sumber.mp4 --duration 76 kandidat/*.mp3
-```
-Skrip mengukur tempo yang dirasakan, kepadatan ketukan, kecerahan, build/drop, dinamika, mayor/minor, dan **benturan dengan suara**: selisih suara vs musik di pita 500–4000 Hz pada level rencana (min 12 dB; ≤ 4 dB kurang = boleh diatasi EQ −4 dB §14.1, lebih dari itu ganti track). Pakai track teratas yang `PAKAI`; tulis keluarannya di laporan Delivery Gate. bpm/onset di luar rentang = `GUGUR`; earshot wajib (tidak terpasang atau gagal = keluar kode 2, bukan lolos diam-diam); kumpulan kandidat di bawah bawaan (≥ 20 file dari ≥ 2 folder sumber) = peringatan, bukan FAIL; proyek/REF-SPEC boleh mengubah angkanya (`--min-kandidat`).
-
-**Cara memilih backsound yang terbukti**:
-1. Kumpulkan kandidat berlisensi (bawaan ≥ 20 dari ≥ 2 sumber; REF-SPEC/proyek boleh mengubah angkanya) (pustaka lokal + YouTube lewat `yt-dlp`, sumber dicatat di `SOURCES.md`). Skrip memberi peringatan di bawah bawaan, bukan FAIL.
-2. Peringkat dengan `music_fit.py` pada **potongan yang benar-benar dipakai** (`--duration` = durasi video, mulai dari offset yang akan dipakai), bukan track utuh: onset bisa berayun 2,2 → 3,6 hanya karena titik mulai bergeser (N3 Embrace: mulai 32 dtk = 2,22, 34–44 dtk = 3,1–3,6).
-   **Anggaran disk (wajib, 30 Nov 2026):** potongan dibuat ke satu folder sementara per babak dan dihapus setelah peringkat ditulis; jalankan `music_fit.py` **satu babak per waktu** (bukan semua babak paralel); cek `df -h` sebelum mulai dan di antara babak, berhenti bila bebas < 10 GB. Semua panggilan earshot lewat `scripts/audio/earshot_aman.py` (bawaan skrip audio): menolak jalan bila disk < 10 GB, maks 2 earshot bersamaan, cache decoded dipangkas ke 3 GB. Alasan: tiap potongan baru = decode baru float32 48 kHz (±23 MB/menit audio) di cache earshot; 4 music_fit paralel atas puluhan potongan mengisi 21 GB dalam ±1 jam dan menghentikan render (Tuntunly Canvas).
-3. Kenali dengan `earshot describe` pada potongan itu (earshot wajib; bila tidak terpasang, pasang dulu atau lapor, jangan tebak dari judul): instrumental (tanpa tag Speech/Singing AudioSet) dan mood sesuai brief.
-4. Tolak bila menutupi suara (masking > 4 dB di 500–4000 Hz), terbaca sedih/melankolis padahal brief tidak, atau bpm/onset di luar rentang.
-5. Track berbeda per klip hanya bila proyek memintanya (`gate/music_batch.py` mengeceknya).
-6. Pilih bagian yang **tidak punya breakdown di dalam durasi klip** (lewati intro braam, dip, outro fade); cek RMS 5 dtk potongannya.
-
-Profil di `music-profiles.json`: `energi` disesuaikan dengan 6 video referensi yang disetujui (musik ±104–136 bpm, `guide/referensi/`); kategori lain masih hipotesis. Kalibrasi dari **stem musik video referensi yang suasananya cocok** (bukan dari track favorit): `music_fit.py --calibrate <k> stem1 stem2 stem3`. SFX untuk kandidat: `earshot rank "<peran>" kandidat/*` untuk karakter, `sfx_comfort.py` untuk desis; jumlahnya mengikuti event visual (Lantai E24), bukan kategori.
+Lalu **ukur, jangan percaya label**: nama file, tag situs, atau mood earshot sering salah (earshot `docs/LIMITS.md`: mood top-1 keliru ±18 %). `python3 scripts/audio/music_fit.py --category <k> --voice sumber.mp4 --duration <dtk cue> kandidat/*` adalah alat peringkat (tempo yang dirasakan, kepadatan ketukan, kecerahan, build/drop, mayor/minor, benturan dengan suara di 500–4000 Hz), bukan putusan: gerbang memeriksa peta (cek 4), bukan skor suasana. Profil `music-profiles.json` dikalibrasi dari stem kiblat yang suasananya cocok (`music_fit.py --calibrate <k> stem…`) dan menjadi contoh kerja, bukan target.
+1. Kandidat berlisensi dari beberapa sumber (urutan §14.0; pustaka lokal + YouTube lewat `yt-dlp`, sumber di `SOURCES.md`).
+2. Ukur **potongan yang benar-benar dipakai** per cue (offset dan durasinya), bukan track utuh: onset bisa berayun 2,2 → 3,6 hanya karena titik mulai bergeser (N3 Embrace).
+   **Anggaran disk (30 Nov 2026):** potongan dibuat ke satu folder sementara per cue dan dihapus setelah peringkat ditulis; `music_fit.py` satu cue per waktu; cek `df -h` sebelum mulai dan di antaranya, berhenti bila bebas < 10 GB. Semua panggilan earshot lewat `scripts/audio/earshot_aman.py` (menolak jalan bila disk < 10 GB, maks 2 earshot bersamaan, cache dipangkas ke 3 GB). Alasan: 4 music_fit paralel atas puluhan potongan mengisi 21 GB dalam ±1 jam dan menghentikan render (Tuntunly Canvas).
+3. Kenali dengan `earshot describe` pada potongan itu (tidak terpasang = pasang dulu atau lapor, jangan tebak dari judul): instrumental (tanpa tag Speech/Singing) dan mood sesuai niat cue.
+4. Tolak bila menutupi suara (masking > 4 dB di 500–4000 Hz), terbaca sedih padahal niatnya tidak, atau bentuk potongannya melawan niat cue (breakdown di cue `naik`).
+5. Track berbeda per klip hanya bila proyek memintanya (`gate/music_batch.py`).
+SFX kandidat: `earshot rank "<peran>" kandidat/*` untuk karakter, `sfx_comfort.py` untuk desis; jumlahnya mengikuti event visual (Lantai E24), bukan kategori.
 
 ### 14.0B Mengenali audio: earshot = skor pertama, lalu divalidasi
 Claude tidak mendengar sendiri. Setiap alat telinga punya titik buta, jadi kesimpulan "audio ini seperti apa" diambil dari beberapa sumber yang saling dicek, bukan dari satu label.
@@ -67,7 +59,7 @@ Langkah mode `konten`:
 1. **Suara dikunci**: VO final (atau audio sumber klip utuh). `audio_order.py init --mode konten`, lalu `audio_order.py lock suara suara.wav --words words_actual.json --source-words words_source.json --cut-map map.json --voice-source suara_sumber.wav`. Lock menjalankan ulang pemeriksaan kata/jeda dan menyimpan hash semua buktinya.
 2. **Visual dibangun di atas timing suara**, render tanpa audio, `lock visual`.
 3. **SFX dari event visual terkunci**: mulai dari `cues.json` storyboard, lalu geser ke onset nyata di render (`sync_cues.py`); bunyi untuk momen cerita dan gerak terlihat (Lantai E24), tiap cue punya peran + alasan. `lock sfx cues.json --objects objects.json` menjalankan `sfx_density.py` terhadap render terkunci: objek tanpa SFX, peran tidak konsisten, spam, dan palet terlarang ditolak.
-4. **Musik paling akhir**: render preview visual + SFX tanpa musik, dengarkan/ukur (`pace_read.py`), tentukan kategori suasana per babak, pilih kandidat (`music_fit.py`, kenali dengan `ears.py`), lalu `lock musik --peran --alasan --didengar preview.mp4`.
+4. **Musik paling akhir**: render preview visual + SFX tanpa musik, dengarkan/ukur (`pace_read.py`), spotting cue dari peta beat (§14.2), pilih kandidat per cue (`music_fit.py`, kenali dengan `ears.py`), lalu `lock musik --peran --alasan --didengar preview.mp4`.
 5. **Mix dan QA**: `audio_order.py check` harus PASS sebelum render final.
 
 Revisi visual setelah SFX/musik dikunci membuat lapisan sesudahnya **basi** (`check` = FAIL): SFX disinkron ulang ke render baru, musik didengar ulang. Ini yang mencegah "visual diubah, audio ketinggalan".
@@ -137,17 +129,18 @@ Aturan:
 ### 14.1 Hierarki mix
 1. **VO pemilik panggung**: VO narator kompresi ringan, +2 dB di 3 kHz. Suara sumber klip yang terukur bersih tidak diproses; rekaman sendiri di kamar dibersihkan jedanya (§14.6).
 2. **SFX penekan**: SFX besar jatuh di sela kata; dynamic EQ 200–500 Hz pada SFX saat VO; HPF 40 Hz bus SFX.
-3. **Musik pembangun emosi & level SFX alami**: musik diletakkan tetap di bawah VO sebagai bed emosi (8–10 dB di bawah ucapan, angka di §14.10; bukan −4 dB yang menenggelamkan SFX), −4 dB di 3 kHz. SFX momen/gerakan dimulai pada level alaminya (`0 dB` dasar) dan baru disesuaikan bila mengalahkan VO. **Naik di jeda lewat automation, bukan kompresor**: musik naik halus di jeda ≥ 0,3 dtk dan transisi visual, dengan ramp ≥ 400 ms dan lookahead ±250 ms; level di §14.10. Tidak ada duck dalam (−20 dB); musik harus tetap terdengar saat dialog. Tidak naik-turun per kata, karena pompaan cepat terdengar.
+3. **Musik mengikuti peta beat, SFX di level alami**: musik diatur per cue lewat automasi dan ducking yang mengikuti VO (§14.2), bukan bed rata dan bukan kompresor; −4 dB di 3 kHz bila bertabrakan dengan suara. SFX momen/gerakan dimulai pada level alaminya (`0 dB` dasar) dan baru disesuaikan bila mengalahkan VO.
 4. **Semua angka level ada di satu tempat: tabel §14.10.** Bagian lain tidak menulis angka level sendiri.
 
-### 14.2 Musik: beberapa cue sesuai babak (tidak pernah satu bed dari awal sampai akhir)
-- Dua babak energi (Holy Freak):
-  - hook/masalah: bed musik/sub + SFX padat (±2,5/dtk)
-  - penjelasan/solusi: musik tipis, SFX ±1/dtk; musik turun, tidak bolong (Lantai E25)
-  - engsel: satu riser panjang (±50 f) + hit tepat di kata pivot
-- Contoh: tegang/repetitif (masalah) → tape-stop/kill tepat di engsel → jernih/rasional → bertenaga (demo) → hangat lega (CTA).
-- Grid beat diukur dengan librosa. Cut besar di downbeat, kamera mulai/mendarat di beat (±2 f).
-- Bass putus ±1 dtk sebelum atau tepat di cut ke end card.
+### 14.2 Musik: underscoring per beat (metode)
+Musik bukan satu bed yang diletakkan N dB di bawah suara; ia mengikuti niat emosi tiap beat, seperti score film. Urutannya:
+1. **Ukur VO**: `python3 scripts/lego/peta_beat.py ukur-vo stem_vo.wav` (rentang dinamika suara di 1–4 kHz) → batas kejernihan (`peta-beat.md` §7).
+2. **Peta beat**: niat emosi per beat dari transkrip (masalah, engsel, lega, ajakan), di `peta_beat.json` yang sama dengan visual.
+3. **Spotting**: cue (awal–akhir), hit point (kata pivot, aksi yang terlihat), dan niat tiap cue: `naik` (membangun ke engsel atau demo), `turun` (memberi ruang penjelasan), `tahan` (menopang tanpa berubah), `diam` (musik mundur jauh agar satu kalimat berdiri sendiri; drop-out, bukan hening digital, §14.4). Tanyakan per cue: apa yang harus dirasakan penonton di sini, dan apakah musik membantu atau mengganggu?
+4. **Pilih/edit musik per cue** (§14.0A): bagian track yang bentuknya sudah sesuai niat (build untuk `naik`, breakdown untuk `turun`), dipotong di batas bagian atau ketukan. Track yang lebih pendek dari cue tidak diulang diam-diam: pilih track lain, sambung dua bagian di ketukan, atau tulis `loop: <alasan>` di cue bila pengulangan memang gayanya.
+5. **Automasi level dan ducking mengikuti VO**: musik turun saat ada kata dan naik di jeda/transisi lewat automasi ber-ramp (bukan kompresor, tidak per kata), sejauh batas kejernihan peta; perpindahan antar-cue mengikuti niatnya.
+6. **Ukur**: `python3 scripts/audio/music_map.py --music stem_music.wav --vo stem_vo.wav --out peta_musik.json` memetakan peristiwa musik (batas bagian, drop-out, swell, level per detik, loop); gerbang final cek 4a–4c membandingkannya dengan peta. Selisih = edit musiknya, atau ubah peta dengan alasan; bukan menurunkan batas.
+Contoh kerja (bukan resep): tegang/repetitif (masalah) → tape-stop tepat di engsel → jernih (penjelasan) → bertenaga (demo) → hangat lega (CTA). Bila musik yang memimpin (mode `musik` §14.0C), cut besar jatuh di downbeat.
 
 ### 14.3 Penempatan SFX (acuan Baikov: "SFX mendukung semua visual")
 - **SFX menandai momen cerita dan gerak yang terlihat; kosakata dan kepadatan dari kiblat** (Lantai E24):
@@ -208,24 +201,7 @@ Penekanan di titik balik dibuat dengan **musik turun ke level rendah, bukan nol*
 
 ## 14.6–14.10 Standar mix (Modul 1–5)
 
-Angka diukur dengan `scripts/audio_qa.py`. Contoh hasil ukur satu video (v2) dibandingkan referensi:
-
-| Video | Sub | Low-mid | Penurunan mendadak |
-|---|---|---|---|
-| v2 | 5,8 % | 67,9 % | 100 |
-| Ref Krea 2 | 55,4 % | 33,6 % | 3 |
-| Ref Renaissance | 39,3 % | 35,2 % | 17 |
-
-> Krea 2 dan Renaissance adalah referensi musik/motion **tanpa VO**, jadi tidak bisa dipakai sebagai target pita untuk video ber-narasi. Referensi ber-VO terukur: The Gap sub 14 % / low-mid 63 %, Emotion 18 % / 64 %. Lihat §14.10.
-
-Implementasi rujukan ada di `experimental/dual-agent-sound/examples/pengganti-kita-sendiri/v13/`: `assemble12.py`, `mix13.py`, `sfx_rules.py`, `roomtone.py`.
-
-Akar masalah di v2:
-- **Low-mid 68 % bukan hanya dari klip berita.** Narator sendiri 72–78 % low-mid karena EQ +1,5 dB @160 Hz.
-- **Musik tanpa lapisan sub.** Echoes di-LPF 1,2 kHz, ostinato berupa pluck.
-- **Klip Jensen/Altman masuk mentah.** Dimuat tanpa EQ dan level-nya 5–7 dB di bawah narator.
-- **Ujung potongan memakai fade 12–30 ms.** Ducking juga pumping saat release.
-- **Musik dimatikan ke 0 di bawah Jensen** (aturan lama "hening total", sekarang dicabut).
+Angka diukur dengan `scripts/audio_qa.py`. Referensi pembanding pita harus ber-VO (§14.10); riwayat ukur v2 dan implementasi rujukannya di `SUMBER.md`.
 
 ### 14.6 Modul 1 — pre-processing klip narasumber
 Berlaku untuk klip eksternal (berita, wawancara, konferensi, podcast) yang **terukur buruk** (gema, boxy, level jauh dari narator). Klip yang sudah bersih tidak diproses; levelnya hanya boleh dinaikkan dengan gain linear bila terlalu pelan (tidak pernah diturunkan), tanpa EQ/denoise/kompresor, dan dibuktikan dengan `scripts/gate/voice_fidelity.py sumber.mp4 render.mp4` (udara > 9 kHz ≥ 70 % sumber, LRA turun ≤ 2 LU). Rantai untuk klip yang terukur buruk:
@@ -310,8 +286,7 @@ Satu peran memakai **satu bunyi yang sama sepanjang video**, sama seperti aturan
 
 ### 14.9b Resep mix yang terbukti
 Dicek setiap mix:
-- **Tidak ada auto-gain atau kompresor yang menaikkan bed musik di jeda bicara**. Musik dibuat rata per babak dengan gain tetap; kenaikan di jeda panjang atau antarbabak hanya lewat automation tetap ber-ramp ≥ 400 ms (§14.1 butir 3), besarnya di tabel §14.10.
-- **Kejernihan suara dicapai dengan musik yang duduk 8–10 dB di bawah VO** (§14.10) dan naik hanya di jeda ≥ 0,3 dtk dan transisi visual (ramp ≥ 400 ms), bukan kompresor sidechain dan bukan duck dalam; tidak per kata.
+- **Kejernihan = batas kejernihan peta, dicapai dengan automasi/ducking yang mengikuti VO** (§14.2 langkah 5): bukan kompresor sidechain yang memompa, bukan auto-gain yang menaikkan musik di tiap jeda bicara, bukan duck dalam per kata.
 - **Urutan proses**: normalisasi loudness musik dulu, baru envelope. Bila envelope dipasang sebelum normalisasi, normalisasi mengembalikan levelnya.
 - **SFX diratakan di puncak bunyinya** (`align: peak` default): file dengan awalan sunyi (`pin.mp3` 0,41 dtk, `basmenyebar` memuncak di 1,27 dtk) berbunyi terlambat bila ditaruh di onset.
 - **Boom sub-bass tidak terdengar di speaker HP** (high-pass ±300 Hz): untuk momen yang harus terdengar di HP, pilih hit yang punya isi 300 Hz–3 kHz; sub murni hanya "terasa" di headphone.
@@ -336,18 +311,16 @@ Lulus bila semua terpenuhi:
 | Gema VO | energi ekor 40–150 ms setelah kata ≤ −25 dB dari kata (`scripts/audio/vo_echo.py`) |
 | VO / suara asli per blok | ≥ −17 LUFS, tidak pernah lebih pelan dari sumbernya, crest turun ≤ 2 dB (`gate/voice_level.py`) |
 | Klip narasumber per blok | sama dengan baris di atas; antarnarasumber disamakan dengan gain naik, bukan turun |
-| Musik saat dialog | **8–10 dB di bawah VO** (short-term LUFS 3 dtk stem musik vs stem VO pada bagian bicara; median −12…−6 lulus gerbang `mix_check.py`) |
-| Musik di jeda ≥ 0,3 dtk / transisi visual | naik +3…+5 dB dari level saat dialog lewat automation ramp ≥ 400 ms, lookahead ±250 ms; referensi terukur: median +0,6 dB, jangkauan −8,9…+6,0 (`guide/sfx/FAMILI.md` §4) |
+| Musik saat dialog | p10 (VO − musik) di 1–4 kHz ≥ `kejernihan_min_db` peta, per cue (gerbang final cek 4a); tanpa peta, `mix_check.py` memakai median −12…−6 dB |
+| Musik di jeda / transisi | mengikuti niat cue (§14.2), automasi ramp ≥ 400 ms; bukan angka tetap |
 | Bed ambien (opsional) | hanya bila pemilik memintanya; rekaman nyata ±−36 LUFS, tanpa clipping/distorsi (`sfx_vet.py --famili ruang`); tanpa permintaan, tidak ada stem bed (`mix_check.py`) |
 | Gain SFX setelah normalisasi puncak | −4…−10 dB (lantai −10; −33 dB tidak terdengar); whoosh/swoosh/whip tetap ≤ puncak VO −6 dB (§14.3) |
-| Sebaran RMS bed musik per 3 dtk | ≤ 4 dB, tanpa lubang (Behindwork 1,1–3,2 dB) |
 | Median puncak SFX UI per kelas | −16…−20 dBFS |
 | Median puncak ketikan | −22…−25 dBFS |
 | Hit terbesar video (puncak) | ≈ setara puncak VO, maksimal 1–2 per video |
 
 **Resep mix yang terbukti**:
-- musik masuk di −15,5…−16,5 dB (track ber-beat/sub bass 1 dB lebih rendah); `dynaudnorm` + auto-gain RMS tahap 2 (1 dtk, maks ±8 dB; jangan menaikkan bed di jeda bicara) meratakan breakdown → sebaran bed 1,1–3,2 dB;
-- kantong EQ untuk suara (−4 dB 2,8 kHz, −2 dB 450 Hz), gerak musik saat kata ≤ 1,5 dB;
+- kantong EQ untuk suara (−4 dB 2,8 kHz, −2 dB 450 Hz);
 - tidak ada limiter di bus master yang memuat suara: limiter yang bekerja memipihkan suara ("mendem"). Loudness dicapai dengan menaikkan suara secara bersih, musik/SFX menyesuaikan;
 - puncak mix ≤ −1 dBTP dicapai dengan otomasi gain lokal dan penangkap true peak oversampled pada stem musik/SFX saja (sebelum dijumlah dengan suara): `ffmpeg -i stem_musik.wav -af "aresample=192000,alimiter=limit=0.85:attack=1:release=50:level=false,aresample=48000" stem_musik_tp.wav`; suara = stem terkunci × 1,0; puncak sampel dari skrip bukan true peak;
 - saat mux ke AAC turunkan −0,4 dB, karena AAC menaikkan puncak ±0,5 dB (N2 sebelum diperbaiki: −0,9 dBTP di MP4);
@@ -356,9 +329,3 @@ Lulus bila semua terpenuhi:
 Catatan pengukuran:
 - Stem dialog mono harus diukur sebagai stereo (+3 dB), karena diputar di kedua kanal.
 - Angka gerbang dilaporkan apa adanya ke user.
-
-**Tidak dipakai lagi** (abaikan bila masih tertulis di proyek lama):
-- gerbang LRA ≥ 7 LU;
-- "musik mati / hening total saat klip Jensen";
-- beat drop ke hening 1 dtk sebelum klip;
-- dinamika narator per babak (−2,5 / −4 dB).

@@ -53,7 +53,7 @@ Perpindahan family adalah momen cerita, memakai transisi bab (§10) + engsel sen
     - Memilih = bergeser seperti layar pilih karakter.
     - Membuang = jatuh ke dalam tong, ter-mask bibir wadah.
     - **Elemen yang diperbesar keluar dari frame dengan wajar**: barisnya dibiarkan memanjang keluar tepi layar, tidak terpotong oleh kontainer/kolom (contoh: post Threads yang di-zoom).
-12. **UI harus UI asli produk** (atau rekonstruksi per elemen dari screenshot asli). Proses yang dianimasikan adalah proses yang benar-benar terjadi.
+12. Dilarang mengambil gambar UI acak dari internet. Semua aset UI wajib berasal dari folder `assets/ui/` yang sudah diverifikasi (tangkapan layar asli atau mockup final yang disetujui).
 13. **Highlight (warna aksen pada huruf, bukan kotak di belakang kata) hanya di kata yang membawa makna**, maksimal 1 per frame, tidak otomatis di kata pertama.
 14. **Variasi datang dari cerita, bukan template.** Layout sama maksimal 2 beat berturut-turut, kecuali disengaja untuk rutinitas.
 
@@ -62,12 +62,11 @@ Perpindahan family adalah momen cerita, memakai transisi bab (§10) + engsel sen
 ## 12. Ikon, karakter, kursor, kartu, UI
 - Satu gaya ikon per video.
   - Ukuran: inline 90–110 % cap-height, mandiri 10–18 % H, hero 30–40 % H.
-  - Masuk: 0→110→100 + rotasi −12→0 (10 f), grup stagger 3–5 f, bukan berbaris kaku.
 - Kartu:
   - sudut 24–32 px, satu bayangan kontak tajam (blur ≤ 24, opasitas ≤ 0,2), satu sistem material (arah cahaya sama)
   - tiga lapis susunan: latar, tengah, depan (kedalaman dari skala dan overlap, bukan bayangan)
   - aktif = skala 115–130 % + cincin; lainnya 85–100 %
-- Tokoh/maskot > 1 dtk punya idle halus (kedip, napas). Ikon biasa boleh diam.
+- Ikon, kartu, tokoh bergerak hanya di beat yang menyebutnya dan diam saat dibaca (`peta-beat.md` §4); idle tanpa sebab di peta = slop.
 - Kursor = aktor: kurva, melambat sebelum klik, klik 100→85→100 (4 f) + ripple.
 - UI yang dibahas mengisi ≥ 60 % frame (zoom ke elemennya). Mengetik dengan bunyi ketik.
 - Latar: warna polos dua nada, grid tipis, atau putih yang disengaja; bergerak lewat kamera/parallax, bukan gradasi, grain, atau partikel generik (K2).

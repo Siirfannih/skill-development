@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Baca sistem desain video (informasi, bukan penilai selera): gaya hanya dari tema.ts, warna merek terkendali, warna UI asli di tempatnya.
 
-  python3 tema_cek.py <folder src remotion>        mis. projects/<p>/remotion/src/video
+  python3 tema_cek.py <folder src remotion>        mis. projects/<p>/remotion/src (atau src/video)
 
-Yang dikontrol (bersama/tema.ts, format templates/sistem-desain/tema.ts):
+Yang dikontrol (src/tema.ts atau src/<…>/bersama/tema.ts, format templates/sistem-desain/tema.ts):
   1. MEREK punya merek, primer, sekunder, latar, semuanya hex #RRGGBB.
   2. TURUNAN dikelompokkan per induk (kunci di MEREK); hue tiap turunan ≤ 25° dari induknya
      (turunan yang hampir tanpa warna dilewati karena hue-nya tidak bermakna).
   3. PENGECUALIAN: tiap entri punya warna, adegan, dan alasan.
   4. Warna dalam NETRAL/TURUNAN yang hampir sama (selisih RGB < 12) ditandai untuk digabung.
-  5. File adegan (di luar bersama/) tidak menulis kode warna hex, nama font, atau ukuran huruf langsung:
+  5. AVATAR (posisi PiP) boleh null; bila ada komponen PiP (nama berkas/komponen memuat "PiP") nilainya harus diisi.
+     GERAK (kurva + durasi) harus ada: pekerja tidak menulis easing sendiri.
+  6. File adegan (di luar bersama/) tidak menulis kode warna hex, nama font, atau ukuran huruf langsung:
      pakai nama token (MEREK.primer, HURUF.ukuran.narasi, …).
 Tidak dikontrol: warna UI asli aplikasi (ChatGPT, Claude, GitHub, Instagram). Nilainya mengikuti aplikasinya dan
 hanya boleh ditulis di bersama/ui-asli/<aplikasi>/. Komponen lain di bersama/ boleh memakai literal, tapi dilaporkan.
@@ -57,13 +59,26 @@ def hls(h): return colorsys.rgb_to_hls(*[x / 255 for x in rgb(h)])
 def jarak(a, b): return max(abs(x - y) for x, y in zip(rgb(a), rgb(b)))
 
 
+PIP_NAMA = re.compile(r"PiP|(?<![A-Za-z])pip(?![A-Za-z])")
+
+
+def komponen_pip(src):
+    for root, _, files in os.walk(src):
+        for fn in files:
+            if not fn.endswith((".tsx", ".ts")) or fn == "tema.ts": continue
+            p = os.path.join(root, fn)
+            if PIP_NAMA.search(fn) or re.search(r"<\w*PiP\b", open(p, encoding="utf-8", errors="ignore").read()):
+                yield os.path.relpath(p, src)
+
+
 def main():
     ketat = "--ketat" in sys.argv or os.environ.get("KETAT") == "1"
     argv = [x for x in sys.argv if x != "--ketat"]
     if len(argv) != 2: sys.exit(__doc__)
     src = argv[1].rstrip("/")
-    tema_f = os.path.join(src, "bersama", "tema.ts")
-    if not os.path.exists(tema_f): sys.exit(f"GAGAL: {tema_f} tidak ada (salin templates/sistem-desain/tema.ts).")
+    calon = [os.path.join(src, "tema.ts"), os.path.join(src, "bersama", "tema.ts")]
+    tema_f = next((f for f in calon if os.path.exists(f)), None)
+    if tema_f is None: sys.exit(f"GAGAL: {' / '.join(calon)} tidak ada (salin templates/sistem-desain/tema.ts).")
     s = re.sub(r"//[^\n]*", "", open(tema_f, encoding="utf-8").read())
     gagal, catat = [], []
 
@@ -98,10 +113,17 @@ def main():
                 if jarak(vals[i][1], vals[j][1]) < 12:
                     catat.append(f"{nama}: {vals[i][0]} {vals[i][1]} ≈ {vals[j][0]} {vals[j][1]} → gabung")
 
+    if not re.search(r"export const GERAK\s*=", s): gagal.append("tema.ts tanpa GERAK (kurva + durasi gerak; templates/sistem-desain/tema.ts)")
+    av = re.search(r"export const AVATAR\b[^=]*=\s*(null|\{)", s)
+    if av is None: gagal.append("tema.ts tanpa AVATAR (null bila tidak ada PiP)")
+    pip = sorted(komponen_pip(src))
+    if pip and av is not None and av.group(1) == "null":
+        gagal.append(f"AVATAR null padahal ada komponen PiP ({', '.join(pip[:3])}): isi posisi/ukuran/bentuk dari REF-SPEC")
+
     adegan, lain = [], []
     for root, _, files in os.walk(src):
         for fn in files:
-            if not fn.endswith((".tsx", ".ts")) or fn == "tema.ts": continue
+            if not fn.endswith((".tsx", ".ts")) or fn in ("tema.ts", "tema.js"): continue
             p = os.path.join(root, fn); rel = os.path.relpath(p, src)
             if rel.startswith(os.path.join("bersama", "ui-asli")): continue
             teks = re.sub(r"//[^\n]*", "", open(p, encoding="utf-8", errors="ignore").read())

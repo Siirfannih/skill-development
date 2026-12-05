@@ -37,5 +37,10 @@ export const JARAK = {s: 16, m: 32, l: 64};
 export const RADIUS = {kartu: 24, tombol: 12};
 export const BAYANGAN = {kartu: '0 30px 60px rgba(15,25,65,.24)'};
 
+// Gerak dari REF-SPEC: peran → kurva toolkit/gerak/curves.ts + bobot dur(); pekerja tidak menulis easing sendiri.
+export const GERAK = {masuk: {kurva: 'land', bobot: 1}, keluar: {kurva: 'leave', bobot: 1}, ganti: {kurva: 'whip', bobot: 1}};
+// PiP talking-head dari REF-SPEC; null bila video tanpa PiP (tema_cek menuntut isinya bila ada komponen PiP).
+export const AVATAR: {posisi: string; lebar: number; radius: number} | null = null;
+
 // Warna UI asli aplikasi (ChatGPT, Claude, GitHub, Instagram) tidak dicatat di sini: ia mengikuti UI aslinya
 // dan hanya boleh ditulis di dalam komponen bersama/ui-asli/<aplikasi>/.

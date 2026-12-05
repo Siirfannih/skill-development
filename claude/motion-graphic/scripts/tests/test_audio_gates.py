@@ -770,7 +770,7 @@ class Rules16NovTests(unittest.TestCase):
             (root / "lego").mkdir(); (root / "edit").mkdir()
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=gray:s=320x180:r=30:d=2",
                             "-pix_fmt", "yuv420p", str(root / "edit/a.mp4")], check=True)
-            box = np.zeros((40, 80, 4), np.uint8); box[...] = (255, 220, 0, 255)
+            box = np.zeros((40, 80, 4), np.uint8); box[...] = (255, 220, 0, 255); box[34:38, 8:72] = (0, 0, 0, 255)  # isi (cek 6), di luar crop uji
             from PIL import Image
             Image.fromarray(box, "RGBA").save(root / "box.png")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", "0.5", "-r", "30", "-i", str(root / "box.png"),
@@ -779,7 +779,9 @@ class Rules16NovTests(unittest.TestCase):
                  "lapisan": [{"id": "B", "src": "lego/b.mov", "t": 1.0, "x": 100, "y": 60}], "keluar": "out/f.mp4"}
             (root / "lego.json").write_text(json.dumps(L))
             # render penuh diakhiri gerbang final; parameternya wajib dinyatakan di REF-SPEC (5 Des 2026)
-            (root / "REF-SPEC.md").write_text("```gerbang\ntalking_head: tidak\nmusik: tidak\nsfx_cue: tidak ada\nsfx_max_gap: 60\n```\n")
+            (root / "REF-SPEC.md").write_text("```gerbang\ntalking_head: tidak\nmusik: tidak\nsfx_cue: tidak ada\nsfx_max_gap: 60\npeta_beat: peta.json\n```\n")
+            (root / "peta.json").write_text(json.dumps({"beat": [{"t": 1.0, "sebab": "kartu B disebut"}], "visual": {"toleransi_dtk": 0.2,
+                                            "fokus": [{"t": 1.0, "elemen": "B", "aksi": "masuk", "sebab": "kartu B disebut"}]}}))
             r = subprocess.run([os.sys.executable, str(ROOT / "scripts/lego/compose.py"), str(root / "lego.json")],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

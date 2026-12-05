@@ -8,7 +8,7 @@
 - Revisi kecil saja bisa menunggu render 1–2 jam.
 - Disk sempit membuat render crash. Pembersihan cache bisa membebaskan lebih dari 8 GB, tapi sesi sebelumnya tidak melakukannya.
 
-Audit frame per detik sebelum render final tetap wajib, tetapi **dijalankan skrip** (`frame_audit.py`), yang mengembalikan daftar frame bertanda (LOMPAT/KEDIP/BEKU) di `INDEX.md`. **Penilainya satu, yaitu kamu**, dan kamu membuka paling banyak ±20 gambar per ronde: lembar kontak ≤ 960 px (`SELURUH.jpg` dan kontak tiap potongan) ditambah frame bertanda; tidak pernah semua frame. Token dihemat dengan tidak memakai penilai kedua dan tidak memasukkan ribuan gambar ke konteks.
+Audit frame per detik opsional sejak 5 Des 2026: cek teknis frame (seragam, beku, lapisan, kotak kosong) ada di gerbang final (`compose.py --gerbang`). Bila dijalankan, `frame_audit.py` menandai frame (LOMPAT/KEDIP/BEKU) di `INDEX.md` dan kamu membuka paling banyak ±20 gambar per ronde (lembar kontak ≤ 960 px + frame bertanda), tidak pernah semua frame.
 
 ## 1. Peran (bila mendelegasikan)
 Bawaan satu model: kamu sutradara, pembangun, dan QC; pekerjaan yang berulang dikerjakan script. Bila ada pekerja lain (subagen) dan itu mempercepat: kamu merancang, menulis perintah yang tepat dan lengkap, lalu menilai hasilnya; tabel ini membagi pekerjaannya. Pekerja yang tidak ada = kolom Bagianmu menjadi bagianmu juga.
@@ -54,14 +54,12 @@ Masalah yang melintasi adegan (keluarga gaya, skala teks antarperan, ritme, kata
 
 Saat menilai hasil pekerja, baca `REPORT` + `git diff --stat` + paling banyak 3 file kunci + hasil gerbang. Jangan membaca transkrip pekerja.
 
-## 4. Menilai frame: satu penilai
-Caranya ada di `templates/roles/pemeriksa-frame.md`; alatnya `scripts/juri/frame_audit.py`. Dijalankan setelah visual selesai dan sebelum SFX/musik disusun; audio dinilai terpisah sesudah SFX dikunci (`frame_audit.py --fase audio`, `templates/roles/pemeriksa-audio.md`).
-1. `render.sh <proyek> frames` → `frame_audit.py`. Hasilnya per potongan ≤ 10 dtk: `tahan/t<detik>_f<frame>.jpg` (satu frame tenang per detik, ukuran besar), `s<detik>.jpg` (30 frame kecil), plus `INFO.md`.
-2. Buka frame kunci kiblat dan `cookbook/contoh-gagal/`, lalu lembar kontak ≤ 960 px dan frame bertanda dari `INDEX.md` (≤ ±20 gambar per ronde; sisanya dinilai lewat ronde berikut atau lewat angka skrip). Lihat, katakan apa yang salah, dan beri solusi desain dari kartu untuk frame yang lemah.
-3. Lembar 30 frame dibuka hanya di detik bertanda otomatis (LOMPAT/KEDIP/BEKU) atau yang geraknya kamu ragukan, dan terhitung dalam batas ±20 gambar.
-4. Tulis `VERDICT.md` tiap potongan, baris terakhir `PUTUSAN: LULUS` atau `PUTUSAN: GAGAL` (format yang dibaca `render.sh final`). Baris GAGAL menjadi TASK pekerja.
-5. Tidak ada pemeriksa lain di depan atau di belakangmu. Bila kuotamu sempit dan ada subagen, serahkan penilaian satu video utuh ke **satu** subagen dengan brief yang sama, dan pakai hasilnya langsung. Tanpa subagen, nilai sendiri dari gambar, sebelum membaca catatan buildmu.
-6. Potongan yang isinya tidak berubah sejak putusan terakhir **tidak dinilai ulang** selama ronde kerja. Pengecualian: (a) bila user berkomentar tentang video itu, proteksi frame identik gugur untuk semua potongan yang terkena komentarnya (komentar user tentang hal lintas adegan berarti seluruh video); (b) putaran akhir sebelum `final` memakai `frame_audit.py --akhir`, yang menandai semua potongan `perlu periksa` walau HASH sama dan menyimpan putusan lama di `VERDICT.prev.md`. `frame_audit.py` mengikat setiap VERDICT ke `HASH:` isi potongan dan menandai di `INDEX.md` mana yang `dipakai ulang` dan mana yang `perlu periksa`; `VERDICT.prev.md` memuat temuan ronde sebelumnya. `render.sh final` menolak LULUS yang HASH-nya tidak cocok dengan isi sekarang.
+## 4. Melihat frame: catatan pembuat, putusan dari luar
+Caranya di `templates/roles/pemeriksa-frame.md`; alatnya `scripts/juri/frame_audit.py` (opsional). Dijalankan setelah visual selesai dan sebelum SFX/musik; audio terpisah sesudah SFX dikunci (`frame_audit.py --fase audio`, `templates/roles/pemeriksa-audio.md`).
+1. `render.sh <proyek> frames` → `frame_audit.py`: per potongan ≤ 10 dtk, `tahan/` (satu frame per detik), `s<detik>.jpg` (30 frame kecil, dibuka hanya di detik bertanda), `INFO.md`.
+2. Buka frame kunci kiblat dan `cookbook/contoh-gagal/` dulu, lalu lembar kontak dan frame bertanda (≤ ±20 gambar per ronde). Katakan apa yang salah dan beri solusi desain dari kartu.
+3. Pembuat mencatat masalah dan perbaikannya, tanpa vonis: ia tidak meluluskan karyanya sendiri. `PUTUSAN: LULUS/GAGAL` di `VERDICT.md` hanya dari pemeriksa yang tidak ikut membangun (satu subagen dengan brief steril bila ada); baris GAGAL menjadi TASK pekerja. Lulus teknis = gerbang final, lulus selera = pemilik.
+4. Potongan yang isinya tidak berubah (`HASH:` sama) tidak dinilai ulang selama ronde kerja, kecuali user berkomentar tentang bagian itu atau putaran akhir memakai `frame_audit.py --akhir`.
 
 ## 5. Anggaran token (wajib)
 - **Gambar**: still juri R6, lembar kontak ≤ 960 px, dan frame bertanda skrip, total ≤ ±20 per ronde (§4). Frame tahan lain dan lembar 30 frame lainnya tidak dibuka; bila perlu lebih, jalankan skrip dengan ambang lain, jangan membuka gambar tambahan.

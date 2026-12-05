@@ -87,7 +87,7 @@ motion-graphic/
 │   ├── direction.md · storyboard.md · copywriting.md · decision-guide.md
 │   ├── kamera-gerak.md · pacing-map.md
 │   ├── audio.md · build.md · analysis-qa.md · revisi.md · warna.md (+ palettes.json)
-│   └── hybrid-motion-standard.md · three-segment-gate.md
+│   └── three-segment-gate.md
 ├── templates/storyboard/    contoh beats.json + tokens.css + panel (mulai dari salinan ini)
 ├── templates/roles/        prompt Editor, cara menilai frame (pemeriksa-frame, satu penilai), devils-advocate (mata luar sebelum final), pemeriksa-audio + kerangka folder handoff/ (roles.md)
 ├── engines/talking-head-reels/  engine EDL → reel 9:16 (Python + ffmpeg/libass), Mac + Linux

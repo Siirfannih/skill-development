@@ -3,7 +3,7 @@
 > 2. **Referensi dan arahan user = masukan nomor satu**, dengan catatan apa yang diambil darinya. Arah lemah: tanya.
 > 3. **Storyboard disetujui pemilik sebelum build atau render**; begitu juga naskah final dan pemakaian kredit.
 > 4. **Perbaikan per adegan.** Tiap adegan komposisi sendiri; yang ditolak diperbaiki dan dirender ulang sendiri, bukan seluruh video.
-> 5. **Model = co-editor, pemilik = sutradara, skrip = mata.** Model mengusulkan dan menimbang; skrip hanya kerja pasti dan cek teknis (layout, kontras, frame beku, Chrome nyangkut, berkas hilang), tidak menilai selera. Aturan lain = praktik terbaik, kecuali NEGATIF [mutlak] dan lima cek teknis gerbang final (`compose.py --gerbang`), yang menolak dan tidak bisa dilewati.
+> 5. **Model = co-editor, pemilik = sutradara, skrip = mata.** Model mengusulkan dan menimbang; skrip hanya kerja pasti dan cek teknis (layout, kontras, frame beku, Chrome nyangkut, berkas hilang), tidak menilai selera. Aturan lain = praktik terbaik, kecuali NEGATIF [mutlak] dan cek teknis gerbang final (`compose.py --gerbang`: frame, wajah, lapisan, peta beat, SFX, isi kotak), yang menolak dan tidak bisa dilewati.
 
 # Bekerja di Skill Development
 

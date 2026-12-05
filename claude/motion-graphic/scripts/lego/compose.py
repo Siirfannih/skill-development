@@ -35,7 +35,7 @@ Pakai:
   python3 compose.py --gerbang --video final.mp4 --refspec REF-SPEC.md             # gerbang final, video bukan lego
 Render penuh (tanpa --rentang) berakhir dengan gerbang final (gerbang.py: frame seragam, kartu vs wajah, lapisan tampil
 sesuai rencana, musik PAKAI, celah SFX; parameter dari blok ```gerbang di REF-SPEC.md). PASS hanya bila durasi cocok DAN
-gerbang lulus; selain itu keluar 1. Tidak ada sakelar untuk melewatinya (Irfan 5 Des 2026, audit case01).
+gerbang lulus; selain itu keluar 1. Tidak ada sakelar untuk melewatinya (SUMBER.md).
 --refspec bawaan: REF-SPEC.md di folder lego.json atau 1-2 tingkat di atasnya.
 Klip dasar harus >= 2 frame pada fps lego (validate menolak). Ukur pts frame dasar: base_pts.py; ukur frame tampil
 tiap lapisan ber-alpha terhadap rencana: cek_master.py.

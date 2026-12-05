@@ -48,8 +48,7 @@ To build the opposite of W01/W02/W05: `bahan.md` (committed gradient, light pool
 | S-V28 | Every frame a centred medium shot with uniform scale and tiny UI (slides) while the reference varies shot size | `banding.py` (focus area) vs REF-SPEC §3 |
 | S-V30 | Sparse frame: focus area < ~12 % without a text band; a series with > 10 % sparse frames needs the beat's real object at readable size, or merged beats | `banding.py <frame>`, `banding.py --seri` |
 | S-V31 | Same composition (e.g. one small object centred on a gradient) in > ~25 % of frames or 3+ in a row | `banding.py --seri` + eye |
-| S-V34 | Small card in a corner while a large whitespace sits beside the speaker; unreadable on a phone | put it in the whitespace: width ≥ 35–45 % of the frame, text ≥ 44 px @1080p; measure card width and letter height on the 100 % still |
-| S-V35 | Separate full-screen graphic for an idea that fits beside the speaker | combine speaker + graphic in one frame; full screen only for a UI demo that needs the size; list full-screen beats and ask of each "does it fit beside the speaker?" |
+| S-V34 / S-V35 | Visual form not chosen from what the sentence says: a big card over or beside the face during an opinion, a small UI in a corner during a product action, a full-screen graphic for a remark | `peta-beat.md` §2 per beat: product action → full-screen real UI; structure → chapter card / pill; opinion → clean talking head + small lower-third |
 | S-V29 | Overcorrection to the opposite pole after "too heavy/crowded" | `revisi.md` §Revision direction |
 
 ## Text

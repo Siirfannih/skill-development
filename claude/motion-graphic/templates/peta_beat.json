@@ -1,0 +1,20 @@
+{
+  "versi": 1,
+  "_cara": "references/peta-beat.md; angka di bawah contoh bentuk, ganti dengan ukuran proyek. Cek: python3 scripts/lego/peta_beat.py validasi peta_beat.json --musik",
+  "beat": [
+    {"t": 0.0, "sebab": "kata pertama hook", "niat": "wajah → UI: aksi dimulai"},
+    {"t": 4.2, "sebab": "kata 'klik Run'"}
+  ],
+  "musik": {
+    "kejernihan_min_db": 7.3,
+    "kejernihan_dasar": "ukur-vo stem_vo.wav: p10 -7.3 dB dari median",
+    "toleransi_dtk": 0.25, "toleransi_db": 2,
+    "cue": [
+      {"t0": 0.0, "t1": 4.2, "berkas": "musik/cue1.wav", "niat": "tahan"},
+      {"t0": 4.2, "t1": 12.0, "berkas": "musik/cue2.wav", "niat": "naik", "hit": [4.2]}
+    ]
+  },
+  "visual": {"toleransi_dtk": 0.2, "fokus": [
+      {"t": 4.2, "elemen": "ui_editor", "aksi": "masuk", "sebab": "kata 'klik Run'"},
+      {"t": 5.0, "elemen": "ui_editor", "aksi": "diam", "sebab": "hasil sedang dibaca"}]}
+}

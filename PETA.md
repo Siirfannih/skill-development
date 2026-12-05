@@ -75,18 +75,18 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/references/bedah-referensi.md` | **Bedah Referensi · reverse engineering jadi REF-SPEC** — Wajib dijalankan setiap kali user membawa referensi (video, gambar, link), sebelum storyboard dibuat atau di-upgrade. |
 | `claude/motion-graphic/references/build.md` | **Build — Remotion, rakit lego, dan engine kode** — Baca saat mulai build. |
 | `claude/motion-graphic/references/copywriting.md` | **Copywriting — VO script and on-screen text** — Read at the Naskah step and whenever writing text that appears on screen. |
-| `claude/motion-graphic/references/decision-guide.md` | **Panduan keputusan: teks, visual, kotak, teknik, dan kapan bertanya** — Dibaca saat menulis tabel storyboard (langkah Storyboard SKILL.md), saat memilih di antara opsi, saat aturan terasa bentrok, saat ragu perlu bertanya, dan saat QA (langkah Deliver). |
+| `claude/motion-graphic/references/decision-guide.md` | **Panduan keputusan: teks, visual, kotak, teknik, dan kapan bertanya** — Dibaca saat menulis tabel storyboard (langkah Storyboard SKILL.md; bentuk dan gerak per beat dari peta-beat.md), saat memilih di antara opsi, saat aturan terasa bentrok, saat ragu perlu bertanya, dan  |
 | `claude/motion-graphic/references/delivery-gate.md` | **Delivery Gate (wajib sebelum video ditunjukkan ke user)** — Laporan ini dikirim bersama video, tiap baris dengan bukti konkret (angka keluaran skrip, timestamp, nama still). |
 | `claude/motion-graphic/references/delivery-spec.md` | **Spesifikasi pengiriman (profil V1)** — Satu master MP4 untuk semua platform. |
 | `claude/motion-graphic/references/direction.md` | **Direction — prinsip sutradara, family visual, elemen, warna** — Baca saat menentukan apa yang terjadi di setiap beat: tokoh, subjek, metafora, family visual, palet. |
 | `claude/motion-graphic/references/dunia-visual.md` | **Dunia visual: tema, terjemahan kata gaya, dan arah gaya** — Dibuka di langkah Dunia visual sampai Storyboard (SKILL.md): memilih tema bersama user, lalu menuntun cara berpikir desain, kinetic typography, dan sound design supaya storyboard terasa dibuat editor manusia. |
 | `claude/motion-graphic/references/efek-3d.md` | **Effects and 3D: when, which are safe, recipes** — Standalone reference (not a mandatory gate). |
 | `claude/motion-graphic/references/grade.md` | **Color grading footage dengan ffmpeg** — Dibuka saat footage (talking head, b-roll) perlu look tertentu. |
-| `claude/motion-graphic/references/hybrid-motion-standard.md` | **Hybrid Motion Standard (default from the benchmark references; REF-SPEC wins)** — Extracted from benchmark reference videos (archive/riwayat/GrokAgent/reference-videos/). |
 | `claude/motion-graphic/references/kamera-gerak.md` | **Camera, motion, and transitions** — Opened when designing camera, transitions, curves and motion blur (Storyboard and Build steps of the SKILL.md workflow), or when motion feels "not smooth" or "choppy". |
 | `claude/motion-graphic/references/orkestrasi.md` | **Orkestrasi: kamu memimpin, model lain yang mengulang** — Satu model sudah cukup: kamu yang membangun dan menilai, dalam putaran terpisah (bangun dulu; menilai dari gambar sebelum membaca catatan buildmu sendiri). |
 | `claude/motion-graphic/references/pacing-map.md` | **Peta nada → gerak (dari transkrip + audio)** — Dibaca di langkah Storyboard, sebelum kamera-gerak.md. |
 | `claude/motion-graphic/references/persepsi.md` | **Persepsi — letak orang dan wajah di footage** — Baca saat adegan berfootage butuh tahu di mana orang atau wajahnya: teks atau kata hero di belakang kepala, glow di tepi badan, teks mengapit wajah, latar diganti atau diredupkan lewat matte, cutout s |
+| `claude/motion-graphic/references/peta-beat.md` | **Peta beat: kapan UI dibuat, kapan bergerak, kapan diam, kapan musik naik atau turun** — Satu peta_beat.json per video (templat templates/peta_beat.json) melayani visual dan musik. |
 | `claude/motion-graphic/references/pola-salah.md` | **Rejected patterns (SLOP and S codes)** — Patterns the owner rejected in real frames and renders, written as what is visible or measurable so a frame can be checked against them. |
 | `claude/motion-graphic/references/preset-index.md` | **PRESET-INDEX · Peta Preset Mekanikal Buatan Sendiri (Dekopled dari Remotion)** — Buka file ini hanya pada tahap build (setelah SKILL.md + tema/<tema>.md + *style frame* dikunci). |
 | `claude/motion-graphic/references/revisi.md` | **Revision = diff, one round** — Opened when a revision message arrives on a video or storyboard, before the first edit (Deliver step of the SKILL.md workflow; older LANTAI item F27). |
@@ -101,7 +101,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 
 | File | Isi / kapan dibuka |
 |---|---|
-| `claude/motion-graphic/guide/audio/GUIDE.md` | **Audio: musik ikut suasana video** — Tujuan. Musik terasa satu tubuh dengan video. |
+| `claude/motion-graphic/guide/audio/GUIDE.md` | **Audio: musik mengikuti niat tiap beat** — Tujuan. Musik terasa satu tubuh dengan video: tempo searah dengan cut dan bicara, dan bentuknya (naik, turun, tahan, diam) mengikuti niat emosi tiap beat, bukan satu bed rata. |
 | `claude/motion-graphic/guide/gerak/GUIDE.md` | **Gerak: smooth, tidak kaku, cutout rapi** — Tujuan. Setiap perpindahan terasa punya arah dan alasan; tidak ada yang "nongol" atau patah. |
 | `claude/motion-graphic/guide/hindari/GUIDE.md` | **Hindari (cek akhir)** — Ini daftar pindai, bukan larangan teknik. |
 | `claude/motion-graphic/guide/referensi/18-arthur-brooks-ukuran.md` | **Kartu 18 · Tambahan ukuran: proporsi teks, skala subjek, kedalaman** — Sumber: ~/work/_downloads/g9xoKm5DEeU/video.mp4 (1280×720, 30 fps), 17:56–18:53, frame tiap 0,5 dtk (114 frame, frames/f_NNN.jpg; ts = 17:56 + (NNN−1)×0,5 dtk). |
@@ -159,6 +159,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/audio/mix_check.py` | mix_check.py: gerbang audio berbasis stem. Mengukur yang tidak dilihat audio_phone.py (yang hanya mengukur kejelasan VO). |
 | `claude/motion-graphic/scripts/audio/music_check.py` | Check a generated score against the act plan: duration, loudness per section, energy jump at boundaries. |
 | `claude/motion-graphic/scripts/audio/music_fit.py` | Seleksi musik terukur: kandidat diukur dan diberi peringkat terhadap kategori suasana + suara video. |
+| `claude/motion-graphic/scripts/audio/music_map.py` | Peta musik (spotting map) dari stem musik + stem suara. Baca-saja; keluaran JSON + ringkasan teks. |
 | `claude/motion-graphic/scripts/audio/musik_cari.py` | Kumpulkan kandidat musik per kategori suasana dari Mixkit (Tier 2 musik, guide/sfx/FAMILI.md §4). |
 | `claude/motion-graphic/scripts/audio/myinstants_unduh.py` | Unduh SEMUA suara dari hasil pencarian myinstants.com (sumber gratis, guide/sfx/FAMILI.md §2 tingkat 2). |
 | `claude/motion-graphic/scripts/audio/pace_read.py` | Baca tempo video lalu usulkan kategori suasana untuk audio (Lantai E25). |
@@ -207,10 +208,14 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/lego/base_pts.py` | Ukur pts tiap frame DASAR (tanpa lapisan, tanpa audio) lewat compose.py yang sama. |
 | `claude/motion-graphic/scripts/lego/cek_master.py` | Ukur frame master tempat tiap lapisan ber-alpha benar-benar tampil dan bandingkan dengan rencana lego.json. |
 | `claude/motion-graphic/scripts/lego/compose.py` | Rakit video seperti lego: footage dasar + lapisan (teks/KT, visual, overlay) yang sudah dirender TERPISAH dan disimpan di cache digabung SEKALI dengan ffmpeg. Lapisan yang tidak berubah tidak dirender |
+| `claude/motion-graphic/scripts/lego/dasar_kamera.py` | Cek 2 gerbang final (talking-head): kartu vs wajah dan kamera diam, diukur dari render lego, bukan dari rencana. |
+| `claude/motion-graphic/scripts/lego/gerbang.py` | Gerbang final teknis: cek yang menolak tanpa sakelar advisory (asal-usul: SUMBER.md). |
 | `claude/motion-graphic/scripts/lego/kt_check.py` | Pengukur tipografi kinetik (Lantai A9a): mencetak temuan sebagai informasi. |
 | `claude/motion-graphic/scripts/lego/lapisan.py` | Render lapisan lego satu per satu dengan cache. Hanya lapisan yang berubah yang dirender ulang. |
 | `claude/motion-graphic/scripts/lego/persepsi.py` | Lapisan persepsi untuk Remotion: footage -> matte orang (RVM, stabil antar frame) + posisi wajah per frame (MediaPipe). |
+| `claude/motion-graphic/scripts/lego/peta_beat.py` | Peta beat proyek (`peta_beat.json`) dan cek gerbang yang memeriksanya: 4a-4d (musik + fokus visual) dan 6 (isi kotak). |
 | `claude/motion-graphic/scripts/lego/teks_plan.py` | Kerangka teks.json dari transkrip: isi teks = ucapan hanya di beat bermode TEKS (jalankan dengan `--beats beats.json`); yang dihitung mesin hanya WAKTU dan DURASI tiap blok. Peran, kode gerak (T..), g |
+| `claude/motion-graphic/scripts/lego/wajah_video.py` | Kotak wajah per frame sebuah video (MediaPipe FaceLandmarker, satu wajah), untuk cek kartu vs wajah di gerbang final. |
 | `claude/motion-graphic/scripts/remotion/FlashGrid.tsx` | FlashGrid.tsx — pembungkus kompatibilitas ke komponen kanonik ae-primitives/transisi/GridFlashReveal.tsx. |
 | `claude/motion-graphic/scripts/remotion/Kursor.tsx` | Kursor.tsx — blok lego: kursor yang bergerak seperti tangan manusia (cookbook/04-ui-cutout-dataviz-visuals/M18-ui-staged-cursor-and-component-morph.md). |
 | `claude/motion-graphic/scripts/remotion/LightSweep.tsx` | LightSweep.tsx — gaya G8 "kilat cahaya" (teks.md §7.5). |

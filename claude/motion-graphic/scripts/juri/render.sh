@@ -11,15 +11,16 @@
 # <proyek> berisi RESEP.md dan folder remotion/ (src/index.ts). Bundle dibuat sekali dan dipakai ulang sampai src berubah.
 # Gerbang `final` sebelum render (temuan dicetak sebagai informasi dan render lanjut; KETAT=1 menolak bila ada yang gagal. Keluar keras hanya bila
 #   render mustahil: src, Python audio, atau folder audio tidak ada). Butir di bawah = selera dan proses, tetap fleksibel (SUMBER.md).
-# Gerbang final SETELAH render penuh (lego dan Remotion): scripts/lego/compose.py --gerbang (gerbang.py) — lima cek teknis
-#   (frame seragam, kartu vs wajah + kamera diam, lapisan tampil sesuai rencana, musik PAKAI, celah SFX) dengan parameter
-#   dari blok ```gerbang di REF-SPEC.md. Gagal = render.sh keluar 1. Tidak ada KETAT dan tidak bisa dilewati (Irfan 5 Des 2026,
-#   audit case01). Render rentang: gerbang dijalankan pada video sambungan sebelum dikirim.
+# Gerbang final SETELAH render penuh (lego dan Remotion): scripts/lego/compose.py --gerbang (gerbang.py) — cek teknis
+#   (frame seragam, kartu vs wajah + kamera diam, lapisan sesuai rencana, peta beat musik/fokus, celah SFX, isi kotak) dengan parameter
+#   dari blok ```gerbang di REF-SPEC.md. Gagal = render.sh keluar 1. Tidak ada KETAT dan tidak bisa dilewati (SUMBER.md).
+#   Render rentang: gerbang dijalankan pada video sambungan sebelum dikirim.
 #   0. audio/ORDER.json lulus audio_order.py check; bukti potongan sumber, jeda, palet SFX, dan urutan lapisan diuji ulang
 #   1. RESEP.md lulus resep_check.py
 #   2. SEMUA still di qc/stills/ lebih baru daripada perubahan terakhir di remotion/src (still paling lama yang dinilai)
 #   3. qc/sanding.jpg (sandingkan.py) lebih baru daripada still itu
-#   4. qc/JURI.md lebih baru daripada sanding dan baris terakhirnya "PUTUSAN: LULUS"
+#   4. qc/JURI.md (catatan yang dilihat + yang diperbaiki) lebih baru daripada sanding. Tanpa vonis: pembuat tidak meluluskan
+#      karyanya sendiri; lulus teknis = gerbang final, lulus selera = pemilik.
 #   5. gaya, posisi, dan keseimbangan (Lantai C17) dinilai dengan mata di qc/JURI.md (cookbook/README.md §Juri 2); tanpa skor skrip
 #   6. draft gerak sudah dilihat: qc/draft.mp4 (penuh) atau qc/draft_<awal-akhir>.mp4 (rentang yang sama) lebih baru daripada src
 # 8. (opsional, tidak lagi wajib sejak 5 Des 2026) audit frame per frame: render.sh frames -> frame_audit.py -> agen pemeriksa.
@@ -203,7 +204,7 @@ case "$MODE" in
     fi
     python3 "$HERE/resep_check.py" "$P/RESEP.md" || gagal=1
     if [ -f "$P/qc/merek" ]; then python3 "$HERE/profil_cek.py" "$(tr -d '[:space:]' < "$P/qc/merek")" || { echo "GAGAL gerbang: profil merek (BRAND.md/EDITING.md) belum lulus profil_cek.py."; gagal=1; }; fi
-    TEMA="$(ls -d "$R"/src/*/bersama/tema.ts 2>/dev/null | head -1 || true)"; if [ -n "$TEMA" ] && grep -q "export const MEREK" "$TEMA"; then python3 "$HERE/tema_cek.py" "$(dirname "$(dirname "$TEMA")")" || { echo "GAGAL gerbang: gaya adegan di luar tema.ts (templates/sistem-desain)."; gagal=1; }; fi
+    TEMA="$(ls -d "$R"/src/tema.ts "$R"/src/*/bersama/tema.ts 2>/dev/null | head -1 || true)"; TD="$(dirname "${TEMA:-.}")"; [ "$(basename "$TD")" = bersama ] && TD="$(dirname "$TD")"; if [ -n "$TEMA" ] && grep -q "export const MEREK" "$TEMA"; then python3 "$HERE/tema_cek.py" "$TD" || { echo "GAGAL gerbang: gaya adegan di luar tema.ts (templates/sistem-desain)."; gagal=1; }; fi
     if [ -f "$P/lego/lego.json" ] && [ -f "$P/lego/lapisan.json" ]; then python3 "$HERE/kt_ocr.py" "$P/lego" --terima "$QC/kt_ocr_terima.json" --simpan "$QC/kt_ocr" || { echo "GAGAL gerbang: kata KT belum utuh/terbaca 4 f setelah onsetnya (kt_ocr.py; OCR salah baca → qc/kt_ocr_terima.json dengan frame yang dicek)."; gagal=1; }; fi
     if [ -f "$P/TAHAP.md" ]; then python3 "$HERE/tahap.py" "$P" cek final || { echo "GAGAL gerbang: langkah tahap sebelum Deliver belum selesai berbukti (TAHAP.md); jalankan tahap.py untuk langkah berikutnya."; gagal=1; }; fi
     bash "$HERE/gerbang_produksi.sh" "$P" "$AUDIO_DIR" "$PYTHON_BIN" || { echo "GAGAL gerbang produksi: komposisi episode, potong SFX, atau mix speaker HP (lihat baris di atas)."; gagal=1; }
@@ -212,8 +213,8 @@ case "$MODE" in
     ns="$(printf '%.0f' "$(newest_src)")"; st="$(find "$QC/stills" -name '*.png' -printf '%T@\n' 2>/dev/null | sort -n | head -1)"; st="$(printf '%.0f' "${st:-0}")"  # still PALING LAMA: satu still basi = gagal (builder-trap-r2 r7: JB13 basi lolos)
     [ "$st" -ge "$ns" ] && [ "$st" -gt 0 ] || { echo "GAGAL gerbang: still di qc/stills lebih lama daripada perubahan src (atau belum ada). Jalankan 'still' dulu."; gagal=1; }
     [ "$(mtime "$QC/sanding.jpg")" -ge "$st" ] && [ -f "$QC/sanding.jpg" ] || { echo "GAGAL gerbang: qc/sanding.jpg belum dibuat dari still terbaru (sandingkan.py)."; gagal=1; }
-    if [ -f "$QC/JURI.md" ] && [ "$(mtime "$QC/JURI.md")" -ge "$(mtime "$QC/sanding.jpg")" ] && tail -n 3 "$QC/JURI.md" | grep -q '^PUTUSAN: LULUS'; then :; else
-      echo "GAGAL gerbang: qc/JURI.md belum berakhir 'PUTUSAN: LULUS' untuk sanding terbaru."; gagal=1; fi
+    if [ -f "$QC/JURI.md" ] && [ "$(mtime "$QC/JURI.md")" -ge "$(mtime "$QC/sanding.jpg")" ]; then :; else
+      echo "GAGAL gerbang: qc/JURI.md (catatan yang dilihat di sanding terbaru) belum ditulis."; gagal=1; fi
     dr="$QC/draft${RANGE:+_$RANGE}.mp4"
     [ -f "$dr" ] && [ "$(mtime "$dr")" -ge "$ns" ] || { echo "GAGAL gerbang: draft gerak $(basename "$dr") belum dibuat dari src terbaru (render.sh draft${RANGE:+ $COMP $RANGE}); lihat geraknya dulu."; gagal=1; }
     if [ -f "$P/DECISIONS.md" ]; then

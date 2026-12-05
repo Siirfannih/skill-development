@@ -1,18 +1,11 @@
-# Audio: musik ikut suasana video
+# Audio: musik mengikuti niat tiap beat
 
-**Tujuan.** Musik terasa satu tubuh dengan video. Video cepat → musik cepat yang menyaingi tempo (EDM, beat rapat). Video tenang → musik tenang (lofi, ambient). Bukan selera siapa pun.
-
-## Bagus itu seperti apa
-- 01–05: cut 12–65/menit, bicara cepat → musik ±104–136 bpm, beat padat.
-- 06: cut jarang, gerak lembut → musik tetap bergerak tapi tidak mendorong.
+**Tujuan.** Musik terasa satu tubuh dengan video: tempo searah dengan cut dan bicara, dan bentuknya (naik, turun, tahan, diam) mengikuti niat emosi tiap beat, bukan satu bed rata. Bukan selera siapa pun.
 
 ## Cara
-1. **Baca tempo video**: `python3 scripts/audio/pace_read.py video.mp4 [--words words.json]` → cut/menit, event visual, laju bicara, usulan kategori + rentang bpm. Motion tanpa VO: pakai event visual, bukan cut.
-2. **Cek isi**: masalah/ancaman → `tegang`; harapan/CTA → `hangat`; bisa per babak.
-3. **Pilih musik terukur**: `python3 scripts/audio/music_fit.py --category <k> --voice sumber.mp4 kandidat/*` → peringkat, benturan dengan suara, saran EQ.
-4. Suara sumber klip yang terukur bersih tidak diproses (`audio.md` §14.6); rekaman sendiri diukur dulu dan jedanya dibersihkan (`gate/pause_clean.py`). Musik yang menyesuaikan.
-5. **Kandidat musik berlisensi, bawaan ≥ 20 dari ≥ 2 sumber; REF-SPEC/proyek boleh mengubah angkanya** (folder Irfan dan `Asset/musik/MUSIK.md`; `scripts/audio/musik_cari.py --kategori <k>` untuk Mixkit berlisensi; ElevenLabs Music dengan biaya disebut dulu; Epidemic hanya bila tersedia, `../sfx/FAMILI.md` §2; YouTube via `yt-dlp` hanya untuk mengukur, bukan final tanpa lisensi); bukan hanya "yang pernah dipakai" (di bawah bawaan skrip memberi peringatan). Track berbeda per klip hanya bila proyek memintanya.
-6. **Ukur potongan yang dipakai, bukan track utuh**: offset mulai mengubah onset (2,2 → 3,6). `earshot describe` potongan itu (earshot wajib untuk musik: `music_fit.py` keluar kode 2 tanpa earshot; bila belum terpasang, pasang dulu atau lapor, jangan tebak dari judul/sumber): instrumental, tidak sedih. Pilih bagian tanpa breakdown di dalam durasi klip. Mix: `audio.md` §14.10 resep Behindwork.
+1. **Peta beat lalu spotting**: `../../references/peta-beat.md` dan `../../references/audio.md` §14.2 (ukur VO → niat per beat → cue dan hit point → pilih/edit per cue → automasi mengikuti VO → ukur dengan `music_map.py`).
+2. **Suasana tiap cue** dari tempo video (`scripts/audio/pace_read.py`) dan isi ucapan; kandidat berlisensi dari ≥ 2 sumber (`musik_cari.py`, folder Irfan, ElevenLabs dengan biaya disebut dulu, Epidemic bila tersedia `../sfx/FAMILI.md` §2; YouTube hanya untuk mengukur), diperingkat `music_fit.py` pada potongan yang dipakai dan dikenali dengan `earshot describe` (`audio.md` §14.0A).
+3. Suara sumber klip yang terukur bersih tidak diproses (`audio.md` §14.6); rekaman sendiri diukur dulu dan jedanya dibersihkan (`gate/pause_clean.py`). Musik yang menyesuaikan.
 
 ## Cara memutuskan (alasan dari koreksi Irfan; rujukan menimbang, bukan aturan)
 - **[AUD-02] Titik potong suara diukur dari gelombang dan transkrip ulang** · kelas P · cek: sebelum suara dikunci
@@ -56,17 +49,17 @@
   - Anti-pola: menyetel tiap tahap sendiri-sendiri lalu menilai dari loudness terintegrasi; penurunan bertumpuk membuat musik hilang di beberapa detik.
   - Invarian: setelah semua tahap, ukur keras-K musik dan suara per jendela 0,5–1 dtk; saat bicara musik ≥ suara − 12…14 dB, saat jeda ≥ median suara − 10 dB, kata yang harus paling bersih ≥ suara − 16 dB; angkat yang kurang dengan kurva halus berbatas.
   - Karena: tiap tahap masuk akal sendiri, tetapi hasil kalinya bisa 20–35 dB di bawah suara dan penonton mendengarnya sebagai musik yang hilang.
-  - Boleh: senyap musik yang sengaja dirancang (drop, hening dramatis) dengan rentang tertulis.
+  - Boleh: senyap musik yang sengaja dirancang, ditulis sebagai cue `diam` di peta beat.
   - Gerbang: tabel per detik musik vs suara; selisih > 18 dB saat bicara di luar rentang senyap tertulis = GAGAL.
 
 ## Cek cepat
 - Tempo musik searah dengan cut/bicara? (cepat-cepat, tenang-tenang)
-- Musik turun saat kalimat penting, tidak menutupi kata? (`music_fit` snr ≥ 12 dB)
-- Ada lubang hening mati atau build/drop yang tidak diminta suasana? (sebaran RMS bed per 3 dtk ≤ 4 dB)
+- Musik turun saat kalimat penting, tidak menutupi kata? (batas kejernihan peta, gerbang final cek 4a)
+- Ada lubang, build, atau drop yang tidak ada di peta beat? (`music_map.py`, cek 4b)
 - Backsound terbaca melankolis/sedih padahal brief tidak? Ganti.
 
 ## Bebas diputuskan
 Genre, instrumen, track mana dari kandidat yang lulus, titik drop, ganti musik per babak.
 
 ## Detail lanjut
-`../../references/audio.md` §14.0A, §14.10
+`../../references/audio.md` §14.0A, §14.2, §14.10

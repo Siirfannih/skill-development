@@ -6,9 +6,7 @@ Wajib dijalankan setiap kali user membawa referensi (video, gambar, link), **seb
 
 Alat: `python3 ../scripts/ref_spec.py <video|folder still>` mengekstrak still per adegan, palet, rentang luma, saturasi, anatomi gradien kasar, luas objek, ke `REF-SPEC.json` + kerangka `REF-SPEC.md`. Angka dari skrip adalah bahan; **alasannya diisi dengan mata**. Bukti tetap wajib: contact sheet + timestamp untuk setiap klaim (lihat sendiri, jangan menebak dari nama file).
 
-Sebelum mulai, petakan **peran tiap referensi**: apa yang dipelajari dari masing-masing. Referensi yang digabung tanpa peran saling bertabrakan (*style bleeding*).
-
-**Kulit vs mekanik, versi 2.** Kulit dari referensi pilihan user (huruf kedua, gradien, kilau, bayangan) **tidak dilarang**. Ia diadopsi bila alasannya berlaku di proyek ini, dan alasannya ditulis di REF-SPEC. Ia ditolak bila hanya disalin karena cantik (tak ada alasan yang bisa diucapkan) atau bila alasannya tidak berlaku (mis. gelap = babak masalah, tetapi proyek ini tidak punya babak masalah). Kata gaya di brief ("Apple", "premium", "kedalaman") diterjemahkan dari REF-SPEC bila ada referensi; tanpa referensi, dari tabel `dunia-visual.md`.
+Sebelum mulai, petakan **peran tiap referensi**: apa yang dipelajari dari masing-masing. Referensi yang digabung tanpa peran saling bertabrakan (*style bleeding*), jadi kulitnya hanya dari satu kiblat (templat §0). Kata gaya di brief ("Apple", "premium") diterjemahkan dari REF-SPEC; tanpa referensi, dari `dunia-visual.md`.
 
 ## Lima lapis bedah
 
@@ -43,8 +41,8 @@ Isi bidang yang terlihat di referensi; sisanya tulis "tidak terlihat". Bidang ya
 # REF-SPEC · <proyek>
 
 ## 0. Peran tiap referensi
-- [referensi]: dipelajari untuk ... · tidak dipakai untuk ...
-- Aturan resolusi konflik: ...
+- Kiblat (satu): <referensi> — sumber tunggal warna, huruf, tata letak, overlay talking-head, posisi PiP, tata bahasa transisi, genre/energi musik, kepadatan SFX.
+- Mekanik saja: <referensi lain / gambar koreksi> — hanya tempo dan struktur; kulitnya tidak diambil.
 
 ## 1. Warna per jenis frame (hero teks / UI / sistem; gelap / terang)
 | Jenis | latar | tinta | aksen | gradien (awal→akhir, arah, zona pekat, % luas) | luma min-maks | saturasi median / p95 |
@@ -87,17 +85,17 @@ talking_head: ya                 # ya | tidak. ya = cek kartu vs wajah + kamera 
 kamera_diam_maks: 2.0            # dtk; kamera diam terpanjang di kiblat. Wajib bila talking_head: ya
 kartu_wajah: *                   # pola id lapisan yang menjauh 40 px dari wajah (b*,kt_*), atau `tidak ada` bila kiblat membungkus wajah dengan teks. Wajib bila talking_head: ya
 musik: ya                        # ya | tidak
-musik_rencana: audio/music_plan.json   # {cues: [{file, t0, t1}]}. Wajib bila musik: ya
-musik_profil: fokus              # kategori di musik_profil_berkas. Wajib bila musik: ya
-musik_profil_berkas: audio/music-profil.json   # profil PROYEK: salinan references/music-profiles.json, dikalibrasi dari stem musik kiblat (music_fit.py --calibrate fokus --profiles audio/music-profil.json <stem>). Global tidak dipakai/ditimpa. Wajib bila musik: ya
-musik_vo: audio/stem_vo.wav      # opsional: suara untuk cek benturan
+musik_rencana: audio/music_plan.json   # {cues: [{file, t0, t1, src_start}]} (cek 4c). Wajib bila musik: ya
+musik_stem: audio/stem_music.wav # stem musik final, sebelum dijumlah dengan VO. Wajib bila musik: ya
+musik_vo: audio/stem_vo.wav      # stem VO final (cek 4a). Wajib bila musik: ya
+peta_beat: peta_beat.json        # selalu: peta beat proyek (references/peta-beat.md), cek 4a-4d
 sfx_cue: audio/cue_sfx.json      # cue SFX final, atau `tidak ada`
 sfx_max_gap: 8                   # dtk; celah tanpa SFX terpanjang di kiblat. Video tenang boleh besar, bukan 0. Saran (bukan penentu): scripts/audio/sfx_profile.py -> saran_sfx_max_gap
 seragam_maks_dtk: 1.0            # opsional (bawaan 1,0): frame hitam/putih polos terlama yang sah
 ```
 ````
 
-Kunci wajib tidak ditulis = gerbang gagal dengan pesan "nyatakan di REF-SPEC"; gerbang tidak menebak. Nilainya diukur dari kiblat (kamera, celah SFX, stem musik), bukan dari selera brief.
+Kunci wajib tidak ditulis = gerbang gagal dengan pesan "nyatakan di REF-SPEC"; gerbang tidak menebak. Kamera dan celah SFX diukur dari kiblat; batas musik dan fokus ditulis di peta beat dengan dasarnya (`peta-beat.md` §7).
 
 Tanpa referensi: isi REF-SPEC dari profil merek + tema, dengan alasan yang sama.
 

@@ -1,6 +1,6 @@
 # TAHAP · <proyek>
 
-Disalin ke `projects/<proyek>/TAHAP.md` di awal video. Judul `## Tahap N` dibaca `tahap.py`; padanannya di Alur `SKILL.md`: Brief = Baca bahan sampai Arah gaya, Storyboard/block out = Storyboard, Animate + Effects & grade = Build, Mix = Audio. Kerjakan berurutan. Di tiap langkah, baca **hanya** file/bagian yang disebut langkah itu, saat itu juga. Langkah selesai = `- [x]` + bukti setelah `→` (perintah dan keluarannya, path file, atau ID baris `DECISIONS.md`); langkah yang tidak berlaku (tanpa VO, tanpa footage, tanpa subagen) dicentang dengan `→ n/a: <alasan>`. Lihat langkah berikutnya: `python3 claude/motion-graphic/scripts/juri/tahap.py projects/<proyek>`. `render.sh final` menolak render selama tahap sebelum Deliver belum selesai berbukti.
+Disalin ke `projects/<proyek>/TAHAP.md` di awal video. Judul `## Tahap N` dibaca `tahap.py`; padanannya di Alur `SKILL.md`: Brief = Baca bahan sampai Arah gaya, Storyboard/block out = Storyboard, Animate + Effects & grade = Build, Mix = Audio. Kerjakan berurutan. Di tiap langkah, baca **hanya** file/bagian yang disebut langkah itu, saat itu juga. Langkah selesai = `- [x]` + bukti setelah `→` (perintah dan keluarannya, path file, atau ID baris `DECISIONS.md`); langkah yang tidak berlaku (tanpa VO, tanpa footage, tanpa subagen) dicentang dengan `→ n/a: <alasan>`. Lihat langkah berikutnya: `python3 claude/motion-graphic/scripts/juri/tahap.py projects/<proyek>`. `render.sh final` menolak render selama tahap sebelum Deliver belum selesai berbukti. Butir "baca:" untuk orkestrator; pekerja adegan membaca REF-SPEC + `tema.ts` + brief saja.
 
 ## Tahap 1 · Brief
 - [ ] Profil merek ada (atau drafnya diajukan bersama keyframe pertama) dan lulus · baca: `templates/merek/README.md` (bagian Memastikan profil ada) · bukti: keluaran `profil_cek.py` LULUS →
@@ -10,7 +10,7 @@ Disalin ke `projects/<proyek>/TAHAP.md` di awal video. Judul `## Tahap N` dibaca
 - [ ] Naskah final disetujui pemilik (lolos uji storyteller) · baca: `../irfan-creative-workflow/SKILL.md` §3, `references/copywriting.md` · bukti: ID baris `DECISIONS.md` yang mencatat persetujuan pemilik →
 
 ## Tahap 3 · Storyboard/block out
-- [ ] Storyboard + tabel racikan cookbook (beat → pola → remix → SFX) disetujui pemilik · baca: `cookbook/README.md` §2, `references/storyboard.md` §5 · bukti: ID baris `DECISIONS.md` yang mencatat persetujuan pemilik + path storyboard →
+- [ ] Storyboard + tabel racikan cookbook (beat → pola → remix → SFX) + peta beat (`peta_beat.json`: bentuk, fokus, cue musik per beat) disetujui pemilik · baca: `references/peta-beat.md`, `cookbook/README.md` §2, `references/storyboard.md` §5 · bukti: ID baris `DECISIONS.md` yang mencatat persetujuan pemilik + path storyboard + `peta_beat.py validasi` LULUS →
 - [ ] Suara dipotong dan dikunci · baca: `references/audio.md` §14.0C–14.0D · bukti: `audio_order.py lock suara` PASS →
 - [ ] Preview dikirim di percakapan: still per beat di atas footage asli + klip draft untuk gerak kamera/transisi · baca: `references/storyboard.md` §1, `templates/merek/README.md` (bagian Editing guideline + preview) · bukti: path still/klip yang dikirim →
 - [ ] Masukan user atas preview dicatat dan disetujui · baca: `references/revisi.md` (bagian Ledger and scene locks) · bukti: ID baris `DECISIONS.md` →
@@ -23,10 +23,10 @@ Disalin ke `projects/<proyek>/TAHAP.md` di awal video. Judul `## Tahap N` dibaca
 
 ## Tahap 5 · Effects & grade
 - [ ] Tiap efek berfungsi (NEGATIF 10) dan grade terukur, sebelum visual dikunci · baca: NEGATIF 10 di `SKILL.md`, `references/dunia-visual.md` (palet dikunci di `RESEP.md`), `references/grade.md` · bukti: daftar efek + fungsinya di `RESEP.md` + keluaran `grade_ukur.py` →
-- [ ] Audit visual semua frame LULUS, lalu visual dikunci · baca: `templates/roles/pemeriksa-frame.md` · bukti: `VERDICT.md` tiap potongan + `audio_order.py lock visual` PASS →
+- [ ] Visual dikunci (audit semua frame opsional; `PUTUSAN` hanya dari pemeriksa yang tidak ikut membangun) · baca: `templates/roles/pemeriksa-frame.md` · bukti: `audio_order.py lock visual` PASS →
 
 ## Tahap 6 · Mix
-- [ ] SFX lalu musik dikunci · baca: `guide/sfx/GUIDE.md`, `references/audio.md` §14.3–14.9 · bukti: `audio_order.py lock sfx` + `lock musik` PASS →
+- [ ] SFX lalu musik dikunci · baca: `guide/sfx/GUIDE.md`, `references/audio.md` §14.2–14.9 (musik per cue dari peta beat) · bukti: `audio_order.py lock sfx` + `lock musik` PASS →
 - [ ] Mix dikunci: stem, `mix.wav`, dan `cues.json` final; lulus uji speaker HP · baca: `references/audio.md` §14.10 · bukti: `audio_phone.py --gate` keluar 0 + path `mix.wav` →
 - [ ] Mata luar: Devil's Advocate dari subagen/model lain bila ada; bila tidak, satu putaran kritik sendiri dari brief steril (brief user verbatim + frame tahan + kiblat + contoh gagal) **sebelum** membaca catatan desainmu; usulnya diputus · baca: `templates/roles/devils-advocate.md` · bukti: `qc/da/USUL.md` + putusan di `qc/JURI.md` →
 

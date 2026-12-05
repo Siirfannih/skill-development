@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gerbang final teknis: lima cek yang menolak tanpa sakelar advisory (Irfan 5 Des 2026, audit case01; SUMBER.md).
+"""Gerbang final teknis: cek yang menolak tanpa sakelar advisory (asal-usul: SUMBER.md).
 
 Dijalankan lewat compose.py:
   python3 compose.py --gerbang lego.json --video final.mp4 --refspec REF-SPEC.md [--json laporan.json] [--kerja DIR]
@@ -16,16 +16,17 @@ Cek (alat yang sudah ada, dirangkai; parameter dari blok ```gerbang di REF-SPEC.
                Hanya lego (lapisan terpisah); bukan lego = INFO "tidak berlaku" dengan alasan tercetak (bukan lulus diam-diam).
   3 lapisan  : base_pts.py + cek_master.py; jumlah frame src tiap lapisan = durasi di lapisan.json (rencana render);
                frame yang direncanakan tertutup lapisan harus tertutup di master. Hanya lego.
-  4 musik    : `musik: ya` -> tiap trek di `musik_rencana` PAKAI (atau PAKAI + EQ) pada kategori `musik_profil` di
-               `musik_profil_berkas` = profil PROYEK yang dikalibrasi dari stem musik kiblat (music_fit.py --calibrate
-               --profiles <berkas proyek>; Irfan 6 Des 2026). references/music-profiles.json global tidak dipakai gerbang
-               dan tidak ditimpa: profil satu proyek tidak boleh mengubah proyek lain. Berkas tidak ada / tanpa `kalibrasi`
-               = temuan berisi perintah kalibrasinya.
+  4 peta beat: `peta_beat` (wajib) = peta_beat.json proyek (references/peta-beat.md; validator + cek di peta_beat.py).
+               4a kejernihan VO, 4b musik sesuai peta, 4c tanpa loop diam-diam (`musik: ya`: musik_rencana/stem/vo),
+               4d fokus visual sesuai peta (lego). Batas dan toleransi ditulis sesi di peta; gerbang tanpa angka kiblat.
+               music_fit.py tetap alat memilih kandidat per cue, bukan penolak.
   5 sfx      : sfx_density.py pada video komposit, `--max-gap sfx_max_gap` dari kiblat (nilai besar sah untuk video tenang),
                cue `sfx_cue` (`tidak ada` = video tanpa SFX). Celah > max-gap yang berisi gerak = temuan.
+  6 isi kotak: kartu/jendela lapisan yang isinya hampir seragam >= 1 dtk = kotak kosong/gagal render (lego).
 Parameter wajib tidak dinyatakan = temuan "nyatakan di REF-SPEC", bukan dilewati.
 """
 import json, math, os, re, subprocess, sys, tempfile
+import peta_beat
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +35,7 @@ PY = sys.executable
 SERAGAM_PIC_TH, SERAGAM_PIX_TH, SERAGAM_MAKS = 0.998, 0.10, 1.0
 YA, TIDAK = {"ya", "yes", "true", "1"}, {"tidak", "no", "false", "0"}
 BLOK = re.compile(r"^```gerbang[ \t]*\n(.*?)^```", re.M | re.S)
-WAJIB = ("talking_head", "musik", "sfx_cue", "sfx_max_gap")
+WAJIB = ("talking_head", "musik", "sfx_cue", "sfx_max_gap", "peta_beat")
 
 
 def mmss(t):
@@ -88,7 +89,8 @@ def parameter(refspec):
     for k in WAJIB:
         if not raw.get(k):
             hilang(k, {"talking_head": "ya | tidak", "musik": "ya | tidak", "sfx_cue": "path cue SFX atau `tidak ada`",
-                       "sfx_max_gap": "detik celah tanpa SFX terpanjang di kiblat"}[k])
+                       "sfx_max_gap": "detik celah tanpa SFX terpanjang di kiblat",
+                       "peta_beat": "path peta_beat.json proyek (references/peta-beat.md)"}[k])
     for k in ("talking_head", "musik"):
         if raw.get(k):
             b = _bool(raw[k])
@@ -108,14 +110,11 @@ def parameter(refspec):
         if not k: hilang("kartu_wajah", "pola id lapisan kartu yang wajib menjauh 40 px dari wajah, mis. `*` atau `b*,kt_*`; `tidak ada` bila kiblat membungkus wajah dengan teks; wajib bila talking_head: ya")
         cfg["kartu_wajah"] = None if (k or "").strip().lower() in ("tidak ada", "-", "tidak") else [p.strip() for p in (k or "").split(",") if p.strip()]
     if cfg.get("musik"):
-        for k, arti in (("musik_rencana", "path rencana musik, mis. music_plan.json"),
-                        ("musik_profil", "kategori di profil musik proyek, mis. fokus"),
-                        ("musik_profil_berkas", "profil musik PROYEK yang dikalibrasi dari stem kiblat, mis. audio/music-profil.json")):
+        for k, arti in (("musik_rencana", "rencana mix musik {cues: [{file, t0, t1, src_start}]}"),
+                        ("musik_stem", "stem musik final (sebelum dijumlah dengan VO)"), ("musik_vo", "stem VO final")):
             if not raw.get(k): hilang(k, arti + "; wajib bila musik: ya")
-        cfg["musik_rencana"] = jalur(raw["musik_rencana"]) if raw.get("musik_rencana") else None
-        cfg["musik_profil"] = raw.get("musik_profil")
-        cfg["musik_profil_berkas"] = jalur(raw["musik_profil_berkas"]) if raw.get("musik_profil_berkas") else None
-        cfg["musik_vo"] = jalur(raw["musik_vo"]) if raw.get("musik_vo") else None
+            cfg[k] = jalur(raw[k]) if raw.get(k) else None
+    cfg["peta_beat"] = jalur(raw["peta_beat"]) if raw.get("peta_beat") else None
     s = raw.get("seragam_maks_dtk")
     cfg["seragam_maks_dtk"] = _angka(s) if s else SERAGAM_MAKS
     if cfg["seragam_maks_dtk"] is None: temuan.append(T("refspec", f"`seragam_maks_dtk: {s}` bukan angka"))
@@ -201,65 +200,16 @@ def _rentang_int(xs):
     return [tuple(r) for r in out]
 
 
-# ---------- cek 4: musik ----------
-GLOBAL_PROFIL = os.path.normpath(os.path.join(SCRIPTS, "..", "references", "music-profiles.json"))
-
-
-def perintah_kalibrasi(p, berkas):
-    mf = os.path.join(SCRIPTS, "audio", "music_fit.py")
-    salin = "" if os.path.exists(berkas) else f"cp {GLOBAL_PROFIL} {berkas} && "
-    return (f"{salin}python3 {mf} --calibrate {p} --profiles {berkas} <stem musik kiblat ...> "
-            "(stem: demucs -n htdemucs --two-stems=vocals <kiblat> -> no_vocals.wav; satu kiblat: potong 15 dtk, "
-            "ffmpeg -f segment -segment_time 15, agar rentang tidak nol)")
-
-
-def cek_musik(cfg, kerja):
+# ---------- cek 4: peta beat (musik 4a-4c) ----------
+def cek_musik(cfg, P):
+    """4a kejernihan, 4b peta terwujud, 4c loop. Tanpa peta: 4c tetap jalan (rencana mix), 4a/4b menunggu peta."""
     temuan = []
-    p, berkas = cfg["musik_profil"], cfg["musik_profil_berkas"]
-    if os.path.realpath(berkas) == os.path.realpath(GLOBAL_PROFIL):
-        return [T("cek4-musik", f"musik_profil_berkas menunjuk profil global {GLOBAL_PROFIL}; gerbang hanya memakai profil "
-                                f"proyek (profil satu proyek tidak boleh mengubah proyek lain): {perintah_kalibrasi(p, os.path.join('<proyek>', 'audio', 'music-profil.json'))}")]
-    if not os.path.exists(berkas):
-        return [T("cek4-musik", f"profil musik proyek belum ada ({berkas}): {perintah_kalibrasi(p, berkas)}")]
-    profil = json.load(open(berkas, encoding="utf-8"))
-    if p not in profil or p.startswith("_"):
-        return [T("cek4-musik", f"musik_profil `{p}` tidak ada di {berkas}")]
-    if not profil[p].get("kalibrasi"):
-        return [T("cek4-musik", f"profil `{p}` di {berkas} belum dikalibrasi dari stem kiblat: {perintah_kalibrasi(p, berkas)}")]
-    rp = cfg["musik_rencana"]
-    if not os.path.exists(rp):
-        return temuan + [T("cek4-musik", f"rencana musik tidak ada: {rp}")]
-    d = json.load(open(rp, encoding="utf-8"))
-    cues = d if isinstance(d, list) else (d.get("cues") or d.get("tracks") or d.get("trek") or [])
-    files, waktu = [], {}
-    for c in cues:
-        f = c.get("file") or c.get("src") or c.get("path") if isinstance(c, dict) else c
-        if not f: continue
-        f = f if os.path.isabs(f) else os.path.normpath(os.path.join(os.path.dirname(rp), f))
-        if f not in files: files.append(f)
-        if isinstance(c, dict) and c.get("t0") is not None: waktu.setdefault(f, (float(c["t0"]), float(c.get("t1", c["t0"]))))
-    if not files:
-        return temuan + [T("cek4-musik", f"rencana musik {rp} tanpa trek (`cues[].file`); musik: ya butuh trek")]
-    hilang = [f for f in files if not os.path.exists(f)]
-    for f in hilang: temuan.append(T("cek4-musik", f"trek musik tidak ada di disk: {f}"))
-    ada = [f for f in files if f not in hilang]
-    if not ada: return temuan
-    js = os.path.join(kerja, "music_fit.json")
-    args = [os.path.join(SCRIPTS, "audio", "music_fit.py"), "--category", p, "--profiles", berkas, "--min-kandidat", "1", "--json", js, *ada]
-    if cfg.get("musik_vo"):
-        if os.path.exists(cfg["musik_vo"]): args[1:1] = ["--voice", cfg["musik_vo"]]
-        else: temuan.append(T("cek4-musik", f"musik_vo tidak ada: {cfg['musik_vo']}"))
-    r = _jalan(args, timeout=3600)
-    if r.returncode or not os.path.exists(js):
-        return temuan + [T("cek4-musik", f"music_fit gagal (kode {r.returncode}; earshot wajib): {(r.stderr or r.stdout).strip()[-240:]}")]
-    for row in json.load(open(js))["ranked"]:
-        if row["gugur"]: v = "GUGUR " + "/".join(row["gugur"])
-        elif row["score"] >= 70 and row["snr_ok"]: v = "PAKAI"
-        else: v = "tolak"
-        if v != "PAKAI":
-            t = waktu.get(os.path.abspath(row["file"])) or waktu.get(row["file"]) or (None, None)
-            temuan.append(T("cek4-musik", f"{os.path.basename(row['file'])} [{v}] skor {row['score']} pada profil {p}" +
-                            (f": {'; '.join(row['why'][:2])}" if row.get("why") else ""), *t))
+    for k in ("musik_rencana", "musik_stem", "musik_vo"):
+        if not os.path.exists(cfg[k]): temuan.append(T("cek4-musik", f"{k} tidak ada: {cfg[k]}"))
+    if os.path.exists(cfg["musik_rencana"]): temuan += peta_beat.cek_loop(P, cfg["musik_rencana"])
+    if P is not None and os.path.exists(cfg["musik_stem"]):
+        temuan += peta_beat.cek_terwujud(P, cfg["musik_stem"])
+        if os.path.exists(cfg["musik_vo"]): temuan += peta_beat.cek_kejernihan(P, cfg["musik_vo"], cfg["musik_stem"])
     return temuan
 
 
@@ -295,10 +245,14 @@ def jalankan(video, refspec, lego=None, kerja=None, json_out=None):
     with ThreadPoolExecutor(4) as ex:
         if video and os.path.exists(video):
             tugas["1"] = ex.submit(cek_seragam, video, (cfg or {}).get("seragam_maks_dtk") or SERAGAM_MAKS)
+        P, t_peta = (None, []) if cfg is None else peta_beat.baca(cfg.get("peta_beat"), cfg.get("musik"))
+        temuan += t_peta
         if L is not None:
             tugas["3"] = ex.submit(cek_lapisan, lego, L, base, kerja)
+            tugas["6"] = ex.submit(peta_beat.cek_visual, P, L, base)   # 4d + 6 dalam satu lintasan baca lapisan
         else:
             info.append("cek3-lapisan tidak berlaku: bukan lego (Remotion langsung)")
+            info.append("cek4d-fokus dan cek6-isi tidak berlaku: bukan lego (gerak dan kotak per elemen tidak terukur terpisah)")
         if cfg is not None:
             if cfg.get("talking_head") and cfg.get("kamera_diam_maks") and "kartu_wajah" in cfg:
                 if L is not None:
@@ -310,15 +264,16 @@ def jalankan(video, refspec, lego=None, kerja=None, json_out=None):
                     info.append("cek2-kartu-wajah tidak berlaku: bukan lego (kartu dan wajah sudah satu gambar Remotion; kotak kartu tidak terukur terpisah)")
             elif cfg.get("talking_head") is False:
                 info.append("cek2-kartu-wajah tidak berlaku: REF-SPEC talking_head: tidak")
-            if cfg.get("musik") and cfg.get("musik_rencana") and cfg.get("musik_profil") and cfg.get("musik_profil_berkas"):
-                tugas["4"] = ex.submit(cek_musik, cfg, kerja)
+            if cfg.get("musik") and cfg.get("musik_rencana") and cfg.get("musik_stem") and cfg.get("musik_vo"):
+                tugas["4"] = ex.submit(cek_musik, cfg, P)
             elif cfg.get("musik") is False:
                 info.append("cek4-musik tidak berlaku: REF-SPEC musik: tidak")
             if cfg.get("sfx_max_gap") and "sfx_cue" in cfg and video and os.path.exists(video):
                 tugas["5"] = ex.submit(cek_sfx, video, cfg, kerja)
         for k in sorted(tugas):
             try:
-                temuan += tugas[k].result()
+                r = tugas[k].result()
+                temuan += r[0] + r[1] if isinstance(r, tuple) else r
             except Exception as e:     # alat rusak = gagal, bukan lewat
                 temuan.append(T(f"cek{k}", f"alat gagal: {type(e).__name__}: {str(e)[:240]}"))
     for i in info: print("INFO " + i)

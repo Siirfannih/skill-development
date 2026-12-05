@@ -7,7 +7,7 @@ Opened when designing camera, transitions, curves and motion blur (Storyboard an
 - **One focus object per beat.** The camera follows one object from appearance to finish without returning to the start midway, and obeys speech: arrives at word onset, holds until the next word (keys from the word-timing table), never crops the object in the final framing. Track close while one object moves; break wide only on emphasis or a meaning shift.
 - **Elements sit still in their world; the camera moves** past text and objects; text does not drift on its own. Reason: a consistent world makes camera movement feel physical.
 - Hold to read 0.8–3 s (≥ 4 s after a UI reveal), then move decisively: push ≥ 10 %, pan ≥ ½ frame, or zoom ≥ 2×. Constant small motion feels weak. Moves inside a shot are slow (3–8 s), cuts between shots fast (2–9 f). Do not repeat the same camera move on two consecutive beats.
-- Holds over 1 s stay alive with drift (C19) unless stillness is intentional, e.g. a moment that must be read precisely.
+- Holds over 1 s: camera drift (C19) only where the beat map gives the hold a reason; an element being read stays still (`peta-beat.md` §4).
 
 ## Curves and timing (B13a)
 - Every move has start and end keys and a curve chosen by what it does (`scripts/remotion/curves.ts`): `land` entering from off-frame, `heavy` large objects and camera, `whip` state changes, `reveal` text from mask, `leave` exiting, `drift` holds. Not `Easing.ease`, a generic `inOut(cubic)`, or a jump without a curve. Linear only for drift, loop rotation, and per-frame camera keys whose smoothness sits in the data (Smooth camera); C08 and C12 still ease at entry and exit.

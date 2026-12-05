@@ -33,6 +33,17 @@ class TemaCek(unittest.TestCase):
     def test_pengecualian_tanpa_alasan_dicatat(self):
         self.ubah_tema("export const PENGECUALIAN = {", "export const PENGECUALIAN = {\n  neon: {warna: '#35F2FF', adegan: 'b2'},"); self.catatan()
 
+    def test_tema_di_src_langsung_diterima(self):
+        shutil.move(os.path.join(self.d, "bersama", "tema.ts"), os.path.join(self.d, "tema.ts")); self.assertEqual(self.rc("--ketat"), 0)
+    def test_avatar_null_boleh_tanpa_pip_dituntut_bila_ada_pip(self):
+        self.assertEqual(self.rc("--ketat"), 0)
+        self.tulis("bersama/PiPWajah.tsx", "export const P=()=> <div/>;\n"); self.catatan()
+        self.ubah_tema("| null = null;", "| null = {posisi: 'kanan-bawah', lebar: 280, radius: 999};"); self.assertEqual(self.rc("--ketat"), 0)
+    def test_pipeline_bukan_pip(self):
+        self.tulis("pipeline.tsx", "export const P=()=> <div/>;\n"); self.assertEqual(self.rc("--ketat"), 0)
+    def test_gerak_hilang_dicatat(self):
+        self.ubah_tema("export const GERAK", "const GERAK"); self.catatan()
+
     def test_tema_ts_hilang_tetap_gagal(self):
         os.remove(os.path.join(self.d, "bersama", "tema.ts")); self.assertNotEqual(self.rc(), 0)
 
