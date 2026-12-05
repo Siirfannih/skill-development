@@ -71,6 +71,15 @@ class ParameterHilangGagal(unittest.TestCase):
     def test_talking_head_ya_butuh_kamera_diam_maks(self):
         self.assertIn("`kamera_diam_maks`", self.pesan(LENGKAP.replace("talking_head: tidak", "talking_head: ya")))
 
+    def test_talking_head_ya_butuh_kartu_wajah(self):
+        self.assertIn("`kartu_wajah`", self.pesan(LENGKAP.replace("talking_head: tidak", "talking_head: ya\nkamera_diam_maks: 2")))
+
+    def test_kartu_wajah_pola_dan_tidak_ada(self):
+        with tempfile.TemporaryDirectory() as d:
+            th = LENGKAP.replace("talking_head: tidak", "talking_head: ya\nkamera_diam_maks: 2\nkartu_wajah: \"b*, kt_*\"")
+            cfg, t = gerbang.parameter(tulis(d, th)); self.assertEqual(t, []); self.assertEqual(cfg["kartu_wajah"], ["b*", "kt_*"])
+            cfg, t = gerbang.parameter(tulis(d, th.replace('"b*, kt_*"', "tidak ada"))); self.assertEqual(t, []); self.assertIsNone(cfg["kartu_wajah"])
+
     def test_musik_ya_butuh_rencana_dan_profil(self):
         p = self.pesan(LENGKAP.replace("musik: tidak", "musik: ya"))
         self.assertIn("`musik_rencana`", p); self.assertIn("`musik_profil`", p)

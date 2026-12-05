@@ -85,6 +85,7 @@ Isi bidang yang terlihat di referensi; sisanya tulis "tidak terlihat". Bidang ya
 ```gerbang
 talking_head: ya                 # ya | tidak. ya = cek kartu vs wajah + kamera diam (hanya video lego)
 kamera_diam_maks: 2.0            # dtk; kamera diam terpanjang di kiblat. Wajib bila talking_head: ya
+kartu_wajah: *                   # pola id lapisan yang menjauh 40 px dari wajah (b*,kt_*), atau `tidak ada` bila kiblat membungkus wajah dengan teks. Wajib bila talking_head: ya
 musik: ya                        # ya | tidak
 musik_rencana: audio/music_plan.json   # {cues: [{file, t0, t1}]}. Wajib bila musik: ya
 musik_profil: fokus              # kategori references/music-profiles.json yang dikalibrasi dari stem kiblat

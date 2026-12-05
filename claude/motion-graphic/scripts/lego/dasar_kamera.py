@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cek 2 gerbang final (talking-head): kartu vs wajah dan kamera diam, diukur dari render lego, bukan dari rencana.
 
-  python3 dasar_kamera.py lego.json --kamera-diam-maks 2.0 [--kerja DIR] [--json keluaran.json]
+  python3 dasar_kamera.py lego.json --kamera-diam-maks 2.0 [--kartu "b*,kt_*" | --kartu "tidak ada"] [--kerja DIR] [--json keluaran.json]
 
 Keluar 1 bila ada temuan (asal: projects/siirfan-claude-edit/lego/dasar_kamera.py periksa(), yang mencetak ok:false
 tetapi keluar 0, mengukur ruang kartu dari lebar kanvas 1960 px alih-alih kotak kartu, dan mematikan temuan kamera
@@ -10,6 +10,8 @@ diam di timeline v3). Versi umum ini tidak membaca rencana kamera atau timemap p
     wajah_video.py (MediaPipe, interpreter PERSEPSI_PY) memberi kotak wajah per sampel;
   - kotak kartu: kanal alpha tiap lapisan (alpha > 50 %) di frame yang tampil pada waktu sampel, di posisi x/y/gerak
     lego.json. Lapisan kanvas penuh dengan kartu kecil diukur dari piksel kartunya, bukan dari ukuran kanvas;
+  - --kartu: pola glob id lapisan yang wajib menjauh dari wajah (REF-SPEC `kartu_wajah`; bawaan "*"). "tidak ada" = kiblat
+    sengaja membungkus wajah dengan teks/bubble, hanya kamera diam yang dicek. Semua lapisan tetap dihitung untuk "tertutup penuh";
   - kartu vs wajah GAGAL bila kartu (alpha > 50 %) masuk >= 4 px ke zona wajah (kotak wajah + 40 px tiap sisi, aturan
     asal) selama >= 1 dtk, dan zona itu tidak tertutup penuh (>= 95 %: panel layar penuh / PiP di dalam panel = lulus);
   - kamera diam GAGAL bila latar di luar orang tidak bergerak (zoom < 0,15 %/dtk dan geser < 1,5 px/dtk, bobot
@@ -190,7 +192,7 @@ def rentang(mask, min_n):
     return out
 
 
-def periksa(L, base, diam_maks, kerja):
+def periksa(L, base, diam_maks, kerja, pola_kartu=("*",)):
     """-> (temuan [{cek, t0, t1, pesan}], info)."""
     temuan, info = [], {}
     sampel, w, h = sampel_dasar(L, base, kerja)
@@ -198,6 +200,9 @@ def periksa(L, base, diam_maks, kerja):
     n = len(wajah)
     gab, per = alfa_lapisan(L, base, n, w, h, wajah)
     cak = [cakupan_wajah(gab[k], kotak_lebar(wajah[k], w, h, w / L["w"])) for k in range(n)]
+    import fnmatch
+    kartu = lambda i: pola_kartu is not None and any(fnmatch.fnmatch(i, p) for p in pola_kartu)
+    per = [[x for x in p if kartu(x[0])] for p in per]
     sebagian = [c is not None and c < 0.95 and max((d for _, _, d in per[k]), default=0) >= MASUK_MIN for k, c in enumerate(cak)]
     info["sampel"] = n; info["wajah_terlihat"] = sum(1 for x in wajah if x)
     for a, b in rentang(sebagian, round(MIN_TABRAK_DTK * SFPS)):
@@ -230,13 +235,15 @@ def periksa(L, base, diam_maks, kerja):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lego"); ap.add_argument("--kamera-diam-maks", type=float, required=True)
+    ap.add_argument("--kartu", default="*", help='pola glob id lapisan kartu, dipisah koma; "tidak ada" = tidak dicek')
     ap.add_argument("--kerja"); ap.add_argument("--json")
     a = ap.parse_args()
     L = json.load(open(a.lego, encoding="utf-8")); base = os.path.dirname(os.path.abspath(a.lego))
     kerja = a.kerja or tempfile.mkdtemp(prefix="dasar_kamera_")
     os.makedirs(kerja, exist_ok=True)
     try:
-        temuan, info = periksa(L, base, a.kamera_diam_maks, kerja)
+        pola = None if a.kartu.strip().lower() in ("tidak ada", "-") else [p.strip() for p in a.kartu.split(",") if p.strip()]
+        temuan, info = periksa(L, base, a.kamera_diam_maks, kerja, pola)
     except RuntimeError as e:
         print(f"FAIL: {e}"); sys.exit(1)
     for t in temuan:

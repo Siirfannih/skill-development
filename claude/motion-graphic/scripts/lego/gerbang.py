@@ -11,8 +11,9 @@ Cek (alat yang sudah ada, dirangkai; parameter dari blok ```gerbang di REF-SPEC.
   1 seragam  : blackdetect pada video dan pada negate (frame seragam hitam / putih), pic_th 0,998, pix_th 0,10,
                lebih lama dari `seragam_maks_dtk` (bawaan 1,0 dtk). Hanya frame yang benar-benar polos; kanvas putih berisi
                (UI kecil, logo, PiP) TIDAK terbedakan dari kosong dengan ukuran ini (kalibrasi case01 vs kiblat Zeel).
-  2 wajah    : `talking_head: ya` -> dasar_kamera.py (kartu vs wajah dari kotak kartu, kamera diam > `kamera_diam_maks`).
-               Hanya lego (lapisan terpisah); bukan lego = tidak berlaku dengan alasan tercetak.
+  2 wajah    : `talking_head: ya` -> dasar_kamera.py (lapisan `kartu_wajah` menjauh 40 px dari wajah, diukur dari kotak
+               kartu; kamera diam > `kamera_diam_maks`).
+               Hanya lego (lapisan terpisah); bukan lego = INFO "tidak berlaku" dengan alasan tercetak (bukan lulus diam-diam).
   3 lapisan  : base_pts.py + cek_master.py; jumlah frame src tiap lapisan = durasi di lapisan.json (rencana render);
                frame yang direncanakan tertutup lapisan harus tertutup di master. Hanya lego.
   4 musik    : `musik: ya` -> tiap trek di `musik_rencana` PAKAI (atau PAKAI + EQ) pada `musik_profil` (music_fit.py,
@@ -53,7 +54,7 @@ def baca_blok(teks):
         if not ln or ":" not in ln:
             continue
         k, v = ln.split(":", 1)
-        out[k.strip().lower()] = v.strip()
+        out[k.strip().lower()] = v.strip().strip('"').strip("'").strip("`")
     return out
 
 
@@ -100,6 +101,9 @@ def parameter(refspec):
         g = _angka(raw.get("kamera_diam_maks"))
         if g is None or g <= 0: hilang("kamera_diam_maks", "detik kamera diam terpanjang yang sah, dari kiblat; wajib bila talking_head: ya")
         cfg["kamera_diam_maks"] = g
+        k = raw.get("kartu_wajah")
+        if not k: hilang("kartu_wajah", "pola id lapisan kartu yang wajib menjauh 40 px dari wajah, mis. `*` atau `b*,kt_*`; `tidak ada` bila kiblat membungkus wajah dengan teks; wajib bila talking_head: ya")
+        cfg["kartu_wajah"] = None if (k or "").strip().lower() in ("tidak ada", "-", "tidak") else [p.strip() for p in (k or "").split(",") if p.strip()]
     if cfg.get("musik"):
         for k, arti in (("musik_rencana", "path rencana musik, mis. music_plan.json"), ("musik_profil", "kategori music-profiles.json yang dikalibrasi dari stem kiblat")):
             if not raw.get(k): hilang(k, arti + "; wajib bila musik: ya")
@@ -275,13 +279,14 @@ def jalankan(video, refspec, lego=None, kerja=None, json_out=None):
         else:
             info.append("cek3-lapisan tidak berlaku: bukan lego (Remotion langsung)")
         if cfg is not None:
-            if cfg.get("talking_head") and cfg.get("kamera_diam_maks"):
+            if cfg.get("talking_head") and cfg.get("kamera_diam_maks") and "kartu_wajah" in cfg:
                 if L is not None:
                     import dasar_kamera
                     k2 = os.path.join(kerja, "cek2"); os.makedirs(k2, exist_ok=True)
-                    tugas["2"] = ex.submit(_cek_wajah, dasar_kamera, L, base, cfg["kamera_diam_maks"], k2)
+                    tugas["2"] = ex.submit(_cek_wajah, dasar_kamera, L, base, cfg["kamera_diam_maks"], k2, cfg["kartu_wajah"])
+                    if cfg["kartu_wajah"] is None: info.append("cek2-kartu-wajah tidak berlaku: REF-SPEC kartu_wajah: tidak ada (kamera diam tetap dicek)")
                 else:
-                    temuan.append(T("cek2-kartu-wajah", "talking_head: ya tetapi bukan lego: kartu vs wajah butuh lapisan terpisah (rakit lewat compose.py)"))
+                    info.append("cek2-kartu-wajah tidak berlaku: bukan lego (kartu dan wajah sudah satu gambar Remotion; kotak kartu tidak terukur terpisah)")
             elif cfg.get("talking_head") is False:
                 info.append("cek2-kartu-wajah tidak berlaku: REF-SPEC talking_head: tidak")
             if cfg.get("musik") and cfg.get("musik_rencana") and cfg.get("musik_profil"):
@@ -306,8 +311,8 @@ def jalankan(video, refspec, lego=None, kerja=None, json_out=None):
     return lulus, temuan
 
 
-def _cek_wajah(dasar_kamera, L, base, maks, kerja):
-    t, info = dasar_kamera.periksa(L, base, maks, kerja)
+def _cek_wajah(dasar_kamera, L, base, maks, kerja, pola):
+    t, info = dasar_kamera.periksa(L, base, maks, kerja, pola)
     json.dump(info, open(os.path.join(kerja, "info.json"), "w"))
     return t
 
