@@ -121,5 +121,21 @@ class GerbangVideo(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn("GERBANG FINAL: LULUS", r.stdout)
 
 
+class AlfaLapisanPerSampel(unittest.TestCase):
+    """dasar_kamera.alfa_lapisan: frame lapisan yang dibaca = frame yang tampil pada waktu sampel (select + passthrough;
+    tanpa passthrough ffmpeg menggandakan frame dan alpha bergeser ke sampel lain)."""
+    def test_alpha_hanya_di_sampel_yang_tepat(self):
+        import dasar_kamera
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "l.mov")   # 2 dtk; frame 30-44 (1,0-1,5 dtk) kotak putih penuh, lainnya transparan
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=white@0.0:s=64x36:r=30:d=2,format=yuva444p",
+                            "-vf", "geq=lum='255':cb='128':cr='128':a='if(between(N,30,44),255,0)'", "-c:v", "prores_ks", "-profile:v", "4444",
+                            "-pix_fmt", "yuva444p10le", src], check=True)
+            L = {"fps": 30, "w": 64, "h": 36, "dasar": [], "lapisan": [{"id": "A", "src": "l.mov", "t": 0.5, "x": 0, "y": 0}]}
+            gab, _ = dasar_kamera.alfa_lapisan(L, d, 12, 32, 16, [None] * 12)
+            tertutup = [k for k in range(12) if (gab[k] > 127).mean() > 0.9]
+            self.assertEqual(tertutup, [6, 7], [round(float((g > 127).mean()), 2) for g in gab])   # t 1,5 dan 1,75 = frame 30 dan 37
+
+
 if __name__ == "__main__":
     unittest.main()

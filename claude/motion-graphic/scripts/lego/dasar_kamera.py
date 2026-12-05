@@ -10,8 +10,8 @@ diam di timeline v3). Versi umum ini tidak membaca rencana kamera atau timemap p
     wajah_video.py (MediaPipe, interpreter PERSEPSI_PY) memberi kotak wajah per sampel;
   - kotak kartu: kanal alpha tiap lapisan (alpha > 50 %) di frame yang tampil pada waktu sampel, di posisi x/y/gerak
     lego.json. Lapisan kanvas penuh dengan kartu kecil diukur dari piksel kartunya, bukan dari ukuran kanvas;
-  - kartu vs wajah GAGAL bila kartu menutup sebagian kotak wajah yang diperlebar 40 px (5-95 % luas) selama >= 1 dtk.
-    Tertutup penuh (panel layar penuh, PiP di dalam panel) dan tidak tersentuh = lulus;
+  - kartu vs wajah GAGAL bila kartu (alpha > 50 %) masuk >= 4 px ke zona wajah (kotak wajah + 40 px tiap sisi, aturan
+    asal) selama >= 1 dtk, dan zona itu tidak tertutup penuh (>= 95 %: panel layar penuh / PiP di dalam panel = lulus);
   - kamera diam GAGAL bila latar di luar orang tidak bergerak (zoom < 0,15 %/dtk dan geser < 1,5 px/dtk, bobot
     sama dengan asal) lebih lama dari --kamera-diam-maks selama dasar terlihat (< 90 % frame tertutup lapisan).
     Sampel dengan < 25 titik latar terlacak tidak dinilai; bila > 50 % sampel dasar terlihat tak terukur, itu temuan.
@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SFPS = 4            # sampel per detik
 SKALA = 0.5         # resolusi sampel terhadap kanvas lego
 MARGIN = 40         # px kanvas: jarak minimum kartu dari wajah (asal: lim = tepi kartu + 40)
-SEBAGIAN = (0.05, 0.95)
+MASUK_MIN = 4       # px kanvas: kartu yang masuk zona wajah >= ini = tabrakan (asal: toleransi 1 px; 4 px menyerap tepi antialias)
 MIN_TABRAK_DTK = 1.0
 DIAM_V = 0.15       # asal: v = zoom %/dtk + geser px/dtk / 10 < 0,15 = diam
 TUTUP_PENUH = 0.90
@@ -103,11 +103,13 @@ def alfa_lapisan(L, base, n_sampel, w, h, wajah):
         sw, sh = max(2, round(lw * s)), max(2, round(lh * s))
         sel = "+".join(f"eq(n\\,{i})" for i in sorted(set(idx)))
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", f"fps={fps},select='{sel}',alphaextract,scale={sw}:{sh}:flags=area",
-                              "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+                              "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
         fr = np.frombuffer(raw, np.uint8)
         n_out = fr.size // (sw * sh)
         fr = fr[:n_out * sw * sh].reshape(n_out, sh, sw)
         urut = {v: j for j, v in enumerate(sorted(set(idx)))}
+        if n_out != len(urut):   # tanpa passthrough ffmpeg menggandakan frame dan urutan sampel bergeser
+            raise RuntimeError(f"lapisan {l.get('id')}: {n_out} frame terbaca, diminta {len(urut)}")
         g = l.get("gerak") or {}
         for k, i in zip(ks, idx):
             j = urut[i]
@@ -123,8 +125,9 @@ def alfa_lapisan(L, base, n_sampel, w, h, wajah):
             b = kotak_lebar(wajah[k], w, h, s) if k < len(wajah) else None
             if b is not None:
                 bx0, by0, bx1, by1 = b
-                c = float(m[by0:by1, bx0:bx1].mean()) if by1 > by0 and bx1 > bx0 else 0.0
-                if c > 0: per[k].append((l["id"], c))
+                mb = m[by0:by1, bx0:bx1] > 0
+                if mb.size and mb.any():   # kedalaman masuk = sisi pendek dari bagian kotak yang tertutup (px kanvas)
+                    per[k].append((l["id"], float(mb.mean()), min(int(mb.any(0).sum()), int(mb.any(1).sum())) / s))
     return gab, per
 
 
@@ -195,16 +198,15 @@ def periksa(L, base, diam_maks, kerja):
     n = len(wajah)
     gab, per = alfa_lapisan(L, base, n, w, h, wajah)
     cak = [cakupan_wajah(gab[k], kotak_lebar(wajah[k], w, h, w / L["w"])) for k in range(n)]
-    sebagian = [c is not None and SEBAGIAN[0] <= c <= SEBAGIAN[1] for c in cak]
+    sebagian = [c is not None and c < 0.95 and max((d for _, _, d in per[k]), default=0) >= MASUK_MIN for k, c in enumerate(cak)]
     info["sampel"] = n; info["wajah_terlihat"] = sum(1 for x in wajah if x)
     for a, b in rentang(sebagian, round(MIN_TABRAK_DTK * SFPS)):
         ids = {}
         for k in range(a, b):
-            for i, c in per[k]: ids[i] = max(ids.get(i, 0), c)
-        nama = ", ".join(i for i, _ in sorted(ids.items(), key=lambda x: -x[1])) or "?"
-        maks = max(cak[k] for k in range(a, b))
+            for i, _, d in per[k]: ids[i] = max(ids.get(i, 0), d)
+        nama = ", ".join(f"{i} {d:.0f} px" for i, d in sorted(ids.items(), key=lambda x: -x[1]) if d >= MASUK_MIN) or "?"
         temuan.append(dict(cek="cek2-kartu-wajah", t0=a / SFPS, t1=b / SFPS,
-                           pesan=f"kartu {nama} menutup sebagian wajah (hingga {maks * 100:.0f} % kotak wajah + {MARGIN} px) selama {(b - a) / SFPS:.1f} dtk"))
+                           pesan=f"kartu masuk zona wajah (kotak wajah + {MARGIN} px): {nama}; selama {(b - a) / SFPS:.1f} dtk"))
     tutup = [float((gab[k] > 127).mean()) for k in range(n)]
     v = gerak_kamera(sampel, wajah, w, h)
     terlihat = [tutup[k] < TUTUP_PENUH for k in range(n)]
