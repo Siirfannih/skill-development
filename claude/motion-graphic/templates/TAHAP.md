@@ -23,11 +23,11 @@ Disalin ke `projects/<proyek>/TAHAP.md` di awal video. Judul `## Tahap N` dibaca
 
 ## Tahap 5 · Effects & grade
 - [ ] Tiap efek berfungsi (NEGATIF 10) dan grade terukur, sebelum visual dikunci · baca: NEGATIF 10 di `SKILL.md`, `references/dunia-visual.md` (palet dikunci di `RESEP.md`), `references/grade.md` · bukti: daftar efek + fungsinya di `RESEP.md` + keluaran `grade_ukur.py` →
-- [ ] Visual dikunci (audit semua frame opsional; `PUTUSAN` hanya dari pemeriksa yang tidak ikut membangun) · baca: `templates/roles/pemeriksa-frame.md` · bukti: `audio_order.py lock visual` PASS →
+- [ ] Visual dikunci (penilai frame wajib; `PUTUSAN` hanya dari pemeriksa yang tidak ikut membangun) · baca: `templates/roles/pemeriksa-frame.md` · bukti: `VERDICT.md` penilai frame `PUTUSAN: LULUS` + `audio_order.py lock visual` →
 
 ## Tahap 6 · Mix
 - [ ] SFX lalu musik dikunci · baca: `guide/sfx/GUIDE.md`, `references/audio.md` §14.2–14.9 (musik per cue dari peta beat) · bukti: `audio_order.py lock sfx` + `lock musik` PASS →
-- [ ] Mix dikunci: stem, `mix.wav`, dan `cues.json` final; lulus uji speaker HP · baca: `references/audio.md` §14.10 · bukti: `audio_phone.py --gate` keluar 0 + path `mix.wav` →
+- [ ] Mix dikunci: stem, `mix.wav`, dan `cues.json` final; lulus uji speaker HP · baca: `references/audio.md` §14.10 · bukti: `VERDICT.md` penilai audio (`templates/roles/pemeriksa-audio.md`) `PUTUSAN: LULUS` + path `mix.wav` →
 - [ ] Mata luar: Devil's Advocate dari subagen/model lain bila ada; bila tidak, satu putaran kritik sendiri dari brief steril (brief user verbatim + frame tahan + kiblat + contoh gagal) **sebelum** membaca catatan desainmu; usulnya diputus · baca: `templates/roles/devils-advocate.md` · bukti: `qc/da/USUL.md` + putusan di `qc/JURI.md` →
 
 ## Tahap 7 · Deliver

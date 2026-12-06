@@ -12,7 +12,7 @@ Prompt (isi `<…>`):
 > 3. Nilai per detik:
 >    - tiap gerak yang bercerita (objek/kartu masuk, pop, mendarat, klik, ketik, ganti adegan, gerak kamera) punya cue dalam ±2 frame dari frame geraknya; bila tidak, tulis apakah perlu bunyi atau sengaja hening;
 >    - tidak ada cue tanpa gerak yang terlihat; kata yang muncul per kata berbunyi hanya bila proyek memilih `kt_tick: per-word`;
->    - strip suara tidak tenggelam di musik atau SFX; tidak ada lubang musik.
+>    - tiap cue SFX terdengar (oranye menonjol di atas biru/hijau; tenggelam = GAGAL, `guide/sfx/GUIDE.md` butir 8); suara tidak tenggelam; tidak ada lubang musik; BGM korporat atau lo-fi = GAGAL (`references/audio.md` E25).
 > 4. Balas dengan isi `VERDICT.md`: satu baris per masalah `dtk | frame | jenis | yang terlihat/terdengar | usul`, tiap tanda `SFX?` diberi putusan, lalu baris terakhir `PUTUSAN: LULUS` atau `PUTUSAN: GAGAL`.
 
-Ukuran mekanis audio (kepadatan, palet, level, jeda) tetap dari skripnya: `gate/sfx_density.py`, `gate/voice_level.py`, `gate/pause_clean.py`, `audio_order.py check`.
+Ukuran mekanis audio (kepadatan, palet, level, jeda) dari skrip adalah indera, bukan putusan: `gate/sfx_density.py`, `gate/voice_level.py`, `gate/pause_clean.py`, `audio_order.py check`.

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Gerbang final teknis: cek yang menolak tanpa sakelar advisory (asal-usul: SUMBER.md).
+"""Gerbang final teknis: indera skrip atas render (asal-usul: SUMBER.md). Opsional sejak 6 Des 2026: temuannya informasi
+untuk penilai LLM, bukan syarat kirim; yang meluluskan adalah penilai frame/audio (templates/roles/) lalu pemilik.
 
 Dijalankan lewat compose.py:
   python3 compose.py --gerbang lego.json --video final.mp4 --refspec REF-SPEC.md [--json laporan.json] [--kerja DIR]
   python3 compose.py --gerbang --video final.mp4 --refspec REF-SPEC.md     # bukan lego (Remotion langsung)
-compose.py lego.json (render penuh) menjalankan gerbang ini sendiri di akhir; PASS hanya bila semua cek lulus.
-Keluar 1 bila ada temuan. Tidak ada KETAT, tidak ada lewati: penilaian selera tetap di mata (JURI.md), bukan di sini.
+compose.py lego.json (render penuh) menjalankan gerbang ini di akhir dan mencetak temuannya; render tetap keluar 0
+kecuali KETAT=1. `compose.py --gerbang` (alat yang dipanggil sendiri) keluar 1 bila ada temuan.
 
 Cek (alat yang sudah ada, dirangkai; parameter dari blok ```gerbang di REF-SPEC.md, lihat references/bedah-referensi.md §9):
   1 seragam  : blackdetect pada video dan pada negate (frame seragam hitam / putih), pic_th 0,998, pix_th 0,10,

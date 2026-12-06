@@ -13,6 +13,7 @@ Caranya sederhana: **lihat framenya, katakan apa yang salah, usulkan desain yang
    - Teks: di dalam bidang gambar, di ruang kosong dekat subjeknya, cukup jauh dari batas bawah/atas/samping, tidak menutup wajah, tangan, atau objek yang sedang bercerita; kata terkecil terbaca di HP.
    - Gaya: sekeluarga dengan frame kunci kiblat (warna, huruf, skala kata hero, kedalaman)? Ada elemen yang terasa tempelan?
    - Makna: teks = kata yang diucapkan di detik itu (`INFO.md`); tampilan yang ditiru masuk akal dengan ceritanya.
+   - Gerak (dari `s*.jpg` dan potongan kiblat sejenis): frame UI/kartu yang beku > 2 dtk tanpa kamera mendorong/menggeser ke bagian yang dibahas, atau elemen yang hanya muncul lalu diam, terbaca slide = GAGAL (`references/kamera-gerak.md` §Living frame, `dunia-visual.md` §8 butir 4).
    - Ada elemen yang terasa dipaksakan, atau bisa dihapus tanpa kehilangan makna? Hapus lebih dulu daripada menambah.
    - Mirip entri `contoh-gagal/`? Itu GAGAL.
 3. **Frame yang lemah diberi solusi desain, bukan geseran kecil.** Tulis 1–2 pilihan, masing-masing menyebut kartu/frame kunci tempat prinsipnya terlihat, dan pilih satu. Contoh untuk kata hero yang duduk terlalu bawah, menumpuk di tengah dengan wajah dan tangan sementara kiri-kanan kosong:

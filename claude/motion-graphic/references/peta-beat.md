@@ -17,7 +17,7 @@ Bila VO menyebut sesuatu tanpa rinciannya ("hasilnya jauh lebih cepat", "datanya
 ## 4. Gerak = perpindahan fokus
 Untuk tiap elemen tanyakan: **kapan mata harus pindah ke sini, dan kenapa?** Jawabannya baris `visual.fokus`:
 - `masuk` / `bergerak` di beat yang menyebutnya (kata atau aksi), bukan sebelumnya;
-- `diam` / `tahan` selama elemen itu sedang dibaca: teks yang dibaca tidak bergoyang, melayang, atau berdenyut;
+- `diam` / `tahan` selama elemen itu sedang dibaca: teks yang dibaca tidak bergoyang, melayang, atau berdenyut; kamera tetap mendorong/menggeser ke bagian yang dibaca (`kamera-gerak.md` §Living frame);
 - baris yang tidak aktif diredupkan, yang aktif disorot (highlight per baris mengikuti ucapan);
 - `keluar` saat beat-nya selesai, bukan dibiarkan menumpuk.
 Gerak yang tidak punya baris sebab di peta = slop, sekecil apa pun (ikon berdenyut, latar melayang). Ikon yang tidak disebut tidak bergerak; ikon yang disebut bergerak tepat di kata itu.

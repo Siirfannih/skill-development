@@ -34,8 +34,8 @@ Pakai:
   python3 compose.py --gerbang lego.json --video final.mp4 --refspec REF-SPEC.md   # gerbang final pada render yang ada
   python3 compose.py --gerbang --video final.mp4 --refspec REF-SPEC.md             # gerbang final, video bukan lego
 Render penuh (tanpa --rentang) berakhir dengan gerbang final (gerbang.py: frame seragam, kartu vs wajah, lapisan tampil
-sesuai rencana, musik PAKAI, celah SFX; parameter dari blok ```gerbang di REF-SPEC.md). PASS hanya bila durasi cocok DAN
-gerbang lulus; selain itu keluar 1. Tidak ada sakelar untuk melewatinya (SUMBER.md).
+sesuai rencana, musik PAKAI, celah SFX; parameter dari blok ```gerbang di REF-SPEC.md). Durasi tidak cocok = keluar 1.
+Temuan gerbang = informasi untuk penilai LLM (opsional sejak 6 Des 2026, SUMBER.md); KETAT=1 membuatnya menolak (keluar 1).
 --refspec bawaan: REF-SPEC.md di folder lego.json atau 1-2 tingkat di atasnya.
 Klip dasar harus >= 2 frame pada fps lego (validate menolak). Ukur pts frame dasar: base_pts.py; ukur frame tampil
 tiap lapisan ber-alpha terhadap rencana: cek_master.py.
@@ -190,8 +190,9 @@ def main():
         print("PASS (rentang; gerbang final berjalan pada render penuh)"); return
     import gerbang
     ok, _ = gerbang.jalankan(out, a.refspec or gerbang.cari_refspec(base), a.lego, a.kerja, a.json)
-    print("PASS" if ok else "FAIL: gerbang final")
-    sys.exit(0 if ok else 1)
+    if ok: print("PASS")
+    elif os.environ.get("KETAT") == "1": print("FAIL: gerbang final (KETAT=1)"); sys.exit(1)
+    else: print("CATATAN: temuan gerbang final di atas adalah informasi untuk penilai frame/audio, bukan putusan (KETAT=1 untuk menolak).")
 
 
 if __name__ == "__main__":

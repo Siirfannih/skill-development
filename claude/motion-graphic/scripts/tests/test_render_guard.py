@@ -270,8 +270,8 @@ class GerbangFinalInformasi(Dasar):
         r = self.final(False); out = r.stdout + r.stderr
         self.assertIn("GAGAL gerbang audio", out); self.assertIn("informasi, bukan putusan", out)
         self.assertIn("final ", out)
-        # gerbang final teknis setelah render (compose.py --gerbang) tidak advisory: tanpa REF-SPEC berblok gerbang = keluar 1
-        self.assertIn("GERBANG FINAL: GAGAL", out); self.assertIn("nyatakan di REF-SPEC", out); self.assertEqual(r.returncode, 1, out)
+        # gerbang final setelah render = informasi untuk penilai LLM (6 Des 2026): temuan dicetak, keluar 0 tanpa KETAT
+        self.assertIn("GERBANG FINAL: GAGAL", out); self.assertIn("nyatakan di REF-SPEC", out); self.assertEqual(r.returncode, 0, out)
 
     def test_ketat_menolak(self):
         r = self.final(True); out = r.stdout + r.stderr

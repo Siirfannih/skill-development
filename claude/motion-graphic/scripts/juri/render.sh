@@ -13,18 +13,18 @@
 #   render mustahil: src, Python audio, atau folder audio tidak ada). Butir di bawah = selera dan proses, tetap fleksibel (SUMBER.md).
 # Gerbang final SETELAH render penuh (lego dan Remotion): scripts/lego/compose.py --gerbang (gerbang.py) — cek teknis
 #   (frame seragam, kartu vs wajah + kamera diam, lapisan sesuai rencana, peta beat musik/fokus, celah SFX, isi kotak) dengan parameter
-#   dari blok ```gerbang di REF-SPEC.md. Gagal = render.sh keluar 1. Tidak ada KETAT dan tidak bisa dilewati (SUMBER.md).
+#   dari blok ```gerbang di REF-SPEC.md. Temuan = informasi untuk penilai LLM (opsional sejak 6 Des 2026); KETAT=1 menolak (SUMBER.md).
 #   Render rentang: gerbang dijalankan pada video sambungan sebelum dikirim.
 #   0. audio/ORDER.json lulus audio_order.py check; bukti potongan sumber, jeda, palet SFX, dan urutan lapisan diuji ulang
 #   1. RESEP.md lulus resep_check.py
 #   2. SEMUA still di qc/stills/ lebih baru daripada perubahan terakhir di remotion/src (still paling lama yang dinilai)
 #   3. qc/sanding.jpg (sandingkan.py) lebih baru daripada still itu
 #   4. qc/JURI.md (catatan yang dilihat + yang diperbaiki) lebih baru daripada sanding. Tanpa vonis: pembuat tidak meluluskan
-#      karyanya sendiri; lulus teknis = gerbang final, lulus selera = pemilik.
+#      karyanya sendiri; lulus kirim = penilai frame/audio (butir 8), lulus selera = pemilik.
 #   5. gaya, posisi, dan keseimbangan (Lantai C17) dinilai dengan mata di qc/JURI.md (cookbook/README.md §Juri 2); tanpa skor skrip
 #   6. draft gerak sudah dilihat: qc/draft.mp4 (penuh) atau qc/draft_<awal-akhir>.mp4 (rentang yang sama) lebih baru daripada src
-# 8. (opsional, tidak lagi wajib sejak 5 Des 2026) audit frame per frame: render.sh frames -> frame_audit.py -> agen pemeriksa.
-#      Mahal dan dicabut di lapangan; cek teknis frame kini di gerbang final setelah render.
+# 8. penilai frame dan penilai audio (LLM, wajib sejak 6 Des 2026): render.sh frames -> frame_audit.py -> templates/roles/pemeriksa-frame.md
+#      (gaya + gerak, sebelum SFX/musik) lalu pemeriksa-audio.md (SFX terdengar, BGM). Putusan kirim ada di sini, bukan di skrip.
 #  10. gerbang produksi (gerbang_produksi.sh), tiap butir berlaku bila filenya ada di proyek dan menolak render bila gagal:
 #      data episode + aset.json lulus gate/cek_komposisi.py (WAJAH, INSET, TEPI, ASET; <proyek>/qc/ketat menambah tanda);
 #      sfx_potong.json lulus audio/sfx_potong.py --laporan; stem vo/music/sfx lulus audio/audio_phone.py --gate
@@ -240,6 +240,8 @@ case "$MODE" in
     jalankan "$FINAL_MAKS" "$COMP" npx remotion render "$QC/.bundle" "$COMP" "$OUT" --concurrency="$K" $GLARG ${RANGE:+--frames=$RANGE} --log=error
     echo "final $OUT"
     if [ -n "$RANGE" ]; then echo "GERBANG FINAL belum dijalankan (render rentang $RANGE): sambung dulu, lalu compose.py --gerbang --video <sambungan.mp4> --refspec $P/REF-SPEC.md sebelum dikirim."
-    else "$PYTHON_BIN" "$HERE/../lego/compose.py" --gerbang --video "$OUT" --refspec "$P/REF-SPEC.md" || exit 1; fi ;;
+    elif ! "$PYTHON_BIN" "$HERE/../lego/compose.py" --gerbang --video "$OUT" --refspec "$P/REF-SPEC.md"; then
+      [ "${KETAT:-0}" = 1 ] && { echo "Render ditolak gerbang final (KETAT=1)."; exit 1; }
+      echo "CATATAN: temuan gerbang final di atas adalah informasi untuk penilai frame/audio, bukan putusan (KETAT=1 untuk menolak)."; fi ;;
   *) echo "mode tidak dikenal: $MODE (still | draft | frames | final | lego)"; exit 1 ;;
 esac

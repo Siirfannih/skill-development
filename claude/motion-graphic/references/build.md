@@ -63,7 +63,7 @@ Proyek Remotion dan storyboard HTML dimulai dari `toolkit/` (`toolkit/mulai.sh <
 - Latar punya preset (`toolkit/latar/presets/*.json`) yang bisa ditimpa per props (`saturation`, `intensity`, `glow`) dan disimpan (`simpan_preset.py`). Cara pakai dan contoh: `toolkit/README.md`.
 - **Mesin motion graphic = Remotion.** Layout, kamera, transisi, timeline, kinetic typography, dan latar dibangun di Remotion (React/TypeScript per frame) dengan toolkit; frame storyboard dirender sebagai still dari kode yang sama. Three.js (atau `@remotion/three`) hanya untuk ilustrasi/objek di DALAM satu elemen (mis. gambar di dalam kartu postingan, satu objek 3D), dipasang sebagai lapisan di komposisi Remotion; tidak pernah sebagai mesin seluruh adegan atau kamera dunia. Alasan: adegan yang dirakit di Three.js kehilangan tipografi, layout, dan transisi yang presisi, sehingga desainnya tidak profesional.
 
-## 4. Gerbang render R1–R5 (wajib sebelum render final)
+## 4. Gerbang render R1–R5 (indera sebelum render final)
 
 Dari `claude/motion-graphic/scripts/`, berurutan (Python audio: venv ber-numpy, soundfile, scipy).
 

@@ -14,7 +14,7 @@ Kamu hanya melihat frame, bukan menonton video: tiap langkah desain berakhir den
 - **Skill ini cara kerja dan bahan pertimbangan, bukan hukum langkah demi langkah.** Sesuaikan dengan kondisi dan utamakan mutu hasil; yang tetap: maunya user, butir [mutlak], gerbang pemilik (naskah, storyboard, biaya).
 - **Baca folder proyek dulu**: `projects/<proyek>/` (`DECISIONS.md`, `RESEP.md`, `STATUS.md`, aset) menang atas ingatan dan moodboard.
 - **Tidak yakin = tanya** setelah file proyek dan skill buntu: maks 3 pertanyaan berpilihan + rekomendasi, bersama naskah/keyframe pertama.
-- **Koreksi teknis baru dianggap dipelajari bila menjadi cek di gerbang final** (`scripts/lego/gerbang.py`). Bila tidak bisa dijadikan cek, ia tetap catatan proyek di `DECISIONS.md` dan tidak masuk prosa skill.
+- **Koreksi user dipelajari lewat penilai frame/audio** (`templates/roles/`) atau `DECISIONS.md`; skrip hanya indera.
 - **Koreksi user berlaku untuk frame yang ia sebut.** Sebut frame yang berubah sebelum mengubah massal; catat di `DECISIONS.md`.
 - **Biaya = keputusan pemilik.** Tidak ada generate berbayar sebelum gerbang terbuka dan biaya disebut.
 - **Urutan otoritas**: kalimat eksplisit user di sesi ini, NEGATIF [mutlak] (tidak pernah dibuka), REF-SPEC + `tema.ts` (satu-satunya tempat gaya, dari satu kiblat), brief/proyek (isi dan urutan, bukan gaya), profil merek, tema/kartu, references. Yang awal menang. Koreksi gaya = baris `DECISIONS.md` yang mengubah REF-SPEC/`tema.ts`. Pekerja adegan membaca REF-SPEC + `tema.ts` + brief saja ("baca:" di `templates/TAHAP.md` untuk orkestrator).
@@ -43,11 +43,11 @@ Teknik sah bila lolos tiga pertanyaan: **makna** (membawa apa dari naskah), **si
 3. **Dunia visual.** Ada referensi/storyboard user: dunianya dari situ. Tanpa itu: pilih tema dari wujud bukti di naskah, bukan kata sifat brief (`references/dunia-visual.md`), tunjukkan 2-3 keyframe, REF-SPEC.md dari merek + tema. Selesai bila: REF-SPEC.md ada.
 4. **Arah gaya** (`references/dunia-visual.md` §7). Arah user jelas: kerjakan; storyboard user digambar ulang lalu dilengkapi. Arah lemah: tanya; bank referensi repo hanya pendukung. Selesai bila: kamu bisa menyebut arahnya dan sumbernya.
 5. **Storyboard per putaran** (satu babak atau ±6 panel) dari arah itu dan peta beat (`references/peta-beat.md`). Render, lihat tiap panel di crop 100 %, perbaiki, baru putaran berikutnya. Tiap beat di tabel: **mode teks** (NEGATIF 6) dan **isi objek** (label, angka, kalimat sebenarnya; yang tak bisa ditulis dibuang atau beat jadi TYPO_HERO), lalu 5 uji biner per frame (`dunia-visual.md` §8). Pola ditolak (ukuran teks, blur pada isi, layout berulang): `references/pola-salah.md`. Selesai bila: semua panel sudah kamu lihat dan racikan disetujui user.
-6. **Build Remotion per adegan** (adegan = komposisi sendiri; revisi merender adegan itu saja), mulai dari `toolkit/` (`mulai.sh`; gaya dari tema.ts/REF-SPEC; `references/build.md`). Still per beat, berdampingan dengan arah gaya dan referensi; lalu `scripts/juri/render.sh <proyek> draft`.
-7. **Audio sesudah visual dikunci** (`references/audio.md` bagian atas, lalu §14.2). Selesai bila: R2-R4 hijau (`references/build.md` §4).
-8. **Deliver.** `render.sh <proyek> final` lalu render 1, satu ronde masukan, render 2 (`references/revisi.md`, `references/delivery-gate.md`). Kirim setelah gerbang final lulus.
+6. **Build Remotion per adegan** (adegan = komposisi sendiri; revisi merender adegan itu saja), mulai dari `toolkit/` (`mulai.sh`; gaya dari tema.ts/REF-SPEC; `references/build.md`). Still per beat, berdampingan dengan arah gaya dan referensi; lalu `scripts/juri/render.sh <proyek> draft`. Visual dikunci setelah **penilai frame** (`templates/roles/pemeriksa-frame.md`, gaya + gerak) LULUS.
+7. **Audio sesudah visual dikunci** (`references/audio.md` bagian atas, lalu §14.2). Selesai bila: **penilai audio** LULUS (`templates/roles/pemeriksa-audio.md`).
+8. **Deliver.** `render.sh <proyek> final` lalu render 1, satu ronde masukan, render 2 (`references/revisi.md`, `references/delivery-gate.md`). Kirim setelah kedua penilai LULUS.
 
-**Hukum besi:** lihat tiap frame di resolusi penuh dan bandingkan dengan referensi user/REF-SPEC sebelum menyerahkannya; skrip cek adalah indera, bukan hakim: hasil merah = lihat sendiri, perbaiki atau tulis alasannya. Selera diputus user; kamu tidak meluluskan karyamu sendiri. Pengecualian: gerbang final teknis (`scripts/lego/compose.py --gerbang`, parameter dari blok `gerbang` REF-SPEC) gagal = video tidak dikirim.
+**Hukum besi:** lihat tiap frame di resolusi penuh dan bandingkan dengan referensi user/REF-SPEC sebelum menyerahkannya; skrip cek adalah indera, bukan hakim: hasil merah = lihat sendiri, perbaiki atau tulis alasannya. Selera diputus user; kamu tidak meluluskan karyamu sendiri. Gerbang skrip (`compose.py --gerbang`, `render.sh`) juga indera; `KETAT=1` bila proyek memilih menolak.
 
 ## Profil merek
 
