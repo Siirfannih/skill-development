@@ -65,15 +65,14 @@ Caranya di `templates/roles/pemeriksa-frame.md`; alatnya `scripts/juri/frame_aud
 - **Gambar**: still juri R6, lembar kontak ≤ 960 px, dan frame bertanda skrip, total ≤ ±20 per ronde (§4). Frame tahan lain dan lembar 30 frame lainnya tidak dibuka; bila perlu lebih, jalankan skrip dengan ambang lain, jangan membuka gambar tambahan.
 - **Kode dan brief ditulis sebagai file**, tidak pernah di dalam string perintah shell (`run_command`): brief → `handoff/TASK-*.md` (§3), kode adegan → ditulis pekerja (§1) lewat alat tulis file. String shell yang berisi TSX/brief membengkakkan konteks tiap giliran.
 - **Mendengar = earshot + metrik skrip** (`music_fit.py`, `audio_phone.py --gate` yang memanggil `mix_check.py`). File audio tidak masuk konteksmu kecuali potongan ≤ 20 dtk yang ditandai gagal; 135 JPG + 40 MP3 di konteks adalah pola yang dilarang.
-- **Konteks > 150 ribu token**: tulis HANDOFF singkat (`STATUS.md`: tujuan, keadaan, langkah berikut, path) dan lanjutkan di sesi baru, bukan terus menambah giliran di konteks yang membengkak.
+- **Konteks > 150 ribu token, limit, atau kuota habis**: `scripts/ops/serah_terima.py tulis <proyek> --sekarang … --berikut … [--gerbang <keluaran --gerbang>] [--keputusan …]` (SERAH.md ≤ 2 KB: langkah, berkas berubah, temuan gerbang, keputusan terbuka), lalu sesi baru hanya membaca `serah_terima.py baca` + paket konteks. Perbarui di tiap titik kunci, bukan menambah giliran di konteks yang membengkak.
 - Gambar maks 960 px. Untuk hal yang terlihat (gaya, posisi, keterbacaan, keseimbangan), gambar dulu; angka skrip hanya untuk yang tidak terlihat di gambar (sinkron frame, level audio).
 - Baca skill hanya cabang yang relevan. `RETRO.md` jangan dibaca utuh: pakai `grep` untuk topik beat yang sedang dikerjakan.
 - Render dan ffmpeg dijalankan di latar belakang. Baca ≤ 20 baris log terakhir.
-- **Tidak ada polling.** Job panjang: `tools/tunggu.sh jalan <nama> -- <perintah>` (atau notifikasi selesai), kerjakan hal lain, lalu **satu** `tools/tunggu.sh tunggu <nama> 1500` (timeout alat ≥ 1500 dtk) dan baca ringkasannya. Tanpa `schedule`/`manage_task` berulang atau cek status berkala: tiap cek membangunkan model dengan seluruh konteksnya (±30 % biaya sesi pernah habis di sini).
-- Subagen dan pekerja menerima brief ramping (§3), bukan disuruh "baca repo".
+- **Tidak ada polling.** Job panjang: `tools/tunggu.sh jalan <nama> -- <perintah>` (atau notifikasi selesai), kerjakan hal lain, lalu `scripts/ops/tunggu.sh --job <nama>` (proses lain: `--pid N` atau `--log F --selesai RE --galat RE`): satu panggilan memblok ≤ 9 menit, di bawah timeout alat; keluar 3 "MASIH JALAN" = panggil lagi perintah yang sama. Tanpa `sleep` berulang, `schedule`/`manage_task`, atau cek status berkala: tiap cek membangunkan model dengan seluruh konteksnya.
+- Pekerja membaca satu paket, bukan dokumen proyek utuh atau "baca repo": `scripts/ops/paket_konteks.py <proyek> --rentang T0-T1 --brief handoff/TASK-….md [--kutip <dokumen pesan>]` (≤ 6 KB: blok gerbang, token tema, peta beat rentang itu, aset UI yang disebut, brief; lebih = gagal, persempit).
 - Bila memakai subagen: isi `model` secara eksplisit; satu pekerja maksimal 60 turns dan 10 pembacaan gambar; still digabung dulu ke satu contact sheet sebelum dibaca.
 - Video sumber panjang jangan ditonton. Transkrip Whisper (`words.json`; faster-whisper lokal, atau di PC server bila ada) → pilih segmen dari teks → `yt-dlp --download-sections` hanya untuk segmen itu.
-- `STATUS.md` selalu diperbarui, supaya sesi yang terputus bisa lanjut tanpa membaca ulang semuanya.
 
 ## 6. Render lebih cepat
 Urutannya: ukur dulu, baru ubah.

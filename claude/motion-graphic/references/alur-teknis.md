@@ -47,7 +47,7 @@ Tahap dikelompokkan jadi lima fase. Satu model mengerjakannya berurutan di satu 
 | 5 Finishing: mix, QA, render final, kirim | Audio (mix), Deliver (QA, kirim) | kamu; atau subagen baru untuk mix/QA/render dengan sesi utama yang menilai dan mengirim | `render.sh … lego` (video berfootage) atau `final` sekali; Delivery Gate PASS |
 
 - Sesi utama = sutradara dan QC (`references/orkestrasi.md`). Fase 2–5 jalan terus tanpa menunggu "lanjut?"; bila memakai subagen, tiap fase subagen baru: konteks per fase pendek dan bagian depan prompt (file skill) tetap sama sehingga cache terjaga.
-- Serah terima (antar subagen atau sesi) hanya lewat file: `handoff/FASE-<n>.md` dari `templates/handoff-fase.md`, `STATUS.md`, `contract.json`, `audio/ORDER.json`. Subagen tidak mewarisi percakapan; yang tidak tertulis di file dianggap tidak ada.
+- Serah terima (antar subagen atau sesi) hanya lewat file: `handoff/FASE-<n>.md` dari `templates/handoff-fase.md`, paket konteks dan `SERAH.md` (`scripts/ops/paket_konteks.py`, `serah_terima.py`), `contract.json`, `audio/ORDER.json`. Subagen tidak mewarisi percakapan; yang tidak tertulis di file dianggap tidak ada.
 - Subagen fase berikut dibuat hanya setelah gerbang fase sebelumnya PASS. FAIL dikembalikan ke subagen fase itu dengan temuannya; tanpa subagen, kamu memperbaikinya di fase itu sebelum maju.
 - Revisi user masuk ke fase paling hulu yang terdampak; fase sesudahnya diulang karena lock-nya basi (`audio_order.py check`).
 

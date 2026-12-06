@@ -411,6 +411,7 @@ Dihapus pada Tahap 2 audit case01: satu kurva/kamera agresif untuk semua beat be
 | §2. Cek akses dulu, jangan menebak · "Satu jalur, satu pandangan visual (Irfan…" | Irfan 16 Nov, menggantikan baris "Menulis/ubah kode" di tabel §1 untuk video Claude · gagal: skill-dev-journey 16 Nov, 8+ pekerja → teks B1b membesar-mengecil, 3D/2D tercampur, "cerminan AI slop" · gagal: kartu "Effort" disalin jadi konten |
 | §audit butir 6 · potongan tidak berubah tidak diaudit ulang | Laporan investigasi 24 jam, 16 Nov: bdf26 9 gelombang × 12 potongan diperiksa ulang semua |
 | "Menunggu job panjang tanpa polling" | sfx_builder_v6: 42 % token hanya polling, 16 Nov |
+| §5 · `scripts/ops/tunggu.sh`, `paket_konteks.py`, `serah_terima.py` | Irfan 6 Des ("Ya, buatkan"); audit token case01 (Audit-lab `evidence/case01/tokens/REPORT.md` §2–3): 455,8 M token input, 173 poll ≈ 28,4 M, bacaan dokumen utuh berulang (PESAN_V3 79 KB: 21,6–60,1 M), 7 restart memuat ulang 20,3 M, anggaran §5 tidak sampai ke pekerja |
 | butir 3b | Diamati di bdf26 v10 |
 | §2 · RESEP dulu, baru builder; G2 hanya lembar sanding | Irfan 18 Nov (jawaban PENDING, sesi skill-dev-journey putaran 4); gagal: skill-dev-journey 16 Nov, komponen dibangun sebelum RESEP dan dinilai di latar abu |
 | §3 TASK · JANGAN ubah atribut di luar TASK; LULUS BILA revisi = rentang | Irfan 18 Nov (audit skill-dev-journey: 'profesional' berubah koral tanpa diminta, tulisan tangan biru lolos karena brief pemeriksa menyebutnya 'disengaja', 172 rakit master penuh tanpa --rentang) |

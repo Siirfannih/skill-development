@@ -75,5 +75,5 @@ Profil merek memilih warna, logo, huruf utama, `huruf_kedua` bila ada, dan nada;
 
 - `scripts/gate/negatif_cek.py`: satu pintu cek NEGATIF (merah: placeholder, tabrakan; sisanya inventaris).
 - `scripts/warna/cek-warna.mjs masuk|keluar`: gerbang warna (`references/warna.md`).
-- `scripts/ref_spec.py`: ekstrak REF-SPEC terukur; `scripts/banding.py`: frame vs referensi (`--seri`, `--sebelum`).
-- `scripts/juri/tahap.py projects/<proyek>`: langkah berikutnya; `render.sh final` mencetak temuan sebagai informasi (`KETAT=1` menolak).
+- `scripts/ref_spec.py`: ekstrak REF-SPEC terukur; `scripts/banding.py`: frame vs referensi (`--seri`, `--sebelum`); `scripts/lihat.py`: crop 100 %.
+- `scripts/juri/tahap.py projects/<proyek>`: langkah berikutnya; `render.sh final` mencetak temuan (`KETAT=1` menolak).

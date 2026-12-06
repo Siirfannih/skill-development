@@ -216,6 +216,9 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/lego/peta_beat.py` | Peta beat proyek (`peta_beat.json`) dan cek gerbang yang memeriksanya: 4a-4d (musik + fokus visual) dan 6 (isi kotak). |
 | `claude/motion-graphic/scripts/lego/teks_plan.py` | Kerangka teks.json dari transkrip: isi teks = ucapan hanya di beat bermode TEKS (jalankan dengan `--beats beats.json`); yang dihitung mesin hanya WAKTU dan DURASI tiap blok. Peran, kode gerak (T..), g |
 | `claude/motion-graphic/scripts/lego/wajah_video.py` | Kotak wajah per frame sebuah video (MediaPipe FaceLandmarker, satu wajah), untuk cek kartu vs wajah di gerbang final. |
+| `claude/motion-graphic/scripts/ops/paket_konteks.py` | Paket konteks satu tugas pekerja: satu markdown ≤ 6 KB yang menggantikan bacaan dokumen proyek utuh. |
+| `claude/motion-graphic/scripts/ops/serah_terima.py` | Serah-terima antarsesi: SERAH.md ≤ 2 KB di folder proyek, supaya sesi lanjutan (setelah limit/kuota) tidak memuat ulang semuanya. |
+| `claude/motion-graphic/scripts/ops/tunggu.sh` | Satu panggilan yang memblok sampai proses selesai, ganti polling (claude, agy, qwen; tanpa notifikasi latar pun jalan). |
 | `claude/motion-graphic/scripts/remotion/FlashGrid.tsx` | FlashGrid.tsx — pembungkus kompatibilitas ke komponen kanonik ae-primitives/transisi/GridFlashReveal.tsx. |
 | `claude/motion-graphic/scripts/remotion/Kursor.tsx` | Kursor.tsx — blok lego: kursor yang bergerak seperti tangan manusia (cookbook/04-ui-cutout-dataviz-visuals/M18-ui-staged-cursor-and-component-morph.md). |
 | `claude/motion-graphic/scripts/remotion/LightSweep.tsx` | LightSweep.tsx — gaya G8 "kilat cahaya" (teks.md §7.5). |

@@ -3,10 +3,10 @@
 Kamu subagen untuk **satu fase saja**. Kamu tidak melihat percakapanku dengan sutradara; semua yang perlu ada di file ini dan file yang dirujuknya. Jangan bertanya "lanjut?": kerjakan sampai gerbang fase ini PASS, lalu berhenti dan laporkan.
 
 ## Baca dulu (urut, hanya ini)
-1. `claude/_bersama/NEGATIF.md`
-2. Cabang fase ini: <mis. `references/audio.md` §14.0C–14.0D untuk fase 2>
+1. Paket konteks `handoff/PAKET-<n>.md` (`scripts/ops/paket_konteks.py`, ≤ 6 KB) dan `SERAH.md` proyek bila ada (`scripts/ops/serah_terima.py baca`); dokumen pesan/arah proyek tidak dibaca utuh.
+2. `claude/_bersama/NEGATIF.md` dan cabang fase ini: <mis. `references/audio.md` §14.0C–14.0D untuk fase 2>
    Fase 3 (visual): `projects/<proyek>/RESEP.md`, `qc/kondisi/KONDISI.md`, `qc/spine/SPINE.md`, lalu **Brief bergambar** di bawah: buka semua gambar yang disebutnya. Kartu penuh tidak perlu dibaca; blok teknik yang dipakai sudah disalin Sutradara.
-3. `projects/<proyek>/STATUS.md`, `contract.json`, `audio/ORDER.json`
+3. `contract.json`, `audio/ORDER.json`
 
 ## Brief bergambar (ditulis Sutradara; wajib untuk fase visual)
 Sutradara sudah membedah kartu yang dipakai dan mencocokkan syarat tekniknya dengan footage kita. Brief ini gambar dan syarat, bukan tabel angka. Satu blok per beat:
@@ -40,8 +40,8 @@ Angka dari kartu tidak ditulis sebagai target. Bila pekerja butuh angka awal, tu
 - Gerbang yang harus PASS: <perintah persis, mis. `audio_order.py lock suara … --voice-source …`>
 
 ## Batas
-- Tidak mengubah fase hulu. Bila masukan terkunci salah, berhenti dan tulis temuannya di `STATUS.md` §Blok.
-- Render hanya draft/still; render final hanya di fase 5.
+- Tidak mengubah fase hulu. Bila masukan terkunci salah, berhenti dan catat temuannya di `SERAH.md` (`serah_terima.py tulis … --keputusan`).
+- Render hanya draft/still; render final hanya di fase 5. Menunggu render: satu `scripts/ops/tunggu.sh --pid/--log/--job` (≤ 9 menit per panggilan), bukan `sleep` berulang atau cek status.
 
 ## Laporan balik (≤ 15 baris)
 PASS/FAIL tiap gerbang + bukti angka, file yang dibuat, penyimpangan beserta alasannya, titik lanjut.
