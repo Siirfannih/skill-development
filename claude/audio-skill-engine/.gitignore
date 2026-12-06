@@ -1,0 +1,6 @@
+data/ref_videos/*
+data/bgm_library/*
+data/sfx_library/*
+data/work/
+!data/*/.gitkeep
+__pycache__/

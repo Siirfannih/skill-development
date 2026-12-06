@@ -19,6 +19,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | Fase 2 suara (Storyboard/block out, kunci suara): potong, ekor kata, level | `claude/motion-graphic/references/audio.md` §14.0C–14.0D, §14.6, `scripts/gate/cut_check.py`, `scripts/audio/recut.py`, `scripts/gate/voice_level.py` | tipografi, kamera |
 | Fase 3 visual (Animate, Effects & grade): teks/KT, kamera, kurva, lapisan lego, efek, grade | **Rasa dulu:** `projects/<proyek>/RESEP.md` → kartu kiblat + frame kuncinya (dan kartu lain untuk bentuk di luar kiblat) → `claude/motion-graphic/guide/teks/GUIDE.md`, `claude/motion-graphic/guide/visual/GUIDE.md`, `claude/motion-graphic/guide/gerak/GUIDE.md` (§Cara memutuskan: pelajaran "bila…, pilih…, karena…") → `claude/motion-graphic/cookbook/contoh-gagal/README.md`. **Lalu teknik:** `claude/motion-graphic/references/teks.md` §Gerak teks per peran, `claude/motion-graphic/references/build.md` (Rakit lego), `scripts/lego/teks_plan.py` → `kt_check.py`, `scripts/remotion/curves.ts`, `TeksBlok.tsx`, `LightSweep.tsx`, `claude/motion-graphic/references/kamera-gerak.md`; teks di belakang kepala, glow tepi badan, teks mengapit wajah, cutout subjek: `claude/motion-graphic/references/persepsi.md` + `scripts/lego/persepsi.py` (matte RVM, titik wajah MediaPipe, still rambut BiRefNet). **Effects & grade sebelum kunci visual:** tiap efek berfungsi (Lantai C18b), `claude/motion-graphic/references/grade.md` + `scripts/gate/grade_ukur.py`, lalu `claude/motion-graphic/templates/roles/pemeriksa-frame.md` (menilai frame, satu penilai). Builder hanya mengerjakan TASK dan bertanya langsung ke Sutradara (`claude/motion-graphic/references/roles.md` §5) | audio; `tools/AFTER-EFFECTS.md` kecuali diminta |
 | Fase 4 SFX lalu musik (Mix) | `claude/motion-graphic/guide/sfx/GUIDE.md`, `claude/motion-graphic/guide/sfx/FAMILI.md` (famili bunyi, sumber tiga tingkat, `scripts/audio/sfx_cari.py` + `sfx_vet.py`), `claude/motion-graphic/cookbook/SFX.md`, `claude/motion-graphic/guide/sfx/SFXIRFAN.md` dan `claude/motion-graphic/guide/sfx/EPIDEMIC.md` (hanya bila folder SFX lokal ada; selain itu `sfx_cari.py`), `claude/motion-graphic/references/audio.md` §14.3–14.9, `scripts/gate/sfx_density.py`, `claude/motion-graphic/guide/audio/GUIDE.md`, `Asset/musik/MUSIK.md` (katalog lagu + link; file audio di mesin kerja; tanpa itu `musik_cari.py`) | tipografi |
+| Audio dari referensi: bedah audio video referensi, cari BGM di library yang mirip referensi, bersihkan VO mentah, mix otomatis VO+BGM+SFX (`audio_plan.json`) | `claude/audio-skill-engine/SKILL.md` → `schemas/audio_plan.schema.json` saat menulis plan; QA tetap lewat `claude/motion-graphic/scripts/audio/mix_check.py` + `audio_phone.py --gate` | menebak genre/BPM/dB tanpa katalog; menyunting audio hasil skrip dengan tangan |
 | Fase 5 finishing (Mix, Deliver): mix, QA, render sekali, kirim + caption | `claude/motion-graphic/cookbook/README.md` §Juri, `claude/motion-graphic/templates/roles/pemeriksa-audio.md`, `claude/motion-graphic/templates/roles/devils-advocate.md` (mata luar, sekali sebelum final, brief steril; subagen/model lain bila ada, selain itu satu putaran kritik sendiri), `claude/motion-graphic/references/delivery-gate.md`, `scripts/juri/render.sh` (`lego` untuk video berfootage), `scripts/juri/frame_audit.py`, `claude/irfan-creative-workflow/SKILL.md` §2 (Kirim lewat Drive bila ada, selain itu path/link) | storyboard |
 | Revisi dari Irfan: pesan apa pun yang mengeluhkan atau mengubah video yang sudah pernah dirender | **Sebelum edit pertama, urut:** `claude/motion-graphic/references/revisi.md` utuh (urutan sebelum edit, ledger dan kunci) → ledger di `projects/<proyek>/DECISIONS.md` + `STATUS.md` → `scripts/juri/revisi_cek.py mulai` + `scripts/baseline_lock.py approve` dari versi yang disetujui → baca ulang NEGATIF + kartu kiblat proyek → kerjakan per lapisan, hanya atribut yang diminta → `revisi_cek.py cek` (atribut blok teks + lapisan) + `baseline_lock.py check` → rakit rentang (`scripts/lego/compose.py --rentang`) + still sebelum/sesudah ke Irfan; audio, audit semua frame, dan Devil's Advocate sekali sebelum final; video lama: `qc/revisi.json` (Lantai F27) | mengubah komponen atau aturan bersama untuk keluhan satu blok, menulis ulang dari nol, memigrasi adegan yang sudah disetujui, memasang usul model tanpa Irfan memilih, merakit master penuh tiap ronde |
 | Koreksi dari Irfan atas hasil apa pun (di tengah sesi, bukan menunggu akhir) | koreksinya ke `projects/<proyek>/DECISIONS.md` saat diterima (selera dan gaya selalu di sini); hanya kesalahan kerja yang salah di gaya apa pun naik sebagai butir ber-ID di `claude/motion-graphic/guide/<urusan>/GUIDE.md` §Cara memutuskan, lewat `claude/skill-steward/references/placement.md` §6 dan `writing.md` §1; frame yang ditolak ke `claude/motion-graphic/cookbook/contoh-gagal/` | menjadikan satu koreksi larangan umum; menanyakan cakupannya ke Irfan |
@@ -32,6 +33,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 
 | Skill | Pakai saat |
 |---|---|
+| `claude/audio-skill-engine/SKILL.md` | Deterministic audio pipeline for a video's sound: deconstruct reference videos into an audio catalog (BPM, key, energy curve, drops, VO/BGM ratio, CLAP vector), find BGM in the local library that matches a reference, cle |
 | `claude/autopilot-prd/SKILL.md` | Pakai setiap kali mengerjakan proyek Irfan yang sudah punya PRD, QUEUE, atau rencana tertulis (Pandu/Tuntunly, Hermes, Jadisatu). Eksekusi sampai antrean habis tanpa menunggu "lanjutkan"; berhenti hanya di Tier 2. Mengal |
 | `claude/brief-gate/SKILL.md` | Gate before any dispatch of a task to another model, subagent or worker. Use when you are about to dispatch work to another agent: check the brief against my original words, run the cold-read test, check the metric, and  |
 | `claude/cinedance-block-library/SKILL.md` | CINEDANCE — BLOCK LIBRARY v1. Assembles a full video-generation prompt from a short brief (TRICK, FORMAT, ASSETS, MAIN, FAIL, COUNT, TASK, ACTING) plus a list of block codes (FACE, BODY, MODEST, TASK, CAM-HANDHELD, CAM-L |
@@ -209,7 +211,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/lego/cek_master.py` | Ukur frame master tempat tiap lapisan ber-alpha benar-benar tampil dan bandingkan dengan rencana lego.json. |
 | `claude/motion-graphic/scripts/lego/compose.py` | Rakit video seperti lego: footage dasar + lapisan (teks/KT, visual, overlay) yang sudah dirender TERPISAH dan disimpan di cache digabung SEKALI dengan ffmpeg. Lapisan yang tidak berubah tidak dirender |
 | `claude/motion-graphic/scripts/lego/dasar_kamera.py` | Cek 2 gerbang final (talking-head): kartu vs wajah dan kamera diam, diukur dari render lego, bukan dari rencana. |
-| `claude/motion-graphic/scripts/lego/gerbang.py` | Gerbang final teknis: cek yang menolak tanpa sakelar advisory (asal-usul: SUMBER.md). |
+| `claude/motion-graphic/scripts/lego/gerbang.py` | Gerbang final teknis: indera skrip atas render (asal-usul: SUMBER.md). Opsional sejak 6 Des 2026: temuannya informasi untuk penilai LLM, bukan syarat kirim; yang meluluskan adalah penilai frame/audio  |
 | `claude/motion-graphic/scripts/lego/kt_check.py` | Pengukur tipografi kinetik (Lantai A9a): mencetak temuan sebagai informasi. |
 | `claude/motion-graphic/scripts/lego/lapisan.py` | Render lapisan lego satu per satu dengan cache. Hanya lapisan yang berubah yang dirender ulang. |
 | `claude/motion-graphic/scripts/lego/persepsi.py` | Lapisan persepsi untuk Remotion: footage -> matte orang (RVM, stabil antar frame) + posisi wajah per frame (MediaPipe). |
@@ -274,18 +276,26 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `projects/ai-change-everything/` | STATUS · ai-change-everything ("Pengganti kita sendiri") · mulai dari STATUS.md |
 | `projects/bali-digifest-day1/` | STATUS · Recap Day 1–3 · v11 · mulai dari STATUS.md |
 | `projects/behindwork-batch-1/` | STATUS · behindwork-batch-1 · mulai dari STATUS.md |
+| `projects/behindwork-launch/` | DECISIONS · behindwork-launch |
+| `projects/behindwork-v3-ep01/` | DECISIONS · behindwork-v3-ep01 |
+| `projects/behindwork-v3-ep03/` | DECISIONS · behindwork-v3-ep03 |
 | `projects/builder-trap-r2/` | STATUS · Builder Trap R2 v6 · 16 Nov 2026 · mulai dari STATUS.md |
 | `projects/builder-trap-show-your-work/` | Ledger · Builder trap / show your work (cinematic story) |
 | `projects/doac-5-klip/` |  |
 | `projects/flat-mirip-mirip/` | STATUS · flat-mirip-mirip · mulai dari STATUS.md |
 | `projects/jadisatu-60s/` | STATUS — The Gap (Jadisatu) · Remotion · mulai dari STATUS.md |
+| `projects/jadisatu-ecosystem-launch/` | STATUS · Jadisatu Ecosystem Launch Film — pelacak kerja sesi cloud (24–25 Nov 2026) · mulai dari STATUS.md |
 | `projects/jadisatu-launch/` |  |
 | `projects/jadisatu-trojan-v4/` | Keputusan yang diambil sendiri · Trojan v4 |
 | `projects/jensen-pain-suffering/` | STATUS jensen-pain-suffering (orkestrasi.md §2, §9) · mulai dari STATUS.md |
 | `projects/kegagalan-eps01/` | Kegagalan eps. 01 · status · mulai dari STATUS.md |
 | `projects/pengganti-kita-sendiri/` | STATUS: Pengganti Kita Sendiri (@siirfannih) · mulai dari STATUS.md |
 | `projects/personal-brand-day-02/` | Ledger · Personal branding, konten kedua challenge |
+| `projects/siirfan-claude-edit/` | DECISIONS · siirfan-claude-edit |
 | `projects/skill-development-journey-20261116/` | STATUS · Skill Development journey (siirfan) · titik lanjut sesi baru · mulai dari STATUS.md |
+| `projects/tuntunly-canvas/` |  · mulai dari STATUS.md |
+| `projects/tuntunly-launch/` | DECISIONS · Tuntunly Launch (`tuntunly-launch`) |
+| `projects/uji-builder-trap-12nov/` | Ledger · uji-builder-trap-12nov |
 | `projects/vibedesign-meta-carousel/` | STATUS · vibedesign-meta-carousel · mulai dari STATUS.md |
 | `projects/video-perkenalan-20261118/` | DECISIONS · video perkenalan v7 |
 

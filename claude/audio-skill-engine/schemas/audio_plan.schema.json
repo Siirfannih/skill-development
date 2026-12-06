@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audio-skill-engine/audio_plan.schema.json",
+  "title": "audio_plan",
+  "description": "Contract the Audio Director (LLM) writes and 05_dynamic_mixer.py executes. Times are seconds on the output timeline (millisecond precision). Relative paths resolve against the plan file's folder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "reference_id",
+    "duration_s",
+    "output",
+    "vo",
+    "bgm",
+    "rationale"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "project": {
+      "type": "string"
+    },
+    "reference_id": {
+      "type": "string",
+      "description": "Id of an entry in data/catalogs/audio_ref_catalog.json that this mix imitates, or \"none\" with the reason in rationale."
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Length of the master. VO, BGM and SFX are trimmed or padded to it."
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Why this reference, this track and these moves. Indonesian is fine."
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Master mix .wav"
+        },
+        "stems_dir": {
+          "type": "string",
+          "description": "Folder for stem_vo.wav, stem_music.wav, stem_sfx.wav (QA kit input). Default: next to path."
+        },
+        "video": {
+          "type": "string",
+          "description": "Optional silent/picture video to mux the master onto."
+        },
+        "video_out": {
+          "type": "string"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "enum": [
+            44100,
+            48000
+          ],
+          "default": 48000
+        },
+        "target_lufs": {
+          "type": "number",
+          "minimum": -24,
+          "maximum": -9,
+          "default": -16
+        },
+        "true_peak_db": {
+          "type": "number",
+          "minimum": -3,
+          "maximum": -0.5,
+          "default": -1
+        }
+      }
+    },
+    "vo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Cleaned VO from 04_vo_studio_master.py (vo_clean.wav)."
+        },
+        "offset_s": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "gain_db": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": 12,
+          "default": 0
+        }
+      }
+    },
+    "vo_master": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Overrides read by 04_vo_studio_master.py --plan. Omit to use the studio defaults.",
+      "properties": {
+        "denoise": {
+          "enum": [
+            "auto",
+            "deepfilternet",
+            "resemble",
+            "spectral",
+            "none"
+          ]
+        },
+        "hpf_hz": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 150
+        },
+        "mud_hz": {
+          "type": "number",
+          "minimum": 200,
+          "maximum": 600
+        },
+        "mud_db": {
+          "type": "number",
+          "minimum": -6,
+          "maximum": 0
+        },
+        "presence_hz": {
+          "type": "number",
+          "minimum": 2500,
+          "maximum": 6000
+        },
+        "presence_db": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "comp_threshold_db": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": -6
+        },
+        "comp_ratio": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "pitch_semitones": {
+          "type": "number",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "target_lufs": {
+          "type": "number",
+          "minimum": -24,
+          "maximum": -9
+        },
+        "gate_db": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Pause expander depth; 0 = off. Default 15."
+        }
+      }
+    },
+    "bgm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Track chosen from 03_bgm_matcher.py output (use its `path`)."
+        },
+        "track_id": {
+          "type": "string",
+          "description": "bgm_index id, for the record."
+        },
+        "source_start_s": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0,
+          "description": "Where in the track to start (matcher best_segment.start)."
+        },
+        "target_below_vo_db": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 30,
+          "description": "How far the ducked BGM sits under VO while VO speaks. Default: reference catalog vo_over_bgm_db, else 10."
+        },
+        "loop": {
+          "type": "boolean",
+          "default": false,
+          "description": "Repeat the track (2 s crossfade) when it is shorter than needed. Off by default: silent looping is banned (motion-graphic audio.md E25); say why in rationale when true."
+        },
+        "fade_in_ms": {
+          "type": "number",
+          "minimum": 0,
+          "default": 300
+        },
+        "fade_out_ms": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1500
+        }
+      }
+    },
+    "ducking": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "depth_db": {
+          "type": "number",
+          "minimum": -24,
+          "maximum": 0,
+          "default": -8,
+          "description": "Extra BGM reduction while VO speaks, relative to the gaps."
+        },
+        "attack_ms": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 1000,
+          "default": 150
+        },
+        "release_ms": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 3000,
+          "default": 400
+        }
+      }
+    },
+    "eq_carving": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "low_hz": {
+          "type": "number",
+          "minimum": 300,
+          "maximum": 3000,
+          "default": 1000
+        },
+        "high_hz": {
+          "type": "number",
+          "minimum": 1500,
+          "maximum": 8000,
+          "default": 3500
+        },
+        "depth_db": {
+          "type": "number",
+          "minimum": -8,
+          "maximum": 0,
+          "default": -4
+        }
+      }
+    },
+    "bgm_automation": {
+      "type": "array",
+      "description": "Sorted or not; the mixer sorts by t_s. Each move holds until the next one.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "t_s",
+          "action",
+          "reason"
+        ],
+        "properties": {
+          "t_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "action": {
+            "enum": [
+              "drop",
+              "cut",
+              "restore",
+              "set"
+            ],
+            "description": "drop = go to gain_db (default -18); cut = silence; restore = back to 0 dB; set = go to gain_db."
+          },
+          "gain_db": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 6
+          },
+          "ramp_ms": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Default: drop 250, cut 15, restore 400, set 250."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "sfx": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "t_s",
+          "file",
+          "reason"
+        ],
+        "properties": {
+          "t_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Where the sound's start lands."
+          },
+          "align": {
+            "enum": [
+              "start",
+              "peak"
+            ],
+            "default": "start",
+            "description": "peak = place the file's loudest point on t_s (risers, whooshes)."
+          },
+          "file": {
+            "type": "string",
+            "description": "Path, or a path relative to data/sfx_library."
+          },
+          "gain_db": {
+            "type": "number",
+            "minimum": -40,
+            "maximum": 6,
+            "default": -6
+          },
+          "pan": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "default": 0
+          },
+          "trim_s": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Keep only this many seconds (30 ms fade at the cut)."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    }
+  }
+}
