@@ -59,5 +59,19 @@ class LegoSinkron(unittest.TestCase):
         self.assertEqual(r.returncode, 1); self.assertIn("tidak ada lapisan", r.stdout)
 
 
+    def test_frame_mulai_setengah_frame_ke_bawah(self):
+        # aturan bersama compose (render) dan cek_master (rencana): x,5 dan x,501 (galat float) ke bawah, x,52 ke atas
+        self.assertEqual(compose.frame_mulai(8907.501 / 30, 30), 8907)
+        self.assertEqual(compose.frame_mulai(8907.5 / 30, 30), 8907)
+        self.assertEqual(compose.frame_mulai(8907.52 / 30, 30), 8908)
+        self.assertEqual(compose.frame_mulai(8907.49 / 30, 30), 8907)
+        self.assertEqual(compose.frame_mulai(15 / 30, 30), 15)
+
+    def test_cek_master_lulus_pada_setengah_frame(self):
+        # t·fps = 15,501: render dan rencana harus sepakat (dulu compose round() -> 16, cek_master -> 15)
+        r = alat("cek_master.py", self.lego(self.BAIK, [dict(self.KOTAK, t=15.501 / 30)]))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(f"setpts=PTS-STARTPTS+15[", " ".join(compose.build_cmd(json.load(open(os.path.join(self.d, "lego.json"))), self.d)[0]))
+
 if __name__ == "__main__":
     unittest.main()

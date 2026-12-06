@@ -51,7 +51,7 @@ def rencana(L, base):
         if not inf or not inf["alfa"]: lewat += 1; continue
         d = inf["dur"] or dur.get(l.get("id"), 0)
         t = float(l["t"])
-        mulai = math.ceil(t * fps - 0.51)                # frame terdekat dari t; tepat di setengah frame (+ galat 0,01) ke bawah
+        mulai = compose.frame_mulai(t, fps)              # aturan yang sama dengan render compose.py
         pjg = d * fps                                    # panjang pecahan: tampil di frame master floor atau ceil darinya
         out[l["id"]] = (inf, mulai, (max(1, math.floor(pjg + 1e-3)), max(1, math.ceil(pjg - 1e-3))))
     return out, lewat

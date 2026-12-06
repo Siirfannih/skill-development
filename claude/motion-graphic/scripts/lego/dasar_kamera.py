@@ -16,7 +16,11 @@ diam di timeline v3). Versi umum ini tidak membaca rencana kamera atau timemap p
     asal) selama >= 1 dtk, dan zona itu tidak tertutup penuh (>= 95 %: panel layar penuh / PiP di dalam panel = lulus);
   - kamera diam GAGAL bila latar di luar orang tidak bergerak (zoom < 0,15 %/dtk dan geser < 1,5 px/dtk, bobot
     sama dengan asal) lebih lama dari --kamera-diam-maks selama dasar terlihat (< 90 % frame tertutup lapisan).
-    Sampel dengan < 25 titik latar terlacak tidak dinilai; bila > 50 % sampel dasar terlihat tak terukur, itu temuan.
+    Sampel dengan < 25 titik latar terlacak diukur ulang dengan acuan sumber: dasar yang sama dirakit tanpa kamera, lalu
+    transformasi sumber->dasar pada detik yang sama dicari (ORB + RANSAC, >= 25 inlier). Wajah dan badan ikut dipakai karena
+    keduanya frame di saat yang sama (gerak orang saling meniadakan); selisih transformasi k dan k+1 dtk = gerak kamera.
+    Ini tetap ukuran render, bukan membaca rencana (asal: siirfan-claude-edit-ulang 6 Des 2026, split 1,6x di depan tembok
+    polos tak terukur di 87 % sampel). Bila > 50 % sampel dasar terlihat tetap tak terukur, itu temuan.
 Lingkungan: PERSEPSI_PY (bawaan ~/work/persepsi/.venv/bin/python), PERSEPSI_LIB (LD_LIBRARY_PATH untuk mediapipe),
 PERSEPSI_MODEL (face_landmarker.task). Pelacak tidak ada = temuan, bukan dilewati.
 """
@@ -182,6 +186,59 @@ def gerak_kamera(video, wajah, w, h):
     return v
 
 
+def sampel_sumber(L, base, kerja):
+    """Dasar lego TANPA kamera (sumber pada waktu yang sama), resolusi dan fps sama dengan sampel_dasar."""
+    w, h = int(L["w"] * SKALA) // 2 * 2, int(L["h"] * SKALA) // 2 * 2
+    L2 = dict(L, w=w, h=h, lapisan=[], dasar=[{k: v for k, v in c.items() if k != "kamera"} for c in L["dasar"]]); L2.pop("audio", None)
+    cmd, _ = compose.build_cmd(L2, base)
+    fi = cmd.index("-filter_complex")
+    cmd[fi + 1] = cmd[fi + 1].rsplit("[v]", 1)[0] + f",fps={SFPS}[v]"
+    out = os.path.join(kerja, "sumber_sampel.mp4")
+    cmd = cmd[:cmd.index("-map") + 2] + ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out]
+    cmd[cmd.index("-stats")] = "-nostats"
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode or not os.path.exists(out):
+        raise RuntimeError(f"rakit sumber sampel gagal: {r.stderr[-300:]}")
+    return out
+
+
+def gerak_kamera_acuan(dasar, sumber, perlu):
+    """Kecepatan kamera dari transformasi sumber->dasar pada detik yang sama (k dan k+SFPS), hanya untuk indeks `perlu`."""
+    import cv2
+
+    def baca(v):
+        cap = cv2.VideoCapture(v); fr = []
+        while True:
+            ok, f = cap.read()
+            if not ok: break
+            fr.append(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY))
+        return fr
+    D, S = baca(dasar), baca(sumber)
+    orb = cv2.ORB_create(2000); bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True); memo = {}
+
+    def tf(k):
+        if k in memo: return memo[k]
+        memo[k] = None
+        if k >= min(len(D), len(S)): return None
+        ka, da = orb.detectAndCompute(S[k], None); kb, db = orb.detectAndCompute(D[k], None)
+        if da is None or db is None: return None
+        m = bf.match(da, db)
+        if len(m) < 25: return None
+        p = np.float32([ka[x.queryIdx].pt for x in m]); q = np.float32([kb[x.trainIdx].pt for x in m])
+        M, inl = cv2.estimateAffinePartial2D(p, q, method=cv2.RANSAC, ransacReprojThreshold=1.5)
+        if M is None or inl is None or inl.sum() < 25: return None
+        memo[k] = M; return M
+    s = 1 / SKALA; out = {}
+    for k in perlu:
+        A, B = tf(k), tf(k + SFPS)
+        if A is None or B is None: continue
+        c = np.array([D[k].shape[1] / 2, D[k].shape[0] / 2])
+        sk = math.hypot(B[0, 0], B[1, 0]) / math.hypot(A[0, 0], A[1, 0])
+        geser = np.linalg.norm((B[:, :2] @ c + B[:, 2]) - (A[:, :2] @ c + A[:, 2])) * s
+        out[k] = abs(sk - 1) * 100 + geser / 10
+    return out
+
+
 def rentang(mask, min_n):
     out, a = [], None
     for k, m in enumerate(list(mask) + [False]):
@@ -216,6 +273,11 @@ def periksa(L, base, diam_maks, kerja, pola_kartu=("*",)):
     v = gerak_kamera(sampel, wajah, w, h)
     terlihat = [tutup[k] < TUTUP_PENUH for k in range(n)]
     nilai = [k for k in range(n) if terlihat[k]]
+    perlu = [k for k in nilai if k < len(v) - SFPS and v[k] is None]
+    if perlu:
+        acuan = gerak_kamera_acuan(sampel, sampel_sumber(L, base, kerja), perlu)
+        for k, x in acuan.items(): v[k] = x
+        info["kamera_acuan_sumber"] = len(acuan)
     tak = [k for k in nilai if v[k] is None]
     info["kamera_tak_terukur_pct"] = round(100 * len(tak) / max(1, len(nilai)), 1)
     diam = [terlihat[k] and v[k] is not None and v[k] < DIAM_V for k in range(n)]
@@ -228,7 +290,7 @@ def periksa(L, base, diam_maks, kerja, pola_kartu=("*",)):
                                pesan=f"kamera diam {d:.1f} dtk saat dasar terlihat (> {diam_maks:g} dtk REF-SPEC)"))
     if nilai and len(tak) > 0.5 * len(nilai):
         temuan.append(dict(cek="cek2-kamera-diam", t0=None, t1=None,
-                           pesan=f"gerak kamera tak terukur di {info['kamera_tak_terukur_pct']} % sampel dasar terlihat (latar tanpa tekstur); periksa manual lalu beri latar bertekstur atau kamera.json"))
+                           pesan=f"gerak kamera tak terukur di {info['kamera_tak_terukur_pct']} % sampel dasar terlihat (latar polos dan acuan sumber gagal); periksa manual"))
     return temuan, info
 
 

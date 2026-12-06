@@ -42,6 +42,13 @@ tiap lapisan ber-alpha terhadap rencana: cek_master.py.
 """
 import argparse, json, math, os, subprocess, sys
 
+
+def frame_mulai(t, fps):
+    """Frame master tempat lapisan ber-`t` mulai tampil: frame terdekat dari t·fps, tepat setengah frame (+ galat 0,01)
+    dibulatkan ke bawah. Satu aturan untuk compose (render) dan cek_master (rencana); round() Python membulatkan
+    x,501 ke atas sehingga keduanya bisa berbeda 1 frame."""
+    return math.ceil(t * fps - 0.51)
+
 BEZ = {"land": (0.1, 0.75, 0.15, 1), "heavy": (0.75, 0, 0.18, 1), "drift": (0.4, 0, 0.6, 1), "linear": None}
 
 
@@ -118,12 +125,16 @@ def build_cmd(L, base_dir, rng=None):
         chains.append(f)
         k += 1
     nd = k
-    chains.append("".join(f"[d{i}]" for i in range(nd)) + f"concat=n={nd}:v=1:a=0,format=gbrap[base0]")
+    # setpts=N: sesudah concat, PTS frame pertama klip berikutnya bisa sedikit di bawah grid (mis. 124,99/30), sehingga
+    # lapisan yang mulai tepat di batas klip dasar baru tampil 1 frame kemudian (cek_master, siirfan-claude-edit-ulang 6 Des 2026)
+    chains.append("".join(f"[d{i}]" for i in range(nd)) + f"concat=n={nd}:v=1:a=0,settb=1/{fps},setpts=N,format=gbrap[base0]")
     cur = "base0"
     for j, l in enumerate(L.get("lapisan", [])):
         inputs += ["-i", os.path.join(base_dir, l["src"])]
         t = float(l["t"])
-        chains.append(f"[{k}:v]fps={fps},format=gbrap,setpts=PTS-STARTPTS+{t}/TB[l{j}]")
+        # offset dalam frame bulat (TB sesudah fps = 1/fps): t desimal (mis. 4.166667) membuat lapisan bergeser 1 frame
+        # ke atas/bawah tergantung arah pembulatan (cek_master, siirfan-claude-edit-ulang 6 Des 2026)
+        chains.append(f"[{k}:v]fps={fps},format=gbrap,setpts=PTS-STARTPTS+{frame_mulai(t, fps)}[l{j}]")
         g = l.get("gerak", {})
         x = piecewise(g["x"], "(t-%s)" % t) if g.get("x") else str(l.get("x", 0))
         y = piecewise(g["y"], "(t-%s)" % t) if g.get("y") else str(l.get("y", 0))
