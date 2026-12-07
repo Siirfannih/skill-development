@@ -50,3 +50,8 @@ export * from "./kursor/ArcCursor";
 export * from "./talking-head/TalkingHeadProgressTrack";
 export * from "./talking-head/TalkingHeadPunchIn";
 export * from "./talking-head/FloatingCallout";
+
+// W5 (uji style frame 8 Des): aset lewat ID manifes, penerap permukaan taktil preset, judul editorial dari token preset.
+export * from "./aset/MediaSlot";
+export * from "./tekstur/PermukaanTaktil";
+export * from "./teks/JudulEditorial";

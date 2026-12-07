@@ -991,6 +991,83 @@
     ]
    },
    "catatan": "still dirender ke /mnt/storage/scratch-20261208/w2b/still/ (bukan repo; footage pribadi) dan dilihat sekali oleh pembuat; BELUM lewat uji.py/vision/mata Irfan. Menutup pojok kiri atas, tidak menyentuh wajah pada footage uji. Teks callout 34/22 px tetap kecil di 1080p: pantas untuk anotasi, bukan judul."
+  },
+  {
+   "kartu_sumber": [
+    "audit-8des-w5-style-frames"
+   ],
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-belum-teruji-visual",
+   "tanggal": "2026-12-08",
+   "nama": "MediaSlot",
+   "kategori": "aset",
+   "fungsi": "Menampilkan aset terdaftar di asset-manifest.json lewat ID buram (foto, capture, video) dengan titik fokus manifes dan zoom opsional; ID tidak ada atau verified:false melempar MISSING_ASSET_REQUEST tanpa fallback gambar/SVG/CSS.",
+   "lokasi": "scripts/remotion/ae-primitives/aset/MediaSlot.tsx",
+   "props_schema": "TS: buatResolverAset(manifest, keSrc?=staticFile); <MediaSlot id resolve fit?=cover fokus? mulaiDetik?=0 zoom?=1 style?/>",
+   "metrik_akhir": {
+    "typecheck": "tsc strict lulus (tsconfig uji W5)",
+    "uji_mandiri": "3/3 resolver (resolve benar, ID hilang melempar, verified:false melempar)",
+    "uji_pabrik_uji_py": "belum dijalankan",
+    "still": [
+     "MIXED_MEDIA-r2-f100",
+     "UI_PROOF-r2-f72"
+    ]
+   },
+   "catatan": "Dibuat W5 karena gerbang dosa.py merujuk <MediaSlot id> tetapi komponennya belum ada. Still di /mnt/storage/scratch-20261208/w5/still/ (MIXED memuat wajah, tidak di repo). Dilihat sekali oleh pembuat; belum mata Irfan."
+  },
+  {
+   "kartu_sumber": [
+    "audit-8des-w5-style-frames"
+   ],
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-belum-teruji-visual",
+   "tanggal": "2026-12-08",
+   "nama": "PermukaanTaktil",
+   "kategori": "latar",
+   "fungsi": "Penerap token tema.permukaan preset opsional: ground terang/gelap, ambient wash dari aksen brand (bergeser pelan), grid titik/kotak, halftone bergradasi satu sisi, garis konstruksi, film grain (toolkit/latar/Grain). Tanpa warna sendiri.",
+   "lokasi": "scripts/remotion/ae-primitives/tekstur/PermukaanTaktil.tsx",
+   "props_schema": "TS: {tema; gelap?=false; washDi?={x:.8,y:.22}; halftoneSisi?=kanan; kekuatanGrain?=3; seed?=3; children?}",
+   "metrik_akhir": {
+    "typecheck": "tsc strict lulus",
+    "uji_mandiri": "tidak ada (visual)",
+    "uji_pabrik_uji_py": "belum dijalankan",
+    "still": [
+     "TYPO_HERO-r1b-f75",
+     "UI_PROOF-r2-f72"
+    ]
+   },
+   "catatan": "Putaran 1: garis konstruksi terpotong kanan/bawah (AbsoluteFill width 100%) dan halftone x2 terlalu kuat -> diperbaiki (width/height auto, opacity = token). Grain 3% x3 overlay hampir tak terlihat di still 1080p; nilai pengali adalah tebakan, sanding per proyek."
+  },
+  {
+   "kartu_sumber": [
+    "audit-8des-w5-style-frames"
+   ],
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-belum-teruji-visual",
+   "tanggal": "2026-12-08",
+   "nama": "JudulEditorial",
+   "kategori": "teks",
+   "fungsi": "Judul display dengan kata aksen menurut token preset (italic/bobot/tulisan-tangan+fallback, rasio em, line-height, ukuran display x skala) dan masuk per kata dari dalam masker baris memakai kurva + durasi + stagger preset.",
+   "lokasi": "scripts/remotion/ae-primitives/teks/JudulEditorial.tsx",
+   "props_schema": "TS: {tema; baris: {t, aksen?}[][]; skala?=1; ukuranPx?; gelap?; aksenBerwarna?=true; rata?=kiri|tengah; from?=0; style?}",
+   "metrik_akhir": {
+    "typecheck": "tsc strict lulus",
+    "uji_mandiri": "tidak ada",
+    "uji_pabrik_uji_py": "belum dijalankan",
+    "still": [
+     "TYPO_HERO-r1b-f75",
+     "TYPO_HERO-gerak-f14",
+     "MIXED_MEDIA-r2-f100",
+     "UI_PROOF-r2-f72"
+    ]
+   },
+   "catatan": "Masker baris memotong huruf HANYA selama kata naik (f14), tidak di posisi akhir. Huruf j (Instrument Serif) menggantung ~12 px melewati margin kiri: optik, bukan terpotong."
   }
  ]
 }

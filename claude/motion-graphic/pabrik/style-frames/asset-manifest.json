@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "photo/irfan-talking-head-01",
+      "category": "photo",
+      "type": "jpg",
+      "path": "assets/verified/photos/irfan-talking-head-01.jpg",
+      "width": 1920,
+      "height": 1080,
+      "focalPoint": {
+        "x": 0.515,
+        "y": 0.4
+      },
+      "verified": true,
+      "source": {
+        "origin": "Footage milik Irfan sendiri: frame detik 160 (ffmpeg -ss 160 -frames:v 1) dari rekaman talking-head mentah /mnt/storage/Linux-Storage/siirfan-claude-edit/footage/raw_0645.mp4, sumber yang sama dengan render /mnt/storage/render/siirfan_ulang/ (folder render hanya berisi hasil komposit)",
+        "attribution": "Irfan",
+        "license": "milik sendiri"
+      }
+    },
+    {
+      "id": "capture/canvas-home-live",
+      "category": "capture",
+      "type": "png",
+      "path": "assets/verified/captures/canvas-home-live.png",
+      "width": 1440,
+      "height": 900,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.3
+      },
+      "verified": true,
+      "source": {
+        "origin": "Tangkapan layar ASLI aplikasi Tuntunly Canvas (Home, situs live) oleh Playwright, 28 Nov 2026: ~/work/canvas-launch-pack/canvas-ui-shots/round2-worker/shots/live-dashboard.png",
+        "attribution": "Tuntunly / Irfan",
+        "license": "produk milik sendiri"
+      }
+    }
+  ]
+}

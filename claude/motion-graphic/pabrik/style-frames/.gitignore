@@ -1,0 +1,5 @@
+# Aset vault TIDAK di repo: foto/footage wajah dan capture tinggal di
+# /mnt/storage/scratch-20261208/w5/public/assets/verified/ (symlink `assets` -> folder itu).
+# Proyek lain di mesin berbeda: buat symlink/folder assets/verified/ sendiri, path manifes tetap sama.
+assets
+assets/
