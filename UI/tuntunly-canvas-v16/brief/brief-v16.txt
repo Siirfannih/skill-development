@@ -1,0 +1,1041 @@
+Brief Desain — Tuntunly Canvas v16
+Untuk: AI desainer (Claude / Gemini / Stitch / Figma Make / sejenisnya) · Dari: Irfan (Paymedia Indonesia /
+Jadisatu) · Disusun: 7 Des 2026 (WITA) Baseline live: v15.8-fab6271 di canvas.jadisatu.cloud · Target: v16
+Overhaul (Fase 0–3) Dokumen sumber: PRD Desain & Arsitektur UX v16 (sumber utama) + laporan Canvas 6 Des
+( 04-design-spec.md , design.md , 01-product-model.md , PLAN.md , review-2026-12-02.md ) + analisis kompetitor
+7 Des.
+
+
+
+
+0. Cara memakai brief ini
+ 1. Baca §1 (produk & positioning) dulu supaya tidak salah framing. Jangan desain "editor video all-in-one".
+ 2. §3 (token) adalah satu-satunya sumber nilai visual. Jika sebuah nilai tidak ada di sana, tulis belum ditentukan
+    di desainmu — jangan mengarang token baru.
+ 3. §5 memuat daftar layar. Kerjakan berurutan sesuai Fase (P0 → P3). Tiap layar punya tujuan, wireframe,
+    komponen, dan state (empty / loading / error / active).
+ 4. Bila PRD v16 dan spec lama bentrok, brief ini mengikuti PRD v16, dan konfliknya dicatat di §8. Item yang masih
+    bertanda ⚠ K# sedang menunggu jawaban Irfan; kerjakan sesuai nilai di brief, tapi beri anotasi di desain.
+
+Label status yang dipakai di seluruh dokumen:
+
+ Label            Arti
+ LIVE             Sudah ada di produksi v15.8
+
+ BARU v16         Desain baru di PRD v16, belum ada
+ PLANNED          Rencana; bergantung pekerjaan lain (mis. integrasi skill-development, render MP4). Desain tetap dibuat, tapi
+                  tampilkan sebagai disabled/"Segera" bila belum aktif
+  belum           Tidak ada nilai di sumber. Tanyakan, jangan menebak
+ ditentukan
+
+ ⚠ K#             Ada konflik/pertanyaan di §8
+
+
+
+
+1. Ringkasan produk, audience, positioning
+1.1 Apa produknya
+Tuntunly Canvas ( canvas.jadisatu.cloud ) adalah ruang kerja kreatif bersama antara user dan AI milik user
+sendiri (lewat MCP, memakai langganan AI yang sudah dimiliki user). Satu proyek berisi empat ruang: Docs ·
+Canvas · Storyboard · Sketch.
+
+1.2 Positioning (koreksi Irfan, 7 Des 2026 — wajib diikuti)
+   Canvas bukan video all-in-one dan bukan "end-to-end video tool".
+   Pembeda: Canvas punya editing tools yang memungkinkan AI user mengedit video jauh lebih baik, ditenagai
+   skill-development (template Remotion terparameterisasi + aturan taste). Canva punya editing tools juga, tetapi
+   user mengeditnya manual.
+   Kalimat pembeda (dari gambar competitor analysis): "Di Canva kamu yang ngedit. Di Canvas, AI-mu yang ngedit
+   — pakai skill-development dan AI yang sudah kamu langganan."
+   Basic Timeline = "human touch": finishing manual setelah AI mengedit. Bukan Premiere/CapCut mini. Tidak
+   boleh terlihat seperti tujuan utama produk.
+   ⚠ K1: PRD menulis "end-to-end … Storyboard/Basic Video Editor" dan "pembeda utama". Itu tidak dipakai di
+   brief ini. Teks tagline/hero/empty state final: belum ditentukan (tunggu Irfan).
+   Implikasi desain: AI adalah pengguna kelas satu. Tampilkan siapa yang mengubah (manusia vs AI) dengan data
+   nyata, jadikan alur "AI mengisi scene → kamu rapikan" terlihat, dan jangan menampilkan aktivitas AI palsu.
+
+1.3 Status jujur (v15.8 vs v16)
+ Kemampuan                                                   Status
+ Docs (Plate: slash menu, tabel, callout, lebar baca,        LIVE
+ autosave)
+ Canvas (note inline, gambar, garis, pen/eraser, zoom,       LIVE
+ undo)
+ Sketch (Excalidraw, library internal)                       LIVE
+
+ Storyboard (frame statis, ukuran-dulu, panel kanan,         LIVE
+ pratinjau berupa still frame berurutan)
+ Connect AI (Copy setup prompt, MCP /mcp ,                   LIVE
+ OAuth/token per board)
+ Activity feed                                               LIVE
+
+ Unified Shell (tab                                           BARU v16 (di v15.8 tab Docs hilang di ruang lain; sidebar kanan
+ Docs·Canvas·Storyboard·Sketch di semua                      "Related" ganda di Docs)
+ ruang)
+ Home baru (Quick Start, Folders, Project Cards +            BARU v16
+ filter)
+ Left Tool Rail ala Milanote + Section/Moodboard di          BARU v16
+ Canvas
+ Preview animasi ( @remotion/player ), Template              BARU v16 (Fase 2)
+ Library, Inspector berbasis JSON Schema, Basic
+ Timeline 3 track
+
+ Ekspor MP4 / render                                         Belum ada. PLANNED Fase 3 (worker render)
+ AI mengedit video lewat skill-development di                Belum terintegrasi. Sudah jalan di luar app (rough cut 2 Des: 496,2 dtk →
+ dalam app                                                   373,7 dtk). PLANNED lewat MCP Routing get_workspace_map →
+                                                             get_scene → patch_scene (Fase 3)
+
+ Template Library dari skill-development (5                   PLANNED Fase 2 — manifest belum ada, nama 5 template: belum
+ template inti)                                              ditentukan
+
+
+
+  Aturan desain: semua tombol/area bertanda PLANNED harus tampil disabled dengan alasan ("Segera hadir ·
+  butuh integrasi template") atau tidak ditampilkan. Jangan pernah menampilkan fitur palsu, metrik palsu, atau
+  progres AI palsu.
+
+
+1.4 Audience (pemetaan untuk keputusan desain, bukan data riset)
+ Audience                                Butuh dari desain                                       Alur utama (PRD §5)
+ Builder (membangun                      Hubungkan AI cepat (1 tombol), status koneksi jelas,    Path D (kolaborasi AI via MCP)
+ produk/konten dengan AI)                scene bisa diisi AI lewat template
+
+ Educator                                Sketsa → materi video; diagram gambar tangan jadi       Path C (Sketch → Sketch Reveal )
+                                         scene
+ Audience                          Butuh dari desain                                           Alur utama (PRD §5)
+ Founder / masyarakat umum         Masuk langsung kerja: pilih format                          Path A (Home → Reels 9:16 →
+                                   (Reels/Explainer/Feed), tanpa istilah teknis                template → edit teks → Play)
+
+Pengguna familiar dengan Figma, Canva, Milanote, editor video ringan; shell harus langsung terasa akrab bagi
+mereka.
+
+
+
+
+2. Prinsip & style
+2.1 Mood
+Clean Light Editorial SaaS dengan sentuhan taktil hangat dan terstruktur (PRD). Minimalis, modern, ala Apple-
+style SaaS: tidak ramai, tidak padat. Chrome tipis dan diam saat user bekerja; konten yang menonjol.
+
+2.2 Prinsip (urut prioritas)
+ 1. Konten dulu, chrome tipis. Shell full-bleed, tanpa bingkai inset/radius/bayangan di tepi aplikasi.
+ 2. Satu tempat untuk satu jenis kontrol. Navigasi → sidebar kiri. Alat → rail/toolbar. Properti objek terpilih → panel
+    kanan. Aksi berkas → menu judul.
+ 3. Tidak ada klik yang diam. Setiap kontrol aktif menghasilkan perubahan terlihat, atau tampil disabled dengan
+    alasan.
+ 4. Tidak berpindah ruang tanpa diminta. Lintas ruang hanya lewat klik tab atau aksi eksplisit ( Send to
+    Storyboard ) + toast "Open".
+ 5. Tetap di produk. Tidak ada tautan keluar untuk fitur inti.
+ 6. Maksimal 1 aksi primer hitam per viewport. Whitespace antar-seksi (24–32px) selalu lebih lebar daripada
+    padding internal kartu (12–16px).
+ 7. 1 kartu aksen fokus per layar (pelajaran Margin), sisanya netral.
+
+2.3 Delapan referensi: ambil / buang / dipakai di mana
+ #   Referensi        Ambil                                                    Buang / anti-pattern                Modul
+ 1   Oku              Permukaan putih bersih; tab horizontal dengan pill       Judul serif editorial (tetap        Home
+     (Collections &   counter ( Collections 5 ); kartu koleksi dengan           Geist )                            (Collections/Pro
+     Library)         pratinjau bertumpuk (fanned thumbnails); hierarki                                            jects), Docs
+                      tipografi tenang
+ 2   Sonola           Slim icon sidebar dengan active state ungu pastel;       Banner promosi hero besar yang      Home, Template
+     (Creative        top search pill; strip "For you" berisi kartu template   mendorong daftar proyek ke          Picker
+     Workspace        siap klik; status pill di kartu proyek ( Needs           bawah. Above-the-fold harus
+     Home)            Review , Live , Updating )                               memprioritaskan kerja
+
+ 3   Inspiration      Section vertikal berlabel ( V1 , V2 , V3 ): kolom        Grid terlalu rapat tanpa ruang      Canvas (Section
+     Board            deskripsi/link di kiri, grid referensi di kanan;         napas                               / Moodboard)
+     (Figma/FigJam)   comment pin ringkas
+ 4   Milanote         Left Vertical Tool Rail ramping ( Note, Link,            Terlalu banyak jenis kartu mikro;   Canvas
+     (Article         To-do, Line, Column, Image, Upload,                      batasi pada tipe kartu inti         (workspace
+     Research         Draw ); permukaan abu lembut #F4F4F5 + kartu                                                 utama)
+     Board)           putih bersih; konektor putus-putus; sketsa
+                      beranotasi
+
+ 5   Dimensional      Siluet tabbed folder taktil, warna per kategori, label   Efek 3D/tekstur skeuomorphic.       Home (Project
+     Folder Icons     jumlah file kiri bawah                                   Ambil siluet folder tab + kode      Folders)
+                                                                               warna saja
+ #     Referensi        Ambil                                                 Buang / anti-pattern                Modul
+ 6     Floe (Workflow   Filter bar pill dropdown ( Status , Date , Tags );    Monospace pada judul kartu          Home (Folders,
+       Dashboard)       Pastel Tabbed Folder Cards ringan; workflow                                               Filter Bar,
+                        cards dengan cover preview + ikon integrasi                                               Project Cards)
+ 7     Minimalist UI    Upload Dropzone lega + thumbnail grid; daftar file    Label tidak konsisten; terlalu      Upload Modal,
+       Micro-           dengan tombol eye preview; blok timeline/schedule     banyak warna pastel dalam satu      Right Inspector,
+       Components       bergaris aksen kiri pastel; role/status pill          panel                               Timeline Blocks
+ 8     Margin           Bento grid presisi, border tipis 1px ; active menu    Kompleksitas grafik analitik        Global Design
+       (Modern          pill hitam #141414 ; angka/status kontras tinggi;     finansial; ambil hanya disiplin     System,
+       Overview)        1 kartu aksen fokus (AI Insight / Connect AI) di      grid, border, kontras               Sidebar,
+                        tengah kartu netral                                                                       Activity/AI
+                                                                                                                  Status
+
+
+     ⚠ K9: Sonola memakai active state ungu pastel, Margin memakai pill hitam. Brief ini memakai: sidebar item
+     aktif = --ds-accent-soft ; segmented tab ruang di top bar aktif = pill #141414 (teks putih). Mohon konfirmasi.
+
+
+
+
+3. Design tokens
+Penamaan --ds-* mengikuti 04-design-spec.md . Kolom Sumber: PRD = PRD v16 (menang), S04 = spec 04
+(dipakai hanya bila PRD diam). Di mana keduanya berbeda, lihat §8.
+
+3.1 Warna & surface
+ Token                          Nilai                                        Pakai                              Sumber
+ --ds-bg-app                    #F4F4F5                                      Latar workspace / permukaan        PRD
+                                                                             Canvas / latar app
+
+ --ds-bg-paper                  #F9F7F3                                      Permukaan baca Docs &              PRD
+                                                                             halaman publik (warm paper)
+ --ds-bg                        #FFFFFF                                      Kartu, panel, popover              PRD
+ --ds-bg-subtle                 #F7F7F8                                      Latar sidebar                      S04 (PRD tidak
+                                                                                                                menentukan) ⚠ K5
+ --ds-bg-muted                  #EFEFF1                                      Hover baris, track segmented,      S04
+                                                                             skeleton
+ --ds-line                      #E8E6E1                                      Border 1px kartu/panel             PRD
+
+ --ds-line-strong               #D4D4D8                                      Border input/select                S04
+ --ds-ink                       #141414                                      Teks utama                         PRD
+ --ds-ink-2                     #5C5B57                                      Teks sekunder                      PRD
+ --ds-ink-3                     #71717A                                      Meta/placeholder (4,83:1 di        S04
+                                                                             putih; minimum untuk teks)
+ --ds-ink-muted                 #8E8D88                                      Hanya ikon/dekorasi non-teks       PRD ⚠ K6
+                                                                             (kontras 3,33:1, gagal untuk
+                                                                             teks)
+ --ds-action                    #141414 (teks #FFFFFF )                      Tombol primer. Tanpa glow,         PRD
+                                                                             tanpa glassmorphism
+ --ds-accent                    #7B5CE1 (Tuntunly Violet)                    Seleksi, fokus, status koneksi     PRD
+                                                                             MCP/AI
+ Token                       Nilai                                         Pakai                               Sumber
+  --ds-accent-soft            #F2EEFC                                      Highlight aktif, status koneksi     PRD
+
+  --ds-accent-hover           belum ditentukan (spec lama                                                      ⚠ K4
+                              #5B45B8 dipasangkan dengan
+                              #6E56CF , bukan #7B5CE1 )
+
+  --ds-success / --ds-        #1F7A4D / #9A5B00 / #C4352B                  Teks & ikon semantik                S04
+ warning / --ds-
+ danger
+
+  --ds-canvas-dot             #D9D9DE , 1px, pitch 24px                    Titik grid kanvas (opsional di      S04
+                                                                           Canvas, ⚠ K19)
+
+ Scrim dialog                 rgba(24,24,27,.32)                                                               S04
+
+Semantic pastel tints (folder, status pill, track timeline) — semua dari PRD:
+
+ Tint            Latar               Aksen            Makna di UI
+ Violet           #F2EEFC            #7B5CE1          Template Scene · AI-Generated · Track 1 timeline
+ Sky              #EAF4FF            #2563EB          Text & Overlay · Docs · Track 2 timeline
+
+ Mint             #EAF9F0            #16A34A          Audio/VO · status Live · Track 3 timeline
+ Amber            #FEF6E7            #D97706          Status Needs Review / Draft
+
+Aturan kontras tint (usulan brief, ⚠ K6): aksen PRD pada tint-nya tidak lolos 4,5:1 untuk teks kecil (violet 4,13 ·
+mint 3,03 · amber 2,97 · sky 4,65). Maka: label pill/chip memakai --ds-ink-2 atau --ds-ink ; aksen hanya untuk
+dot 6px, garis kiri 3px, atau ikon. Untuk pill status dengan teks berwarna, pakai teks semantik S04 ( #1F7A4D di
+mint = 4,89; #9A5B00 di amber = 5,05).
+
+Aturan lain: warna jenuh hanya untuk konten (swatch kartu/frame), tidak pernah untuk chrome. Satu aksen (ungu).
+Tidak ada gradien dekoratif. Dark mode: menyusul ( belum ditentukan ), tapi token harus bisa dipasangkan.
+
+Swatch konten default (S04): 8 warna lembut — putih, abu, krem, kuning pucat, hijau pucat, biru pucat, ungu
+pucat, merah muda pucat + "Warna lain…" (picker). Hex tiap swatch: belum ditentukan .
+
+3.2 Tipografi
+   Keluarga utama: Geist (UI, judul, tombol, inspector). Manrope hanya sebagai opsi teks editorial/dokumen
+   (PRD). ⚠ K2: spec lama menghapus Manrope dari UI.
+   Font konten kartu/dokumen boleh pilihan user.
+ Peran                                         Ukuran / line-height / berat             Tracking         Sumber
+
+ Display (judul Home, judul dokumen)           32/38/650 (dokumen 40/48)                −0.02em          S04 ⚠ K12
+ Judul ruang (PRD)                             20–24, semi-bold, tight                                   PRD ⚠ K12
+ Title (panel, dialog)                         17/24/600                                −0.01em          S04
+
+ Body                                          14/20/400                                0                S04 = PRD (≥14)
+ UI (tombol, menu, input)                      13/18/500                                0                S04 (PRD: label ≥12)
+ Meta                                          12/16/450, --ds-ink-3                    +0.01em          S04
+ Dokumen body                                  16/26/400, kolom maks 720px              0                S04 = PRD
+
+Tidak ada teks UI < 12px. Judul grup menu 11px kapital (S04) hanya untuk judul grup, bukan teks aksi.
+3.3 Spasi, radius, bayangan, motion
+   Spasi (skala 4px): 4 8 12 16 20 24 32 48 . Padding halaman 32px desktop / 16px mobile. Antar-seksi 24–
+   32px. Padding kartu 12–16px.
+   Radius: kontrol 8, popover/menu 10, kartu 12, dialog 14. Tidak ada radius 32px.
+   Bayangan: kartu = border 1px saja, tanpa bayangan. --ds-shadow-pop: 0 8px 24px -6px
+   rgba(24,24,27,.16), 0 0 0 1px rgba(24,24,27,.06) hanya untuk menu, popover, toolbar mengambang.
+   Bayangan ringan saat hover/terpilih: nilai belum ditentukan .
+   Motion: --ds-ease-out: cubic-bezier(.23,1,.32,1) . Popover/menu masuk 160ms, keluar 120ms
+   ( scale(.97)→1 + opacity, origin dari trigger). Panel samping 220ms slide + opacity. Tombol :active {
+   transform: scale(.97) } 100ms. Dialog masuk 200ms scale(.98)→1 . Aksi keyboard (⌘K, shortcut alat)
+   tanpa animasi. prefers-reduced-motion → semua jadi fade 120ms. Skeleton shimmer 1,2s linear (mati saat
+   reduced-motion).
+
+3.4 Ukuran struktural
+ Elemen                             Nilai                                                 Sumber
+ Shell                              full-bleed 100vw×100vh, tanpa inset/radius/bayangan   S04 = PRD (tujuan)
+
+ Sidebar kiri                       220px, bisa diciutkan ke 64px icon-rail               PRD ⚠ K3
+ Top bar (semua halaman & board)    48px                                                  S04 (PRD tidak menyebut
+                                                                                          tinggi)
+ Canvas Left Tool Rail              56px                                                  PRD
+
+ Storyboard Left Asset & Template   280px                                                 PRD
+ Panel
+ Right Inspector                    280px (spec lama 264px)                               PRD ⚠ K3
+ Bottom Basic Timeline              170px, collapsible (tinggi saat collapsed: belum      PRD
+                                    ditentukan )
+
+ Docs reading column                maks 720px (toggle lebar penuh 1100px)                PRD / S04
+ Zoom control                       mengambang bawah-kanan                                S04
+ Dialog                             440 / 520px                                           S04
+
+ Target sentuh mobile               ≥ 44px                                                S04
+ Breakpoint mobile                  ≤ 760px; uji 1440×900 dan 390×844                     S04 / PRD
+
+
+3.5 Ikon & komponen dasar
+Ikon outline tipis 16–18px (gaya sama di seluruh app), label teks pada navigasi, tooltip + accessible name untuk
+tombol ikon saja. Satu logo (kotak hitam Tuntunly) di app dan halaman publik (S04; keputusan sementara, ⚠ K18).
+Fokus selalu terlihat.
+4. Unified Shell (satu untuk semua ruang)
+4.1 Struktur
+  +--------------+------------------------------------------------------------+
+  | Sidebar 220 | Top Bar 48                                                  |
+  | (-> 64 rail) | < Home / Nama Proyek Saved | Docs|Canvas|Storyboard|Sketch |
+  |              |                       [Connect AI o] [Preview*] [Export]   |
+  | logo Tuntunly+------------------------------------------------------------+
+  | Home         |                                                            |
+  | Projects     |   Konten ruang (full-bleed)                                |
+  | Templates    |                                                            |
+  | Activity     |                                                            |
+  | Trash        |                                                            |
+  | -- Folders --|                                                            |
+  | (tab warna) |                                                             |
+  | ------------ |                                                            |
+  | Connect AI o |                                                            |
+  | Settings     |                                                            |
+  +--------------+------------------------------------------------------------+
+   * Preview hanya di Storyboard. o = dot status MCP (hijau / abu)
+
+
+
+
+4.2 Sidebar kiri ( LIVE parsial → BARU v16 )
+   Atas: logo Tuntunly + nama workspace ▾ (menu: akun, workspace, Settings, keluar).
+   Menu utama (PRD): Home , Projects , Templates , Activity , Trash . ⚠ K7 (v15.8 punya Recent , Saved ).
+   Tengah: Folders (tab folder pastel kecil, nama + jumlah).
+   Dalam proyek: pohon halaman Docs di bawah proyek (seperti Notion).
+   Bawah: Connect AI (dengan dot status MCP: hijau = terhubung, abu = belum) dan Settings.
+   Item aktif: latar --ds-accent-soft + ikon/teks --ds-accent (⚠ K9).
+   Collapse: ⌘\ atau tombol ☰; ke 64px icon-rail dengan tooltip. State diingat. Saat masuk board, boleh otomatis
+   diciutkan.
+   Tidak ada kartu akun besar atau blok promosi AI di sidebar.
+
+4.3 Top Bar — identik di Docs, Canvas, Storyboard, Sketch (PRD wajib)
+ Zona             Isi
+ Kiri              ← Home / breadcrumb Nama Proyek (klik = rename inline) + indikator Saved (teks hanya saat
+                  Saving/Error/Offline; selain itu ikon kecil)
+ Tengah (selalu   Segmented tabs berurutan Docs · Canvas · Storyboard · Sketch . Berpindah ruang hanya lewat tab
+ ada)             ini atau tombol eksplisit Send to …
+ Kanan             Connect AI (menampilkan status MCP), Preview (hanya Storyboard), Export , avatar presence (manusia
+                  + AI, hanya akses nyata), menu ⋯
+
+State tab: default / hover ( --ds-bg-muted ) / aktif (pill #141414 , ⚠ K9) / focus ring ( --ds-accent ). Tab tidak
+pernah disabled: tab ruang yang belum berisi tetap bisa diklik dan menampilkan empty state-nya.
+
+4.4 Panel kanan kontekstual
+Lebar 280, --ds-bg , border kiri 1px. Muncul saat ada seleksi atau dipin; tanpa menggeser kanvas (overlay, atau
+translate 220ms). Hapus sidebar kanan "Related: Spaces in this project" (duplikat tab atas). Panel "Terkait" Docs
+(opsional): tertutup default, dibuka lewat ikon ⓘ (S04).
+4.5 Mobile (≤760px)
+Top bar 48 (☰, judul, aksi utama) + sidebar sebagai drawer kiri. Tanpa bottom tab. Judul board selalu terlihat
+(ellipsis). Switcher ruang tepat di bawah top bar. Panel properti = bottom sheet (snap 40%/90%, drag-to-dismiss).
+Zoom disembunyikan (pinch). Tombol New tersedia di top bar. Layout Storyboard 4-zona di mobile: belum
+ditentukan ⚠ K16.
+
+
+
+
+5. Daftar layar & modul
+Legenda Fase (PRD §7): P0 Fondasi & Shell · P1 Home & Canvas · P2 Storyboard & 5 Template · P3 Selective MCP &
+Polish.
+
+ #        Layar / modul                              Fase                              Status
+ 5.1      Unified Top Bar (spec komponen)            P0                                BARU v16
+ 5.2      Home Dashboard                             P1                                BARU v16
+ 5.3      Template Picker / halaman Templates        P1 (picker) · P2 (isi nyata)      BARU v16 · PLANNED
+
+ 5.4      Halaman Proyek (ringkasan)                 P1                                ⚠ K15
+ 5.5      Docs                                       P0 (hapus sidebar ganda) · P1     LIVE → disempurnakan
+ 5.6      Canvas (+ Section/Moodboard)               P1                                BARU v16
+ 5.7      Storyboard & Basic Video Editor (4         P2                                BARU v16
+          zona)
+ 5.8      Sketch                                     P0–P1                             LIVE → shell baru + Insert to
+                                                                                       Storyboard
+
+ 5.9      Connect AI (dialog)                        P0                                LIVE → dirapikan
+
+ 5.1      Upload Modal & Asset Library               P2                                BARU v16
+ 0
+ 5.11     Activity & status AI                       P1                                LIVE → disempurnakan
+ 5.12     Auth, halaman publik, waiting list         P0 (Terms) · P3                   LIVE → disempurnakan
+                                                     (penyeragaman)
+ 5.13     Settings, Trash                            P1                                LIVE
+ 5.14     Mobile pass (390px)                        P3                                BARU
+
+
+
+5.1 Unified Top Bar — spec komponen (P0)
+Tujuan: orientasi tidak pernah hilang saat pindah ruang. Layout: lihat §4.3. Komponen: Breadcrumb (rename
+inline), SaveIndicator , SegmentedTabs(4) , ConnectAIButton(status) , PreviewButton , ExportButton ,
+ PresenceAvatars , Menu . States:
+
+
+ State                       Tampilan
+ Normal                      Tab aktif menyala; Saved ikon kecil
+ Saving                      Spinner kecil + "Saving…"
+ Error / offline             Teks merah --ds-danger + tombol "Retry"; data lokal tetap ditahan
+
+ MCP terhubung               Dot hijau + "Claude terhubung" (nama klien nyata) pada tooltip
+ State                   Tampilan
+ MCP belum               Dot abu + label Connect AI
+
+ Export (v16 awal)       Hanya format yang benar-benar ada. MP4 = disabled "Segera hadir" (PLANNED P3)
+
+
+
+5.2 Home Dashboard (P1)
+Tujuan: user langsung memilih format atau melanjutkan kerja. Gabungan Sonola (Quick Start) + Floe
+(folder/filter/kartu) + Oku (kartu pratinjau). Above-the-fold memprioritaskan kerja, tanpa hero banner.
+
+  +---------+------------------------------------------------------------------+
+  | Sidebar | [ Search projects, templates...   Cmd+K ]        [ + New Project ]|     top bar 48
+  | 220     +------------------------------------------------------------------+
+  |         | Home                                                             |
+  |         |                                                                  |
+  |         | FOR YOU                                                          |
+  |         | +---------+ +---------+ +---------+ +---------+                  |
+  |         | | 9:16    | | 16:9    | | 4:5     | | Blank   | 4 kartu format |
+  |         | | Reels | |Explainer| | Feed      | | Board   |                  |
+  |         | +---------+ +---------+ +---------+ +---------+                  |
+  |         |                                                                  |
+  |         | FOLDERS                                                          |
+  |         | __        __       __                                            |
+  |         | /Iklan\   /Edukasi\ ...       kartu folder bertab pastel         |
+  |         | |3 projects|                                                     |
+  |         |                                                                  |
+  |         | RECENT PROJECTS                                                  |
+  |         | (Status v)(Date v)(Tags v)     (All)(Storyboard)(Canvas)(Docs)    |
+  |         | +--------+ +--------+ +--------+ +--------+ +--------+            |
+  |         | | thumb | | thumb | | thumb | | thumb | | thumb |                 |
+  |         | | Judul | |         | |        | |        | |        |            |
+  |         | | *Draft | |*Review | | *Live | |         | |        | 2 jam lalu|
+  |         | +--------+ +--------+ +--------+ +--------+ +--------+            |
+  +---------+------------------------------------------------------------------+
+
+
+
+Komponen:
+
+ Bagian         Spesifikasi
+ Search pill    Terpusat, placeholder Search projects, templates… , kbd ⌘K
+ (top)
+  + New         Satu-satunya tombol hitam primer di layar
+ Project
+
+ For You        Satu baris, 4 kartu format siap pakai: Reels 9:16 , Explainer 16:9 , Feed 4:5 , Blank Board . Klik =
+                langsung masuk kerja (Storyboard dengan rasio itu). Ikon rasio + nama; tinggi kartu: belum ditentukan
+ Folders        Kartu tabbed folder pastel (siluet folder tab, tanpa 3D) — nama + jumlah proyek ( 3 projects ) kiri bawah. Warna
+                per kategori memakai 4 tint §3.1; pemetaan kategori→warna: belum ditentukan ⚠ K14
+ Recent         Filter bar pill dropdown ( Status , Date , Tags ) + pill tipe ( All · Storyboard · Canvas · Docs , dengan
+ Projects       counter bila perlu) + grid kartu
+ Kartu          Thumbnail render asli (rasio 16:10, object-fit: cover , letterbox bila storyboard); ikon tipe 14px; judul 14/600 1
+ proyek         baris ellipsis; meta 12px "Proyek · 2 jam lalu"; status pill ( Draft , Needs Review , Live ). Hover: border --ds-
+                line-strong + tombol ☆ dan ⋯
+
+ Grid           repeat(auto-fill, minmax(240px, 1fr)) , gap 16 → target 5 kolom di 1440 (S04). ⚠ K11
+
+
+Note data: status Draft/Needs Review/Live/Updating per proyek belum ada di database (butuh perubahan
+skema → perlu izin Irfan). Sampai disetujui, tampilkan hanya status yang bisa diturunkan dari data nyata, atau
+sembunyikan pill. ⚠ K10. Note/prompt/kartu Canvas tidak tampil sebagai item Home.
+
+States:
+ State           Tampilan
+ Kosong (user    Quick Start tetap tampil (4 kartu). Folders: teks abu "Kelompokkan proyek ke dalam folder". Recent: satu ilustrasi
+ baru)           kecil + "Mulai proyek pertama" + [New Project] . Satu CTA saja
+ Loading         Skeleton kartu ( --ds-bg-muted , shimmer 1,2s); tinggi sama dengan kartu final (tanpa layout shift)
+ Error           Banner tipis di atas daftar: "Gagal memuat proyek · [Coba lagi]". Quick Start tetap berfungsi
+ Filter tanpa    "Tidak ada proyek untuk filter ini · [Reset filter]"
+ hasil
+ Aktif / hover   Lihat tabel kartu
+
+
+
+5.3 Template Picker & halaman Templates (P1 bentuk · P2 isi)
+Tujuan: memilih template scene tanpa bingung. Sumber template: skill-development ( templates-
+manifest.json ).
+
+   Pintu masuk: (a) strip For You di Home, (b) menu sidebar Templates , (c) tab Templates di panel kiri Storyboard
+   (§5.7).
+   Layout halaman Templates: judul + filter fungsi (pill): Hook · UI Showcase · Split Compare · Sketch Reveal
+   · CTA ; grid kartu template dengan pratinjau animasi singkat (play on hover; tanpa autoplay masif), nama,
+   durasi, tint Violet kecil sebagai penanda "Template Scene".
+   Kartu template: thumbnail 16:10 · nama · fungsi · tombol sekunder Use template .
+   States: Kosong PLANNED — "Belum ada template. Katalog dimuat dari skill-development." (tanpa kartu palsu) ·
+   Loading skeleton · Error "Katalog tidak bisa dimuat · [Coba lagi]" · Hover = preview animasi · Aktif (dipilih) =
+   border --ds-accent + --ds-accent-soft .
+   Nama 5 template inti: belum ditentukan (diekstrak di Fase 2).
+
+
+5.4 Halaman Proyek (ringkasan) — ⚠ K15
+Spec lama (S04 §2.3, [MODEL] ) mengusulkan: klik proyek → ringkasan (judul, deskripsi, tiga ubin "Canvas ·
+Storyboard · Docs" dengan thumbnail+jumlah isi, daftar dokumen). PRD v16 tidak menyebutkan halaman ini. Brief:
+desain sebagai opsional, pakai token yang sama; jangan dijadikan prioritas sampai Irfan menjawab.
+
+
+5.5 Docs (P0 → P1)
+Tujuan: ruang baca/tulis brief, naskah, riset. Referensi: Oku + Notion/Plate. Shell sama dengan ruang lain (top bar
+§4.3 lengkap dengan 4 tab).
+
+  ┌ Sidebar 220 (pohon halaman) ┬─────────────────────────────────────────┐
+  │ Project: Iklan kopi         │ [Top bar identik, tab Docs aktif]       │
+  │ Pages +                     ├─────────────────────────────────────────┤
+  │ ▸ Brief                     │      ┌── Reading column ≤720 (#F9F7F3) ─┐│
+  │ ▸ Naskah                    │      │ (Add icon)(Add cover)            ││
+  │ ▸ Untitled …                │      │ Judul 40/48                      ││
+  │ + New page                  │      │ / slash menu · tabel · callout   ││
+  │ Trash                       │      │ [Send selection to Canvas |      ││
+  │                             │      │ Storyboard] (kontekstual)        ││
+  └─────────────────────────────┴──────┴──────────────────────────────────┴┘
+     (TIDAK ADA sidebar kanan "Related")
+
+
+
+   Perbaikan dari v15.8: hapus sidebar kanan "Related: Spaces in this project"; tab Docs · Canvas · Storyboard
+   · Sketch selalu tampil.
+   Komponen: judul besar, ikon + sampul opsional, slash menu / , @ menaut proyek/board/frame, toolbar format
+   mengambang saat seleksi, tabel, callout, TOC, tombol Send selection to Canvas / Storyboard (muncul saat
+   teks terseleksi), toggle lebar baca 720 ↔ 1100, badge Saved .
+   States: Kosong = judul "Untitled" + placeholder "Ketik / untuk memulai" · Loading = skeleton 3 baris teks · Error
+   simpan = badge merah "Not saved · Retry" + draf lokal dipulihkan ("We restored a draft…" sebagai banner tipis,
+   bisa ditutup) · Aktif = fokus di blok, toolbar format muncul.
+   Dokumen bisa muncul di Canvas sebagai kartu tautan (satu objek dokumen).
+
+
+5.6 Canvas (P1)
+Tujuan: menata ide & referensi: papan bebas, klik lalu langsung ketik, tanpa form/popup. Referensi: Milanote (rail &
+kartu), Inspiration Board (section).
+
+  +-------+------+-----------------------------------------------------------+
+  |Sidebar| Top bar 48 identik (tab Canvas aktif)                            |
+  |(ciut) +------+-----------------------------------------------------------+
+  |       | Rail | permukaan #F4F4F5                                         |
+  |       | 56 |                                                             |
+  |       | Sel | +-- V1 ----------------------------------------------+ |
+  |       | Note | | Deskripsi / link | +-----+ +-----+ +-----+ +-----+ | |
+  |       | Text | | (kolom kiri)      | | img | | img | | img | | img | | |
+  |       | Sect | +-----------------------------------------------------+ |
+  |       | Img | +-- V2 ----------------------------------------------+ |
+  |       | Link | | ...                                                   | |
+  |       | Line | +-----------------------------------------------------+ |
+  |       | Draw |                               +-----------+ [ - 100% + ] |
+  |       |      |                               | Inspector | zoom kanan- |
+  |       | Trash|                               |   280     | bawah         |
+  +-------+------+-------------------------------+-----------+---------------+
+
+
+
+(rail: ikon digambar oleh desainer; singkatan di wireframe hanya penanda urutan)
+
+Left Vertical Tool Rail 56px (urut atas→bawah): Select , Note , Text , Column / Section , Image / Upload ,
+ Link , Connector Line , Draw , … Trash (paling bawah). To-do: Milanote punya, PRD hanya menyebut di tabel
+referensi; tidak masuk rail PRD ⚠ K8. Tooltip: nama + shortcut.
+
+Perilaku:
+
+   Klik/drag alat dari rail → langsung membuat kartu di kanvas. 0 dialog. Note dibuat inline; ketik langsung.
+   Column / Moodboard Section: kontainer berlabel ( V1 , V2 , …) dengan kolom deskripsi/link kiri + grid referensi
+   kanan, dengan ruang napas. ⚠ K8 (Section vs keputusan lama "tanpa Frame/Section").
+   Setiap kartu/grup punya aksi cepat Send to Storyboard → toast "Frame 05 dibuat · Open". User tetap di
+   Canvas. Tanpa seleksi: aksi disabled dengan tooltip "Pilih kartu dulu".
+   Konektor putus-putus; kartu putih, border --ds-line , radius 12, tanpa bayangan; tinggi kartu mengikuti isi (min
+   80px); ikon tipe 14px muncul saat hover, bukan label tipe.
+   Tipe kartu inti (batasi!): note, teks, gambar, link, dokumen (kartu tautan), section. Jangan tambah tipe mikro
+   baru.
+   Klik kanan: Salin, Duplikat, Kunci, Ke depan/belakang, Send to Storyboard, Send to AI, Hapus.
+   Panel properti kanan (280, muncul saat seleksi): Isi/warna, Garis, Teks, Ukuran & posisi (X/Y/W/H), Kunci, Susun.
+   Multi-seleksi: rata/sebar + "Kirim ke Storyboard sebagai frame".
+    Comment pin (Inspiration Board): belum ditentukan — belum ada sistem komentar ⚠ K17.
+
+States:
+
+ State                    Tampilan
+ Kosong                   Satu kalimat abu di tengah "Klik dua kali untuk menulis, atau tempel gambar" + rail. Satu CTA. (v15.8
+                          punya 3–4 tombol; kurangi)
+ State                      Tampilan
+ Loading                    Rail tampil, area kanvas skeleton tipis + "Memuat board…"
+
+ Error / offline            Banner tipis atas kanvas: "Offline · perubahan ditahan di browser"; badge Saved jadi merah
+ Aktif                      Kartu terpilih: outline --ds-accent 1.5px + handle; alat aktif di rail: latar --ds-accent-soft +
+                            ikon --ds-accent
+ AI sedang                  Avatar presence AI di top bar + tag nama di kartu yang diubah AI (hanya dari data nyata; presence
+ membaca/menulis            kedaluwarsa 75 dtk)
+
+
+
+5.7 Storyboard & Basic Video Editor (P2) — modul terbesar
+Tujuan: menyusun scene video yang diisi AI lewat template dan dirapikan manusia. Layout editor 4 zona familier
+(Canva + CapCut Web). Pratinjau memakai @remotion/player .
+
+  Framing wajib: ini bukan "editor video lengkap". Hierarki visual: Template/scene dari AI = fokus; timeline =
+  alat finishing sekunder. ⚠ K1.
+
+  ┌ Sidebar(ciut) ┬ Top bar 48 (tab Storyboard aktif; [Preview] [Export]) ─────────┐
+  ├───────────────┴───────┬─────────────────────────────┬──────────────────────────┤
+  │ LEFT PANEL 280        │ CENTER STAGE                │ RIGHT INSPECTOR 280      │
+  │ [Templates|Text &     │                             │ (kontekstual)            │
+  │ Media|Frames]         │   ┌───────────────┐         │ Scene/Template dipilih: │
+  │                       │   │ @remotion/    │ rasio │ Headline ____________      │
+  │ Hook          ▸ ▢▢▢   │   │ player        │ 9:16 / │ Accent Word _________     │
+  │ UI Showcase   ▸ ▢▢▢   │   │ (klik teks = │ 16:9 / │ Background [swatch]        │
+  │ Split Compare ▸ ▢▢▢   │   │ edit inline) │ 1:1 / │ SFX Preset [Select]         │
+  │ Sketch Reveal ▸ ▢▢▢   │   │               │ 4:5     │ Motion Speed [Segmented]│
+  │ CTA           ▸ ▢▢▢   │   └───────────────┘         │ Teks manual dipilih:     │
+  │                       │   Frame 3/12 · 0:24 total   │ Tipografi/warna/align/ │
+  │                       │                             │ animasi masuk-keluar     │
+  ├───────────────────────┴─────────────────────────────┴──────────────────────────┤
+  │ BOTTOM BASIC TIMELINE 170 (collapsible)   ▷ 00:00 / 00:30    [zoom −+]         │
+  │ T1 Scene/Template (violet) │■■■■■│■■■■■■■│■■■■│    ← trim edge, drag urutan    │
+  │ T2 Text & Overlay (sky)    │ ▭▭    │   ▭▭▭    │    ← drag geser start/end      │
+  │ T3 Audio/VO & SFX (mint)   │ ~~~~~~│ ◆   ◆    │    ← penanda VO & marker SFX   │
+  │ playhead │                                                                     │
+  └────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+Zona 1 — Left Asset & Template Panel (280px, 3 tab):
+
+ Tab               Isi
+ Templates         Katalog template dari skill-development: pratinjau animasi singkat, dikelompokkan fungsi (Hook, UI Showcase,
+                   Split Compare, Sketch Reveal, CTA)
+  Text &           Tambah blok teks manual · Upload Dropzone (§5.10) · tarik aset dari Canvas dan Sketch
+ Media
+
+ Frames            Daftar vertikal urutan scene untuk lompat cepat: thumbnail sesuai rasio + nomor + durasi; seret untuk
+                   mengurutkan; + di bawah
+
+Zona 2 — Center Stage: render real-time @remotion/player dalam rasio terpilih ( 9:16 , 16:9 , 1:1 , 4:5 ;
+custom W×H 64–4000px dari keputusan lama ⚠ K13). Direct manipulation (human touch): klik teks/elemen
+untuk edit inline, geser posisi X/Y, ubah ukuran — tanpa menyentuh kode atau memanggil AI. Padding stage ±48.
+Info kecil di atas: Frame 3 / 12 · 0:24 total .
+
+Zona 3 — Right Inspector (280px, ala Figma):
+
+   Scene/Template dipilih: form dihasilkan otomatis dari JSON Schema template (contoh field: Headline ,
+    Accent Word , Background , SFX Preset , Motion Speed ). Pemetaan tipe → kontrol: string → input; warna →
+   swatch+picker; enum → Select kustom / Segmented (≤4 opsi); angka → input scrub.
+   Teks manual dipilih: tipografi, warna, alignment, animasi masuk/keluar sederhana.
+   Bagian lipat: judul 12/600 kapital --ds-ink-2 + chevron; baris kontrol 32px; pasangan X/Y, W/H grid 2 kolom.
+   Bagian Arahan untuk AI (Narasi/VO, Teks layar, Gerak, Kamera, Transisi, SFX, Prompt) + tombol Salin arahan
+   untuk AI : ada di v15.8/S04; nasib di v16 belum ditentukan ⚠ K13.
+
+Zona 4 — Bottom Basic Timeline (170px, collapsible): playhead, Play/Pause , Zoom Timeline , indikator waktu
+ 00:00 / 00:30 . 3 track terkunci (jangan tambah track):
+
+
+ Track                     Tint       Interaksi
+ 1 · Scene / Template      Violet     Blok durasi tiap scene; drag edge = trim durasi; drag-drop = tukar urutan
+ 2 · Text & Overlay        Sky        Tambah teks baru; geser blok kiri/kanan = start/end frame
+
+ 3 · Audio / VO & SFX      Mint       Penanda durasi VO + marker SFX agar user menyelaraskan geseran teks
+
+Gaya blok (Ref #7): latar tint + garis aksen kiri 3px; label di dalam blok ≥12px, warna ink. Snap 0,1 dtk dengan
+tooltip angka (S04). Scrub playhead = preview langsung di stage.
+
+Top bar tambahan: Preview (putar di stage) dan Export (MP4 PLANNED ).
+
+States:
+
+ State                  Tampilan
+ Storyboard baru        Dialog "Pilih ukuran" (preset: Reels 9:16, Explainer 16:9, Feed 4:5, Persegi 1:1, + Ukuran khusus) atau
+                        langsung dari kartu For You di Home. ⚠ K13
+
+ Kosong (tanpa scene)   Panel kiri tab Frames "Belum ada frame" + [+ Tambah frame] ; stage menampilkan area rasio
+                        kosong dengan CTA "Pilih template di kiri"; timeline kosong tanpa blok palsu
+ Template belum         Tab Templates: "Belum ada template (katalog dari skill-development belum dimuat)". Editor manual
+ tersedia (PLANNED)     tetap berfungsi
+
+ Loading player         Skeleton rasio + spinner kecil; timeline disabled sampai siap
+ Error render/preview   Overlay di stage: "Preview gagal · [Coba lagi]" + detail singkat di tooltip
+ Scene dipilih          Blok T1 outline --ds-accent , inspector menampilkan form schema
+ Teks dipilih           Handle di stage + inspector teks
+
+ Ditulis AI             Scene yang diubah AI diberi tanda "AI" (dot violet) hanya bila data aktivitas nyata; user dapat mengedit
+                        setelahnya (human touch)
+ Timeline collapsed     Hanya bar kontrol (tinggi belum ditentukan )
+
+
+
+5.8 Sketch (P0–P1)
+Tetap ruang gambar tangan terpisah ( @excalidraw/excalidraw ) di dalam Unified Top Bar yang sama (tab Sketch
+aktif). Floating dock alat gambar di bawah; tombol Library (internal, tersimpan di produk, tidak keluar ke situs
+lain) di kanan atas; tombol cepat Insert to Storyboard (coretan edukator → dianimasikan template Sketch
+Reveal , PLANNED sampai template ada). Hapus tautan "Browse libraries"/Help eksternal bawaan Excalidraw.
+States: kosong = kanvas putih + hint "Mulai menggambar" · loading Excalidraw = skeleton + spinner · error = banner
++ data lokal tetap · Insert to Storyboard tanpa seleksi = disabled + tooltip.
+
+
+5.9 Connect AI (dialog, P0)
+Satu pintu masuk: tombol Connect AI di top bar (+ baris di footer sidebar). Dialog 520px.
+  ┌──────────────────────────────────────────────────────────┐
+  │ Connect AI ke "Iklan kopi susu"                    ( × ) │
+  │ Salin prompt ini ke Claude, ChatGPT, Cursor, atau AI     │
+  │ lain milikmu.                                            │
+  │ ┌──────────────────────────────────────────────────────┐ │
+  │ │ Hubungkan dirimu ke board Tuntunly-ku lewat MCP:     │ │
+  │ │ https://…/mcp … lalu baca board-nya.   (3–4 baris)   │ │
+  │ └──────────────────────────────────────────────────────┘ │
+  │ [ Copy setup prompt ]            (tombol primer, ✓ Tersalin 1,5 dtk)│
+  │ AI chat di web? Tempel URL ini di Settings → Connectors [Copy URL] │
+  │ Izin: (•) Baca & tulis    ( ) Baca saja     (Segmented) │
+  │ ──────────────────────────────────────────────────────── │
+  │ ● Menunggu AI terhubung…   →   ✓ Claude terhubung · 2 dtk lalu · [Cabut] │
+  │ Opsi lanjutan ▸ (Connector desktop, token manual)        │
+  └──────────────────────────────────────────────────────────┘
+
+
+
+Aksen: kartu status koneksi adalah kartu aksen fokus (tint --ds-accent-soft ) — satu-satunya blok berwarna di
+dialog. Tombol primer di sini boleh memakai --ds-action hitam (konsisten satu primer per viewport). States:
+Menunggu (dot abu animasi lembut, mati saat reduced-motion) · Terhubung (✓ hijau + nama klien + waktu nyata +
+Cabut) · Gagal/ditolak (teks merah + saran) · Prompt tersalin (✓ 1,5 dtk). Status berubah tanpa reload. Tanpa fokus
+otomatis pada tautan.
+
+
+5.10 Upload Modal & Asset Library (P2)
+   Upload Modal (Ref #7): dropzone lega (garis putus-putus, ikon, "Seret file atau klik untuk memilih") + thumbnail
+   grid hasil unggah; daftar file dengan tombol eye preview; progres per file; tombol Add to project . States:
+   kosong · menyeret (border --ds-accent ) · mengunggah (progres) · error per file (merah + retry) · selesai.
+   Asset Library: panel kanan "Aset" (ikon ▦ di toolbar): pencarian + tab Project · Shapes & icons · Mine ;
+   seret ke kanvas. Tanpa tautan eksternal; library Excalidraw bawaan disembunyikan.
+
+
+5.11 Activity & status AI (P1)
+   Sidebar Activity → halaman feed dikelompokkan per hari; kolom maks 960px; baris = avatar pelaku
+   (manusia/AI) + aksi + objek tertaut + waktu relatif; filter: proyek, pelaku. Klik baris membuka objeknya.
+   Kartu aksen fokus (Margin) — "AI Status": menampilkan status koneksi MCP nyata (terhubung / terakhir
+   akses) dan ringkasan aktivitas AI nyata. Lokasi pasti (Home? Activity?): belum ditentukan ⚠ K14. Dilarang:
+   metrik/insight palsu.
+   States: kosong "Belum ada aktivitas" · loading skeleton baris · error + Coba lagi · filter tanpa hasil.
+
+
+5.12 Auth, halaman publik, waiting list (P0 Terms · P3 penyeragaman)
+   Auth: satu kolom 360px di tengah, logo di atas. Tombol: Google (disabled + "Segera hadir"), Email. Terms = teks
+   kecil "Dengan melanjutkan, kamu setuju dengan Ketentuan & Privasi" — bukan checkbox pemblokir (bug
+   v15.8: checkbox Terms terkunci). Daftar dengan kode undangan: field yang sama + "Kode undangan".
+   Public ( /waiting-list , landing): satu logo, satu aksen, satu font; permukaan --ds-bg-paper . Isi copy: tunggu
+   positioning final (⚠ K1).
+   States: error validasi inline (merah, 12px) · loading tombol (spinner, lebar tetap) · sukses.
+
+5.13 Settings & Trash (P1)
+Shell sama. Settings: navigasi di sidebar (isi sidebar diganti, tombol ← Back ); form satu kolom 560px, tanpa kartu-
+dalam-kartu; simpan otomatis per field dengan toast kecil, atau tombol Simpan aktif hanya bila ada perubahan.
+Trash: daftar item dihapus + Restore / Hapus permanen (dialog konfirmasi). Kosong: "Sampah kosong".
+5.14 Mobile pass 390×844 (P3)
+Lihat §4.5. Wajib: judul board terlihat, tanpa kontrol tumpang tindih, target ≥44px, panel = bottom sheet, tanpa
+scroll samping. Home: 2 kolom (atau 1) kartu; Quick Start menggulir horizontal. Storyboard di mobile: belum
+ditentukan ⚠ K16.
+
+
+
+
+6. Inventaris komponen
+ Komponen              Varian / spesifikasi ringkas                                   State wajib                     Dipakai di
+
+ Button                Primer ( --ds-action hitam), Sekunder (border), Ghost,         default, hover, focus, active   Semua
+                       Destruktif. Tinggi 32 (sm 28, mobile 44), radius 8, 13/500     ( scale .97 ), disabled
+                                                                                      (opacity .45 + tooltip
+                                                                                      alasan), loading
+
+ Segmented Tabs        Top bar ruang (4 item) & ≤4 opsi pendek; track --ds-bg-        default, hover, aktif, focus    Top bar,
+                       muted ; aktif pill                                                                             Inspector
+ Select kustom         Trigger tinggi 32 (mobile 44), radius 8, border --ds-          closed, open, selected,         Filter,
+                       line-strong , chevron 14; menu item 32, ✓ untuk                disabled, error                 Inspector,
+                       terpilih; keyboard penuh, ARIA combobox; mobile =                                              Settings
+                       bottom sheet. 0 <select> native
+ Pill / Filter pill    Pill dengan counter ( Collections 5 ), dropdown                default, aktif, ada nilai       Home
+ dropdown              Status/Date/Tags
+
+ Status pill           Draft (amber), Needs Review (amber), Live (mint),              per status                      Kartu proyek,
+                       Updating (belum ditentukan) — dot aksen + label ink                                            Folder
+                       (§3.1)
+
+ Project card          Thumbnail 16:10, ikon tipe 14, judul 14/600, meta 12, status   default, hover, selected,       Home
+                       pill, ☆ ⋯ saat hover                                           skeleton, error thumb
+ Folder tab card       Siluet folder tab pastel + nama + jumlah                       default, hover, aktif, kosong   Home
+ Quick Start card      Ikon rasio + nama format                                       default, hover, focus           Home
+
+ Template card         Thumbnail + preview animasi on hover, nama, fungsi             default, hover (preview),       Templates,
+                                                                                      selected, skeleton              panel kiri
+ Sidebar item          Ikon 16 + label 13/500; aktif --ds-accent-soft                 default, hover, aktif,          Shell
+                                                                                      collapsed (rail) + tooltip
+
+ Top bar               §4.3                                                           lihat §5.1                      Shell
+ Tool rail             56px, tombol 36×36 ikon, tooltip nama+shortcut                 default, hover, aktif,          Canvas
+                                                                                      disabled
+
+ Floating              Pil putih radius 12, --ds-shadow-pop , padding 4, gap 2        sama                            Sketch (dock),
+ toolbar/dock                                                                                                         Zoom
+ Zoom control          Bawah-kanan: −, %, +, fit                                      default                         Canvas,
+                                                                                                                      Storyboard
+
+ Canvas card           Putih, border 1px, radius 12, min tinggi 80                    default, hover, selected,       Canvas
+ (note/teks/gambar/l                                                                  editing inline, dragging
+ ink/dokumen)
+ Section / Column      Label ( V1 ), kolom deskripsi kiri, grid kanan                 default, collapsed,             Canvas
+                                                                                      selected, drop-target
+ Connector line        Putus-putus, label opsional                                    default, selected               Canvas
+ Right Inspector       280, bagian lipat, auto-form dari JSON Schema                  none-selected, scene, text,     Storyboard,
+                                                                                      loading, error validasi         Canvas
+ Komponen             Varian / spesifikasi ringkas                                 State wajib                     Dipakai di
+ Schema form field    input teks, swatch+picker, Select, Segmented, number         default, focus, invalid,        Inspector
+                      scrub                                                        disabled
+ Timeline block       Tint + garis kiri 3px, trim handle, label                    default, hover, selected,       Timeline
+                                                                                   dragging, snap tooltip
+ Timeline track       Nama track + ikon kunci                                      default                         Timeline
+ header
+ Playhead &           Play/Pause, waktu, zoom                                      playing, paused, disabled       Timeline
+ transport
+ Remotion stage       Rasio terpilih, handle edit                                  idle, loading, error, editing   Storyboard
+                                                                                   text
+ Upload dropzone +    Eye preview, progres                                         idle, drag-over, uploading,     Upload modal
+ file list                                                                         error, done
+ Popover / Menu       Item 32, ikon 16 + label 13/500 + shortcut kanan; ≤3 grup;   open, hover, submenu            Semua
+                      destruktif merah paling bawah
+ Dialog               440/520, radius 14, scrim; hanya untuk keputusan             open, loading, error            Connect AI,
+                                                                                                                   hapus, buat
+                                                                                                                   storyboard
+ Toast                Bawah-tengah di atas toolbar, 13px, maks 1 aksi, 4 dtk       default, dengan aksi            Lintas ruang,
+                                                                                   (Open/Undo), error              simpan gagal
+ Tooltip              Delay 400ms pertama, lalu instan; berisi alasan bila         —                               Semua
+                      disabled
+ Banner tipis         Error/offline/draf dipulihkan                                info, warning, error            Docs, Canvas,
+                                                                                                                   Home
+ Skeleton             --ds-bg-muted , shimmer 1,2s linear                          —                               Semua daftar
+                                                                                                                   & thumbnail
+ Empty state          1 kalimat + maksimal 1 CTA (ilustrasi kecil opsional)        —                               Semua
+ Avatar presence      Manusia + AI, hanya akses nyata (≤75 dtk)                    aktif, idle                     Top bar
+ Status dot MCP       hijau/abu                                                    terhubung, belum, error         Sidebar, top
+                                                                                                                   bar
+ Kartu aksen fokus    --ds-accent-soft , satu per layar                            —                               Connect AI, AI
+                                                                                                                   Status
+
+
+
+
+7. Anti-patterns (dilarang)
+Visual
+
+ 1. Gaya serif editorial untuk judul (tetap Geist).
+ 2. Efek 3D/tekstur skeuomorphic pada folder (ambil siluet + warna saja).
+ 3. Monospace pada judul kartu.
+ 4. Glow, glassmorphism, gradien dekoratif, radius 32px, bayangan tebal pada kartu.
+ 5. Banner promosi hero besar yang mendorong daftar proyek ke bawah.
+ 6. Terlalu banyak warna pastel dalam satu panel; lebih dari satu kartu aksen fokus per layar; warna jenuh di
+    chrome.
+ 7. Teks --ds-ink-muted #8E8D88 untuk teks (gagal kontras); teks UI < 12px.
+ 8. Grid referensi terlalu rapat tanpa ruang napas.
+Struktur & perilaku
+
+ 9. Navigasi ruang ganda (sidebar kiri dan panel kanan "Related").
+10. Tab ruang yang hilang atau berubah antar-ruang; sidebar yang lenyap di Canvas/Storyboard/Sketch.
+11. Pindah ruang otomatis (mis. membuat frame lalu melempar ke Storyboard).
+12. Popup/form untuk membuat atau mengedit konten (note, teks); dialog hanya untuk keputusan.
+13. Tombol yang diam / checkbox pemblokir (bug Terms v15.8); tombol aktif tanpa hasil.
+14. <select> bawaan OS; confirm/prompt bawaan browser.
+15. Tautan atau tab baru ke domain luar dari fitur inti (library, help).
+16. Terlalu banyak jenis kartu mikro di Canvas; Timeline dengan lebih dari 3 track.
+17. Lebih dari 1 aksi primer hitam per viewport.
+
+Konten & positioning
+
+18. Copy "all-in-one video", "end-to-end video editor", atau kesan bersaing dengan Premiere/CapCut/Canva di
+    editing manual.
+19. Fitur palsu: tombol Export MP4 aktif, template palsu, kartu proyek contoh palsu, metrik atau "AI sedang
+    mengerjakan…" palsu, avatar AI tanpa akses nyata.
+20. Menampilkan note/prompt/kartu Canvas sebagai item Home.
+21. Mengkloning referensi persis; referensi hanya sumber pola.
+22. Mengarang token/nilai yang tidak ada di §3.
+
+
+
+
+8. Konflik & pertanyaan untuk Irfan
+Aturan: PRD v16 menang untuk desain; nilai yang dipakai di brief ini sudah ditandai. Jawaban Irfan akan
+memperbarui brief.
+
+ ID    Konflik / pertanyaan                                        Dipakai sementara di brief   Pertanyaan
+ K1    Positioning. PRD: "end-to-end … Storyboard/Basic Video      Positioning terkoreksi;      Tagline/hero/copy final
+       Editor", "pembeda utama". Koreksi 7 Des: bukan video all-   timeline = "human touch      apa? Boleh PRD
+       in-one; pembeda = alat edit yang membuat AI mengedit        finishing"                   §Positioning & §4.E
+       lebih baik via skill-development                                                         diperbarui?
+ K2    Font. PRD: Geist + Manrope (opsi dokumen). Spec 04:         Geist utama; Manrope hanya   Manrope tetap ada atau
+       Geist saja, Manrope dihapus. design.md (Okt) memakai        opsi editorial dokumen       dihapus?
+       Manrope
+ K3    Ukuran struktural. Sidebar PRD 220px + icon-rail 64px       Nilai PRD (220/64/280)       Setuju PRD? Rail 64px vs
+       vs spec 240px, ciut ke 0, "rail ikon tidak dipakai".                                     ciut penuh?
+       Inspector PRD 280px vs spec 264px
+
+ K4    Aksen. PRD #7B5CE1 / tint #F2EEFC vs spec 04                PRD; hover belum             Tentukan hover & pressed
+        #6E56CF / #F1EEFC (+ hover #5B45B8 ). Hover untuk          ditentukan                    #7B5CE1 ?
+        #7B5CE1 belum ada
+
+ K5    Neutral warm vs cool. PRD: app #F4F4F5 (cool), paper        PRD; sidebar #F7F7F8 (S04)   Sidebar bg pakai
+        #F9F7F3 (warm), line #E8E6E1 (warm), ink #141414 .                                       #F7F7F8 / #F4F4F5 /puti
+       Spec: bg #F7F7F8 , line #E6E6E9 , ink #18181B . Docs                                     h? Docs pakai paper hangat
+       bg spec #FFFFFF vs PRD paper. Latar sidebar tidak ada                                    (PRD)?
+       di PRD
+ K6    Kontras. #8E8D88 (Muted Ink PRD) = 3,33:1 di putih,         Teks meta #71717A ;          Setuju aturan ini?
+       melanggar target ≥4,5:1 (axe/visual-gate). Aksen tint        #8E8D88 hanya non-teks;
+       (violet 4,13 · mint 3,03 · amber 2,97) juga gagal sebagai   label pill = ink, aksen =
+       teks kecil                                                  dot/garis
+ID    Konflik / pertanyaan                                          Dipakai sementara di brief        Pertanyaan
+K7    Menu sidebar. PRD: Home, Projects, Templates, Activity,       Menu PRD                           Recent dan Saved
+      Trash + Folders. v15.8 live: Home, Recent, Saved, Activity,                                     dihapus/digabung ke
+      Trash. Spec: Beranda, Terbaru, Disimpan, Timeline, Proyek,                                      Projects?
+      Sampah
+K8    Canvas rail. (a) PRD: left rail 56px + Column/Section +       Rail PRD (Select, Note, Text,     Section/Column di Canvas
+      Draw; spec 04 & PLAN K2: toolbar bawah, tanpa                 Column/Section,                   disetujui (menggantikan
+      Frame/Section, Pen/Eraser dihapus (04) tapi                   Image/Upload, Link, Line,         keputusan Q5=A)? To-do
+      dipertahankan (PLAN K3). Milanote punya To-do , tidak         Draw, Trash); tanpa To-do         ikut? Pen+Eraser atau
+      ada di rail PRD. (b) "Section" = konsep Q5=B yang                                               hanya Draw?
+      sebelumnya ditolak
+K9    Aktif state. Sonola: ungu pastel; Margin: pill hitam          Sidebar aktif = accent-soft;      Setuju pembagian ini?
+                                                                    tab ruang aktif = pill hitam
+K10   Status proyek. Pill Draft / Needs Review / Live /             Pill ditampilkan hanya bila       Izinkan field status?
+      Updating butuh field status per proyek di database            data nyata                        Siapa/apa yang mengubah
+      (perubahan skema, perlu izin). Arti "Updating"?                                                 status?
+K11   Home vs target QA. Spec: ≥5 kolom × 2 baris kartu             Urutan PRD (For You →             Relaksasi target jadi "Quick
+      above-the-fold, header ≤120px. PRD menambah Quick             Folders → Recent)                 Start + ≥1 baris proyek di
+      Start + Folders + filter di atas daftar → target tidak                                          atas lipatan"?
+      mungkin terpenuhi
+K12   Skala judul. PRD judul ruang 20–24px; spec Display 32         Display 32/40 untuk Home &        Mana yang dimaksud PRD?
+      (Home) / 40 (dokumen)                                         dokumen; 20–24 untuk judul
+                                                                    ruang di top bar/panel
+K13   Storyboard detail. (a) Ukuran custom W×H (64–4000)            (a) kartu For You + opsi          Konfirmasi tiga hal ini?
+      dan dialog "pilih ukuran" lama vs kartu For You PRD, (b)      custom di Inspector (b) bagian
+      nasib bagian "Arahan untuk AI" dan Salin arahan               lipat "Arahan untuk AI"
+      untuk AI setelah Inspector berbasis schema, (c) toolbar       dipertahankan (c) toolbar
+      alat frame (Frame/Shape/Pen/Eraser) di v15.8 vs Text &        dihapus, alat lewat panel kiri
+      Media panel PRD
+
+K14   Pemetaan warna folder & kartu aksen fokus. Warna              belum ditentukan                  Kategori folder apa? Kartu
+      folder per kategori belum didefinisikan; kartu "AI                                              aksen fokus di Home atau
+      Insight/Connect AI" (Margin) belum punya lokasi pasti                                           Activity?
+
+K15   Halaman Proyek ringkasan (spec lama) tidak ada di PRD         Opsional, prioritas rendah        Dipakai atau dibuang?
+K16   Mobile Storyboard 4-zona. PRD tidak menjelaskan editor        belum ditentukan                  Mobile = hanya
+      video di 390px                                                                                  lihat/preview, atau edit
+                                                                                                      penuh?
+
+K17   Comment pin (Inspiration Board)                               Tidak digambar                    Fitur komentar masuk
+                                                                                                      scope?
+K18   Logo/nama. PRD: "Tuntunly Canvas"; domain Jadisatu;           Kotak hitam Tuntunly              Logo & nama final?
+       design.md lama: tiga lingkaran + "Jadisatu / Canvas";
+      spec: kotak hitam Tuntunly
+K19   Titik grid. v15.8 & spec memakai titik 24px di Canvas;        Titik opsional                    Pakai titik atau polos?
+      Milanote (Ref 4) permukaan polos #F4F4F5
+K20   Timeline. PRD: 3 track, 170px (Q2=C tersirat). Spec: 1        PRD                               Konfirmasi Q2=C, dan batas
+      track + opsional, 72px/28px. Menu "Timeline" lama →                                             "tidak lebih dari 3 track"?
+      Activity (P2)
+K21   Bahasa UI. PRD memakai label Inggris (Home, Projects,         Label Inggris di UI; copy brief   Konfirmasi UI Inggris?
+      Connect AI); PLAN K7: UI Inggris; spec 04: contoh label       ini Indonesia
+      Indonesia
+K22   Export MP4 & worker render (Fase 3) berpotensi                PLANNED , tombol disabled         Perlu persetujuan biaya
+      menambah biaya server                                                                           sebelum desain Export
+                                                                                                      dilanjutkan?
+9. Checklist QC desain
+Centang sebelum menyerahkan desain.
+
+Positioning & kejujuran
+
+   [ ] Tidak ada copy "all-in-one"/"end-to-end video". Timeline dipresentasikan sebagai finishing manusia.
+   [ ] Semua item PLANNED tampil disabled dengan alasan, atau disembunyikan.
+   [ ] Tidak ada data/aktivitas/metrik palsu; presence AI hanya dari akses nyata.
+
+Shell & navigasi
+
+   [ ] Top bar identik di Docs, Canvas, Storyboard, Sketch; tab berurutan Docs · Canvas · Storyboard · Sketch .
+   [ ] Tidak ada sidebar kanan "Related"; tidak ada navigasi ruang ganda.
+   [ ] Pindah ruang hanya lewat tab atau tombol eksplisit + toast "Open".
+   [ ] Shell full-bleed 1440×900, tanpa bingkai inset.
+
+Token & style
+
+   [ ] Hanya token §3; nilai lain ditandai belum ditentukan .
+   [ ] Satu aksen ungu; 1 tombol primer hitam per viewport; maksimal 1 kartu aksen fokus.
+   [ ] Radius 8/10/12/14; kartu border 1px tanpa bayangan; tidak ada 32px.
+   [ ] Geist dipakai; tidak ada serif/monospace di judul kartu.
+   [ ] Whitespace antar-seksi (24–32) > padding kartu (12–16).
+
+Layout per layar
+
+   [ ] Home: Quick Start 4 kartu → Folders → Recent (filter pill + kartu dengan status pill); tanpa hero banner.
+   [ ] Canvas: left rail 56px, Section dengan ruang napas, Send to Storyboard di tiap kartu/grup.
+   [ ] Storyboard: 4 zona (280 / stage / 280 / 170) dengan 3 tab kiri dan 3 track terkunci.
+   [ ] Inspector memetakan JSON Schema → kontrol (contoh field ada).
+
+State
+
+   [ ] Setiap layar punya state empty, loading (skeleton), error, active.
+   [ ] Empty state: satu kalimat + maksimal satu CTA.
+   [ ] Setiap tombol disabled punya tooltip alasan.
+
+Aksesibilitas & responsif
+
+   [ ] Kontras teks ≥4,5:1 (cek --ds-ink-3 , label pill, status).
+   [ ] Fokus terlihat di semua kontrol; prefers-reduced-motion ditangani.
+   [ ] 390×844: judul terlihat, target ≥44px, panel = bottom sheet, tanpa scroll samping.
+   [ ] 0 <select> native; ikon-saja punya accessible name + tooltip.
+
+Golden paths (target klik)
+
+   [ ] A Home → Reels 9:16 → Storyboard → klik 1 template → edit teks inline → Play : ≤ 7 klik.
+   [ ] B Storyboard → Text & Media → tambah teks → geser blok di Track 2 → ubah warna aksen di Inspector →
+   autosave: ≤ 4 aksi.
+   [ ] C Buat proyek → gambar di Sketch → Insert to Storyboard → template Sketch Reveal → atur durasi di
+   Track 1: ≤ 5 klik.
+   [ ] D Connect AI (1 tombol salin prompt + OAuth) → AI memanggil get_workspace_map → baca brief Docs →
+   pilih templateId → isi lewat patch_scene → user finishing manual. Desain harus menunjukkan status koneksi
+   dan hasil AI tanpa reload.
+
+
+
+
+Lampiran A — Fase eksekusi (ringkas, PRD §7)
+ Fase                Ruang lingkup desain
+ 0 Fondasi & Shell   Tutup sisa B8 (Terms bukan checkbox pemblokir, urutan tab Docs·Canvas·Storyboard·Sketch , hapus
+                     sidebar kanan ganda di Docs) + spec komponen Unified Top Bar
+ 1 Home & Canvas     Home (Quick Start + folder pastel + kartu Oku), Canvas (Left Vertical Rail + Section Moodboard + inline card
+                     creation); wireframe token spec CSS
+ 2 Storyboard & 5    @remotion/player , Right Inspector berbasis JSON Schema, Basic Timeline 3 track, 5 template inti dari
+ Template            skill-development
+ 3 Selective MCP     MCP routing 3 level ( map → scene → patch ), mobile pass B9, penyeragaman halaman publik, worker
+ & Polish            render MP4 ( PLANNED )
+
+
+
+
+Lampiran B — Kontrak MCP yang memengaruhi UI (PLANNED, Fase 3)
+get_workspace_map(projectId) → peta ringkas (~500 byte: judul Docs, ID frame + durasi, templateId ).
+get_scene(frameId) & get_template_schema(templateId) → satu scene/schema. patch_scene(frameId,
+jsonPatch) → perubahan kecil, divalidasi schema & taste gate sebelum ditulis. Implikasi UI: perubahan oleh AI
+harus tampak (tanda AI pada scene/blok, entri Activity dengan pelaku AI), dan input yang ditolak gate perlu
+ditampilkan sebagai pesan jelas — bentuk visualnya: belum ditentukan .
+
+
+
+Lampiran C — Referensi screenshot v15.8 (untuk memahami baseline)
+/workspace/canvas-report/shots/qa-v15.8/ (Home 10, Canvas 11, Docs 12–16, Activity 18–19, mobile 21–22) dan
+ /workspace/canvas-report/shots/qa-b6/ (Storyboard + panel kanan). Catatan baseline: Home kosong dengan
+satu CTA; Canvas punya toolbar bawah (Select, Hand, Pen, Eraser, Note, Text, Image, Line, Add) + 3 tombol aksi di
+empty state; Storyboard sudah punya daftar frame kiri + panel kanan Frame/Size/Background; Docs masih punya
+sidebar kanan "Related".
+

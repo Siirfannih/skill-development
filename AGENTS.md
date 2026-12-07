@@ -21,6 +21,7 @@ Cara kerja video, desain, dan naskah; satu model sudah cukup. File ini hanya pin
 | Desain statis | `claude/vibedesign/DESIGN-CORE.md` |
 | Rencana tertulis (PRD) | `claude/autopilot-prd/SKILL.md` |
 | Jadisatu Canvas | `claude/jadisatu-canvas/SKILL.md` |
+| Membangun atau mengubah UI Tuntunly Canvas (canvas.jadisatu.cloud) | `UI/tuntunly-canvas-v16/README.md` |
 | Mengubah skill, atau koreksi yang tampak umum | `claude/skill-steward/SKILL.md` |
 | Lainnya | tabel Rute di `PETA.md` |
 

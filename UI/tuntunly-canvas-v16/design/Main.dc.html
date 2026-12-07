@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600;650&display=swap">
+<style>
+body{margin:0}
+.qs:hover,.pc:hover{border-color:#D4D4D8 !important}
+</style>
+</helmet>
+<div style="width:100%;min-width:1280px;height:900px;display:flex;background:#F4F4F5;font-family:'Geist',system-ui,sans-serif;color:#141414;overflow:hidden">
+  <dc-import name="Sidebar" active="home" mcp="on" hint-size="220px,100%"></dc-import>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="height:48px;flex:none;box-sizing:border-box;background:#FFFFFF;border-bottom:1px solid #E8E6E1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px) minmax(0,1fr);align-items:center;padding:0 16px 0 24px">
+      <span></span>
+      <label style="height:32px;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;background:#F4F4F5;border:1px solid #E8E6E1;border-radius:999px;color:#71717A">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" placeholder="Search projects, templates…" aria-label="Search projects and templates" style="flex:1;min-width:0;border:0;background:transparent;outline:none;font:400 13px/18px 'Geist',system-ui,sans-serif;color:#141414">
+        <kbd style="font:500 12px/16px 'Geist',system-ui,sans-serif;color:#71717A;background:#FFFFFF;border:1px solid #E8E6E1;border-radius:6px;padding:1px 6px">⌘K</kbd>
+      </label>
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" style="height:32px;display:flex;align-items:center;gap:6px;padding:0 14px;border:0;border-radius:8px;background:#141414;color:#FFFFFF;font:500 13px/18px 'Geist',system-ui,sans-serif;cursor:pointer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New Project
+        </button>
+      </div>
+    </header>
+
+    <main style="flex:1;min-height:0;overflow:hidden;padding:28px 32px 32px;display:flex;flex-direction:column;gap:28px">
+      <h1 style="margin:0;font:650 32px/38px 'Geist',system-ui,sans-serif;letter-spacing:-0.02em">Home</h1>
+
+      <section aria-labelledby="h-foryou" style="display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-foryou" style="margin:0;font:600 11px/16px 'Geist',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#71717A">For you</h2>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+          <a href="Storyboard.dc.html" class="qs" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#FFFFFF;border:1px solid #E8E6E1;border-radius:12px;text-decoration:none;color:#141414">
+            <span aria-hidden="true" style="width:36px;height:44px;flex:none;display:grid;place-items:center"><span style="width:18px;height:32px;border:1.5px solid #141414;border-radius:3px"></span></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14px/20px 'Geist',system-ui,sans-serif">Reels</span><span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A">9:16 · Storyboard</span></span>
+          </a>
+          <a href="Storyboard.dc.html" class="qs" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#FFFFFF;border:1px solid #E8E6E1;border-radius:12px;text-decoration:none;color:#141414">
+            <span aria-hidden="true" style="width:36px;height:44px;flex:none;display:grid;place-items:center"><span style="width:32px;height:18px;border:1.5px solid #141414;border-radius:3px"></span></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14px/20px 'Geist',system-ui,sans-serif">Explainer</span><span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A">16:9 · Storyboard</span></span>
+          </a>
+          <a href="CanvasFrame.dc.html" class="qs" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#FFFFFF;border:1px solid #E8E6E1;border-radius:12px;text-decoration:none;color:#141414">
+            <span aria-hidden="true" style="width:36px;height:44px;flex:none;display:grid;place-items:center"><span style="width:24px;height:30px;border:1.5px solid #141414;border-radius:3px"></span></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14px/20px 'Geist',system-ui,sans-serif">Carousel</span><span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A">4:5 · Canvas</span></span>
+          </a>
+          <a href="Canvas.dc.html" class="qs" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:#FFFFFF;border:1px solid #E8E6E1;border-radius:12px;text-decoration:none;color:#141414">
+            <span aria-hidden="true" style="width:36px;height:44px;flex:none;display:grid;place-items:center;color:#141414"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 14px/20px 'Geist',system-ui,sans-serif">Blank Board</span><span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A">Canvas · ide &amp; referensi</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-folders" style="display:flex;flex-direction:column;gap:12px">
+        <h2 id="h-folders" style="margin:0;font:600 11px/16px 'Geist',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#71717A">Folders</h2>
+        <div style="display:flex;gap:16px">
+          <sc-for list="{{ folders }}" as="f" hint-placeholder-count="3">
+            <a href="#" style="width:176px;display:flex;flex-direction:column;text-decoration:none;color:#141414">
+              <span aria-hidden="true" style="width:64px;height:12px;background:{{ f.tint }};border:1px solid {{ f.edge }};border-bottom:0;border-radius:8px 8px 0 0;box-sizing:border-box"></span>
+              <span style="height:68px;box-sizing:border-box;background:{{ f.tint }};border:1px solid {{ f.edge }};border-radius:0 12px 12px 12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px">
+                <span style="font:600 14px/20px 'Geist',system-ui,sans-serif">{{ f.name }}</span>
+                <span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#5C5B57">{{ f.count }}</span>
+              </span>
+            </a>
+          </sc-for>
+          <button type="button" style="width:176px;height:80px;margin-top:0;align-self:flex-end;border:1px dashed #D4D4D8;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;font:500 13px/18px 'Geist',system-ui,sans-serif;color:#5C5B57;cursor:pointer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New folder
+          </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-recent" style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <h2 id="h-recent" style="margin:0 8px 0 0;font:600 11px/16px 'Geist',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#71717A">Recent projects</h2>
+            <sc-for list="{{ filters }}" as="d" hint-placeholder-count="3">
+              <button type="button" aria-haspopup="listbox" style="height:28px;display:flex;align-items:center;gap:4px;padding:0 8px 0 12px;border:1px solid #D4D4D8;border-radius:999px;background:#FFFFFF;font:500 12px/16px 'Geist',system-ui,sans-serif;color:#141414;cursor:pointer">{{ d }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8D88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            </sc-for>
+          </div>
+          <div role="tablist" aria-label="Project type" style="display:flex;gap:2px;padding:3px;background:#EFEFF1;border-radius:999px">
+            <sc-for list="{{ types }}" as="t" hint-placeholder-count="4">
+              <button type="button" role="tab" aria-selected="{{ t.sel }}" style="height:24px;display:flex;align-items:center;gap:6px;padding:0 12px;border:0;border-radius:999px;background:{{ t.bg }};box-shadow:{{ t.shadow }};font:500 12px/16px 'Geist',system-ui,sans-serif;color:{{ t.fg }};cursor:pointer">{{ t.label }}<span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A">{{ t.count }}</span></button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+          <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
+            <a href="{{ p.href }}" class="pc" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E8E6E1;border-radius:12px;overflow:hidden;text-decoration:none;color:#141414">
+              <span style="position:relative;aspect-ratio:16/10;background:#F4F4F5;border-bottom:1px solid #E8E6E1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;box-sizing:border-box">
+                <span style="position:absolute;z-index:2;left:8px;top:8px;display:flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 1px #E8E6E1;font:500 12px/16px 'Geist',system-ui,sans-serif;color:{{ p.stText }}"><span style="width:6px;height:6px;border-radius:50%;background:{{ p.dot }}"></span>{{ p.status }}</span>
+                <sc-if value="{{ p.isStory }}" hint-placeholder-val="{{ true }}">
+                  <span style="width:30%;height:100%;border-radius:4px;background:{{ p.c1 }}"></span>
+                  <span style="width:30%;height:100%;border-radius:4px;background:{{ p.c2 }}"></span>
+                  <span style="width:30%;height:100%;border-radius:4px;background:#FFFFFF;border:1px solid #E8E6E1;box-sizing:border-box"></span>
+                </sc-if>
+                <sc-if value="{{ p.isCanvas }}" hint-placeholder-val="{{ false }}">
+                  <span style="width:100%;height:100%;position:relative;display:block">
+                    <span style="position:absolute;left:4%;top:6%;width:38%;height:44%;background:#FFFFFF;border:1px solid #E8E6E1;border-radius:4px"></span>
+                    <span style="position:absolute;left:46%;top:6%;width:24%;height:60%;background:{{ p.c1 }};border-radius:4px"></span>
+                    <span style="position:absolute;left:74%;top:6%;width:22%;height:36%;background:{{ p.c2 }};border-radius:4px"></span>
+                    <span style="position:absolute;left:4%;top:58%;width:38%;height:34%;background:#FEF6E7;border-radius:4px"></span>
+                  </span>
+                </sc-if>
+                <sc-if value="{{ p.isDoc }}" hint-placeholder-val="{{ false }}">
+                  <span style="width:62%;height:100%;background:#F9F7F3;border:1px solid #E8E6E1;border-radius:4px;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px">
+                    <span style="width:60%;height:5px;border-radius:2px;background:#5C5B57"></span>
+                    <span style="width:100%;height:3px;border-radius:2px;background:#D4D4D8"></span>
+                    <span style="width:92%;height:3px;border-radius:2px;background:#D4D4D8"></span>
+                    <span style="width:96%;height:3px;border-radius:2px;background:#D4D4D8"></span>
+                    <span style="width:70%;height:3px;border-radius:2px;background:#D4D4D8"></span>
+                  </span>
+                </sc-if>
+              </span>
+              <span style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px">
+                <span style="display:flex;align-items:center;gap:6px;min-width:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8D88" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}" hint-placeholder-val="M0 0"/></svg>
+                  <span style="font:600 14px/20px 'Geist',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.title }}</span>
+                </span>
+                <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.meta }}</span>
+                </span>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const story = 'M3 3h18v18H3zM7 3v18M17 3v18';
+    const canvas = 'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z';
+    const doc = 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4';
+    const st = {
+      Draft: { tint: '#FEF6E7', dot: '#D97706', stText: '#9A5B00' },
+      'Needs Review': { tint: '#FEF6E7', dot: '#D97706', stText: '#9A5B00' },
+      Live: { tint: '#EAF9F0', dot: '#16A34A', stText: '#1F7A4D' }
+    };
+    const mk = (title, kind, meta, status, c1, c2) => Object.assign({
+      title, meta, status, c1, c2,
+      href: kind === 'story' ? 'Storyboard.dc.html' : kind === 'canvas' ? 'Canvas.dc.html' : 'Docs.dc.html',
+      isStory: kind === 'story', isCanvas: kind === 'canvas', isDoc: kind === 'doc',
+      icon: kind === 'story' ? story : kind === 'canvas' ? canvas : doc
+    }, st[status]);
+    const types = [['All', '12', true], ['Storyboard', '5', false], ['Canvas', '4', false], ['Docs', '3', false]]
+      .map(([label, count, sel]) => ({ label, count, sel: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? '#141414' : '#5C5B57', shadow: sel ? '0 0 0 1px #E8E6E1' : 'none' }));
+    return {
+      folders: [
+        { name: 'Iklan', count: '3 projects', tint: '#F2EEFC', edge: '#D9CFF6' },
+        { name: 'Edukasi', count: '5 projects', tint: '#EAF4FF', edge: '#C9DEF7' },
+        { name: 'Konten pribadi', count: '2 projects', tint: '#EAF9F0', edge: '#C6E8D3' }
+      ],
+      filters: ['Status', 'Date', 'Tags'],
+      types,
+      projects: [
+        mk('Iklan kopi susu', 'story', 'Storyboard · 2 jam lalu', 'Needs Review', '#3B2A20', '#E9D8C4'),
+        mk('Kelas AI untuk UMKM', 'story', 'Storyboard · kemarin', 'Draft', '#1F2A44', '#F2EEFC'),
+        mk('Moodboard rebrand', 'canvas', 'Canvas · 3 hari lalu', 'Live', '#7B5CE1', '#EAF4FF'),
+        mk('Brief klien Ayu', 'doc', 'Docs · 4 hari lalu', 'Draft', '', ''),
+        mk('Reels tips kasir', 'story', 'Storyboard · 1 minggu lalu', 'Live', '#0F766E', '#FEF6E7'),
+        mk('Riset hook Desember', 'doc', 'Docs · 1 minggu lalu', 'Draft', '', ''),
+        mk('Sketsa alur belajar', 'canvas', 'Canvas · 2 minggu lalu', 'Draft', '#16A34A', '#F2EEFC'),
+        mk('Promo bahan kue', 'story', 'Storyboard · 2 minggu lalu', 'Live', '#9A5B00', '#FEF6E7'),
+        mk('Explainer Tuntunly', 'story', 'Storyboard · 3 minggu lalu', 'Draft', '#141414', '#EAF4FF'),
+        mk('Referensi tipografi', 'canvas', 'Canvas · 1 bulan lalu', 'Live', '#2563EB', '#FEF6E7')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

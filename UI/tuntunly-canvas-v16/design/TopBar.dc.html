@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unified top bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600;650&display=swap">
+<style>
+body{margin:0}
+.tb-tab:hover{color:#141414}
+</style>
+</helmet>
+<header style="width:100%;min-width:1000px;height:48px;box-sizing:border-box;background:#FFFFFF;border-bottom:1px solid #E8E6E1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 12px;font-family:'Geist',system-ui,sans-serif;color:#141414">
+  <div style="display:flex;align-items:center;gap:4px;min-width:0">
+    <a href="Main.dc.html" aria-label="Back to Home" title="Home" style="height:32px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:8px;text-decoration:none;color:#5C5B57;font:500 13px/18px 'Geist',system-ui,sans-serif">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <span>Home</span>
+    </a>
+    <span aria-hidden="true" style="color:#D4D4D8;font:400 14px/18px 'Geist',system-ui,sans-serif">/</span>
+    <button type="button" aria-label="Rename project" style="height:32px;max-width:260px;padding:0 8px;border:0;background:transparent;border-radius:8px;font:600 14px/18px 'Geist',system-ui,sans-serif;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text">{{ project }}</button>
+    <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ true }}">
+      <span role="status" title="Saved" aria-label="Saved" style="display:grid;place-items:center;width:24px;height:24px;color:#8E8D88">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9 14 2 2 4-4"/></svg>
+      </span>
+    </sc-if>
+    <sc-if value="{{ isSaving }}" hint-placeholder-val="{{ false }}">
+      <span role="status" style="display:flex;align-items:center;gap:6px;padding:0 6px;font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A">
+        <span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;border:1.5px solid #D4D4D8;border-top-color:#5C5B57;box-sizing:border-box"></span>Saving…
+      </span>
+    </sc-if>
+    <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+      <span role="alert" style="display:flex;align-items:center;gap:8px;padding:0 6px;font:500 12px/16px 'Geist',system-ui,sans-serif;color:#C4352B">
+        Not saved · offline
+        <button type="button" style="height:24px;padding:0 8px;border:1px solid #D4D4D8;background:#FFFFFF;border-radius:6px;font:500 12px/16px 'Geist',system-ui,sans-serif;color:#141414;cursor:pointer">Retry</button>
+      </span>
+    </sc-if>
+  </div>
+
+  <nav aria-label="Rooms" style="display:flex;gap:2px;padding:3px;background:#EFEFF1;border-radius:10px">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+      <a href="{{ t.href }}" class="tb-tab" aria-current="{{ t.current }}" style="height:28px;display:flex;align-items:center;padding:0 14px;border-radius:7px;text-decoration:none;font:500 13px/18px 'Geist',system-ui,sans-serif;background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</a>
+    </sc-for>
+  </nav>
+
+  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0">
+    <sc-if value="{{ showAi }}" hint-placeholder-val="{{ false }}">
+      <span title="Claude sedang membaca board · 12 dtk lalu" style="display:flex;align-items:center;margin-right:2px">
+        <span aria-label="Claude (AI) aktif di board" role="img" style="width:26px;height:26px;border-radius:50%;background:#F2EEFC;box-shadow:0 0 0 2px #FFFFFF;display:grid;place-items:center;color:#7B5CE1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="12" x="4" y="8" rx="3"/><path d="M12 8V4"/><path d="M9 14h.01"/><path d="M15 14h.01"/></svg>
+        </span>
+        <span aria-label="Irfan" role="img" style="width:26px;height:26px;border-radius:50%;background:#EAF4FF;box-shadow:0 0 0 2px #FFFFFF;margin-left:-6px;display:grid;place-items:center;font:600 11px/1 'Geist',system-ui,sans-serif;color:#141414">IK</span>
+      </span>
+    </sc-if>
+    <a href="ConnectAI.dc.html" style="height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #D4D4D8;border-radius:8px;background:#FFFFFF;text-decoration:none;color:#141414;font:500 13px/18px 'Geist',system-ui,sans-serif" title="{{ mcpTitle }}">
+      <span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:{{ mcpDot }}"></span>
+      {{ mcpLabel }}
+    </a>
+    <sc-if value="{{ isStoryboard }}" hint-placeholder-val="{{ false }}">
+      <button type="button" style="height:32px;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid #D4D4D8;border-radius:8px;background:#FFFFFF;color:#141414;font:500 13px/18px 'Geist',system-ui,sans-serif;cursor:pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Preview
+      </button>
+    </sc-if>
+    <button type="button" aria-haspopup="menu" style="height:32px;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid #D4D4D8;border-radius:8px;background:#FFFFFF;color:#141414;font:500 13px/18px 'Geist',system-ui,sans-serif;cursor:pointer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>Export
+    </button>
+    <button type="button" aria-label="More" aria-haspopup="menu" style="width:32px;height:32px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;color:#5C5B57;cursor:pointer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+    </button>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"room":{"editor":"enum","options":["docs","canvas","storyboard","sketch"],"default":"canvas"},"save":{"editor":"enum","options":["saved","saving","error"],"default":"saved"},"mcp":{"editor":"enum","options":["on","off"],"default":"on"},"presence":{"editor":"enum","options":["none","human","ai"],"default":"none"},"project":{"editor":null,"default":"Iklan kopi susu"},"$preview":{"width":1440,"height":48}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const room = this.props.room ?? 'canvas';
+    const save = this.props.save ?? 'saved';
+    const mcpOn = (this.props.mcp ?? 'on') === 'on';
+    const tabs = [['docs', 'Docs', 'Docs.dc.html'], ['canvas', 'Canvas', 'Canvas.dc.html'], ['storyboard', 'Storyboard', 'Storyboard.dc.html'], ['sketch', 'Sketch', 'Sketch.dc.html']]
+      .map(([k, label, href]) => ({ label, href, current: k === room ? 'page' : 'false', bg: k === room ? '#141414' : 'transparent', fg: k === room ? '#FFFFFF' : '#5C5B57' }));
+    return {
+      project: this.props.project ?? 'Iklan kopi susu',
+      tabs,
+      isSaved: save === 'saved',
+      isSaving: save === 'saving',
+      isError: save === 'error',
+      isStoryboard: room === 'storyboard',
+      showAi: (this.props.presence ?? 'none') === 'ai',
+      mcpDot: mcpOn ? '#1F7A4D' : '#8E8D88',
+      mcpLabel: 'Connect AI',
+      mcpTitle: mcpOn ? 'Claude terhubung · akses terakhir 2 menit lalu' : 'Belum ada AI terhubung'
+    };
+  }
+}
+</script>
+</body>
+</html>

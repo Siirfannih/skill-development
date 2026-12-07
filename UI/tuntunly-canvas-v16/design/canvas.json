@@ -1,0 +1,671 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Activity.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p1",
+   "title": "Activity + AI Status",
+   "w": 1440,
+   "x": 0,
+   "y": 4476
+  },
+  "ActivityStates.dc.html": {
+   "h": 440,
+   "page": "p1",
+   "title": "Activity — states",
+   "w": 1440,
+   "x": 1520,
+   "y": 4476
+  },
+  "AssetLibrary.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p2",
+   "title": "Asset Library",
+   "w": 1440,
+   "x": 3040,
+   "y": 2720
+  },
+  "Auth.dc.html": {
+   "h": 900,
+   "page": "p0",
+   "title": "Auth — masuk & daftar",
+   "w": 1440,
+   "x": 3040,
+   "y": 1660
+  },
+  "Canvas.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p1",
+   "title": "Canvas — aktif + inspector",
+   "w": 1440,
+   "x": 0,
+   "y": 2736
+  },
+  "CanvasStates.dc.html": {
+   "h": 1580,
+   "page": "p1",
+   "title": "Canvas — states",
+   "w": 1440,
+   "x": 1520,
+   "y": 2736
+  },
+  "ConnectAI.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p0",
+   "title": "Connect AI — dialog",
+   "w": 1440,
+   "x": 0,
+   "y": 1660
+  },
+  "ConnectAIStates.dc.html": {
+   "h": 520,
+   "page": "p0",
+   "title": "Connect AI — status",
+   "w": 1440,
+   "x": 1520,
+   "y": 1660
+  },
+  "Docs.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p0",
+   "title": "Docs — aktif",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "DocsStates.dc.html": {
+   "h": 1500,
+   "page": "p0",
+   "title": "Docs — states",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "HomeStates.dc.html": {
+   "h": 2576,
+   "page": "p1",
+   "title": "Home — states",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p1",
+   "title": "Home — aktif",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "MobileCanvas.dc.html": {
+   "h": 844,
+   "page": "p3",
+   "title": "Mobile · Canvas + bottom sheet",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "MobileDocs.dc.html": {
+   "h": 844,
+   "page": "p3",
+   "title": "Mobile · Docs",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "MobileDrawer.dc.html": {
+   "h": 844,
+   "page": "p3",
+   "title": "Mobile · Drawer",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "MobileHome.dc.html": {
+   "h": 844,
+   "page": "p3",
+   "title": "Mobile · Home",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "ProjectOverview.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p1",
+   "title": "Halaman Proyek (opsional, K15)",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "Settings.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p1",
+   "title": "Settings",
+   "w": 1440,
+   "x": 3040,
+   "y": 4476
+  },
+  "Sidebar.dc.html": {
+   "h": 900,
+   "page": "p0",
+   "title": "Komponen · Sidebar",
+   "w": 220,
+   "x": 0,
+   "y": 2720
+  },
+  "Sketch.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p2",
+   "title": "Sketch",
+   "w": 1440,
+   "x": 0,
+   "y": 2720
+  },
+  "Storyboard.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p2",
+   "title": "Storyboard — scene dipilih",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "StoryboardStates.dc.html": {
+   "h": 2560,
+   "page": "p2",
+   "title": "Storyboard — states",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  },
+  "StoryboardText.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p2",
+   "title": "Storyboard — teks dipilih",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Templates.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p1",
+   "title": "Templates",
+   "w": 1440,
+   "x": 0,
+   "y": 5536
+  },
+  "TemplatesStates.dc.html": {
+   "h": 1522,
+   "page": "p1",
+   "title": "Templates — states",
+   "w": 1440,
+   "x": 1520,
+   "y": 5536
+  },
+  "TopBar.dc.html": {
+   "h": 48,
+   "page": "p0",
+   "title": "Komponen · Unified Top Bar",
+   "w": 1440,
+   "x": 300,
+   "y": 2720
+  },
+  "TopBarStates.dc.html": {
+   "h": 1310,
+   "page": "p0",
+   "title": "Top Bar — states & menu",
+   "w": 1440,
+   "x": 1820,
+   "y": 2720
+  },
+  "Trash.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "page": "p1",
+   "title": "Trash + konfirmasi",
+   "w": 1440,
+   "x": 4560,
+   "y": 4476
+  },
+  "Upload.dc.html": {
+   "h": 900,
+   "page": "p2",
+   "title": "Upload modal",
+   "w": 1440,
+   "x": 1520,
+   "y": 2720
+  },
+  "CanvasFrame.dc.html": {
+   "x": 0,
+   "y": 7258,
+   "w": 1440,
+   "h": 900,
+   "title": "Canvas — Frame & carousel",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "CanvasFrameText.dc.html": {
+   "x": 1520,
+   "y": 7258,
+   "w": 1440,
+   "h": 900,
+   "title": "Canvas — teks di frame + font picker",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "FrameExport.dc.html": {
+   "x": 3040,
+   "y": 7258,
+   "w": 1440,
+   "h": 900,
+   "title": "Export frame",
+   "page": "p1"
+  },
+  "ColorPicker.dc.html": {
+   "x": 4560,
+   "y": 7258,
+   "w": 1440,
+   "h": 720,
+   "title": "Color picker (Solid / Gradient)",
+   "page": "p1"
+  },
+  "AskAI.dc.html": {
+   "x": 0,
+   "y": 8318,
+   "w": 1440,
+   "h": 900,
+   "title": "Tanya AI",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "CanvasGroup.dc.html": {
+   "x": 1520,
+   "y": 8318,
+   "w": 1440,
+   "h": 900,
+   "title": "Canvas — Group view",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "CanvasView.dc.html": {
+   "x": 3040,
+   "y": 8318,
+   "w": 1440,
+   "h": 900,
+   "title": "Canvas — tampilan & pen",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "CommandPalette.dc.html": {
+   "x": 4560,
+   "y": 8318,
+   "w": 1440,
+   "h": 900,
+   "title": "Search ⌘K",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "SettingsAppearance.dc.html": {
+   "x": 0,
+   "y": 9378,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings — Appearance",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "SettingsConnect.dc.html": {
+   "x": 1520,
+   "y": 9378,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings — Connect AI / MCP",
+   "page": "p1",
+   "expand": "fill"
+  },
+  "DocsExtras.dc.html": {
+   "x": 0,
+   "y": 4230,
+   "w": 1440,
+   "h": 900,
+   "title": "Docs — ikon, cover, page tree",
+   "page": "p0",
+   "expand": "fill"
+  },
+  "SystemDialogs.dc.html": {
+   "x": 1520,
+   "y": 4230,
+   "w": 1440,
+   "h": 1836,
+   "title": "Dialog sistem & toast",
+   "page": "p0"
+  },
+  "StoryboardLayers.dc.html": {
+   "x": 0,
+   "y": 3820,
+   "w": 1440,
+   "h": 900,
+   "title": "Storyboard — shape & layers",
+   "page": "p2",
+   "expand": "fill"
+  },
+  "StoryboardImage.dc.html": {
+   "x": 1520,
+   "y": 3820,
+   "w": 1440,
+   "h": 900,
+   "title": "Storyboard — image & Arahan untuk AI",
+   "page": "p2",
+   "expand": "fill"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-07T14:48:58Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "p1",
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "tp0",
+  "tp1",
+  "tp2",
+  "tp3",
+  "kp00",
+  "kp01",
+  "kp02",
+  "kp03",
+  "kp10",
+  "kp11",
+  "kp12",
+  "kp13",
+  "kp14",
+  "kp20",
+  "kp21",
+  "kp22",
+  "kp23",
+  "kp30",
+  "kp31",
+  "kp15",
+  "kp16",
+  "kp24"
+ ],
+ "notes": {
+  "kp00": {
+   "fill": "orange",
+   "page": "p0",
+   "size": 24,
+   "text": "⚠ K9 — Tab ruang aktif = pill hitam #141414; item sidebar aktif = accent-soft ungu. Dipakai sementara, mohon konfirmasi.",
+   "w": 520,
+   "x": -620,
+   "y": 0
+  },
+  "kp01": {
+   "fill": "orange",
+   "page": "p0",
+   "size": 24,
+   "text": "⚠ K21 — Label UI berbahasa Inggris (Home, Connect AI, Saved). Copy empty state ikut kalimat Indonesia di brief.",
+   "w": 520,
+   "x": -620,
+   "y": 300
+  },
+  "kp02": {
+   "fill": "orange",
+   "page": "p0",
+   "size": 24,
+   "text": "⚠ K22 — Export MP4 tampil disabled “Segera hadir · butuh worker render”. Format yang aktif hanya yang ada di v15.8: Board JSON, Storyboard PNG/PDF, JSON produksi motion.",
+   "w": 520,
+   "x": -620,
+   "y": 600
+  },
+  "kp03": {
+   "fill": "orange",
+   "page": "p0",
+   "size": 24,
+   "text": "Catatan kode v15.8 — Menu ⋯: Duplicate & Move to Trash berasal dari brief (belum ada di menu board v15.8); “Session history” = padanan Version history di kode. Auth: field Nama ditambahkan karena v15.8 mewajibkannya; kode undangan di v15.8 opsional.",
+   "w": 520,
+   "x": -620,
+   "y": 900
+  },
+  "kp10": {
+   "fill": "orange",
+   "page": "p1",
+   "size": 24,
+   "text": "⚠ K10 — Pill status (Draft / Needs Review / Live) butuh field status di database. Sampai diizinkan, pill hanya tampil bila bisa diturunkan dari data nyata.",
+   "w": 520,
+   "x": -620,
+   "y": 0
+  },
+  "kp11": {
+   "fill": "orange",
+   "page": "p1",
+   "size": 24,
+   "text": "⚠ K11 — Grid Home memakai minmax(200px) supaya tetap 5 kolom di 1440 dengan sidebar 220. Above-the-fold: Quick Start + Folders + ≥1 baris proyek.",
+   "w": 520,
+   "x": -620,
+   "y": 300
+  },
+  "kp12": {
+   "fill": "orange",
+   "page": "p1",
+   "size": 24,
+   "text": "⚠ K14 — Warna folder belum dipetakan ke kategori (sementara: Violet/Sky/Mint). Kartu aksen “AI Status” ditaruh di Activity.",
+   "w": 520,
+   "x": -620,
+   "y": 600
+  },
+  "kp13": {
+   "fill": "orange",
+   "page": "p1",
+   "size": 24,
+   "text": "⚠ K8 / K19 / K17 — Rail Canvas memakai Section dan Draw (tanpa To-do; Pen/Eraser tetap di Sketch). Permukaan polos tanpa titik grid. Comment pin tidak digambar.",
+   "w": 520,
+   "x": -620,
+   "y": 900
+  },
+  "kp14": {
+   "fill": "orange",
+   "page": "p1",
+   "size": 24,
+   "text": "⚠ K7 / K15 — Menu sidebar: Home, Projects, Templates, Activity, Trash (Recent & Saved dilebur). Halaman Proyek digambar sebagai opsi, prioritas rendah.",
+   "w": 520,
+   "x": -620,
+   "y": 1200
+  },
+  "kp20": {
+   "fill": "orange",
+   "page": "p2",
+   "size": 24,
+   "text": "⚠ K1 — Timeline digambar sebagai alat finishing (“human touch”): sekunder secara visual; fokus = scene/template yang diisi AI.",
+   "w": 520,
+   "x": -620,
+   "y": 0
+  },
+  "kp21": {
+   "fill": "orange",
+   "page": "p2",
+   "size": 24,
+   "text": "⚠ K13 — Ukuran custom W×H 64–4000 px di dialog Pilih ukuran; bagian “Arahan untuk AI” dipertahankan sebagai bagian lipat di Inspector; toolbar alat frame lama dihapus.",
+   "w": 520,
+   "x": -620,
+   "y": 300
+  },
+  "kp22": {
+   "fill": "orange",
+   "page": "p2",
+   "size": 24,
+   "text": "⚠ K20 — Timeline 3 track terkunci, tinggi 170. Tinggi saat collapsed belum ditentukan (diusulkan 40px).",
+   "w": 520,
+   "x": -620,
+   "y": 600
+  },
+  "kp23": {
+   "fill": "orange",
+   "page": "p2",
+   "size": 24,
+   "text": "Nama 5 template inti belum ditentukan → semua kartu memakai [Nama template] dan [durasi]. Use template & Insert to Storyboard disabled sampai katalog skill-development masuk.",
+   "w": 520,
+   "x": -620,
+   "y": 900
+  },
+  "kp30": {
+   "fill": "orange",
+   "page": "p3",
+   "size": 24,
+   "text": "⚠ K16 — Storyboard mobile belum didesain: tunggu keputusan (hanya lihat/preview, atau edit penuh).",
+   "w": 520,
+   "x": -620,
+   "y": 0
+  },
+  "kp31": {
+   "fill": "orange",
+   "page": "p3",
+   "size": 24,
+   "text": "Aksi utama mobile (usulan): New di Home, Add di Canvas, menu ⋯ di Docs.",
+   "w": 520,
+   "x": -620,
+   "y": 300
+  },
+  "tp0": {
+   "kind": "title1",
+   "maxW": 3200,
+   "page": "p0",
+   "text": "P0 · Fondasi & Shell",
+   "w": 240,
+   "x": 0,
+   "y": -320
+  },
+  "tp1": {
+   "kind": "title1",
+   "maxW": 3200,
+   "page": "p1",
+   "text": "P1 · Home & Canvas",
+   "w": 240,
+   "x": 0,
+   "y": -320
+  },
+  "tp2": {
+   "kind": "title1",
+   "maxW": 3200,
+   "page": "p2",
+   "text": "P2 · Storyboard & Template",
+   "w": 240,
+   "x": 0,
+   "y": -320
+  },
+  "tp3": {
+   "kind": "title1",
+   "maxW": 1880,
+   "page": "p3",
+   "text": "P3 · Mobile",
+   "w": 240,
+   "x": 0,
+   "y": -320
+  },
+  "kp15": {
+   "x": -620,
+   "y": 1500,
+   "w": 520,
+   "text": "Baru (8 Des) — Frame di Canvas untuk carousel/desain statis, sesuai permintaan Irfan. Ini mengganti keputusan lama Q5=A (toolbar-model.mjs: \"no Frame tool on Canvas\"). Ekspor per frame (PNG/JPG/PDF, 1–3x) juga belum ada di kode v15.8 → fitur baru v16.",
+   "fill": "orange",
+   "size": 24,
+   "page": "p1"
+  },
+  "kp16": {
+   "x": -620,
+   "y": 1800,
+   "w": 520,
+   "text": "Inspector teks baru: font family + picker, weight, size, line height, letter spacing, case, B/I/U/S, warna teks terpisah dari Isi. v15.8 hanya punya Normal/Bold, size 12–48, align → kontrol lain = baru v16.",
+   "fill": "orange",
+   "size": 24,
+   "page": "p1"
+  },
+  "kp24": {
+   "x": -620,
+   "y": 1200,
+   "w": 520,
+   "text": "Dialog Group view 560px (di atas batas 520 di brief) supaya muat 3 kolom anggota. Ikon halaman Docs di v15.8 berupa emoji → di desain diganti ikon garis.",
+   "fill": "orange",
+   "size": 24,
+   "page": "p2"
+  }
+ },
+ "order": [
+  "Docs.dc.html",
+  "DocsStates.dc.html",
+  "ConnectAI.dc.html",
+  "ConnectAIStates.dc.html",
+  "Auth.dc.html",
+  "Sidebar.dc.html",
+  "TopBar.dc.html",
+  "TopBarStates.dc.html",
+  "Main.dc.html",
+  "HomeStates.dc.html",
+  "ProjectOverview.dc.html",
+  "Canvas.dc.html",
+  "CanvasStates.dc.html",
+  "Activity.dc.html",
+  "ActivityStates.dc.html",
+  "Settings.dc.html",
+  "Trash.dc.html",
+  "Templates.dc.html",
+  "TemplatesStates.dc.html",
+  "Storyboard.dc.html",
+  "StoryboardText.dc.html",
+  "StoryboardStates.dc.html",
+  "Sketch.dc.html",
+  "Upload.dc.html",
+  "AssetLibrary.dc.html",
+  "MobileHome.dc.html",
+  "MobileDrawer.dc.html",
+  "MobileCanvas.dc.html",
+  "MobileDocs.dc.html",
+  "CanvasFrame.dc.html",
+  "CanvasFrameText.dc.html",
+  "FrameExport.dc.html",
+  "ColorPicker.dc.html",
+  "AskAI.dc.html",
+  "CanvasGroup.dc.html",
+  "CanvasView.dc.html",
+  "CommandPalette.dc.html",
+  "SettingsAppearance.dc.html",
+  "SettingsConnect.dc.html",
+  "DocsExtras.dc.html",
+  "SystemDialogs.dc.html",
+  "StoryboardLayers.dc.html",
+  "StoryboardImage.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "p0",
+   "name": "P0 · Fondasi & Shell"
+  },
+  {
+   "id": "p1",
+   "name": "P1 · Home & Canvas"
+  },
+  {
+   "id": "p2",
+   "name": "P2 · Storyboard & Template"
+  },
+  {
+   "id": "p3",
+   "name": "P3 · Mobile & Polish"
+  }
+ ],
+ "title": "Tuntunly Canvas v16 — UI Design"
+}

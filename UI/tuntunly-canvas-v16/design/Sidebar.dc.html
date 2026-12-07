@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sidebar component</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600;650&display=swap">
+<style>
+body{margin:0}
+.sb-item:hover{background:#EFEFF1}
+</style>
+</helmet>
+<sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Workspace" style="width:220px;height:100%;min-height:900px;box-sizing:border-box;background:#F7F7F8;border-right:1px solid #E8E6E1;display:flex;flex-direction:column;padding:10px 10px 12px;font-family:'Geist',system-ui,sans-serif;color:#141414">
+  <button type="button" aria-haspopup="menu" style="display:flex;align-items:center;gap:8px;height:36px;padding:0 8px;border:0;background:transparent;border-radius:8px;font:500 14px/18px 'Geist',system-ui,sans-serif;color:#141414;text-align:left;cursor:pointer">
+    <span style="width:22px;height:22px;border-radius:6px;background:#141414;display:grid;place-items:center;flex:none"><span style="width:9px;height:9px;border-radius:3px;background:#FFFFFF;box-shadow:3px 3px 0 -1px #7B5CE1"></span></span>
+    <span style="flex:1;font-weight:600">Tuntunly</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8E8D88" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+
+  <sc-if value="{{ workspaceMode }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:2px;margin-top:12px">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="5">
+      <a href="#" class="sb-item" aria-current="{{ it.current }}" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;text-decoration:none;font:500 13px/18px 'Geist',system-ui,sans-serif;background:{{ it.bg }};color:{{ it.fg }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.d1 }}"/><path d="{{ it.d2 }}"/><path d="{{ it.d3 }}"/></svg>
+        <span>{{ it.label }}</span>
+      </a>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin:24px 8px 6px">
+    <span style="font:600 11px/16px 'Geist',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#71717A">Folders</span>
+    <button type="button" aria-label="New folder" style="width:24px;height:24px;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;color:#71717A;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:2px">
+    <sc-for list="{{ folders }}" as="f" hint-placeholder-count="3">
+      <a href="#" class="sb-item" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;text-decoration:none;color:#5C5B57;font:500 13px/18px 'Geist',system-ui,sans-serif">
+        <span style="width:16px;height:12px;border-radius:2px 4px 3px 3px;background:{{ f.tint }};box-shadow:inset 0 0 0 1px {{ f.edge }};position:relative;flex:none"></span>
+        <span style="flex:1">{{ f.name }}</span>
+        <span style="font:450 12px/16px 'Geist',system-ui,sans-serif;color:#71717A">{{ f.count }}</span>
+      </a>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ projectMode }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:2px;margin-top:12px">
+    <a href="Main.dc.html" class="sb-item" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;text-decoration:none;color:#5C5B57;font:500 13px/18px 'Geist',system-ui,sans-serif">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <span>Home</span>
+    </a>
+  </div>
+  <div style="margin:20px 8px 4px;font:600 14px/20px 'Geist',system-ui,sans-serif;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ project }}</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 8px 6px">
+    <span style="font:600 11px/16px 'Geist',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#71717A">Pages</span>
+    <button type="button" aria-label="New page" style="width:24px;height:24px;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;color:#71717A;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:2px">
+    <sc-for list="{{ pages }}" as="p" hint-placeholder-count="3">
+      <a href="#" class="sb-item" aria-current="{{ p.current }}" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 8px;border-radius:8px;text-decoration:none;font:500 13px/18px 'Geist',system-ui,sans-serif;background:{{ p.bg }};color:{{ p.fg }}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+        <span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+      </a>
+    </sc-for>
+    <a href="#" class="sb-item" style="display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 30px;border-radius:8px;text-decoration:none;color:#71717A;font:500 13px/18px 'Geist',system-ui,sans-serif">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      <span>New page</span>
+    </a>
+  </div>
+  </sc-if>
+
+  <div style="flex:1"></div>
+  <div style="border-top:1px solid #E8E6E1;padding-top:8px;display:flex;flex-direction:column;gap:2px">
+    <a href="ConnectAI.dc.html" class="sb-item" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;text-decoration:none;color:#5C5B57;font:500 13px/18px 'Geist',system-ui,sans-serif">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+      <span style="flex:1">Connect AI</span>
+      <span title="{{ mcpTitle }}" style="width:7px;height:7px;border-radius:50%;background:{{ mcpDot }}"></span>
+    </a>
+    <a href="Settings.dc.html" class="sb-item" aria-current="{{ settingsCurrent }}" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border-radius:8px;text-decoration:none;font:500 13px/18px 'Geist',system-ui,sans-serif;background:{{ setBg }};color:{{ setFg }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+      <span>Settings</span>
+    </a>
+  </div>
+</nav>
+</sc-if>
+
+<sc-if value="{{ collapsed }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Workspace" style="width:64px;height:100%;min-height:900px;box-sizing:border-box;background:#F7F7F8;border-right:1px solid #E8E6E1;display:flex;flex-direction:column;align-items:center;padding:10px 0 12px;gap:4px;font-family:'Geist',system-ui,sans-serif">
+  <button type="button" aria-label="Open sidebar (⌘\)" title="Open sidebar ⌘\" style="width:40px;height:36px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;cursor:pointer">
+    <span style="width:22px;height:22px;border-radius:6px;background:#141414;display:grid;place-items:center"><span style="width:9px;height:9px;border-radius:3px;background:#FFFFFF;box-shadow:3px 3px 0 -1px #7B5CE1"></span></span>
+  </button>
+  <div style="height:8px"></div>
+  <sc-for list="{{ items }}" as="it" hint-placeholder-count="5">
+    <a href="#" aria-label="{{ it.label }}" title="{{ it.label }}" class="sb-item" style="width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:{{ it.bg }};color:{{ it.fg }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ it.d1 }}"/><path d="{{ it.d2 }}"/><path d="{{ it.d3 }}"/></svg>
+    </a>
+  </sc-for>
+  <div style="flex:1"></div>
+  <a href="ConnectAI.dc.html" aria-label="Connect AI" title="Connect AI" class="sb-item" style="width:40px;height:40px;border-radius:8px;display:grid;place-items:center;color:#5C5B57;position:relative">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+    <span style="position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:{{ mcpDot }};box-shadow:0 0 0 2px #F7F7F8"></span>
+  </a>
+  <a href="Settings.dc.html" aria-label="Settings" title="Settings" class="sb-item" style="width:40px;height:40px;border-radius:8px;display:grid;place-items:center;color:#5C5B57">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+  </a>
+</nav>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","projects","templates","activity","trash","settings","none"],"default":"home"},"mode":{"editor":"enum","options":["workspace","project"],"default":"workspace"},"collapsed":{"editor":"boolean","default":false},"mcp":{"editor":"enum","options":["on","off"],"default":"on"},"project":{"editor":null,"default":"Iklan kopi susu"},"docPage":{"editor":null,"default":"Brief"},"$preview":{"width":220,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const collapsed = this.props.collapsed === true || this.props.collapsed === 'true';
+    const mode = this.props.mode ?? 'workspace';
+    const mcpOn = (this.props.mcp ?? 'on') === 'on';
+    const defs = [
+      ['home', 'Home', 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8', 'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', ''],
+      ['projects', 'Projects', 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z', '', ''],
+      ['templates', 'Templates', 'M3 4h7v7H3z', 'M14 4h7v7h-7z', 'M3 15h7v6H3zM14 15h7v6h-7z'],
+      ['activity', 'Activity', 'M22 12h-4l-3 9L9 3l-3 9H2', '', ''],
+      ['trash', 'Trash', 'M3 6h18', 'M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6', 'M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2']
+    ];
+    const items = defs.map(([k, label, d1, d2, d3]) => ({
+      label, d1, d2, d3,
+      current: k === active ? 'page' : 'false',
+      bg: k === active ? '#F2EEFC' : 'transparent',
+      fg: k === active ? '#7B5CE1' : '#5C5B57'
+    }));
+    const docPage = this.props.docPage ?? 'Brief';
+    const pages = ['Brief', 'Naskah', 'Riset kompetitor'].map((name) => ({
+      name,
+      current: name === docPage ? 'page' : 'false',
+      bg: name === docPage ? '#F2EEFC' : 'transparent',
+      fg: name === docPage ? '#7B5CE1' : '#5C5B57'
+    }));
+    return {
+      expanded: !collapsed,
+      collapsed,
+      workspaceMode: mode !== 'project',
+      projectMode: mode === 'project',
+      project: this.props.project ?? 'Iklan kopi susu',
+      items,
+      pages,
+      folders: [
+        { name: 'Iklan', count: '3', tint: '#F2EEFC', edge: '#D9CFF6' },
+        { name: 'Edukasi', count: '5', tint: '#EAF4FF', edge: '#C9DEF7' },
+        { name: 'Konten pribadi', count: '2', tint: '#EAF9F0', edge: '#C6E8D3' }
+      ],
+      mcpDot: mcpOn ? '#1F7A4D' : '#8E8D88',
+      mcpTitle: mcpOn ? 'Claude terhubung' : 'Belum ada AI terhubung',
+      settingsCurrent: active === 'settings' ? 'page' : 'false',
+      setBg: active === 'settings' ? '#F2EEFC' : 'transparent',
+      setFg: active === 'settings' ? '#7B5CE1' : '#5C5B57'
+    };
+  }
+}
+</script>
+</body>
+</html>
