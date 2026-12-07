@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Minimal util-linux `setsid` for macOS (which has none): run a program as leader of a new session.
+render.sh, tunggu.sh and bench.sh need PID == PGID so `kill -- -PID` reaches the whole render group,
+so this execs (never spawns) whenever the caller is not already a group leader.
+Flags -w (wait), -f (fork), -c (ctty) are accepted and ignored; -w is implied by exec."""
+import os, sys
+
+a = sys.argv[1:]
+while a and a[0] in ("-w", "-f", "-c", "--wait", "--fork", "--ctty"):
+    a.pop(0)
+if not a:
+    sys.exit("usage: setsid [-w] program [args...]")
+try:
+    os.setsid()
+except PermissionError:  # already a group leader (started from an interactive shell): fork, child becomes leader
+    pid = os.fork()
+    if pid:
+        _, st = os.waitpid(pid, 0)
+        sys.exit(os.waitstatus_to_exitcode(st))
+    os.setsid()
+try:
+    os.execvp(a[0], a)
+except FileNotFoundError:
+    print(f"setsid: {a[0]}: command not found", file=sys.stderr)
+    sys.exit(127)

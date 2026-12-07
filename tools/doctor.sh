@@ -89,6 +89,15 @@ else bad "Remotion: node/npx tidak ada (pasang Node ≥ 18)"
 nrem=$(ls -d "$DEST"/remotion-*/ 2>/dev/null | wc -l | tr -d ' ')
 [ "$nrem" -ge 5 ] && ok "skill Remotion: $nrem" || note "skill Remotion resmi belum terpasang di akun ini ($nrem)"
 
+# 7. macOS: skrip shell repo ditulis untuk Linux; kerja berat di Mac lewat tools/mac-guard (alat GNU, shim setsid, bash 5, penjaga memori)
+if [ "$(uname)" = Darwin ]; then
+  kurang=""; for t in coreutils/libexec/gnubin/timeout findutils/libexec/gnubin/find; do [ -e "/opt/homebrew/opt/$t" ] || kurang="$kurang ${t%%/*}"; done
+  [ -x /opt/homebrew/bin/flock ] || kurang="$kurang flock"; [ -x /opt/homebrew/bin/bash ] || kurang="$kurang bash"
+  if [ -z "$kurang" ]; then ok "macOS: alat GNU + bash 5 ada; kerja berat lewat tools/mac-guard/mac_guard.py run -- <cmd>"
+    catat "macOS: render tanpa crash memori" "siap" "\`tools/mac-guard/mac_guard.py run -- <cmd>\` (juga \`preflight\`, \`status\`, \`eval \"\$(tools/mac-guard/mac_guard.py env)\"\`)"
+  else bad "macOS: render.sh dan bench.sh butuh: brew install$kurang"; catat "macOS: render tanpa crash memori" "KURANG" "brew install$kurang"; fi
+fi
+
 # Alat tambahan (tidak menghentikan apa pun)
 if punya soundfile; then ok "ukur audio: numpy + soundfile"; catat "Ukur audio (level, potongan VO)" "siap" "\`$PY claude/motion-graphic/scripts/audio/…\`"
 else note "ukur audio: soundfile tidak ada (pip install soundfile)"; catat "Ukur audio (level, potongan VO)" "belum" "pip install soundfile"; fi
