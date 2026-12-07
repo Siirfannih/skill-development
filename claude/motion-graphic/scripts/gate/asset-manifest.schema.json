@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset-manifest.schema.json",
+  "title": "asset-manifest.json (Protokol 1: Asset-First Contract)",
+  "description": "Daftar semua aset eksternal proyek (logo merek, rekaman layar, foto). Kode hanya merujuk ID (<BrandAsset id=...>, <MediaSlot id=...>, string 'brand/...' / 'capture/...'). ID yang tidak ada di sini, verified:false, atau berkasnya hilang = MISSING_ASSET_REQUEST (hard stop), tanpa fallback SVG/CSS. File ada di <proyek>/asset-manifest.json; berkas aset di <proyek>/assets/verified/.",
+  "type": "object",
+  "required": ["version", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "version": {"const": 1},
+    "assets": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/asset"}
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": ["id", "category", "type", "path", "verified", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*/[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$",
+          "description": "ID buram, huruf kecil, '<kategori>/<nama>', mis. brand/claude-official, capture/premiere-fx-panel."
+        },
+        "category": {"enum": ["brand", "capture", "photo", "media"]},
+        "type": {"enum": ["svg", "png", "jpg", "webp", "video", "audio", "lottie"]},
+        "path": {
+          "type": "string",
+          "pattern": "^assets/verified/",
+          "description": "Relatif terhadap folder proyek; wajib di dalam vault assets/verified/."
+        },
+        "width": {"type": "integer", "minimum": 1, "description": "Piksel asli (svg: lebar viewBox). Wajib untuk selain audio."},
+        "height": {"type": "integer", "minimum": 1},
+        "focalPoint": {
+          "type": "object",
+          "required": ["x", "y"],
+          "additionalProperties": false,
+          "properties": {"x": {"type": "number", "minimum": 0, "maximum": 1}, "y": {"type": "number", "minimum": 0, "maximum": 1}},
+          "description": "Titik fokus 0..1 untuk crop/zoom (opsional)."
+        },
+        "verified": {"type": "boolean", "description": "true hanya bila berkas sudah disediakan/diperiksa manusia atau skrip pengumpul lokal. Model tidak boleh menyetel true untuk berkas yang ia gambar sendiri."},
+        "source": {
+          "type": "object",
+          "required": ["origin"],
+          "additionalProperties": false,
+          "properties": {
+            "origin": {"type": "string", "minLength": 3, "description": "Asal: press kit / Simple Icons / rekaman layar sendiri / foto berlisensi (URL atau uraian)."},
+            "attribution": {"type": "string"},
+            "license": {"type": "string"},
+            "url": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

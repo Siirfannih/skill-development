@@ -170,6 +170,9 @@ case "$MODE" in
   final|lego)
     if [ "$MODE" = lego ]; then LEGO="$P/${COMP}"; [ -f "$LEGO" ] || { echo "GAGAL: $LEGO tidak ada (render.sh <proyek> lego lego/lego.json)"; exit 1; }; OUT="(lego)"; RANGE=""
     else [ $# -ge 1 ] || { echo "beri nama file keluaran"; exit 1; }; OUT="$1"; RANGE="${2:-}"; fi
+    # Gerbang dosa (KERAS, tidak ikut KETAT): kegagalan terbukti Kasus A/B (aset hilang/SVG merek tiruan/warna hardcoded/kebocoran nama internal). scripts/gate/README.md.
+    if [ -n "${GERBANG_DOSA_LEWATI:-}" ]; then echo "PERINGATAN: gerbang dosa DILEWATI atas permintaan eksplisit: $GERBANG_DOSA_LEWATI"
+    else dosa_out="$(python3 "$HERE/../gate/dosa.py" statis "$P")" || { echo "$dosa_out"; echo "GAGAL gerbang dosa (keras, bukan informasi): lihat temuan di atas; aturannya di scripts/gate/README.md."; exit 1; }; fi
     gagal=0
     PYTHON_BIN="$(audio_python)" || {
       echo "GAGAL gerbang audio: Python dengan numpy + soundfile tidak ditemukan. Pasang requirements.txt atau set PYTHON=/path/venv/bin/python."
@@ -231,6 +234,10 @@ case "$MODE" in
       # Rakit lego: lapisan sudah dirender terpisah (scripts/lego/lapisan.py, cache); di sini hanya ffmpeg sekali.
       # compose.py render penuh diakhiri gerbang final (gerbang.py); kodenya diteruskan (dulu `exit $?` memakai kode echo = selalu 0).
       rc=0; "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO" --cek && "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO" --refspec "$P/REF-SPEC.md" || rc=$?
+      if [ "$rc" = 0 ] && [ -z "${GERBANG_DOSA_LEWATI:-}" ]; then   # gerbang dosa video akhir: static hold + OCR kebocoran (keras)
+        vid="$("$PYTHON_BIN" -c 'import json,sys;print(json.load(open(sys.argv[1]))["keluar"])' "$LEGO" 2>/dev/null || true)"
+        if [ -f "${vid:-/nonexistent}" ]; then python3 "$HERE/../gate/dosa.py" video "$P" --video "$vid" --keluar "$QC/dosa_video.json" >/dev/null || { echo "GAGAL gerbang dosa video (keras): static hold atau teks internal di layar; rincian $QC/dosa_video.json"; rc=1; }; fi
+      fi
       echo "final(lego) $(date '+%F %T') rc=$rc $LEGO" >> "$QC/render.log"; exit "$rc"
     fi
     heavy_lock
@@ -242,6 +249,9 @@ case "$MODE" in
     if [ -n "$RANGE" ]; then echo "GERBANG FINAL belum dijalankan (render rentang $RANGE): sambung dulu, lalu compose.py --gerbang --video <sambungan.mp4> --refspec $P/REF-SPEC.md sebelum dikirim."
     elif ! "$PYTHON_BIN" "$HERE/../lego/compose.py" --gerbang --video "$OUT" --refspec "$P/REF-SPEC.md"; then
       [ "${KETAT:-0}" = 1 ] && { echo "Render ditolak gerbang final (KETAT=1)."; exit 1; }
-      echo "CATATAN: temuan gerbang final di atas adalah informasi untuk penilai frame/audio, bukan putusan (KETAT=1 untuk menolak)."; fi ;;
+      echo "CATATAN: temuan gerbang final di atas adalah informasi untuk penilai frame/audio, bukan putusan (KETAT=1 untuk menolak)."; fi
+    if [ -z "$RANGE" ] && [ -f "$OUT" ] && [ -z "${GERBANG_DOSA_LEWATI:-}" ]; then   # gerbang dosa video akhir (keras)
+      python3 "$HERE/../gate/dosa.py" video "$P" --video "$OUT" --keluar "$QC/dosa_video.json" >/dev/null || { echo "GAGAL gerbang dosa video (keras): static hold atau teks internal di layar; rincian $QC/dosa_video.json"; exit 1; }
+    fi ;;
   *) echo "mode tidak dikenal: $MODE (still | draft | frames | final | lego)"; exit 1 ;;
 esac

@@ -10,7 +10,12 @@ Kunci cache = sha1(bundle stamp + comp + props + durasi + fps). Keluaran: <proye
 (ProRes 4444 ber-alpha) dan lapisan.lock.json {id: path} untuk diisi ke lego.json.
 
 Pakai (di PC server, setelah `render.sh <proyek> still …` membuat bundle):
-  python3 lapisan.py <proyek> lapisan.json [--konkurensi 4] [--hanya T01,T02]
+  python3 lapisan.py <proyek> lapisan.json [--konkurensi 4] [--hanya T01,T02] [--gerbang-saja]
+
+Gerbang dosa (KERAS, sebelum render apa pun): scripts/gate/dosa.py statis <proyek> memeriksa aset (MISSING_ASSET_REQUEST), SVG merek
+buatan tangan, warna hardcoded, kebocoran nama/path/hash/kode shot ke teks layar, dan transisi dari data lego. Gagal = lapisan.py berhenti
+dengan kode yang sama (1 dosa, 2 alat gagal, 3 aset diminta) dan tidak merender. Ambang per proyek: <proyek>/gerbang-dosa.json.
+Pengecualian eksplisit dan tercatat: GERBANG_DOSA_LEWATI="<alasan>" (dicetak; jangan dipakai tanpa persetujuan Irfan).
 """
 import argparse, hashlib, json, os, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -85,6 +90,23 @@ def jalankan_grup(cmd, timeout, tmp_induk, **kw):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def gerbang_dosa(P):
+    """Jalankan gate/dosa.py statis. Gagal: cetak laporan lalu keluar dengan kode gerbang. Alat gerbang hilang = ERROR, bukan lewat."""
+    alasan = os.environ.get("GERBANG_DOSA_LEWATI", "").strip()
+    if alasan:
+        print(f"PERINGATAN: gerbang dosa DILEWATI atas permintaan eksplisit: {alasan}", file=sys.stderr)
+        return
+    dosa = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gate", "dosa.py")
+    if not os.path.isfile(dosa):
+        sys.exit(f"GAGAL: gerbang dosa tidak ditemukan ({dosa}); gerbang tidak boleh dilewati diam-diam")
+    r = subprocess.run([sys.executable, dosa, "statis", P], capture_output=True, text=True)
+    sys.stderr.write(r.stderr)
+    if r.returncode:
+        print(r.stdout)
+        print(f"GAGAL gerbang dosa (kode {r.returncode}): perbaiki temuan di atas; tidak ada lapisan yang dirender.", file=sys.stderr)
+        sys.exit(r.returncode)
+
+
 def key(stamp, item, fps):
     raw = json.dumps([stamp, item["comp"], item.get("props", {}), item.get("durasi"), fps], sort_keys=True)
     return hashlib.sha1(raw.encode()).hexdigest()[:16]
@@ -95,9 +117,13 @@ def main():
     ap.add_argument("proyek"); ap.add_argument("lapisan")
     ap.add_argument("--konkurensi", type=int, default=4); ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--hanya", default="")
+    ap.add_argument("--gerbang-saja", action="store_true", help="jalankan gerbang dosa lalu berhenti (tanpa render)")
     ap.add_argument("--maks", type=int, default=int(os.environ.get("LAPISAN_MAKS_DTK", "900")), help="batas waktu per lapisan, detik (default 900 / env LAPISAN_MAKS_DTK)")
     a = ap.parse_args()
     P = os.path.abspath(a.proyek)
+    gerbang_dosa(P)
+    if a.gerbang_saja:
+        print("gerbang dosa lulus"); return
     bundle = os.path.join(P, "qc", ".bundle")
     stamp_f = os.path.join(P, "qc", ".bundle_stamp")
     if not os.path.isdir(bundle) or not os.path.exists(stamp_f):

@@ -1,0 +1,24 @@
+{
+  "versi": 1,
+  "src": ["remotion/src"],
+  "abaikan": ["toolkit/", "node_modules/", ".bundle/"],
+  "manifest": "asset-manifest.json",
+  "kategori_id": ["brand", "capture", "photo", "media"],
+  "merek": {"tambah": [], "hapus": []},
+  "svg": {"izin": []},
+  "warna": {
+    "file_token": ["tema.ts", "tokens.ts", "token.ts", "warna.ts", "theme.ts", "colors.ts", "palette.ts"],
+    "izin": [],
+    "izinkan_netral": true,
+    "file_izin": []
+  },
+  "bocor": {
+    "izin": [],
+    "file_izin": [],
+    "kata_internal": [],
+    "kode_shot": "\\b[A-Z]\\d{2}\\b",
+    "json": ["lego/lapisan.json", "storyboard/**/*.json"]
+  },
+  "statis": {"maks_dtk": 3.0, "ambang_gerak": 0.6, "fps": 8, "jendela_dtk": 0.5, "izin": []},
+  "transisi": {"toleransi_frame": 2, "jendela_ganti_dtk": 0.8}
+}
