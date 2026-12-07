@@ -12,7 +12,7 @@ Baca transkrip per kalimat. Beat baru dimulai saat isi berpindah: topik baru, ak
 - Tidak jelas masuk yang mana → tanyakan "kalau visual ini dihapus, apakah penonton kehilangan informasi?" Tidak = biarkan wajah.
 
 ## 3. Narasi kurang lengkap → visual melengkapi
-Bila VO menyebut sesuatu tanpa rinciannya ("hasilnya jauh lebih cepat", "datanya rapi"), visual menunjukkan rinciannya: angka, layar, berkas, hasil yang sebenarnya dari produk atau data proyek. Placeholder (kotak kosong, lorem, ikon generik, jendela tanpa isi) tidak pernah menggantikan rincian; gerbang cek 6 menolak kotak yang kosong.
+Bila VO menyebut sesuatu tanpa rinciannya ("hasilnya jauh lebih cepat", "datanya rapi"), visual menunjukkan rinciannya: angka, layar, berkas, hasil yang sebenarnya dari produk atau data proyek. "Nyata" = bermakna bagi penonton: tulis rincian dalam bahasa penonton (nama fitur, contoh isi), bukan identitas internal produksi. Nama file kerja, hash, path, kode shot, catatan spek, dan perintah render tidak pernah tampil di layar (gerbang sanitizer W1a, `scripts/gate/dosa.py`). Placeholder (kotak kosong, lorem, ikon generik, jendela tanpa isi) tidak pernah menggantikan rincian; gerbang cek 6 menolak kotak yang kosong.
 
 ## 4. Gerak = perpindahan fokus
 Untuk tiap elemen tanyakan: **kapan mata harus pindah ke sini, dan kenapa?** Jawabannya baris `visual.fokus`:

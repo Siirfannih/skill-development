@@ -17,7 +17,7 @@ class ProfilCek(unittest.TestCase):
     def isi(self, aksen="#2E5BFF"):
         b = open(os.path.join(self.d, "BRAND.md")).read()
         b = b.replace("<nama merek>", "Uji").replace("<slug-merek>", "uji").replace('"<nama>"', '"Outfit"')
-        b = b.replace("aset/font/<file>", "aset/font/Outfit.woff2").replace('"#2E5BFF"', f'"{aksen}"')
+        b = b.replace("aset/font/<file>", "aset/font/Outfit.woff2").replace('aksen: "?"', f'aksen: "{aksen}"')
         b = re.sub(r"<[^>\n]{2,}>", "terisi", b)
         open(os.path.join(self.d, "BRAND.md"), "w").write(b)
         e = open(os.path.join(self.d, "EDITING.md")).read().replace('kiblat_kartu: ["?"]', 'kiblat_kartu: ["18"]')

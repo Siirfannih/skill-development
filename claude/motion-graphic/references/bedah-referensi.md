@@ -1,6 +1,6 @@
 # Bedah Referensi · reverse engineering jadi REF-SPEC
 
-Wajib dijalankan setiap kali user membawa referensi (video, gambar, link), **sebelum** storyboard dibuat atau di-upgrade. Referensi adalah desain yang sudah dipilih user: sumber kebenaran seleranya. Tujuan bedah: mengubahnya jadi spesifikasi **terukur dan bisa diterapkan ulang** (`REF-SPEC.md`), dengan **alasan** untuk setiap pilihan. Yang dipindahkan adalah alasan dan sistemnya; bentuknya dipakai bila alasan itu berlaku di proyek ini.
+Wajib dijalankan setiap kali user membawa referensi (video, gambar, link), **sebelum** storyboard dibuat atau di-upgrade. Referensi adalah desain yang dipilih user sebagai **bahan belajar selera**, bukan hukum. **Hasil bedah = panduan, bukan aturan**: `REF-SPEC.md` tidak mengikat proyek, tidak menjadi gerbang, dan tidak menentukan warna/huruf/tata letak; warna dan huruf proyek berasal dari `BRAND.md` (lewat `tema.ts`), tata letak split dihitung dari kotak wajah (`FaceAwareSplit`), dan angka piksel dari referensi (mis. split 0–760, zoom, palet) tidak disalin ke proyek. Tujuan bedah: mengubahnya jadi spesifikasi **terukur dan bisa diterapkan ulang** (`REF-SPEC.md`), dengan **alasan** untuk setiap pilihan. Yang dipindahkan adalah alasan dan sistemnya; bentuknya dipakai bila alasan itu berlaku di proyek ini.
 
 **Menganalisis video berarti empat hal**: mendengar audionya, membedah frame visual, membedah frame gerak, dan transkrip narasinya (alat dan cara pakainya: `~/.config/skill-development/alat.md`). Bila satu tidak terlaksana, analisis belum dilakukan: katakan begitu, jangan menyimpulkan.
 
@@ -41,7 +41,7 @@ Isi bidang yang terlihat di referensi; sisanya tulis "tidak terlihat". Bidang ya
 # REF-SPEC · <proyek>
 
 ## 0. Peran tiap referensi
-- Kiblat (satu): <referensi> — sumber tunggal warna, huruf, tata letak, overlay talking-head, posisi PiP, tata bahasa transisi, genre/energi musik, kepadatan SFX.
+- Kiblat (satu, **panduan, bukan aturan**): <referensi> — bahan belajar untuk tata bahasa transisi, overlay talking-head, genre/energi musik, kepadatan SFX. Warna dan huruf TIDAK diambil dari sini: dari `BRAND.md` proyek. Tata letak (split/PiP) dihitung dari kotak wajah dan aturan proyek, bukan piksel referensi. Pilihan yang diambil dicatat dengan alasannya; referensi tidak mengikat.
 - Mekanik saja: <referensi lain / gambar koreksi> — hanya tempo dan struktur; kulitnya tidak diambil.
 
 ## 1. Warna per jenis frame (hero teks / UI / sistem; gelap / terang)

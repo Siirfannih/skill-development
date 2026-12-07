@@ -170,3 +170,10 @@ Teks kecil (32–48 px, atau pengantar 80 px) hanya sebagai label sekunder tepat
 ## Belum ada (kandidat dari kartu yang sama)
 
 Radial burst antardunia (25.T1), zoom-through ke objek/huruf (19.T4, C05), grid klip pembuka lalu push ke satu kotak (93.T6), blob organik penutup glitch (23.T4). Bangun dengan pola yang sama (frame murni, kurva dari `curves.ts`, warna dari props) bila proyek membutuhkannya.
+
+### tata-letak/ · `FaceAwareSplit`, `FloatingCard`, `FullStageCutaway`, `SequenceSwap`/`Swap`, util `hitungFaceAware`, `validasiJadwal`
+- Asal: audit Kasus B 8 Des 2026, bug 1 (split 0–760 hardcoded, wajah sesak, judul terpotong) dan bug 2 (blok keluar/masuk bertabrakan, wipe melewati klip dasar). Status registry: `baru-belum-teruji-visual` (typecheck + uji mandiri lulus; belum `uji.py`).
+- Semua membaca token lewat prop `tema` (`TokenTata`, dipenuhi `Tema` dari `pabrik/tema.ts` → `buatTema(brand)`); tidak ada hex di komponen. Tanpa tema = tidak bisa dirender.
+- `FaceAwareSplit`: lebar panel dan zoom dari kotak wajah (`napasSamping` 0,35, `zoomMaks` 1,25, `rasioPanelMin/Maks` 0,34/0,5; semua opsi). Wajah terlalu lebar untuk panel maks → `lolos:false` + `onPeringatan`: pilih `FloatingCard` atau `FullStageCutaway`, jangan menaikkan zoom. Isi panel kanan dipasang setelah wipe masuk selesai; `batasKlipDasar` membatasi wipe keluar.
+- `FloatingCard`: kartu di atas talking-head penuh, sisi dan lebar dibatasi ruang bebas di samping `wajah`. `FullStageCutaway`: konten penuh + `drift` pelan (anti slide beku) + PiP opsional.
+- `SequenceSwap`/`Swap`: A keluar penuh dan di-unmount, baru B masuk (jeda 0). `validasiJadwal` mengembalikan `TUMPANG_AREA_SAMA` / `MELAMPAUI_BATAS_KLIP_DASAR`. Uji mandiri: `tata-letak/uji-tata-letak.ts` (esbuild bundle + node, lihat berkas). Contoh render: `tata-letak/demo/` (`npx remotion still <entry> SplitDemo ... --public-dir=<folder berisi th1.jpg>`).

@@ -9,7 +9,12 @@ TPL = os.path.join(H, "..", "..", "templates", "sistem-desain", "tema.ts")
 class TemaCek(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp(); os.makedirs(os.path.join(self.d, "bersama", "ui-asli", "github"))
-        shutil.copy(TPL, os.path.join(self.d, "bersama", "tema.ts"))
+        # template tidak punya warna bawaan ("?"): isi fixture uji sendiri (nilai uji, bukan bawaan library)
+        t = open(TPL).read()
+        for k, v in (("merek", "#2E5BFF"), ("primer", "#2E5BFF"), ("sekunder", "#F97066"), ("latar", "#FFFFFF")): t = t.replace(f"{k}: '?'", f"{k}: '{v}'", 1)
+        t = t.replace("// primer: {terang: '#......', glow: '#......'},", "primer: {terang: '#6F8DFF', glow: '#8FA6FF'},").replace("// sekunder: {lembut: '#......'},", "sekunder: {lembut: '#FFB5AE'},")
+        open(os.path.join(self.d, "bersama", "tema.ts"), "w").write(t)
+        self.assertNotIn("'?'", t)
         self.tulis("b1.tsx", "export const A=()=> <div style={{color: MEREK.primer, fontSize: HURUF.ukuran.narasi}}/>;\n")
         self.tulis("bersama/ui-asli/github/Repo.tsx", "export const G=()=> <div style={{color:'#0969DA', fontSize: 14}}/>;\n")
 
@@ -22,6 +27,9 @@ class TemaCek(unittest.TestCase):
         self.assertEqual(self.rc(), 0); self.assertEqual(self.rc("--ketat"), 1)
 
     def test_bersih_lulus(self): self.assertEqual(self.rc(), 0)
+    def test_template_mentah_dicatat_karena_placeholder(self):
+        """Template library tanpa warna bawaan: sisa "?" harus muncul sebagai catatan (--ketat keluar 1)."""
+        shutil.copy(TPL, os.path.join(self.d, "bersama", "tema.ts")); self.catatan()
     def test_warna_langsung_di_adegan_dicatat(self):
         self.tulis("b2.tsx", "export const B=()=> <div style={{color:'#1E1E1E'}}/>;\n"); self.catatan()
     def test_ukuran_langsung_di_adegan_dicatat(self):

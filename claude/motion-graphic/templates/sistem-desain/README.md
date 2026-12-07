@@ -2,6 +2,8 @@
 
 Ditulis **Sutradara** sebelum pekerja adegan mulai, di `remotion/src/<…>/bersama/tema.ts` proyek. Pekerja adegan tidak menulis nilai gaya sendiri; mereka memakai nama token dari file ini dan komponen di `bersama/`. Tujuannya: semua adegan terasa satu keluarga, walau dikerjakan pekerja berbeda.
 
+> **Tanpa warna bawaan.** `tema.ts` dan `BRAND.md` di template ini berisi "?" pada warna merek. Mengisinya wajib dari merek proyek; `tema_cek.py` akan mencatat "?" yang tersisa. Komponen library (`pabrik/tema.ts` → `buatTema`) menolak tema tanpa brand.
+
 ## Sumber nilai, urut menang
 
 1. `BRAND.md` merek (warna peran, huruf, logo) dan `EDITING.md`.

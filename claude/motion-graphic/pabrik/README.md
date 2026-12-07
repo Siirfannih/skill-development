@@ -15,6 +15,9 @@ Aturan bedah dan uji: wajib baca [`claude/video-reference-deconstructor/SKILL.md
 
 Satu perintah: `jalankan.sh kartu:teknik:Nama:kategori[:klip:dari:sampai] ...` (1 → 4 berurutan). Model = CLI `claude -p --model sonnet` (atur dengan `PABRIK_CLAUDE=<perintah>`, mis. akun `claude2`; tanpa CLI, pabrik berhenti dengan pesan yang menyimpan prompt ke file supaya satu model bisa mengerjakannya sendiri) dengan hak minimum, tanpa `--dangerously-skip-permissions`: Read saja (ekstraksi, kritikus); sintesis juga Write/Edit hanya di `kandidat/<Nama>/`; tanpa Bash. Render berat memakai kunci `/tmp/remotion-heavy-render.lock`. Dependensi lewat symlink `../node_modules` (tidak masuk git).
 
+## Tema library
+`pabrik/tema.ts`: tipe `Tema` dengan token semantik (`accentPrimary`, `surface`, `ink`, …) dan `buatTema(brand)` yang menolak (melempar `TEMA_TANPA_BRAND`) bila warna brand hilang atau "?": tidak ada warna bawaan. Slot `PRESETS` kosong untuk preset opsional (panduan, bukan aturan). Komponen baru membaca token ini; tidak menulis hex.
+
 ## Skema spec
 `kategori` salah satu dari `atmosfer | gerak_kamera | permukaan_ui | tipografi`; `parameter` terukur per kategori (atmosfer: tipe, palet relatif/peran, arah cahaya, kecepatan, grain · gerak_kamera: kurva cubic-bezier/spring, durasi, transisi, lintasan · permukaan_ui: radius, border, blur, bayangan · tipografi: hierarki tinggi relatif, tracking, unit animasi, pola masuk/keluar). Selain itu `mekanik` (yang dipindahkan), `kulit` (yang TIDAK dibakukan), `bukti` (frame + detik), `terukur.dari_klip` (jujur: false = gerak hanya perkiraan dari keyframe statis).
 
@@ -58,7 +61,7 @@ Vision: SATU gambar gabungan (referensi kiri | kandidat kanan, sel sama besar). 
 Metrik keras (`AMBANG` di `uji.py`): struktur selaras waktu (klip): rata-rata skor (SSIM + korelasi tepi)/2 pasangan selaras ≥ 0,15 dan ≥ rata-rata pasangan tak selaras (frame demo vs referensi di waktu lain) · lintasan gerak (gerak_kamera berklip: progres centroid per segmen vs kurva spec, RMS ≤ 0,15, rasio durasi 0,5–2; kategori lain: ≥ 25 % pasangan frame berubah; korelasi energi gerak vs klip dilaporkan, bukan syarat) · dua set token (`edge_warna` ≥ 0,80, selisih piksel RGB ≥ 12).
 
 ## Registry
-`status`: `teruji` (lulus, spec diukur dari klip) · `teruji-sebagian` (lulus, spec dari keyframe statis: kurva/lintasan perkiraan) · `ditolak` (tidak lulus setelah 3 putaran; `alasan` = dosa + metrik). Entri memuat nama, fungsi, kartu sumber, kategori, props schema (teks zod), demo stills, lembar side-by-side, metrik akhir, tanggal. Setelah merge ke main, komponen yang lolos dipindah ke `toolkit/` bersama registry.
+`status`: `teruji` (lulus, spec diukur dari klip) · `teruji-sebagian` (lulus, spec dari keyframe statis: kurva/lintasan perkiraan) · `ditolak` (tidak lulus setelah 3 putaran; `alasan` = dosa + metrik) · `baru-belum-teruji-visual` (komponen library tulisan tangan, bukan hasil bedah: typecheck + uji mandiri lulus, belum lewat `uji.py`/mata; `lokasi` menunjuk berkas, `catatan` memuat batasnya; contoh: tata-letak FaceAwareSplit, FloatingCard, FullStageCutaway, SequenceSwap). Entri memuat nama, fungsi, kartu sumber, kategori, props schema (teks zod), demo stills, lembar side-by-side, metrik akhir, tanggal. Setelah merge ke main, komponen yang lolos dipindah ke `toolkit/` bersama registry.
 
 ## Keterbatasan
 - Metrik gerak hanya sekuat spec: referensi tanpa klip memberi kurva perkiraan (status `teruji-sebagian`).

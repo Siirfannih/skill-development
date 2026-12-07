@@ -147,6 +147,81 @@
    "tanggal": "2026-11-26"
   },
   {
+   "kartu_sumber": [
+    "audit-8des-kasus-B"
+   ],
+   "kategori": "tata_letak",
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-belum-teruji-visual",
+   "tanggal": "2026-12-08",
+   "nama": "FaceAwareSplit",
+   "fungsi": "Split pembicara | panel konten. Lebar panel dan zoom dihitung dari kotak wajah (napas samping/atas, zoomMaks 1,25, rasio panel min/maks), bukan piksel tetap. Panel kanan overflow aman + padding dari tema + z-index jelas; isi baru dipasang setelah wipe masuk selesai; wipe keluar dibatasi batasKlipDasar. lolos:false -> saran pakai FloatingCard/FullStageCutaway.",
+   "lokasi": "scripts/remotion/ae-primitives/tata-letak/FaceAwareSplit.tsx",
+   "props_schema": "TS (bukan zod): {tema: TokenTata; src; sumberLebar; sumberTinggi; wajah: {x0,y0,x1,y1}; mulaiDetik?; children; latar?; durasi?; wipeMasuk?=11; wipeKeluar?=11; batasKlipDasar?; fadeIsi?=8; arah?; opsi?: {napasSamping,napasAtas,rasioWajahTarget,zoomMaks,rasioPanelMin,rasioPanelMaks,pusatY}; onPeringatan?}",
+   "metrik_akhir": {
+    "typecheck": "tsc --noEmit lulus (tsconfig uji W1b, remotion 4.0.380, @types/react 19)",
+    "uji_mandiri": "scripts/remotion/ae-primitives/tata-letak/uji-tata-letak.ts: 13/13",
+    "uji_pabrik_uji_py": "belum dijalankan (bukan kandidat pabrik; tanpa referensi)",
+    "kotak_wajah_footage_uji": "panel 757 px (39,4 %), zoom 1,00, napas kiri/kanan 156 px",
+    "still": [
+     "SplitDemo-f5",
+     "SplitDemo-f40",
+     "SplitDemo2-f40"
+    ]
+   },
+   "catatan": "Still contoh dirender ke /mnt/storage/scratch-20261208/w1b/still/ (tidak masuk repo: memuat footage pribadi) dan dilihat sekali oleh pembuat; BELUM lewat uji.py/vision/mata Irfan. Judul panjang ('Claude tidak punya pustaka SFX', 'Keseimbangan suara dan musik') utuh; mid-wipe (f5) isi belum tampil. Batas: tidak ada pelacakan wajah bergerak (kotak wajah satu nilai per lapisan); latar penuh di bawah panel kanan ikut terlihat saat wipe."
+  },
+  {
+   "kartu_sumber": [
+    "audit-8des-kasus-B"
+   ],
+   "kategori": "tata_letak",
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-belum-teruji-visual",
+   "tanggal": "2026-12-08",
+   "nama": "FloatingCard",
+   "fungsi": "Kartu mengambang di atas talking-head penuh. Dengan kotak wajah: memilih sisi lebih lapang dan membatasi lebar ke ruang bebas di samping wajah (tidak menutup wajah). Masuk geser+fade+skala, melayang halus, tanpa clip sehingga huruf tidak terpotong.",
+   "lokasi": "scripts/remotion/ae-primitives/tata-letak/FloatingCard.tsx",
+   "props_schema": "TS (bukan zod): {tema: TokenTata; latar; children; sisi?: auto|kiri|kanan; wajah?; lebar?=0.4; lebarMin?=0.22; jarakWajah?=0.03; onPeringatan?; tinggi?; durasi?; masuk?=12; keluar?=8; batasKlipDasar?; melayang?=5}",
+   "metrik_akhir": {
+    "typecheck": "tsc --noEmit lulus (tsconfig uji W1b, remotion 4.0.380, @types/react 19)",
+    "uji_mandiri": "scripts/remotion/ae-primitives/tata-letak/uji-tata-letak.ts: 13/13",
+    "uji_pabrik_uji_py": "belum dijalankan (bukan kandidat pabrik; tanpa referensi)",
+    "still": [
+     "KartuDemo-f40"
+    ]
+   },
+   "catatan": "Still contoh dirender ke /mnt/storage/scratch-20261208/w1b/still/ (tidak masuk repo: memuat footage pribadi) dan dilihat sekali oleh pembuat; BELUM lewat uji.py/vision/mata Irfan. Pada footage uji kartu 592 px di kiri, tidak menyentuh kepala (kiri kepala x=745 px). Ruang sempit membuat kartu ramping (judul 52 px, 2 baris)."
+  },
+  {
+   "kartu_sumber": [
+    "audit-8des-kasus-B"
+   ],
+   "kategori": "tata_letak",
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-belum-teruji-visual",
+   "tanggal": "2026-12-08",
+   "nama": "FullStageCutaway",
+   "fungsi": "Konten memenuhi seluruh panggung; skala naik pelan (drift) sepanjang lapisan sehingga tidak statis; PiP pembicara opsional di pojok dalam area aman.",
+   "lokasi": "scripts/remotion/ae-primitives/tata-letak/FullStageCutaway.tsx",
+   "props_schema": "TS (bukan zod): {tema: TokenTata; children; pip?; pipLebar?=0.16; durasi?; masuk?=10; keluar?=8; batasKlipDasar?; drift?=0.03}",
+   "metrik_akhir": {
+    "typecheck": "tsc --noEmit lulus (tsconfig uji W1b, remotion 4.0.380, @types/react 19)",
+    "uji_mandiri": "scripts/remotion/ae-primitives/tata-letak/uji-tata-letak.ts: 13/13",
+    "uji_pabrik_uji_py": "belum dijalankan (bukan kandidat pabrik; tanpa referensi)",
+    "still": [
+     "PanggungDemo-f40"
+    ]
+   },
+   "catatan": "Still contoh dirender ke /mnt/storage/scratch-20261208/w1b/still/ (tidak masuk repo: memuat footage pribadi) dan dilihat sekali oleh pembuat; BELUM lewat uji.py/vision/mata Irfan. Demo sengaja polos (hanya judul); isi UI nyata/miniatur visual tetap tugas proyek. drift 3 % belum diukur terhadap ambang static hold proyek."
+  },
+  {
    "nama": "ScaleLadder",
    "fungsi": "Satu kata kunci melompat ke skala raksasa di atas footage dengan kata kecil tersebar di sekitarnya, tanpa ukuran perantara, dan bertahan melewati cut.",
    "kartu_sumber": [
@@ -246,6 +321,31 @@
    "status": "teruji-sebagian",
    "tanggal": "2026-11-26",
    "catatan": "spec dari keyframe statis: kurva/lintasan gerak adalah perkiraan, tidak diukur dari klip. Hanya keyframe statis 960x400, tanpa klip. Ukuran (x-height, lebar, posisi) diukur dari piksel gambar dan dibagi tinggi atau lebar frame. Presisi sekitar ±0,01–0,02. Kolom tinggi_rel di hierarki memakai ascender/cap-height karena skema meminta tinggi kapital atau ukuran font, jadi bukan x-height. Pola masuk per huruf (geser dari kiri, jeda 2 frame, geser sekitar 0,08 lebar elemen) dan 'bertahan melewati cut' diambil dari uraian kartu dan huruf 'around' yang terpotong di k2. Frame itu tidak cukup untuk mengukur kurva, durasi, atau besar geser. Semuanya perkiraan. Tracking -0,04 em diperkirakan dari kerapatan huruf, bukan diukur. Rasio 8x dipakai di 'life', 3,5x di 'understand'; keduanya dari dua adegan berbeda, bukan satu mekanik tunggal."
+  },
+  {
+   "kartu_sumber": [
+    "audit-8des-kasus-B"
+   ],
+   "kategori": "tata_letak",
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-belum-teruji-visual",
+   "tanggal": "2026-12-08",
+   "nama": "SequenceSwap",
+   "fungsi": "Ganti blok A dengan B di area yang sama tanpa tabrakan: A keluar penuh lalu di-unmount, baru B masuk (jeda bawaan 0). tumpang > 0 hanya bila areaTerpisah. validasiJadwal melaporkan TUMPANG_AREA_SAMA dan MELAMPAUI_BATAS_KLIP_DASAR (exit selesai harus <= batas klip dasar).",
+   "lokasi": "scripts/remotion/ae-primitives/tata-letak/SequenceSwap.tsx (+ Swap, hitungJadwalSwap, jadwalUntukValidasi) dan scripts/remotion/ae-primitives/tata-letak/rentangFrame.ts (jadwalSwap, rapatkanKeluar, validasiJadwal)",
+   "props_schema": "TS (bukan zod): {tahap: {kunci; dari; node}[]; keluar?=8; masuk?=10; jeda?=0; areaTerpisah?; tumpang?; masukPertama?; style?} · Swap: {a; b; at; ...}",
+   "metrik_akhir": {
+    "typecheck": "tsc --noEmit lulus (tsconfig uji W1b, remotion 4.0.380, @types/react 19)",
+    "uji_mandiri": "scripts/remotion/ae-primitives/tata-letak/uji-tata-letak.ts: 13/13",
+    "uji_pabrik_uji_py": "belum dijalankan (bukan kandidat pabrik; tanpa referensi)",
+    "still": [
+     "SwapDemo-f45",
+     "SwapDemo-f56"
+    ]
+   },
+   "catatan": "Still contoh dirender ke /mnt/storage/scratch-20261208/w1b/still/ (tidak masuk repo: memuat footage pribadi) dan dilihat sekali oleh pembuat; BELUM lewat uji.py/vision/mata Irfan. f45: hanya blok lama (keluar), f56: hanya blok baru. Tidak ada f dengan dua blok tampil bersamaan pada sampel ini; tidak dicek semua frame."
   },
   {
    "nama": "UIActionScript",

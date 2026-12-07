@@ -285,7 +285,7 @@ class TestRegistry(unittest.TestCase):
         if not p.exists(): self.skipTest("registry belum ada")
         r = json.loads(p.read_text()); self.assertEqual(r["versi"], 1)
         for e in r["komponen"]:
-            self.assertIn(e["status"], ("teruji", "teruji-sebagian", "ditolak"))
+            self.assertIn(e["status"], ("teruji", "teruji-sebagian", "ditolak", "baru-belum-teruji-visual"))
             for k in ("nama", "fungsi", "kartu_sumber", "kategori", "props_schema", "demo_stills", "metrik_akhir", "tanggal"): self.assertIn(k, e)
             if e["status"] == "ditolak": self.assertTrue(e.get("alasan"))
 

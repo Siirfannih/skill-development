@@ -29,3 +29,12 @@ export * from "./teks/HighlighterSweep";
 // tekstur & grade
 export * from "./tekstur/SelectiveColorSpotlight";
 export * from "./tekstur/Scrim";
+
+// tata-letak (Kasus B bug 1–2): split berbasis wajah, kartu mengambang, panggung penuh, ganti tanpa tabrakan
+export * from "./tata-letak/token";
+export * from "./tata-letak/rentangFrame";
+export * from "./tata-letak/faceAware";
+export * from "./tata-letak/FaceAwareSplit";
+export * from "./tata-letak/FloatingCard";
+export * from "./tata-letak/FullStageCutaway";
+export * from "./tata-letak/SequenceSwap";

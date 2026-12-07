@@ -6,7 +6,7 @@ bahasa: [id]                  # bahasa teks di layar
 warna:                        # hex 6 digit; peran, bukan sekadar daftar
   latar: "#FFFFFF"
   teks: "#0A0A0A"
-  aksen: "#2E5BFF"            # satu aksen utama
+  aksen: "?"                  # satu aksen utama; WAJIB diisi dari merek/user, tidak ada nilai bawaan (jangan biru diam-diam)
   aksen_2: "?"                # opsional
   negatif: "?"                # warna tanda salah/peringatan, bila merek punya
 huruf:

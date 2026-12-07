@@ -1,12 +1,14 @@
 // tema.ts · sistem desain video proyek ini. Ditulis Sutradara; pekerja adegan hanya memakai nama di bawah.
 // Dicek: python3 claude/motion-graphic/scripts/juri/tema_cek.py <folder src remotion>
 
-// Warna yang dikontrol: dari BRAND.md merek.
+// Warna yang dikontrol: dari BRAND.md merek. TIDAK ADA nilai bawaan: "?" = belum diketahui, isi dari BRAND.md atau minta ke user.
+// (Template lama berisi biru #2E5BFF dan koral #F97066 yang bocor jadi biru generik di video Kasus B; dihapus 8 Des 2026.)
+// Untuk komponen library tata-letak: `buatTema()` di pabrik/tema.ts menolak "?" dan mengubah isi ini jadi token semantik.
 export const MEREK = {
-  merek: '#2E5BFF',    // warna merek / logo
-  primer: '#2E5BFF',   // aksen utama video (satu keluarga dominan)
-  sekunder: '#F97066', // aksen kedua
-  latar: '#FFFFFF',    // latar utama
+  merek: '?',    // warna merek / logo
+  primer: '?',   // aksen utama video (satu keluarga dominan)
+  sekunder: '?', // aksen kedua (opsional: tulis sama dengan primer bila merek hanya punya satu)
+  latar: '?',    // latar utama
 };
 
 // Netral pembawa frame: teks, garis, latar redup.
@@ -18,9 +20,10 @@ export const NETRAL = {
 };
 
 // Turunan dikelompokkan per induknya (kunci = nama warna di MEREK); hue harus dekat induknya.
+// Isi setelah MEREK terisi: tint/shade dari induknya sendiri, jangan menyalin dari proyek lain.
 export const TURUNAN = {
-  primer: {terang: '#6F8DFF', glow: '#8FA6FF'},
-  sekunder: {lembut: '#FFB5AE'},
+  // primer: {terang: '#......', glow: '#......'},
+  // sekunder: {lembut: '#......'},
 };
 
 // Warna yang sengaja keluar dari keluarga untuk satu adegan: wajib adegan + alasan.
