@@ -4,6 +4,7 @@
   mac_guard.py status                    pressure, swap, free memory, free disk, biggest processes, safe render concurrency
   mac_guard.py preflight [--disk-gb 10]  exit 0 = safe to start heavy work, 1 = not safe (reason printed); prints KONKURENSI=<n>
   mac_guard.py run [opts] -- CMD ...     run CMD under a watchdog (see below); exit code = CMD's, 75 = stopped by the guard
+  mac_guard.py fix-browser [DIR ...]     finish Remotion's Chrome extraction (see below); default DIR = current folder
   mac_guard.py env                       print `export` lines for the Mac toolchain (eval "$(tools/mac-guard/mac_guard.py env)")
 
 Mac toolchain (applied by `run`, printed by `env`): the repo's shell scripts were written for Linux. On macOS they need
@@ -12,6 +13,11 @@ SILENTLY there and render.sh would render a stale bundle), the `setsid` shim in 
 (/bin/bash 3.2 aborts on empty arrays under set -u): a CMD ending in .sh is started with Homebrew bash.
 MG_PY / PYTHON default to ~/.venvs/skill-development/bin/python when it exists.
 Install once: brew install coreutils findutils flock bash.
+
+Remotion browser on macOS: Remotion downloads Chrome Headless Shell per project into node_modules/.remotion, but its
+unzip stops after the first files on this Mac (seen with Node 26), then every still/render fails with "No browser found".
+`fix-browser` re-extracts the downloaded zip with macOS `ditto`; `run` does this before starting (current folder and
+folder arguments) and again after a failed CMD, then tells you to rerun.
 
 Watchdog (`run`), checked every --interval s:
   - caffeinate keeps the Mac awake while CMD runs (lid open; closing the lid still sleeps it).
@@ -186,6 +192,31 @@ def missing_tools():
     return [k for k, v in need.items() if not v.exists()]
 
 
+def fix_browser(roots):
+    """Re-extract Remotion's Chrome Headless Shell zips whose executable is missing. Returns the fixed folders."""
+    fixed, seen = [], set()
+    pats = ["node_modules/.remotion/chrome-headless-shell/*.zip", "*/node_modules/.remotion/chrome-headless-shell/*.zip",
+            "*/*/node_modules/.remotion/chrome-headless-shell/*.zip"]
+    for r in roots:
+        r = Path(r)
+        if not r.is_dir():
+            continue
+        for pat in pats:
+            for z in r.glob(pat):
+                z = z.resolve()
+                if z in seen:
+                    continue
+                seen.add(z)
+                plat = z.stem.replace("chrome-headless-shell-", "")
+                exe = z.parent / plat / z.stem / "chrome-headless-shell"
+                if exe.exists():
+                    continue
+                if subprocess.run(["ditto", "-x", "-k", str(z), str(z.parent / plat)]).returncode == 0 and exe.exists():
+                    fixed.append(str(z.parent))
+                    log(f"Remotion browser extracted: {z.parent}")
+    return fixed
+
+
 def run(a):
     cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
     if not cmd:
@@ -194,6 +225,8 @@ def run(a):
         cmd = [str(BREW / "bin/bash")] + cmd
     if missing_tools():
         log("WARN missing for repo shell scripts: brew install " + " ".join(missing_tools()))
+    roots = [os.getcwd()] + [c for c in cmd[1:] if os.path.isdir(c)]
+    fix_browser(roots)
     m = mem()
     env = mac_env(os.environ)
     if "KONKURENSI" not in env:
@@ -246,6 +279,8 @@ def run(a):
                 break
     rc = child.wait()
     awake.terminate()
+    if rc and not stopped and fix_browser(roots):
+        log("Remotion's browser was incomplete and is fixed now: rerun the same command")
     m = mem()
     log(f"end rc={75 if stopped else rc} pressure={m['level_name']} swap={m['swap_used_gb']:.1f}G")
     sys.exit(75 if stopped else rc)
@@ -253,7 +288,8 @@ def run(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["status", "preflight", "run", "env"])
+    ap.add_argument("mode", choices=["status", "preflight", "run", "env", "fix-browser"])
+    ap.add_argument("dirs", nargs="*", help="fix-browser: folders to scan (default: current folder)")
     ap.add_argument("--disk-gb", type=float, default=10, help="preflight: minimum free disk (default 10)")
     ap.add_argument("--min-disk-gb", type=float, default=5, help="run: pause below this free disk (default 5)")
     ap.add_argument("--gb-per-tab", type=float, default=float(os.environ.get("MG_GB_PER_TAB", 0.7)),
@@ -276,7 +312,9 @@ def main():
             cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
             os.execvp(cmd[0], cmd)
         sys.exit(0)
-    if a.mode == "env":
+    if a.mode == "fix-browser":
+        print(f"fixed {len(fix_browser(a.cmd or a.dirs or [os.getcwd()]))} browser folder(s)")
+    elif a.mode == "env":
         e = mac_env(os.environ)
         for k in ("PATH", "MG_PY", "PYTHON"):
             if k in e:
