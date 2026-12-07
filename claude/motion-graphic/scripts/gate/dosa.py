@@ -41,7 +41,7 @@ DEFAULT_CFG = {
               "izin": [], "izinkan_netral": True, "file_izin": [], "tanpa_brand_ok": False},
     "bocor": {"izin": [], "file_izin": [], "kata_internal": [], "kode_shot": r"\b[A-Z]\d{2}\b",
               "json": ["lego/lapisan.json", "storyboard/**/*.json"]},
-    "statis": {"maks_dtk": 3.0, "ambang_gerak": 0.6, "fps": 8, "jendela_dtk": 0.5, "izin": []},
+    "statis": {"maks_dtk": 3.0, "ambang_gerak": 0.1, "fps": 8, "jendela_dtk": 0.5, "izin": []},
     "transisi": {"toleransi_frame": 1, "jendela_ganti_dtk": 0.8, "wipe_keluar_frame": None},
 }
 

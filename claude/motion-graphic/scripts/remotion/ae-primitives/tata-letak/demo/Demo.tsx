@@ -10,7 +10,8 @@ import { FullStageCutaway } from "../FullStageCutaway";
 import { SequenceSwap } from "../SequenceSwap";
 
 export const TEMA_UJI = buatTema({
-  sumber: "demo/Demo.tsx (brand contoh uji)",
+  sumber: "brand contoh uji (demo tata letak)",
+  // dosa-ok: warna brand contoh uji, bukan bawaan library
   warna: { aksen: "#1F7A5C", latar: "#F3F1EC", teks: "#16181D" },
   huruf: { judul: { keluarga: "Georgia, 'Times New Roman', serif" }, isi: { keluarga: "Helvetica, Arial, sans-serif" } },
 });

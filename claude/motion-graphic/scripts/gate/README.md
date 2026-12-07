@@ -68,7 +68,7 @@ Semua kunci opsional; kunci tak dikenal = error (anti salah ketik). Contoh lengk
 | `bocor.kode_shot` | `\b[A-Z]\d{2}\b` | regex kode shot |
 | `bocor.json` | `lego/lapisan.json`, `storyboard/**/*.json` | JSON yang dipindai |
 | `statis.maks_dtk` | `3.0` | batas diam (dtk) |
-| `statis.ambang_gerak` | `0.6` | beda rata-rata antarframe (0-255) di bawah ini dihitung diam |
+| `statis.ambang_gerak` | `0.1` | beda rata-rata antarframe (0-255) di bawah ini dihitung diam. 0,1 = layar beku; drift halus (`ContinuousCameraDrift` 1.00→1.025, ±0,23) lulus. Ambang 0,6 lama menghukum drift halus. |
 | `statis.fps`, `statis.jendela_dtk` | `8`, `0.5` | resolusi pengukuran |
 | `statis.izin` | `[]` | `[{"mulai":120,"selesai":128,"alasan":"kartu penutup sengaja diam"}]` |
 | `transisi.toleransi_frame` | `1` | toleransi lewat-batas |

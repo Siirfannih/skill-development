@@ -4,6 +4,7 @@
 import { CURVE, type CurveName } from "../curves";
 
 export { CURVE };
+// Kurva v2 (snappyOut, inOutStrong) dan gabungan `CURVE_V2` ada di ./inti/SpeedGraphEase.ts; `CURVE` di atas tidak diubah.
 export type { CurveName };
 
 /** Frame @30 fps → frame di fps komposisi (minimal 1). */

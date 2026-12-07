@@ -55,9 +55,11 @@ ok("faceAware: zoomMaks bisa diatur", () => {
   const r = hitungFaceAware({ lebarFrame: 1920, tinggiFrame: 1080, sumberLebar: 1920, sumberTinggi: 1080, wajah: { x0: 0.45, y0: 0.2, x1: 0.55, y1: 0.5 }, zoomMaks: 1.1 });
   assert.ok(r.zoom <= 1.1 + 1e-9);
 });
-const brand = { sumber: "BRAND.md", warna: { aksen: "#D2461C", latar: "#F4F1EA", teks: "#1B1A17" }, huruf: { judul: { keluarga: "Fraunces" }, isi: { keluarga: "Inter" } } };
+// dosa-ok: warna brand contoh uji, bukan bawaan library
+const brand = { sumber: "brand contoh uji", warna: { aksen: "#D2461C", latar: "#F4F1EA", teks: "#1B1A17" }, huruf: { judul: { keluarga: "Fraunces" }, isi: { keluarga: "Inter" } } };
 ok("buatTema: brand lengkap -> token semantik terisi, netral diturunkan", () => {
   const t = buatTema(brand);
+  // dosa-ok: warna asersi nilai brand contoh uji
   assert.equal(t.accentPrimary, "#D2461C"); assert.equal(t.ink, "#1B1A17"); assert.equal(t.tipografi.display, "Fraunces");
   assert.match(t.surfaceAlt, /^#[0-9A-F]{6}$/);
 });
@@ -66,12 +68,16 @@ ok("buatTema: aksen '?' / hilang -> melempar TEMA_TANPA_BRAND (tanpa biru bawaan
   assert.throws(() => buatTema({ ...brand, warna: { latar: "#fff", teks: "#000" } as any }), /TEMA_TANPA_BRAND/);
   assert.throws(() => buatTema({ ...brand, sumber: "" }), /TEMA_TANPA_BRAND/);
 });
+// dosa-ok: warna uji penolakan warna bawaan lama (bukan dipakai)
 ok("buatTema: #2E5BFF (bawaan lama) ditolak kecuali diizinkan eksplisit", () => {
+  // dosa-ok: warna uji penolakan warna bawaan lama
   assert.throws(() => buatTema({ ...brand, warna: { ...brand.warna, aksen: "#2E5BFF" } }), /TEMA_WARNA_BAWAAN_LAMA/);
+  // dosa-ok: warna uji izin eksplisit warna bawaan lama
   assert.equal(buatTema({ ...brand, warna: { ...brand.warna, aksen: "#2E5BFF" } }, { izinkan: ["#2E5BFF"] }).accentPrimary, "#2E5BFF");
 });
 ok("buatTema: preset hanya mengubah tipografi/radius/ruang aman, warna tetap brand", () => {
   const t = buatTema(brand, { preset: { radius: { kartu: 8, tombol: 4 }, tipografi: { display: "X", body: "Y" } } });
+  // dosa-ok: warna asersi nilai brand contoh uji
   assert.equal(t.radius.kartu, 8); assert.equal(t.accentPrimary, "#D2461C");
 });
 console.log(`${n} uji lulus`);

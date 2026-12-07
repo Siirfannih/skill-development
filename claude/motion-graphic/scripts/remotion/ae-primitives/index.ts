@@ -6,10 +6,13 @@ export * from "./inti/aeKeyframe";
 export * from "./inti/gerak";
 export * from "./inti/acak";
 export * from "./inti/DirectionalBlur";
+export * from "./inti/DirectionalBlurPulse";
+export * from "./inti/SpeedGraphEase";
 
 // kamera
 export * from "./kamera/SpatialAnchorCamera";
 export * from "./kamera/MotionBlurWrapper";
+export * from "./kamera/ContinuousCameraDrift";
 
 // kedalaman
 export * from "./kedalaman/SpatialDepthStage";
@@ -18,6 +21,7 @@ export * from "./kedalaman/SpatialDepthStage";
 export * from "./transisi/WhipPanTransition";
 export * from "./transisi/GridFlashReveal";
 export * from "./transisi/SceneChain";
+export * from "./transisi/MosaicBlockReveal";
 
 // aksen ketukan
 export * from "./aksen/FlashCut";
@@ -38,3 +42,11 @@ export * from "./tata-letak/FaceAwareSplit";
 export * from "./tata-letak/FloatingCard";
 export * from "./tata-letak/FullStageCutaway";
 export * from "./tata-letak/SequenceSwap";
+
+// AE-Primitives v2 (audit 8 Des, Protokol 4): kursor manusiawi, kamera tak pernah diam, mosaik, kit talking-head.
+// Semua angka di komponen ini DEFAULT yang bisa diubah, bukan aturan.
+export * from "./kursor/lintasanKursor";
+export * from "./kursor/ArcCursor";
+export * from "./talking-head/TalkingHeadProgressTrack";
+export * from "./talking-head/TalkingHeadPunchIn";
+export * from "./talking-head/FloatingCallout";

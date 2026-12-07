@@ -23,13 +23,15 @@ Kartu cookbook memakai kategori camera / typography / layout / texture, tetapi m
 
 | Folder | Isi | Alasan |
 |---|---|---|
-| `transisi/` | WhipPan, GridFlashReveal, SceneChain | butuh dua adegan dan tumpang frame; adegan lama tetap di bawah |
+| `transisi/` | WhipPan, GridFlashReveal, MosaicBlockReveal, SceneChain | butuh dua adegan dan tumpang frame; adegan lama tetap di bawah |
 | `aksen/` | FlashCut, InvertFlash | denyut 1–4 f di ketukan; kartu memakainya di titik potong (19.T3, 66.T2) **dan** di dalam satu adegan (86.T5, 23.T4), jadi tidak dikunci sebagai transisi |
-| `kamera/` | SpatialAnchorCamera, MotionBlurWrapper | satu kamera 2D bergerak di atas satu dunia (39, 63, 65) |
+| `kamera/` | SpatialAnchorCamera, MotionBlurWrapper, ContinuousCameraDrift | satu kamera 2D bergerak di atas satu dunia (39, 63, 65) |
 | `kedalaman/` | SpatialDepthStage | lapis z + parallax + blur fokus (87.T3, 10-13, 94.T5); beda dari kamera 2D karena tiap lapis bergerak dengan faktornya sendiri |
 | `teks/` | HighlighterSweep | efek pada huruf/frasa (48, 92) |
 | `tekstur/` | SelectiveColorSpotlight, Scrim | grade dan pelapis gambar (19.T1, 39.T1) |
-| `inti/` | aeKeyframe, gerak, DirectionalBlur, acak | matematika dan filter bersama |
+| `inti/` | aeKeyframe, gerak, DirectionalBlur, DirectionalBlurPulse, SpeedGraphEase, acak | matematika dan filter bersama |
+| `kursor/` | ArcCursor, lintasanKursor | kursor manusiawi (busur, overshoot, hesitasi, kompresi klik) |
+| `talking-head/` | TalkingHeadProgressTrack, TalkingHeadPunchIn, FloatingCallout | overlay untuk footage pembicara |
 
 ## Komponen
 
@@ -177,3 +179,34 @@ Radial burst antardunia (25.T1), zoom-through ke objek/huruf (19.T4, C05), grid 
 - `FaceAwareSplit`: lebar panel dan zoom dari kotak wajah (`napasSamping` 0,35, `zoomMaks` 1,25, `rasioPanelMin/Maks` 0,34/0,5; semua opsi). Wajah terlalu lebar untuk panel maks → `lolos:false` + `onPeringatan`: pilih `FloatingCard` atau `FullStageCutaway`, jangan menaikkan zoom. Isi panel kanan dipasang setelah wipe masuk selesai; `batasKlipDasar` membatasi wipe keluar.
 - `FloatingCard`: kartu di atas talking-head penuh, sisi dan lebar dibatasi ruang bebas di samping `wajah`. `FullStageCutaway`: konten penuh + `drift` pelan (anti slide beku) + PiP opsional.
 - `SequenceSwap`/`Swap`: A keluar penuh dan di-unmount, baru B masuk (jeda 0). `validasiJadwal` mengembalikan `TUMPANG_AREA_SAMA` / `MELAMPAUI_BATAS_KLIP_DASAR`. Uji mandiri: `tata-letak/uji-tata-letak.ts` (esbuild bundle + node, lihat berkas). Contoh render: `tata-letak/demo/` (`npx remotion still <entry> SplitDemo ... --public-dir=<folder berisi th1.jpg>`).
+
+## AE-Primitives v2 (audit 8 Des 2026, Protokol 4)
+
+> Semua angka di bagian ini adalah DEFAULT yang bisa diubah per proyek, bukan aturan. Angka berasal dari mandat dan dari pengukuran
+> gerak studio sebagai panduan; tidak ada yang dijadikan gerbang. Status registry: `baru-belum-teruji-visual` (typecheck, uji mandiri,
+> still dilihat pembuat; belum `uji.py`, belum dilihat Irfan). Uji: `uji-ae-v2.ts` (20 uji, esbuild + node, lihat berkas). Contoh: `demo-v2/`.
+> Semua membaca token lewat `tema` (`TokenTata`); tidak ada hex di komponen.
+
+### inti/SpeedGraphEase.ts · `SPEED_GRAPH`, `CURVE_V2`, `speedMove`, `speedLerp`, `speedVelocity`, `kurvaV2`, `bezierKustom`
+- `snappyOut = bezier(0.16, 1, 0.3, 1)` (onset tajam, ekor panjang) dan `inOutStrong = bezier(0.76, 0, 0.24, 1)` (lambat-cepat-lambat tegas). `CURVE_V2 = { ...CURVE, snappyOut, inOutStrong }`: kunci `CURVE` lama utuh (`presets.ts` tetap mengekspor `CURVE`; kurva v2 diekspor dari `index.ts`). `speedMove(frame, start, frames, "snappyOut")` = nilai 0→1.
+
+### kamera/ContinuousCameraDrift.tsx · `ContinuousCameraDrift`, `hitungDrift`, `kecepatanDrift`
+- Pakai saat: frame/foto/UI ditahan lebih dari ±1 dtk (anti "slide beku"). Props: `mode` `pushIn|parallax|keduanya`, `dari`/`ke` (1.00 → 1.025), `amplitudoX/Y`, `periode`, `seed`, `reduce` (true = diam total), `durasi`.
+- Laju push linear dan drift elips: kecepatan tidak pernah nol di rentang tahan (diuji 0..299 f, min ≥ 0,04 px/f di sudut frame). Parallax diberi lebihan skala supaya tepi tidak terbuka.
+- **Ukur sebelum percaya (hasil 8 Des):** default 1.00→1.025 selama 5 dtk (0,5 %/dtk) lolos "tidak nol" tetapi **tidak** cukup untuk gerbang `dosa.py video-statis` ber-ambang bawaan `ambang_gerak: 0.6` (terukur beda antarframe 0,23 pada foto; kontrol tanpa drift 0,00). Dengan 1.00→1.10 selama 5 dtk (±2 %/dtk) gerbang lulus. Pilih: naikkan `ke`/pendekkan adegan, atau set `statis.ambang_gerak` ±0,1 di `gerbang-dosa.json` proyek (terukur: foto diam tetap gagal, drift default lulus). Penting: kursor/UI yang harus terkunci ke konten ditaruh DI DALAM pembungkus drift.
+
+### kursor/ArcCursor.tsx · `ArcCursor`, `rencanaKursor`, `poseKursor`, `KURSOR_BAWAAN`
+- Fisika murni di `lintasanKursor.ts`; `ArcCursor` merender. Tiap langkah `{ ke, at, mulai?, ragu?, tanpaKlik? }` (koordinat 0..1; `at` = frame tekan): busur Bézier kubik (lengkung 16 % jarak, sisi acak per seed) dengan kurva `snappyOut` → overshoot 2,5 px (3 f) → hesitasi 3–5 f (seed; `ragu` mengunci) → tekan 1.0→0.88 (2 f) → lepas →1.0 (4 f). Pemicu UI sebaiknya di `at` atau `at+2`.
+- Aset: `src` atau `assetId` + `resolveAsset(id)` (gambar kursor milik proyek lewat asset-manifest; jangan menggambar ulang kursor OS bermerek). Tanpa itu: kursor netral bawaan dari clip-path (bukan `<svg>`), warna `ink`/`surface`. Cincin klik memakai `accentPrimary`.
+- `rencanaKursor` memberi `terpaksaPendek` bila `at` terlalu dekat (gerak dipadatkan ke ≥ 4 f) dan `onPeringatan` dipanggil.
+
+### inti/DirectionalBlurPulse.tsx · `DirectionalBlurPulse`, `denyutBlur`, `amplopDenyut`
+- Pemicu `DirectionalBlur` 3–4 f saat whip/zoom/punch (`at`, `frames` 4, `angle`, `puncak` 28 px, `chroma` 3 px); amplop puncak di sepertiga awal, nol di luar. `DirectionalBlur` lama tidak diubah. Untuk whip penuh dua adegan tetap pakai `WhipPanTransition`; ini untuk punch/zoom tunggal.
+
+### transisi/MosaicBlockReveal.tsx · `MosaicBlockReveal`, `susunMosaik`, `jepitDurasiMosaik`
+- Adegan baru terbuka lewat blok ASIMETRIS (6×4 default, lebar/tinggi tak sama, `asimetri` 0..1) yang meletup seketika pada frame acaknya (seed), menyala sesaat (`warnaNyala`: token `accentPrimary|ink|surfaceAlt|none`). `durasi` 8 f, dijepit 6–10 f (`jepit={false}` melepas). Adegan lama dirender pemanggil di bawahnya (pola `GridFlashReveal`).
+
+### talking-head/ · `TalkingHeadProgressTrack`, `TalkingHeadPunchIn`, `FloatingCallout`
+- `TalkingHeadProgressTrack`: rel 4 px + titik + label di area aman bawah; `langkah: { label, dari }[]` (frame aktif, dari props, tidak mendengar audio). `footage` `gelap|terang` memilih warna label/halo dari token dan `scrim` gradien tipis: **tanpa halo/scrim label tidak terbaca di atas tangan/baju** (terlihat di still pertama). Titik aktif berdenyut halus. Tidak ada pil/kotak.
+- `TalkingHeadPunchIn`: `beat: number[]` (frame transien dari pemanggil), `puncak` 1.07, `naik` 4 f, `turun` 16 f, `tumpu` titik zoom. Skala selalu di [1, puncak]; beat berdekatan tidak menumpuk.
+- `FloatingCallout`: `FloatingCard` yang diringkas (judul + satu baris isi, lebar 0,24, `latar` opsional bila footage sudah dirender di lapisan lain). Ruang samping wajah kurang → `onPeringatan`.
