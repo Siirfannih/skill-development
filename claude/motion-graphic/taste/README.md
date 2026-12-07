@@ -2,6 +2,15 @@
 
 > PANDUAN R&D, bukan aturan. Tidak mengikat gerbang atau SKILL.md.
 
+Pembaruan W2a (8 Des 2026): tiga arah `editorial-saas`, `clean-educator`, `tactile-creator` kini juga menjadi **preset opsional** di `pabrik/tema.ts` (`buatTema(brand, { preset })`) dan masing-masing punya `DESIGN.md` (format create-design-md; hanya netral, tanpa aksen). Koreksi terukur dibawa ke preset: italic aksen EDITORIAL_SAAS = 1,03em, bukan 1,14em.
+
+## Memilih preset tanpa referensi baru
+1. Mulai dari brief: apakah ada arah yang jelas? Tidak ada = jangan pakai preset; `buatTema(brand)` sudah cukup.
+2. Cocokkan satu arah: SaaS/AI tenang dengan serif editorial = `EDITORIAL_SAAS`; pendidik di depan kamera + layar UI = `CLEAN_EDUCATOR` (rel progres `TalkingHeadProgressTrack`); kreator bermain, bingkai benda, kata kunci bertulisan tangan = `TACTILE_CREATOR`. Tidak ada yang cocok = tanpa preset (jangan memaksa).
+3. Panggil `buatTema(brand, { preset: "NAMA" })`. Pilih satu; campuran ditolak. Aksen tetap warna BRAND.
+4. Baca `taste/<slug>/DESIGN.md` untuk pola, ambil 1-3 saja. Timpa apa pun per proyek (`penimpa`, `netral`, `hurufDariBrand`); preset titik awal, bukan batas.
+5. Butir `tema.belumDitentukan` (mis. font tulisan tangan) harus diputuskan atau dipakai fallback-nya secara sadar, bukan diabaikan.
+
 Isi: hasil `extract-taste` (metode video: still ffmpeg + timing dari nomor frame) atas 4 referensi + 1 bedah lama. Setiap folder = satu `PANDUAN.md` + `tokens.css` kecil. Tidak ada frame, logo, nama merek, foto, atau font sumber di sini; frame mentah ada di `/mnt/storage/scratch-20261208/w0c/`.
 
 | Folder | Sumber (R&D) | Cocok untuk | Status |

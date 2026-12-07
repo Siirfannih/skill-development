@@ -16,7 +16,14 @@ Aturan bedah dan uji: wajib baca [`claude/video-reference-deconstructor/SKILL.md
 Satu perintah: `jalankan.sh kartu:teknik:Nama:kategori[:klip:dari:sampai] ...` (1 → 4 berurutan). Model = CLI `claude -p --model sonnet` (atur dengan `PABRIK_CLAUDE=<perintah>`, mis. akun `claude2`; tanpa CLI, pabrik berhenti dengan pesan yang menyimpan prompt ke file supaya satu model bisa mengerjakannya sendiri) dengan hak minimum, tanpa `--dangerously-skip-permissions`: Read saja (ekstraksi, kritikus); sintesis juga Write/Edit hanya di `kandidat/<Nama>/`; tanpa Bash. Render berat memakai kunci `/tmp/remotion-heavy-render.lock`. Dependensi lewat symlink `../node_modules` (tidak masuk git).
 
 ## Tema library
-`pabrik/tema.ts`: tipe `Tema` dengan token semantik (`accentPrimary`, `surface`, `ink`, …) dan `buatTema(brand)` yang menolak (melempar `TEMA_TANPA_BRAND`) bila warna brand hilang atau "?": tidak ada warna bawaan. Slot `PRESETS` kosong untuk preset opsional (panduan, bukan aturan). Komponen baru membaca token ini; tidak menulis hex.
+`pabrik/tema.ts`: tipe `Tema` dengan token semantik (`accentPrimary`, `surface`, `ink`, …) dan `buatTema(brand, { preset? })` yang menolak (melempar `TEMA_TANPA_BRAND`) bila warna brand hilang atau "?": tidak ada warna bawaan. Komponen baru membaca token ini; tidak menulis hex.
+
+### Preset opsional (panduan, bukan aturan)
+`PRESETS` berisi tiga arah: `EDITORIAL_SAAS`, `CLEAN_EDUCATOR`, `TACTILE_CREATOR`. Tanpa `preset` hasilnya tema netral dari brand (sama dengan W1). Satu proyek = satu preset (Primary Spine): array atau nama gabungan melempar `TEMA_PRESET_CAMPUR`, nama tak dikenal `TEMA_PRESET_TIDAK_DIKENAL`.
+- Yang diatur: permukaan taktil (`tema.permukaan`: grain, halftone, kisi, wash dari AKSEN brand), tipografi + peran aksen (`aksenTipe`), gerak default (`gerak`: nama kurva `CURVE`, durasi frame @30, drift), saran tata letak talking-head (`tataLetakTH`, rel progres hanya `CLEAN_EDUCATOR`).
+- Yang tidak diatur: warna aksen (selalu dari BRAND). Netral preset (`netral: "preset"`) opsional; bawaan netral diturunkan dari brand. Huruf preset bisa dimatikan dengan `hurufDariBrand: true`; radius/ruang aman bisa ditimpa dengan `penimpa`.
+- Font hanya yang ada di `fonts/`; yang belum ada (tulisan tangan `TACTILE_CREATOR`) tampil di `tema.belumDitentukan` dengan fallback, tidak diunduh.
+- `DESIGN.md` per preset: `taste/<slug>/DESIGN.md` (lint: 0 galat). Uji: `pabrik/uji-tema.ts` (cara menjalankan di kepala berkasnya).
 
 ## Skema spec
 `kategori` salah satu dari `atmosfer | gerak_kamera | permukaan_ui | tipografi`; `parameter` terukur per kategori (atmosfer: tipe, palet relatif/peran, arah cahaya, kecepatan, grain · gerak_kamera: kurva cubic-bezier/spring, durasi, transisi, lintasan · permukaan_ui: radius, border, blur, bayangan · tipografi: hierarki tinggi relatif, tracking, unit animasi, pola masuk/keluar). Selain itu `mekanik` (yang dipindahkan), `kulit` (yang TIDAK dibakukan), `bukti` (frame + detik), `terukur.dari_klip` (jujur: false = gerak hanya perkiraan dari keyframe statis).
