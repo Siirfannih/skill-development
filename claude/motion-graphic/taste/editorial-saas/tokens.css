@@ -1,0 +1,18 @@
+/* PANDUAN R&D, bukan aturan. Tidak mengikat gerbang atau SKILL.md.
+   Sumber: ref editorial SaaS 51,8 dtk, 1276x718, 24 fps. Nilai dari piksel = [ukur]; dari mata = [≈].
+   Nama --taste-* menurut PERAN, bukan nama sumber. Jangan dijadikan default library. */
+:root{
+  --taste-ground:      #f5f0f2; /* [ukur] krem-mawar pucat, 86-100% piksel di adegan terang */
+  --taste-ground-wash: #f3e6e5; /* [ukur] noda gradien pastel (krem/pink/lime) di belakang headline, hanya 15-17% luas */
+  --taste-ground-dark: #403127; /* [ukur] espresso, adegan kolase; 38-49% piksel */
+  --taste-ink:         #261d1b; /* [ukur] tinta headline serif di atas terang (rata-rata 1% piksel tergelap) */
+  --taste-ink-on-dark: #ffffff; /* [ukur] teks serif di atas espresso */
+  --taste-ink-entry:   #6f7bab; /* [≈] biru-abu periwinkle saat kata baru masuk, lalu menjadi tinta dalam ±0,5 dtk */
+  --taste-accent:      #f0c9e0; /* [≈] kata aksen di atas espresso (anti-alias menggeser nilai ukur #f9e0f0) */
+  --taste-accent-ink:  #cf8fa3; /* [≈] coretan tangan di bawah headline terang (ukur anti-alias #d3a5a9, lebih pucat dari aslinya) */
+  --taste-panel:       #fcf9fd; /* [ukur] kartu UI putih dingin */
+  --taste-line:        #e6e1e6; /* [≈] garis tepi kartu 1px; garis konstruksi layar: putih ±25% di espresso */
+  --taste-serif:       "Instrument Serif", "Source Serif 4", serif;   /* swap bebas lisensi, ADA di fonts/ */
+  --taste-sans:        "Inter", "Geist", sans-serif;                  /* UI mini, semibold 600 */
+  --taste-ease:        cubic-bezier(.16,1,.3,1);                      /* [≈] ease-out panjang; tidak bisa dipastikan dari 24 fps */
+}

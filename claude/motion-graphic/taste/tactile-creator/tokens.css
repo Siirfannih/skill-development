@@ -1,0 +1,16 @@
+/* PANDUAN R&D, bukan aturan. Tidak mengikat gerbang atau SKILL.md.
+   Sumber: ref kreator taktil 38,2 dtk, 1276x718, 24 fps. [ukur] = rata-rata piksel di titik pilihan / klaster; [≈] = mata. */
+:root{
+  --taste-ground:      #ebe8f0; /* [ukur] lilac-abu terang, adegan grafis (#e3e0e8-#ece9f0) */
+  --taste-ground-deep: #cfccd4; /* [ukur] sisi vinyet / dinding */
+  --taste-surface:     #8f79d3; /* [ukur] isi panel ungu di bingkai 3D */
+  --taste-accent:      #9d85f3; /* [ukur] chip label (rata-rata piksel di tepi chip, teks belum bersih) */
+  --taste-accent-deep: #6f58b0; /* [≈] sisi tebal/bevel bingkai; klaster ukur #745892 / #776482 sudah tertimpa bayangan */
+  --taste-accent-soft: #b19cc2; /* [ukur] kerucut pensil / tepi pastel */
+  --taste-ink:         #ffffff; /* teks di atas chip ungu */
+  --taste-ink-dark:    #4b3d63; /* [≈] teks di atas terang (jarang) */
+  --taste-sans:        "Inter", "Geist", sans-serif;  /* [≈] bold 700, huruf kecil di chip */
+  --taste-script:      "Caveat", "Kalam", cursive;    /* [≈] pena/spidol tangan; BELUM ada di fonts/ (keluarga Google Fonts) */
+  --taste-radius:      6px;                           /* [≈] chip & bingkai: sudut kecil bergelombang, bukan pil */
+  --taste-ease:        cubic-bezier(.76,0,.24,1);     /* [≈] gerak kamera panjang, mulai-akhir lembut */
+}

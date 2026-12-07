@@ -1,0 +1,20 @@
+{
+  "_catatan": "PANDUAN R&D, bukan aturan. Tidak mengikat gerbang atau SKILL.md. Nilai awal OPSIONAL untuk W2; bukan default library. U = diukur, ~ = mata.",
+  "EDITORIAL_SAAS": {
+    "ground": "#f5f0f2", "groundDark": "#403127", "ink": "#261d1b", "accent": "#f0c9e0", "accentInk": "#cf8fa3", "panel": "#fcf9fd",
+    "display": "Instrument Serif", "displaySizePctWidth": 4.1, "lineHeight": 1.1, "italicEmphasisEm": 1.03,
+    "wordStaggerSec": 0.28, "mediaBlurToSharpSec": 0.75,
+    "provenance": {"ground":"U","groundDark":"U","ink":"U","accent":"~","accentInk":"~","panel":"U","displaySizePctWidth":"U","italicEmphasisEm":"U","wordStaggerSec":"U(4fps,+-0.25s)","mediaBlurToSharpSec":"U(4fps)","display":"~"}
+  },
+  "CLEAN_EDUCATOR": {
+    "ground": "#ffffff", "groundWarm": "#faf8f4", "ink": "#2b2b2b", "accent": "#d77657", "accentCool": "#0d83f0", "highlight": "#f6e9e5",
+    "sans": "Inter", "serif": "Source Serif 4", "mono": "JetBrains Mono",
+    "railYPctHeight": 75, "railLabelPctHeight": 2.8, "lowerThirdPctHeight": 3.4, "chapterCardSec": 3.2, "chapterTitlePctHeight": 10.8, "punchPulses": "11 antara 0:09-3:24, nol sesudahnya",
+    "provenance": {"semua":"U (BEDAH_ZEEL.md, bukan diukur ulang)", "fonts":"~"}
+  },
+  "TACTILE_CREATOR": {
+    "ground": "#ebe8f0", "panel": "#8f79d3", "chip": "#9d85f3", "bevel": "#6f58b0", "ink": "#ffffff",
+    "sans": "Inter", "script": "Caveat", "cutsPer38s": 5,
+    "provenance": {"ground":"U","panel":"U","chip":"U","bevel":"~","fonts":"~","cutsPer38s":"U"}
+  }
+}

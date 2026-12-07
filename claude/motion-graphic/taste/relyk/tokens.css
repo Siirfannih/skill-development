@@ -1,0 +1,10 @@
+/* PANDUAN R&D, bukan aturan. Tidak mengikat gerbang atau SKILL.md.
+   Sumber: ref montase maksimalis 41,6 dtk, 1276x718, 24 fps. Gaya terlalu beragam untuk satu set token; ini hanya potongan. */
+:root{
+  --taste-neon:     #57f761; /* [ukur] hijau neon kartu sport */
+  --taste-deep:     #0a4e35; /* [ukur] hijau tua latar kartu nama */
+  --taste-black:    #123e12; /* [ukur] klaster gelap kehijauan (dekat #08420a) di kartu neon */
+  --taste-violet:   #8e6cef; /* [ukur] gradien lilac intro 3D (#8e6cef -> #bf9ef6 -> #d6b6f8) */
+  --taste-indigo:   #2f1996; /* [ukur] aksen biru-ungu tua */
+  --taste-display:  "Anton", "Bebas Neue", "Oswald", sans-serif; /* [≈] kondensed berat, miring pada kartu esport */
+}

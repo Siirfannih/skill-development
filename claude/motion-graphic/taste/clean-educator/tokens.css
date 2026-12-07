@@ -1,0 +1,20 @@
+/* PANDUAN R&D, bukan aturan. Tidak mengikat gerbang atau SKILL.md.
+   Sumber: bedah lama BEDAH_ZEEL.md (data piksel PIL, dipakai ulang) + 4 still kunci dilihat ulang.
+   [ukur] = dari berkas bedah/piksel, [≈] = dari mata. Bukan default library. */
+:root{
+  --taste-ground:        #ffffff; /* [ukur] kanvas UI (#fefefe-#ffffff, 76-95%), kisi titik samar */
+  --taste-ground-warm:   #faf8f4; /* [ukur] jendela aplikasi krem. BUKAN #FAF9F6 (nilai amandemen tidak ditemukan persis) */
+  --taste-ink:           #2b2b2b; /* [ukur] rentang #1d1e20-#2b2522 */
+  --taste-ink-soft:      #bdbdbd; /* [ukur] teks pudar / baris tidak aktif */
+  --taste-line:          #e8e8e8; /* [ukur] garis tepi kartu 1px (#e8e8e8-#f1f1ec); bayangan praktis nol */
+  --taste-accent:        #d77657; /* [ukur] tombol utama; varian bilah #d46c4f, sunburst #d67c61. BUKAN #D97757 persis */
+  --taste-accent-cool:   #0d83f0; /* [ukur] panah putus-putus, angka, pil aktif */
+  --taste-highlight:     #f6e9e5; /* [ukur] baris prompt aktif; baris peringatan #fcf2e0 */
+  --taste-chapter-from:  #dbf5ff; /* [ukur] gradien kartu bab kiri-atas -> #fdffff */
+  --taste-chapter-ink:   #2d505b; /* [ukur] judul bab teal gelap; label #485961 */
+  --taste-dark-card:     #0d0d0e; /* [ukur] kartu roadmap #060606-#1c1a1b, tepi hijau #58a886 */
+  --taste-sans:          "Inter", "Geist", sans-serif;           /* [≈] neo-grotesk semibold, tracking rapat */
+  --taste-serif:         "Source Serif 4", "Fraunces", serif;    /* [≈] hanya judul app, mirip transisional */
+  --taste-mono:          "JetBrains Mono", "IBM Plex Mono", monospace; /* timestamp/kode kecil */
+  --taste-radius:        16px;    /* [≈] jendela/kartu 16-20; PiP 10; kartu mengambang 14 */
+}

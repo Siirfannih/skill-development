@@ -1,0 +1,10 @@
+/* PANDUAN R&D, bukan aturan. Tidak mengikat gerbang atau SKILL.md.
+   Sumber: ref EarnEdits 34,6 dtk, 736x414 (resolusi RENDAH, nilai halus tidak andal), 30 fps. */
+:root{
+  --taste-ground:  #ffffff; /* [ukur] putih bersih + kisi garis abu tipis */
+  --taste-ink:     #080808; /* [ukur] teks hitam grotesk */
+  --taste-accent:  #970216; /* [ukur] merah tua untuk kata raksasa pembuka (klaster #970216) */
+  --taste-hot:     #f03937; /* [ukur] kartu akhir gradien merah-koral -> #f7b3b2 */
+  --taste-bar-blue:#3b82f6; /* [≈] balok timeline biru; hijau #22c55e [≈], ungu muda #e879f9 [≈] */
+  --taste-sans:    "Inter", "Geist", sans-serif;  /* [≈] grotesk/Helvetica-like, bobot 500-700, tracking rapat */
+}
