@@ -103,10 +103,13 @@ def profile_k():
 def safe_k(m, gb_per_tab, reserve_gb):
     """Render concurrency that fits in free memory. Capped by the bench profile (fastest measured) or cpu/2."""
     cap = profile_k() or max(1, m["cpu"] // 2)
+    if m["level"] >= 4:
+        return 1
     k = int(max(0.0, m["free_gb"] - reserve_gb) // gb_per_tab)
     if m["level"] >= 2:
         k = min(k, 2)
-    return max(1, min(cap, k))
+    # Floor 2: on the M2 bench, 2 tabs matched the fastest setting, and reclaimable memory under-reads compressed RAM.
+    return max(min(2, cap), min(cap, k))
 
 
 def top_procs(n=6):
