@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[{"id": "fromMedia", "label": "Adegan lama (opsional)", "type": "string", "default": "assets/blank.png"}, {"id": "toMedia", "label": "Adegan baru (opsional)", "type": "string", "default": "assets/blank-b.png"}, {"id": "fromColor", "label": "Warna adegan lama", "type": "color", "default": "#E6E6E6"}, {"id": "toColor", "label": "Warna adegan baru", "type": "color", "default": "#2B2B2B"}, {"id": "flashColor", "label": "Warna nyala blok", "type": "color", "default": "#8A8A8A"}, {"id": "frames", "label": "Panjang (frame @30)", "type": "number", "min": 6, "max": 10, "step": 1, "default": 8}, {"id": "columns", "label": "Kolom", "type": "number", "min": 2, "max": 12, "step": 1, "default": 6}, {"id": "rows", "label": "Baris", "type": "number", "min": 2, "max": 10, "step": 1, "default": 4}, {"id": "seed", "label": "Biji acak", "type": "number", "min": 1, "max": 999, "step": 1, "default": 7}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Mosaik blok</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      :root { --surface: #F3F3F3; --ink: #111111; --accent: #8A8A8A; --onAccent: #111111; --fontFamily: Inter; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; color: var(--ink); font-family: var(--fontFamily), Inter, sans-serif; }
+      .wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      .wi { display: inline-block; }
+
+      .layer { position: absolute; inset: 0; }
+      .layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #B { clip-path: path('M0 0Z'); }
+      #fl { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="0.5" data-width="1920" data-height="1080">
+      <div id="A" class="layer"><img src="assets/blank.png" data-var-src="fromMedia" alt="" /></div>
+      <div id="B" class="layer"><img src="assets/blank-b.png" data-var-src="toMedia" alt="" /></div>
+      <svg id="fl" aria-hidden="true"></svg>
+    </div>
+    <script>
+    const FPS = 30;
+    function bez(x1, y1, x2, y2) {
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+      const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      return function (t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        let a = t;
+        for (let i = 0; i < 12; i++) {
+          const x = ((ax * a + bx) * a + cx) * a - t;
+          const d = (3 * ax * a + 2 * bx) * a + cx;
+          if (Math.abs(x) < 1e-6 || Math.abs(d) < 1e-6) break;
+          a = Math.min(1, Math.max(0, a - x / d));
+        }
+        return ((ay * a + by) * a + cy) * a;
+      };
+    }
+    /* Kurva bernama = nilai persis toolkit/gerak/curves.ts (+ snappyOut dari SpeedGraphEase). */
+    const CV = {
+      land: bez(0.1, 0.75, 0.15, 1), heavy: bez(0.75, 0, 0.18, 1), whip: bez(0.85, 0, 0.15, 1),
+      reveal: bez(0.22, 1, 0.36, 1), leave: bez(0.55, 0, 0.9, 0.35), wind: bez(0.45, 0, 0.55, 1),
+      drift: bez(0.4, 0, 0.6, 1), snappyOut: bez(0.16, 1, 0.3, 1), inOutStrong: bez(0.76, 0, 0.24, 1),
+    };
+    const REACT_MS = [0, 67, 150, 250, 367, 500];
+    const react = (i) => (i < 6 ? REACT_MS[i] : REACT_MS[5] + 133 * (i - 5)) / 1000;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const root = document.getElementById("root");
+    const W = root.clientWidth || 1920, H = root.clientHeight || 1080, portrait = H > W, vmin = Math.min(W, H) / 100;
+    const perFrame = (dur, fn) => { const n = Math.round(dur * FPS); for (let f = 0; f <= n; f++) fn(f, f / FPS); };
+    const esc = (s) => String(s == null ? "" : s);
+    function words(host, text) { /* satu span per kata, dalam mask overflow-hidden; kembalikan array elemen dalam */
+      const inner = [];
+      esc(text).split(/\s+/).filter(Boolean).forEach((w) => {
+        const m = document.createElement("span"); m.className = "wm";
+        const i = document.createElement("span"); i.className = "wi"; i.textContent = w;
+        m.appendChild(i); host.appendChild(m); host.appendChild(document.createTextNode(" ")); inner.push(i);
+      });
+      return inner;
+    }
+
+    const A = document.getElementById("A"), Bl = document.getElementById("B");
+    A.style.background = V.fromColor; Bl.style.background = V.toColor;
+    [["A", V.fromMedia], ["B", V.toMedia]].forEach(([id, src]) => { if (/blank(-b)?\.png$/.test(esc(src))) document.querySelector("#" + id + " img").style.display = "none"; });
+    /* acakBerbiji (mulberry32) dan susunMosaik, apa adanya dari MosaicBlockReveal.tsx */
+    const mulberry = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+    const potong = (total, n, asim, rnd) => {
+      const bobot = Array.from({ length: n }, () => 1 + asim * (rnd() * 2 - 1) * 0.9 + (rnd() < 0.2 ? asim * 0.8 : 0));
+      const jum = bobot.reduce((a, b) => a + b, 0); let acc = 0;
+      return bobot.map((b) => { const a = acc; acc += (b / jum) * total; return [a, (b / jum) * total]; });
+    };
+    const D = clamp(Math.round(+V.frames), 6, 10), nyala = 2, asim = 0.8;
+    let C = clamp(Math.round(+V.columns), 2, 12), R = clamp(Math.round(+V.rows), 2, 10);
+    if (portrait && C > R) { const t = C; C = R; R = t; }
+    const rnd = mulberry((+V.seed || 1) * 2654435761);
+    const kol = potong(W, C, asim, rnd), bar = potong(H, R, asim, rnd), blok = [];
+    for (let i = 0; i < C; i++) for (let j = 0; j < R; j++) blok.push({ x: kol[i][0], y: bar[j][0], w: kol[i][1], h: bar[j][1], mulai: Math.floor(rnd() * (D - nyala + 1)) });
+    const ia = Math.floor(rnd() * blok.length); blok[ia].mulai = D - nyala;
+    blok[(ia + 1 + Math.floor(rnd() * (blok.length - 1))) % blok.length].mulai = 0;
+    const svg = document.getElementById("fl"); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    const rects = blok.map((b) => { const r = document.createElementNS("http://www.w3.org/2000/svg", "rect"); r.setAttribute("x", b.x); r.setAttribute("y", b.y); r.setAttribute("width", b.w + 0.5); r.setAttribute("height", b.h + 0.5); r.setAttribute("fill", V.flashColor); r.setAttribute("opacity", 0); svg.appendChild(r); return r; });
+    const t0 = 3 / FPS;
+    const tl = gsap.timeline({ paused: true });
+    for (let f = 0; f < D; f++) {
+      let path = "";
+      blok.forEach((b, i) => {
+        if (f >= b.mulai) {
+          path += "M" + b.x.toFixed(1) + " " + b.y.toFixed(1) + "h" + (b.w + 1).toFixed(1) + "v" + (b.h + 1).toFixed(1) + "h" + (-(b.w + 1)).toFixed(1) + "Z";
+          const umur = f - b.mulai;
+          tl.set(rects[i], { attr: { opacity: umur < nyala ? 0.55 * (1 - umur / nyala) : 0 } }, t0 + f / FPS);
+        }
+      });
+      tl.set(Bl, { clipPath: path ? "path('" + path + "')" : "path('M0 0Z')" }, t0 + f / FPS);
+    }
+    rects.forEach((r) => tl.set(r, { attr: { opacity: 0 } }, t0 + D / FPS));
+    tl.set(Bl, { clipPath: "none" }, t0 + D / FPS);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+
+    </script>
+  </body>
+</html>

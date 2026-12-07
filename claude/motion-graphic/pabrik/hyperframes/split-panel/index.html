@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[{"id": "title", "label": "Judul panel", "type": "string", "maxLength": 80, "default": "Tiga hal yang berubah"}, {"id": "point1", "label": "Poin 1", "type": "string", "maxLength": 80, "default": "Waktu kerja lebih singkat"}, {"id": "point2", "label": "Poin 2", "type": "string", "maxLength": 80, "default": "Hasil lebih konsisten"}, {"id": "point3", "label": "Poin 3", "type": "string", "maxLength": 80, "default": "Revisi lebih sedikit"}, {"id": "media", "label": "Video pembicara", "type": "string", "default": "assets/placeholder.mp4"}, {"id": "mediaWidth", "label": "Lebar sumber (px)", "type": "number", "min": 64, "max": 8000, "step": 1, "default": 1920}, {"id": "mediaHeight", "label": "Tinggi sumber (px)", "type": "number", "min": 64, "max": 8000, "step": 1, "default": 1080}, {"id": "faceX0", "label": "Wajah kiri", "type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0.36}, {"id": "faceY0", "label": "Wajah atas", "type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0.1}, {"id": "faceX1", "label": "Wajah kanan", "type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0.64}, {"id": "faceY1", "label": "Wajah bawah", "type": "number", "min": 0, "max": 1, "step": 0.01, "default": 0.62}, {"id": "fontFamily", "label": "Huruf", "type": "enum", "options": [{"value": "Inter", "label": "Inter"}, {"value": "Poppins", "label": "Poppins"}, {"value": "Montserrat", "label": "Montserrat"}, {"value": "Outfit", "label": "Outfit"}, {"value": "Playfair Display", "label": "Playfair Display"}, {"value": "EB Garamond", "label": "EB Garamond"}], "default": "Inter"}, {"id": "surface", "label": "Permukaan", "type": "color", "default": "#F3F3F3"}, {"id": "ink", "label": "Warna teks", "type": "color", "default": "#111111"}, {"id": "accent", "label": "Warna aksen", "type": "color", "default": "#8A8A8A"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Split media dan panel</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      :root { --surface: #F3F3F3; --ink: #111111; --accent: #8A8A8A; --onAccent: #111111; --fontFamily: Inter; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--surface); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--fontFamily), Inter, sans-serif; }
+      .wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      .wi { display: inline-block; }
+
+      #stage { position: absolute; inset: 0; }
+      #left { position: absolute; left: 0; top: 0; overflow: hidden; z-index: 1; background: #DADADA; }
+      #media { position: absolute; display: block; object-fit: fill; }
+      #right { position: absolute; top: 0; overflow: hidden; z-index: 2; background: var(--surface); }
+      #pad { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+      #ttl { font-weight: 900; line-height: 1.06; letter-spacing: -0.02em; }
+      .pt { display: flex; align-items: baseline; gap: 1.2vmin; font-weight: 400; line-height: 1.25; margin-top: 2.2vmin; }
+      .pt i { flex: none; width: 1.3vmin; height: 1.3vmin; border-radius: 50%; background: var(--accent); transform: translateY(-0.2vmin); }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="stage">
+        <div id="left"><video id="media" class="clip" data-start="0" data-duration="6" data-track-index="1" src="assets/placeholder.mp4" data-var-src="media" muted playsinline></video></div>
+        <div id="right"><div id="pad"><div id="ttl"></div><div class="pt" id="pt1"><i></i><span id="p1"></span></div><div class="pt" id="pt2"><i></i><span id="p2"></span></div><div class="pt" id="pt3"><i></i><span id="p3"></span></div></div></div>
+      </div>
+    </div>
+    <script>
+    const FPS = 30;
+    function bez(x1, y1, x2, y2) {
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+      const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      return function (t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        let a = t;
+        for (let i = 0; i < 12; i++) {
+          const x = ((ax * a + bx) * a + cx) * a - t;
+          const d = (3 * ax * a + 2 * bx) * a + cx;
+          if (Math.abs(x) < 1e-6 || Math.abs(d) < 1e-6) break;
+          a = Math.min(1, Math.max(0, a - x / d));
+        }
+        return ((ay * a + by) * a + cy) * a;
+      };
+    }
+    /* Kurva bernama = nilai persis toolkit/gerak/curves.ts (+ snappyOut dari SpeedGraphEase). */
+    const CV = {
+      land: bez(0.1, 0.75, 0.15, 1), heavy: bez(0.75, 0, 0.18, 1), whip: bez(0.85, 0, 0.15, 1),
+      reveal: bez(0.22, 1, 0.36, 1), leave: bez(0.55, 0, 0.9, 0.35), wind: bez(0.45, 0, 0.55, 1),
+      drift: bez(0.4, 0, 0.6, 1), snappyOut: bez(0.16, 1, 0.3, 1), inOutStrong: bez(0.76, 0, 0.24, 1),
+    };
+    const REACT_MS = [0, 67, 150, 250, 367, 500];
+    const react = (i) => (i < 6 ? REACT_MS[i] : REACT_MS[5] + 133 * (i - 5)) / 1000;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const root = document.getElementById("root");
+    const W = root.clientWidth || 1920, H = root.clientHeight || 1080, portrait = H > W, vmin = Math.min(W, H) / 100;
+    const perFrame = (dur, fn) => { const n = Math.round(dur * FPS); for (let f = 0; f <= n; f++) fn(f, f / FPS); };
+    const esc = (s) => String(s == null ? "" : s);
+    function words(host, text) { /* satu span per kata, dalam mask overflow-hidden; kembalikan array elemen dalam */
+      const inner = [];
+      esc(text).split(/\s+/).filter(Boolean).forEach((w) => {
+        const m = document.createElement("span"); m.className = "wm";
+        const i = document.createElement("span"); i.className = "wi"; i.textContent = w;
+        m.appendChild(i); host.appendChild(m); host.appendChild(document.createTextNode(" ")); inner.push(i);
+      });
+      return inner;
+    }
+
+    root.style.color = V.ink;
+    /* hitungFaceAware (faceAware.ts) dipindah apa adanya; nilai bawaan = bawaan library */
+    const sw = +V.mediaWidth, sh = +V.mediaHeight;
+    const f = { x0: +V.faceX0, y0: +V.faceY0, x1: +V.faceX1, y1: +V.faceY1 };
+    const napasSamping = 0.35, rasioWajahTarget = 0.58, zoomMaks = 1.25, rasioPanelMin = 0.34, pusatY = 0.42;
+    const lwSrc = (f.x1 - f.x0) * sw;
+    const cover = (p) => Math.max(p / sw, H / sh);
+    let p = Math.min(Math.max(rasioPanelMin * W, lwSrc * cover(rasioPanelMin * W) * (1 + 2 * napasSamping)), 0.6 * W);
+    const panelW = Math.round(p);
+    const c = cover(panelW);
+    let zoom = clamp((rasioWajahTarget * panelW) / (lwSrc * c), 1, zoomMaks);
+    let skala = c * zoom;
+    if ((panelW - lwSrc * skala) / 2 < napasSamping * lwSrc * skala - 0.5) { zoom = 1; skala = c; }
+    const mw = sw * skala, mh = sh * skala;
+    const cx = ((f.x0 + f.x1) / 2) * mw, cy = ((f.y0 + f.y1) / 2) * mh;
+    const kiri = clamp(panelW / 2 - cx, panelW - mw, 0), atas = clamp(H * pusatY - cy, H - mh, 0);
+    const left = document.getElementById("left"), media = document.getElementById("media"), right = document.getElementById("right"), pad = document.getElementById("pad");
+    Object.assign(left.style, { width: panelW + "px", height: H + "px" });
+    Object.assign(media.style, { left: kiri + "px", top: atas + "px", width: mw + "px", height: mh + "px" });
+    Object.assign(right.style, { left: panelW + "px", width: W - panelW + "px", height: H + "px" });
+    const px = 0.05 * W, py = 0.06 * H;                              /* ruangAman bawaan */
+    Object.assign(pad.style, { left: px + "px", right: px + "px", top: py + "px", bottom: py + "px", flexDirection: "column" });
+    const ttl = document.getElementById("ttl"); ttl.style.fontSize = 5.6 * vmin + "px";
+    ["p1", "p2", "p3"].forEach((id, i) => { const el = document.getElementById(id); el.textContent = esc(V["point" + (i + 1)]); el.parentNode.style.fontSize = 2.9 * vmin + "px"; if (!el.textContent) el.parentNode.style.display = "none"; });
+    const tw = words(ttl, V.title);
+    const tl = gsap.timeline({ paused: true });
+    /* wipe hanya di dalam panel kanan (11 f, reveal); isi baru dipasang setelah wipe lalu fade 8 f: huruf pertama tidak terpotong */
+    tl.fromTo(right, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 11 / FPS, ease: CV.reveal }, 0);
+    tl.fromTo(pad, { opacity: 0 }, { opacity: 1, duration: 8 / FPS, ease: CV.land }, 11 / FPS);
+    tw.forEach((el, i) => tl.fromTo(el, { yPercent: 130 }, { yPercent: 0, duration: 15 / FPS, ease: CV.land }, 11 / FPS + react(i)));
+    ["#pt1", "#pt2", "#pt3"].forEach((s, i) => {
+      tl.fromTo(s, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 15 / FPS, ease: CV.land }, 11 / FPS + 0.35 + i * 6 / FPS);
+    });
+    tl.fromTo(media, { scale: 1 }, { scale: 1.015, duration: 6, ease: "none", transformOrigin: "50% 50%" }, 0);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+
+    </script>
+  </body>
+</html>

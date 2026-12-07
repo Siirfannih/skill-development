@@ -1,0 +1,1255 @@
+{
+  "schemaVersion": 1,
+  "catalog": "skill-development",
+  "generatedFrom": "claude/motion-graphic/pabrik/hyperframes (cabang audit/reference-free-20261208)",
+  "templates": [
+    {
+      "id": "hook",
+      "name": "Hook kata raksasa",
+      "description": "Satu kata kunci mendarat di skala raksasa, dikelilingi tiga kata kecil. Untuk membuka video.",
+      "category": "hook",
+      "kind": "scene",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "title": "Kata kunci",
+            "default": "Mulai",
+            "maxLength": 24,
+            "x-group": "teks"
+          },
+          "small1": {
+            "type": "string",
+            "title": "Kata kecil 1",
+            "default": "satu",
+            "maxLength": 24,
+            "x-group": "teks"
+          },
+          "small2": {
+            "type": "string",
+            "title": "Kata kecil 2",
+            "default": "langkah",
+            "maxLength": 24,
+            "x-group": "teks"
+          },
+          "small3": {
+            "type": "string",
+            "title": "Kata kecil 3",
+            "default": "saja",
+            "maxLength": 24,
+            "x-group": "teks"
+          },
+          "background": {
+            "type": "object",
+            "title": "Latar (opsional)",
+            "x-media": {
+              "slot": "background",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Gambar di belakang teks. Kosong = permukaan polos.",
+            "x-group": "media"
+          },
+          "scrim": {
+            "type": "number",
+            "title": "Peredam gelap di atas latar",
+            "default": 0.35,
+            "minimum": 0,
+            "maximum": 0.8,
+            "description": "Hanya berlaku bila latar diisi.",
+            "x-group": "warna"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "surface": {
+            "type": "string",
+            "format": "color",
+            "title": "Permukaan",
+            "default": "#F3F3F3",
+            "x-group": "warna"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "accent": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna aksen",
+            "default": "#8A8A8A",
+            "description": "Ambil dari warna brand proyek. Bawaan netral (abu), bukan warna merek.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 4,
+      "minDuration": 2.5,
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "thumbnail": "hyperframes/hook/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/hook/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "ScaleLadder"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "ui-showcase",
+      "name": "Tampilan produk dengan kursor",
+      "description": "Tangkapan layar produk memenuhi panggung, kamera mendorong pelan, kursor melengkung menuju satu titik lalu mengeklik.",
+      "category": "ui-showcase",
+      "kind": "scene",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "headline": {
+            "type": "string",
+            "title": "Judul",
+            "default": "Lihat hasilnya langsung",
+            "maxLength": 80,
+            "x-group": "teks"
+          },
+          "screenshot": {
+            "type": "object",
+            "title": "Tangkapan layar",
+            "x-media": {
+              "slot": "screenshot",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Tangkapan layar produk asli. Jangan diisi gambar buatan.",
+            "x-group": "media"
+          },
+          "showCursor": {
+            "type": "boolean",
+            "title": "Tampilkan kursor",
+            "default": true,
+            "x-group": "gerak"
+          },
+          "targetX": {
+            "type": "number",
+            "title": "Titik klik X",
+            "default": 0.68,
+            "minimum": 0.05,
+            "maximum": 0.95,
+            "description": "Pecahan lebar tangkapan layar.",
+            "x-group": "gerak"
+          },
+          "targetY": {
+            "type": "number",
+            "title": "Titik klik Y",
+            "default": 0.58,
+            "minimum": 0.05,
+            "maximum": 0.95,
+            "description": "Pecahan tinggi tangkapan layar.",
+            "x-group": "gerak"
+          },
+          "clickAt": {
+            "type": "number",
+            "title": "Detik klik",
+            "default": 2.6,
+            "minimum": 1.3,
+            "maximum": 5.0,
+            "x-group": "gerak"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Biji hesitasi",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 99,
+            "x-group": "gerak"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "surface": {
+            "type": "string",
+            "format": "color",
+            "title": "Permukaan",
+            "default": "#F3F3F3",
+            "x-group": "warna"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "accent": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna aksen",
+            "default": "#8A8A8A",
+            "description": "Ambil dari warna brand proyek. Bawaan netral (abu), bukan warna merek.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 6,
+      "minDuration": 3.5,
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "thumbnail": "hyperframes/ui-showcase/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/ui-showcase/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "FullStageCutaway+ContinuousCameraDrift+ArcCursor",
+          "preset": "EDITORIAL_SAAS"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "split-panel",
+      "name": "Split media dan panel",
+      "description": "Layar terbelah: media (pembicara) di kiri, panel judul dan poin di kanan. Lebar panel dihitung dari kotak wajah.",
+      "category": "split-compare",
+      "kind": "scene",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Judul panel",
+            "default": "Tiga hal yang berubah",
+            "maxLength": 80,
+            "x-group": "teks"
+          },
+          "point1": {
+            "type": "string",
+            "title": "Poin 1",
+            "default": "Waktu kerja lebih singkat",
+            "maxLength": 80,
+            "x-group": "teks"
+          },
+          "point2": {
+            "type": "string",
+            "title": "Poin 2",
+            "default": "Hasil lebih konsisten",
+            "maxLength": 80,
+            "x-group": "teks"
+          },
+          "point3": {
+            "type": "string",
+            "title": "Poin 3",
+            "default": "Revisi lebih sedikit",
+            "maxLength": 80,
+            "x-group": "teks"
+          },
+          "media": {
+            "type": "object",
+            "title": "Video pembicara",
+            "x-media": {
+              "slot": "media",
+              "accept": [
+                "video"
+              ]
+            },
+            "description": "Klip pembicara di kiri. Isi ukuran dan kotak wajah di bawah agar potongan pas.",
+            "x-group": "media"
+          },
+          "mediaWidth": {
+            "type": "integer",
+            "title": "Lebar sumber (px)",
+            "default": 1920,
+            "minimum": 64,
+            "maximum": 8000,
+            "x-group": "media"
+          },
+          "mediaHeight": {
+            "type": "integer",
+            "title": "Tinggi sumber (px)",
+            "default": 1080,
+            "minimum": 64,
+            "maximum": 8000,
+            "x-group": "media"
+          },
+          "faceX0": {
+            "type": "number",
+            "title": "Wajah kiri",
+            "default": 0.36,
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Kotak wajah, pecahan frame sumber (kepala termasuk telinga).",
+            "x-group": "media"
+          },
+          "faceY0": {
+            "type": "number",
+            "title": "Wajah atas",
+            "default": 0.1,
+            "minimum": 0,
+            "maximum": 1,
+            "x-group": "media"
+          },
+          "faceX1": {
+            "type": "number",
+            "title": "Wajah kanan",
+            "default": 0.64,
+            "minimum": 0,
+            "maximum": 1,
+            "x-group": "media"
+          },
+          "faceY1": {
+            "type": "number",
+            "title": "Wajah bawah",
+            "default": 0.62,
+            "minimum": 0,
+            "maximum": 1,
+            "x-group": "media"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "surface": {
+            "type": "string",
+            "format": "color",
+            "title": "Permukaan",
+            "default": "#F3F3F3",
+            "x-group": "warna"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "accent": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna aksen",
+            "default": "#8A8A8A",
+            "description": "Ambil dari warna brand proyek. Bawaan netral (abu), bukan warna merek.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 6,
+      "minDuration": 2.5,
+      "aspect": [
+        "16:9"
+      ],
+      "thumbnail": "hyperframes/split-panel/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/split-panel/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "FaceAwareSplit",
+          "preset": "CLEAN_EDUCATOR"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "cta",
+      "name": "Ajakan bertindak",
+      "description": "Kartu mengambang dengan judul, tombol, dan satu baris akun. Menutup video dengan satu ajakan.",
+      "category": "cta",
+      "kind": "scene",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "headline": {
+            "type": "string",
+            "title": "Judul",
+            "default": "Coba sekarang",
+            "maxLength": 60,
+            "x-group": "teks"
+          },
+          "button": {
+            "type": "string",
+            "title": "Tulisan tombol",
+            "default": "Mulai gratis",
+            "maxLength": 30,
+            "x-group": "teks"
+          },
+          "handle": {
+            "type": "string",
+            "title": "Baris akun",
+            "default": "namaakun.id",
+            "maxLength": 40,
+            "x-group": "teks"
+          },
+          "side": {
+            "type": "string",
+            "title": "Sisi kartu",
+            "enum": [
+              "kiri",
+              "kanan"
+            ],
+            "default": "kanan",
+            "x-group": "tata letak"
+          },
+          "background": {
+            "type": "object",
+            "title": "Latar (opsional)",
+            "x-media": {
+              "slot": "background",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Gambar di belakang kartu. Kosong = permukaan polos.",
+            "x-group": "media"
+          },
+          "scrim": {
+            "type": "number",
+            "title": "Peredam gelap di atas latar",
+            "default": 0.3,
+            "minimum": 0,
+            "maximum": 0.8,
+            "description": "Hanya berlaku bila latar diisi.",
+            "x-group": "warna"
+          },
+          "card": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna kartu",
+            "default": "#FFFFFF",
+            "x-group": "warna"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "surface": {
+            "type": "string",
+            "format": "color",
+            "title": "Permukaan",
+            "default": "#F3F3F3",
+            "x-group": "warna"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "accent": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna aksen",
+            "default": "#8A8A8A",
+            "description": "Ambil dari warna brand proyek. Bawaan netral (abu), bukan warna merek.",
+            "x-group": "warna"
+          },
+          "onAccent": {
+            "type": "string",
+            "format": "color",
+            "title": "Teks di atas aksen",
+            "default": "#111111",
+            "description": "Harus terbaca di atas warna aksen.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 4,
+      "minDuration": 2.5,
+      "aspect": [
+        "16:9",
+        "9:16"
+      ],
+      "thumbnail": "hyperframes/cta/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/cta/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "FloatingCard+TeksBlok(T01)",
+          "preset": "TACTILE_CREATOR"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "text-word-rise",
+      "name": "Kata naik dari balik garis",
+      "description": "Kata naik satu per satu dari balik garis dasar, jeda antar kata tidak rata; keluar lewat mask ke atas.",
+      "category": "text-animation",
+      "kind": "text-animation",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Teks",
+            "default": "Kata demi kata, naik perlahan",
+            "maxLength": 200,
+            "x-group": "teks"
+          },
+          "size": {
+            "type": "number",
+            "title": "Ukuran teks (% sisi pendek)",
+            "default": 11,
+            "minimum": 3,
+            "maximum": 30,
+            "x-group": "teks"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "background": {
+            "type": "string",
+            "format": "color",
+            "title": "Latar",
+            "default": "#00000000",
+            "description": "Hex dengan alfa. Bawaan transparan agar bisa ditumpuk di timeline.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 2.5,
+      "minDuration": 2.0,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/text-word-rise/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/text-word-rise/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "TeksBlok(T01)"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "text-word-pop",
+      "name": "Kata muncul membal",
+      "description": "Tiap kata naik setengah em sambil membesar dari 85 persen, mengikuti jeda ucapan yang tidak rata.",
+      "category": "text-animation",
+      "kind": "text-animation",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Teks",
+            "default": "Kata utama lalu reaksi",
+            "maxLength": 200,
+            "x-group": "teks"
+          },
+          "size": {
+            "type": "number",
+            "title": "Ukuran teks (% sisi pendek)",
+            "default": 11,
+            "minimum": 3,
+            "maximum": 30,
+            "x-group": "teks"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "background": {
+            "type": "string",
+            "format": "color",
+            "title": "Latar",
+            "default": "#00000000",
+            "description": "Hex dengan alfa. Bawaan transparan agar bisa ditumpuk di timeline.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 2.5,
+      "minDuration": 2.0,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/text-word-pop/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/text-word-pop/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "TeksBlok(T19)"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "text-highlighter",
+      "name": "Sorot stabilo",
+      "description": "Satu frasa disorot pita stabilo yang menyapu dari kiri ke kanan di belakang huruf.",
+      "category": "text-animation",
+      "kind": "text-animation",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Teks",
+            "default": "Edit video jadi lebih cepat",
+            "maxLength": 200,
+            "x-group": "teks"
+          },
+          "size": {
+            "type": "number",
+            "title": "Ukuran teks (% sisi pendek)",
+            "default": 11,
+            "minimum": 3,
+            "maximum": 30,
+            "x-group": "teks"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "highlight": {
+            "type": "string",
+            "title": "Frasa yang disorot",
+            "default": "lebih cepat",
+            "maxLength": 80,
+            "description": "Harus tertulis persis di dalam teks; kosong atau tidak ketemu = seluruh teks.",
+            "x-group": "teks"
+          },
+          "accent": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna sorot",
+            "default": "#D4D4D4",
+            "description": "Ambil dari warna brand proyek. Bawaan netral (abu), bukan warna merek.",
+            "x-group": "warna"
+          },
+          "background": {
+            "type": "string",
+            "format": "color",
+            "title": "Latar",
+            "default": "#00000000",
+            "description": "Hex dengan alfa. Bawaan transparan agar bisa ditumpuk di timeline.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 2.5,
+      "minDuration": 1.5,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/text-highlighter/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/text-highlighter/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "HighlighterSweep"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "text-anchored-words",
+      "name": "Kata terkunci di tengah",
+      "description": "Satu atau dua kata terkunci di titik tengah dan diganti di tempat dengan potongan keras, titik pandang tidak berpindah.",
+      "category": "text-animation",
+      "kind": "text-animation",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Teks",
+            "default": "Satu kata sekali",
+            "maxLength": 200,
+            "x-group": "teks"
+          },
+          "perCut": {
+            "type": "integer",
+            "title": "Kata per potongan",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 2,
+            "x-group": "teks"
+          },
+          "hold": {
+            "type": "number",
+            "title": "Detik tiap potongan",
+            "default": 0.4,
+            "minimum": 0.15,
+            "maximum": 2,
+            "x-group": "gerak"
+          },
+          "size": {
+            "type": "number",
+            "title": "Ukuran teks (% sisi pendek)",
+            "default": 12,
+            "minimum": 3,
+            "maximum": 30,
+            "x-group": "teks"
+          },
+          "fontFamily": {
+            "type": "string",
+            "title": "Huruf",
+            "enum": [
+              "Inter",
+              "Poppins",
+              "Montserrat",
+              "Outfit",
+              "Playfair Display",
+              "EB Garamond"
+            ],
+            "default": "Inter",
+            "x-group": "teks"
+          },
+          "ink": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna teks",
+            "default": "#111111",
+            "x-group": "warna"
+          },
+          "background": {
+            "type": "string",
+            "format": "color",
+            "title": "Latar",
+            "default": "#00000000",
+            "description": "Hex dengan alfa. Bawaan transparan agar bisa ditumpuk di timeline.",
+            "x-group": "warna"
+          }
+        }
+      },
+      "duration": 3,
+      "minDuration": 1.0,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/text-anchored-words/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/text-anchored-words/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "AnchoredCaption"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "transition-mosaic",
+      "name": "Mosaik blok",
+      "description": "Adegan baru terbuka lewat blok mosaik tak sama besar yang meletup acak dalam 6 sampai 10 frame.",
+      "category": "transition",
+      "kind": "transition",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fromMedia": {
+            "type": "object",
+            "title": "Adegan lama (opsional)",
+            "x-media": {
+              "slot": "fromMedia",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Diisi otomatis dari adegan di sebelah kiri saat dipasang di timeline.",
+            "x-group": "media"
+          },
+          "toMedia": {
+            "type": "object",
+            "title": "Adegan baru (opsional)",
+            "x-media": {
+              "slot": "toMedia",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Diisi otomatis dari adegan di sebelah kanan saat dipasang di timeline.",
+            "x-group": "media"
+          },
+          "fromColor": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna adegan lama",
+            "default": "#E6E6E6",
+            "description": "Dipakai bila gambar kosong (pratinjau).",
+            "x-group": "warna"
+          },
+          "toColor": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna adegan baru",
+            "default": "#2B2B2B",
+            "description": "Dipakai bila gambar kosong (pratinjau).",
+            "x-group": "warna"
+          },
+          "flashColor": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna nyala blok",
+            "default": "#8A8A8A",
+            "description": "Ambil dari warna brand proyek. Bawaan netral (abu), bukan warna merek.",
+            "x-group": "warna"
+          },
+          "frames": {
+            "type": "integer",
+            "title": "Panjang (frame @30)",
+            "default": 8,
+            "minimum": 6,
+            "maximum": 10,
+            "x-group": "gerak"
+          },
+          "columns": {
+            "type": "integer",
+            "title": "Kolom",
+            "default": 6,
+            "minimum": 2,
+            "maximum": 12,
+            "x-group": "tata letak"
+          },
+          "rows": {
+            "type": "integer",
+            "title": "Baris",
+            "default": 4,
+            "minimum": 2,
+            "maximum": 10,
+            "x-group": "tata letak"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Biji acak",
+            "default": 7,
+            "minimum": 1,
+            "maximum": 999,
+            "x-group": "gerak"
+          }
+        }
+      },
+      "duration": 0.5,
+      "minDuration": 0.45,
+      "maxDuration": 1.0,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/transition-mosaic/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/transition-mosaic/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "MosaicBlockReveal"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "transition-whip",
+      "name": "Whip pan",
+      "description": "Adegan lama terlempar, adegan baru masuk dalam satu sentakan dengan blur searah dan regangan tipis.",
+      "category": "transition",
+      "kind": "transition",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fromMedia": {
+            "type": "object",
+            "title": "Adegan lama (opsional)",
+            "x-media": {
+              "slot": "fromMedia",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Diisi otomatis dari adegan di sebelah kiri saat dipasang di timeline.",
+            "x-group": "media"
+          },
+          "toMedia": {
+            "type": "object",
+            "title": "Adegan baru (opsional)",
+            "x-media": {
+              "slot": "toMedia",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Diisi otomatis dari adegan di sebelah kanan saat dipasang di timeline.",
+            "x-group": "media"
+          },
+          "fromColor": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna adegan lama",
+            "default": "#E6E6E6",
+            "description": "Dipakai bila gambar kosong (pratinjau).",
+            "x-group": "warna"
+          },
+          "toColor": {
+            "type": "string",
+            "format": "color",
+            "title": "Warna adegan baru",
+            "default": "#2B2B2B",
+            "description": "Dipakai bila gambar kosong (pratinjau).",
+            "x-group": "warna"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Arah",
+            "enum": [
+              "left",
+              "right",
+              "up",
+              "down"
+            ],
+            "default": "left",
+            "x-group": "gerak"
+          },
+          "intensity": {
+            "type": "string",
+            "title": "Kekuatan",
+            "enum": [
+              "lembut",
+              "normal",
+              "keras"
+            ],
+            "default": "normal",
+            "x-group": "gerak"
+          },
+          "frames": {
+            "type": "integer",
+            "title": "Panjang (frame @30)",
+            "default": 8,
+            "minimum": 4,
+            "maximum": 12,
+            "x-group": "gerak"
+          }
+        }
+      },
+      "duration": 0.5,
+      "minDuration": 0.45,
+      "maxDuration": 1.0,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/transition-whip/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/transition-whip/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "WhipPanTransition+DirectionalBlurPulse"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "motion-camera-drift",
+      "name": "Kamera tak pernah diam",
+      "description": "Dorongan pelan 1,00 ke 1,025 atau geser halus berbentuk elips, supaya adegan yang ditahan tidak pernah beku.",
+      "category": "motion",
+      "kind": "motion",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "media": {
+            "type": "object",
+            "title": "Isi adegan",
+            "x-media": {
+              "slot": "media",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Diisi otomatis dari adegan yang dipasangi gerak ini.",
+            "x-group": "media"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "enum": [
+              "pushIn",
+              "parallax",
+              "keduanya"
+            ],
+            "default": "pushIn",
+            "x-group": "gerak"
+          },
+          "from": {
+            "type": "number",
+            "title": "Skala awal",
+            "default": 1,
+            "minimum": 0.8,
+            "maximum": 1.5,
+            "x-group": "gerak"
+          },
+          "to": {
+            "type": "number",
+            "title": "Skala akhir",
+            "default": 1.025,
+            "minimum": 0.8,
+            "maximum": 1.5,
+            "x-group": "gerak"
+          },
+          "ampX": {
+            "type": "number",
+            "title": "Amplitudo geser X (rasio lebar)",
+            "default": 0.006,
+            "minimum": 0,
+            "maximum": 0.05,
+            "x-group": "gerak"
+          },
+          "ampY": {
+            "type": "number",
+            "title": "Amplitudo geser Y (rasio tinggi)",
+            "default": 0.0035,
+            "minimum": 0,
+            "maximum": 0.05,
+            "x-group": "gerak"
+          },
+          "period": {
+            "type": "number",
+            "title": "Periode putaran (detik)",
+            "default": 9,
+            "minimum": 2,
+            "maximum": 30,
+            "x-group": "gerak"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Biji fase",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 99,
+            "x-group": "gerak"
+          },
+          "reduce": {
+            "type": "boolean",
+            "title": "Tanpa gerak",
+            "default": false,
+            "x-group": "gerak"
+          }
+        }
+      },
+      "duration": 6,
+      "minDuration": 1.0,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/motion-camera-drift/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/motion-camera-drift/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "ContinuousCameraDrift"
+        }
+      },
+      "visibility": "official"
+    },
+    {
+      "id": "motion-punch-in",
+      "name": "Punch-in pada ketukan",
+      "description": "Zoom halus ke 1,07 pada detik yang kamu tentukan: naik 4 frame, turun 16 frame. Ketukan berdekatan tidak menumpuk.",
+      "category": "motion",
+      "kind": "motion",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "media": {
+            "type": "object",
+            "title": "Isi adegan",
+            "x-media": {
+              "slot": "media",
+              "accept": [
+                "image"
+              ]
+            },
+            "description": "Diisi otomatis dari adegan yang dipasangi gerak ini.",
+            "x-group": "media"
+          },
+          "beats": {
+            "type": "string",
+            "title": "Detik ketukan",
+            "default": "1.0, 2.6, 4.2",
+            "maxLength": 120,
+            "description": "Daftar detik dipisah koma, relatif terhadap awal adegan.",
+            "x-group": "gerak"
+          },
+          "peak": {
+            "type": "number",
+            "title": "Skala puncak",
+            "default": 1.07,
+            "minimum": 1.01,
+            "maximum": 1.3,
+            "x-group": "gerak"
+          },
+          "rise": {
+            "type": "integer",
+            "title": "Naik (frame @30)",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 20,
+            "x-group": "gerak"
+          },
+          "fall": {
+            "type": "integer",
+            "title": "Turun (frame @30)",
+            "default": 16,
+            "minimum": 1,
+            "maximum": 60,
+            "x-group": "gerak"
+          },
+          "pivotX": {
+            "type": "number",
+            "title": "Titik tumpu X",
+            "default": 0.5,
+            "minimum": 0,
+            "maximum": 1,
+            "x-group": "tata letak"
+          },
+          "pivotY": {
+            "type": "number",
+            "title": "Titik tumpu Y",
+            "default": 0.4,
+            "minimum": 0,
+            "maximum": 1,
+            "x-group": "tata letak"
+          }
+        }
+      },
+      "duration": 6,
+      "minDuration": 1.0,
+      "aspect": [
+        "any"
+      ],
+      "thumbnail": "hyperframes/motion-punch-in/thumb.webp",
+      "composition": {
+        "engine": "hyperframes",
+        "entry": "hyperframes/motion-punch-in/index.html",
+        "source": {
+          "library": "skill-development",
+          "component": "TalkingHeadPunchIn"
+        }
+      },
+      "visibility": "official"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[{"id": "fromMedia", "label": "Adegan lama (opsional)", "type": "string", "default": "assets/blank.png"}, {"id": "toMedia", "label": "Adegan baru (opsional)", "type": "string", "default": "assets/blank-b.png"}, {"id": "fromColor", "label": "Warna adegan lama", "type": "color", "default": "#E6E6E6"}, {"id": "toColor", "label": "Warna adegan baru", "type": "color", "default": "#2B2B2B"}, {"id": "direction", "label": "Arah", "type": "enum", "options": [{"value": "left", "label": "left"}, {"value": "right", "label": "right"}, {"value": "up", "label": "up"}, {"value": "down", "label": "down"}], "default": "left"}, {"id": "intensity", "label": "Kekuatan", "type": "enum", "options": [{"value": "lembut", "label": "lembut"}, {"value": "normal", "label": "normal"}, {"value": "keras", "label": "keras"}], "default": "normal"}, {"id": "frames", "label": "Panjang (frame @30)", "type": "number", "min": 4, "max": 12, "step": 1, "default": 8}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Whip pan</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      :root { --surface: #F3F3F3; --ink: #111111; --accent: #8A8A8A; --onAccent: #111111; --fontFamily: Inter; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; color: var(--ink); font-family: var(--fontFamily), Inter, sans-serif; }
+      .wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      .wi { display: inline-block; }
+
+      .layer { position: absolute; inset: 0; overflow: hidden; }
+      .layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #A { filter: url(#fa); } #B { filter: url(#fb); }
+      #defs { position: absolute; width: 0; height: 0; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="0.5" data-width="1920" data-height="1080">
+      <svg id="defs" aria-hidden="true"><defs>
+        <filter id="fa" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur id="ga" stdDeviation="0 0" edgeMode="duplicate" /></filter>
+        <filter id="fb" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur id="gb" stdDeviation="0 0" edgeMode="duplicate" /></filter>
+      </defs></svg>
+      <div id="A" class="layer"><img src="assets/blank.png" data-var-src="fromMedia" alt="" /></div>
+      <div id="B" class="layer"><img src="assets/blank-b.png" data-var-src="toMedia" alt="" /></div>
+    </div>
+    <script>
+    const FPS = 30;
+    function bez(x1, y1, x2, y2) {
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+      const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      return function (t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        let a = t;
+        for (let i = 0; i < 12; i++) {
+          const x = ((ax * a + bx) * a + cx) * a - t;
+          const d = (3 * ax * a + 2 * bx) * a + cx;
+          if (Math.abs(x) < 1e-6 || Math.abs(d) < 1e-6) break;
+          a = Math.min(1, Math.max(0, a - x / d));
+        }
+        return ((ay * a + by) * a + cy) * a;
+      };
+    }
+    /* Kurva bernama = nilai persis toolkit/gerak/curves.ts (+ snappyOut dari SpeedGraphEase). */
+    const CV = {
+      land: bez(0.1, 0.75, 0.15, 1), heavy: bez(0.75, 0, 0.18, 1), whip: bez(0.85, 0, 0.15, 1),
+      reveal: bez(0.22, 1, 0.36, 1), leave: bez(0.55, 0, 0.9, 0.35), wind: bez(0.45, 0, 0.55, 1),
+      drift: bez(0.4, 0, 0.6, 1), snappyOut: bez(0.16, 1, 0.3, 1), inOutStrong: bez(0.76, 0, 0.24, 1),
+    };
+    const REACT_MS = [0, 67, 150, 250, 367, 500];
+    const react = (i) => (i < 6 ? REACT_MS[i] : REACT_MS[5] + 133 * (i - 5)) / 1000;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const root = document.getElementById("root");
+    const W = root.clientWidth || 1920, H = root.clientHeight || 1080, portrait = H > W, vmin = Math.min(W, H) / 100;
+    const perFrame = (dur, fn) => { const n = Math.round(dur * FPS); for (let f = 0; f <= n; f++) fn(f, f / FPS); };
+    const esc = (s) => String(s == null ? "" : s);
+    function words(host, text) { /* satu span per kata, dalam mask overflow-hidden; kembalikan array elemen dalam */
+      const inner = [];
+      esc(text).split(/\s+/).filter(Boolean).forEach((w) => {
+        const m = document.createElement("span"); m.className = "wm";
+        const i = document.createElement("span"); i.className = "wi"; i.textContent = w;
+        m.appendChild(i); host.appendChild(m); host.appendChild(document.createTextNode(" ")); inner.push(i);
+      });
+      return inner;
+    }
+
+    const A = document.getElementById("A"), Bl = document.getElementById("B");
+    A.style.background = V.fromColor; Bl.style.background = V.toColor;
+    [["A", V.fromMedia], ["B", V.toMedia]].forEach(([id, src]) => { if (/blank(-b)?\.png$/.test(esc(src))) document.querySelector("#" + id + " img").style.display = "none"; });
+    const PRESET = { lembut: { maxBlur: 24, shutter: 180, stretch: 0.12 }, normal: { maxBlur: 40, shutter: 200, stretch: 0.2 }, keras: { maxBlur: 64, shutter: 270, stretch: 0.3 } };
+    const I = PRESET[V.intensity] || PRESET.normal;
+    const dur = clamp(Math.round(+V.frames), 4, 12), dir = V.direction || "left";
+    const ax = dir === "left" || dir === "right" ? "x" : "y", sgn = dir === "left" || dir === "up" ? 1 : -1, L = ax === "x" ? W : H;
+    const off = (f, phase) => { const u = CV.whip(clamp(f / dur, 0, 1)); return (phase === "out" ? -u : 1 - u) * L * sgn; };
+    let peak = 1e-6; for (let i = 0; i <= 40; i++) { const f = (i / 40) * dur; peak = Math.max(peak, Math.abs(off(f + 0.5, "out") - off(f - 0.5, "out"))); }
+    const t0 = 3 / FPS, tl = gsap.timeline({ paused: true });
+    const pose = (el, gid, phase, f, t) => {
+      const v = Math.abs(off(f + 0.5, phase) - off(f - 0.5, phase)), vn = v / peak;
+      const amount = Math.min(I.maxBlur, (v * (I.shutter / 360)) / 2.5), st = 1 + I.stretch * vn;
+      const props = ax === "x" ? { x: off(f, phase), y: 0, scaleX: st, scaleY: 1 } : { x: 0, y: off(f, phase), scaleX: 1, scaleY: st };
+      tl.set(el, props, t);
+      tl.set(document.getElementById(gid), { attr: { stdDeviation: ax === "x" ? amount.toFixed(2) + " 0" : "0 " + amount.toFixed(2) } }, t);
+    };
+    tl.set(Bl, ax === "x" ? { x: L * sgn } : { y: L * sgn }, 0);
+    for (let f = 0; f < dur; f++) { pose(A, "ga", "out", f, t0 + f / FPS); pose(Bl, "gb", "in", f, t0 + f / FPS); }
+    tl.set(A, { autoAlpha: 0 }, t0 + dur / FPS);
+    tl.set(Bl, { x: 0, y: 0, scaleX: 1, scaleY: 1 }, t0 + dur / FPS);
+    tl.set(document.getElementById("gb"), { attr: { stdDeviation: "0 0" } }, t0 + dur / FPS);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+
+    </script>
+  </body>
+</html>
