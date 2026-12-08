@@ -37,6 +37,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/autopilot-prd/SKILL.md` | Pakai setiap kali mengerjakan proyek Irfan yang sudah punya PRD, QUEUE, atau rencana tertulis (Pandu/Tuntunly, Hermes, Jadisatu). Eksekusi sampai antrean habis tanpa menunggu "lanjutkan"; berhenti hanya di Tier 2. Mengal |
 | `claude/brief-gate/SKILL.md` | Gate before any dispatch of a task to another model, subagent or worker. Use when you are about to dispatch work to another agent: check the brief against my original words, run the cold-read test, check the metric, and  |
 | `claude/cinedance-block-library/SKILL.md` | CINEDANCE — BLOCK LIBRARY v1. Assembles a full video-generation prompt from a short brief (TRICK, FORMAT, ASSETS, MAIN, FAIL, COUNT, TASK, ACTING) plus a list of block codes (FACE, BODY, MODEST, TASK, CAM-HANDHELD, CAM-L |
+| `claude/desain-dasar/SKILL.md` | Sistem desain dasar untuk semua hasil visual: hierarki visual, warna, huruf, grid, layout, dasar visual (keseimbangan, ruang kosong, kontras, ritme), cara bertanya ke user, lalu penerapannya pada konten statis (carousel, |
 | `claude/director-pass/SKILL.md` | Run before any storyboard, design or animation code. Makes you direct the piece instead of executing the brief line by line: separate measuring from directing, write a Gap & Friction report, set aside the first visual as |
 | `claude/irfan-creative-workflow/SKILL.md` | Workflow and hard-won lessons for any creative project with Irfan (launch videos, motion graphics, scripts, campaigns): gate order, script quality bar, credit discipline, and what experience to carry vs leave behind. Use |
 | `claude/jadisatu-canvas/SKILL.md` | Use when an AI client connects to, reads, edits, or resumes a shared Jadisatu Canvas board, including uploaded references, room resets and stale-context conflicts. |
@@ -180,11 +181,13 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/audio/vo_gaps.py` | List every silent run in the assembled VO (from vo.json chunk starts + trim wavs). usage: vo_gaps.py vo.json vodir |
 | `claude/motion-graphic/scripts/blender/render_seq.sh` | Wrapper Blender headless: render urutan frame. Blender mengeksekusi argumen BERURUTAN, jadi -a (atau -f) harus |
 | `claude/motion-graphic/scripts/cookbook/pilih_kartu.py` | Pemilih kartu mekanik cookbook per beat: baca cookbook/CATALOG.md, kembalikan 2-4 kartu yang cocok dengan fungsi cerita. |
+| `claude/motion-graphic/scripts/gate/asset_manifest.py` | Asset-First Contract (Protokol 1): resolusi ID aset terhadap asset-manifest.json + vault assets/verified/. |
 | `claude/motion-graphic/scripts/gate/audio_order.py` | Gerbang urutan sound design: tiap lapisan audio dikunci berurutan ke lapisan sebelumnya. |
 | `claude/motion-graphic/scripts/gate/caption_lines.py` | Hitung jumlah baris caption di render. Gagal bila ada caption > 2 baris (Lantai A1) atau terpotong di tepi. |
 | `claude/motion-graphic/scripts/gate/cek_komposisi.py` | Gerbang komposisi data episode sebelum build dan sebelum render final (fail-closed). |
 | `claude/motion-graphic/scripts/gate/cut_check.py` | Gerbang potongan suara (kunci suara di tahap Storyboard/block out, Lantai E23): sebelum suara dikunci, potongan harus bersih dari kata sampah dan diam saat pembicara berpikir — termasuk diam yang dite |
 | `claude/motion-graphic/scripts/gate/delivery_probe.py` | Cek pasca-render profil pengiriman V1 (lihat references/delivery-spec.md). Alat mandiri, belum jadi gerbang wajib. |
+| `claude/motion-graphic/scripts/gate/dosa.py` | Gerbang dosa: kegagalan TERBUKTI di video kita (Kasus A tuntunly_canvas_v8, Kasus B siirfan_edit_ulang) menjadi hard error. |
 | `claude/motion-graphic/scripts/gate/grade_ukur.py` | Ukur hasil color grading footage dengan angka sebelum dinilai dengan mata (`references/grade.md`). |
 | `claude/motion-graphic/scripts/gate/music_batch.py` | Gerbang: satu track musik tidak boleh dipakai untuk semua klip/babak dalam satu batch. |
 | `claude/motion-graphic/scripts/gate/negatif_cek.py` | Satu pintu cek NEGATIF (KEBIJAKAN-v2: negatif = simpangan dari REF-SPEC + sidik jari slop, bukan larangan teknik). |
@@ -194,6 +197,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gate/tabrakan_cek.py` | Gerbang tabrakan: teks menimpa teks, teks menimpa objek, teks keluar zona aman, diukur dari DOM frame HTML (bukan dari mata). |
 | `claude/motion-graphic/scripts/gate/voice_fidelity.py` | Gerbang suara asli pembicara (format klip podcast/wawancara). |
 | `claude/motion-graphic/scripts/gate/voice_level.py` | Gerbang level suara asli (Lantai E23): suara asli (narasumber, rekaman sendiri, VO) tidak pernah diturunkan, di-loudness-kan, atau di-limit. Yang boleh: peredam noise, lalu gain NAIK yang bersih sampa |
+| `claude/motion-graphic/scripts/grade/ukur_grade.py` | ukur_grade.py: ukur footage (gambar atau satu frame video) lalu sarankan nilai awal `koreksi` untuk GradeFootage. |
 | `claude/motion-graphic/scripts/juri/audio_bus_check.py` | Audio di Remotion hanya lewat satu bus global. <Audio> yang ditaruh di dalam <Sequence> adegan ikut berhenti saat adegan selesai, sehingga ekor kata/SFX/musik terpotong di setiap batas adegan (penyeba |
 | `claude/motion-graphic/scripts/juri/frame_audit.py` | Audit SEMUA frame sebelum render MP4, tanpa sampling, dalam dua fase yang terpisah. |
 | `claude/motion-graphic/scripts/juri/gerbang_produksi.sh` | Gerbang produksi untuk render final: komposisi episode, ujung SFX, dan mix di speaker HP. Netral gaya: tidak ada |
@@ -231,19 +235,46 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/remotion/timing.ts` | timing.ts — stagger, pegas berlintasan, van Wijk, timeline. Semua murni terhadap `frame`: |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/index.ts` | index.ts — satu pintu impor AE-Primitives. Butuh `curves.ts` di folder induk (../curves). |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/presets.ts` | presets.ts — titik awal angka untuk semua primitive: kurva, pegas, durasi, intensitas, token warna netral. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/uji-ae-v2.ts` | uji-ae-v2.ts — uji mandiri deterministik AE-Primitives v2 (fungsi murni). Jalankan dari claude/motion-graphic: |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/aksen/FlashCut.tsx` | FlashCut.tsx — kilat di titik potong atau di ketukan: bidang warna penuh N frame tanpa naik/turun (GRK-01), |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/aksen/InvertFlash.tsx` | InvertFlash.tsx — inversi warna (negatif) 2–4 frame untuk aksen ketukan atau punchline. Intensitas penuh selama |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/aset/MediaSlot.tsx` | MediaSlot.tsx — tampilkan aset TERDAFTAR di asset-manifest.json lewat ID buram (Protokol 0/1). Komposisi tidak |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/demo-v2/Demo.tsx` | Demo.tsx — komposisi contoh AE-Primitives v2 (bukti still W2b). Brand di bawah adalah CONTOH UJI, bukan bawaan library: |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/demo-v2/entry.tsx` |  |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/inti/DirectionalBlur.tsx` | DirectionalBlur.tsx — blur searah (AE "Directional Blur") + pemisahan kanal RGB tipis, lewat satu filter SVG. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/inti/DirectionalBlurPulse.tsx` | DirectionalBlurPulse.tsx — pemicu DirectionalBlur 3–4 frame saat whip / zoom / punch. DirectionalBlur lama tidak diubah: |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/inti/SpeedGraphEase.ts` | SpeedGraphEase.ts — kurva Speed Graph bernama untuk gerak "onset tajam + ekor panjang" (AE Graph Editor). |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/inti/acak.ts` | acak.ts — angka acak berbiji (deterministik per frame). Math.random dilarang di komponen Remotion: |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/inti/aeKeyframe.ts` | aeKeyframe.ts — interpolasi keyframe gaya Graph Editor After Effects (speed graph), murni dari frame. |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/inti/gerak.ts` | gerak.ts — kecepatan dari fungsi pose murni (frame → pose) dan blur yang setara shutter kamera. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/kamera/ContinuousCameraDrift.tsx` | ContinuousCameraDrift.tsx — pembungkus yang menjaga frame yang "ditahan" tetap bergerak: slow push-in atau |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/kamera/MotionBlurWrapper.tsx` | MotionBlurWrapper.tsx — memindahkan isi menurut fungsi pose murni dan memberi blur searah yang dihitung otomatis |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/kamera/SpatialAnchorCamera.tsx` | SpatialAnchorCamera.tsx — satu aset (foto, halaman, kanvas HTML), kamera virtual berpindah antar titik fokus. |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/kedalaman/SpatialDepthStage.tsx` | SpatialDepthStage.tsx — panggung 2,5D berlapis: latar jauh buram, hero di bidang fokus, teks di depan. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/kursor/ArcCursor.tsx` | ArcCursor.tsx — kursor dengan gerak manusiawi: busur Bézier, overshoot 2–3 px, micro-hesitation 3–5 frame sebelum klik, |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/kursor/lintasanKursor.ts` | lintasanKursor.ts — fisika kursor murni (tanpa React/Remotion-render): lintasan Bézier melengkung, overshoot, micro-hesitation, |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/talking-head/FloatingCallout.tsx` | FloatingCallout.tsx — callout kecil yang menempel di komposisi talking-head: judul pendek + satu baris isi, di atas footage penuh. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/talking-head/TalkingHeadProgressTrack.tsx` | TalkingHeadProgressTrack.tsx — rel progres horizontal tipis di area aman bawah talking-head: garis tipis, titik langkah, |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/talking-head/TalkingHeadPunchIn.tsx` | TalkingHeadPunchIn.tsx — punch-in halus pada beat, dikunci ke frame yang DIBERIKAN lewat props (mis. frame transien/penekanan |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/FaceAwareSplit.tsx` | FaceAwareSplit.tsx — split pembicara / panel konten dengan lebar panel dari KOTAK WAJAH (faceAware.ts), bukan piksel tetap. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/FloatingCard.tsx` | FloatingCard.tsx — kartu mengambang di atas talking-head PENUH: wajah tidak pernah dipotong atau dipersempit. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/FullStageCutaway.tsx` | FullStageCutaway.tsx — konten memenuhi seluruh panggung (pembicara keluar dari frame sebentar), kamera bergerak pelan. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/KolaseKartu.tsx` | KolaseKartu.tsx — beberapa kartu bukti (capture asli, foto, panel) ditumpuk dengan kedalaman: posisi, rotasi kecil, |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/SequenceSwap.tsx` | SequenceSwap.tsx — ganti satu blok dengan blok lain di AREA YANG SAMA tanpa tabrakan: A keluar penuh (opacity 0, lalu |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/faceAware.ts` | faceAware.ts — hitung lebar panel pembicara dan zoom dari KOTAK WAJAH, bukan dari piksel yang ditulis tangan. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/rentangFrame.ts` | rentangFrame.ts — jadwal frame bersih dari tabrakan keluar/masuk dan dari melampaui batas klip dasar. Fungsi murni. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/token.ts` | token.ts — bentuk minimal token yang dibaca komponen tata-letak. `Tema` dari pabrik/tema.ts memenuhi bentuk ini |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/uji-tata-letak.ts` | uji-tata-letak.ts — uji mandiri fungsi murni (tanpa Remotion). Jalankan: |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/demo/Demo.tsx` | Demo.tsx — komposisi contoh tata-letak (bukti still W1b). Brand di bawah adalah CONTOH UJI, bukan bawaan library: |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tata-letak/demo/entry.tsx` |  |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/teks/HighlighterSweep.tsx` | HighlighterSweep.tsx — sorotan stabilo yang menyapu di belakang kutipan, dari kiri (atau kanan) dengan CURVE.reveal. |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/teks/JudulEditorial.tsx` | JudulEditorial.tsx — judul display + kata aksen menurut TOKEN preset (pabrik/tema.ts, Protokol 3): huruf display, |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tekstur/GradeFootage.tsx` | GradeFootage.tsx — koreksi footage sebelum grafis ditempel di atasnya: eksposur, white balance, kontras, saturasi, |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/tekstur/PermukaanTaktil.tsx` | PermukaanTaktil.tsx — penerap token `tema.permukaan` (preset opsional di pabrik/tema.ts, Protokol 2): ground terang |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/tekstur/Scrim.tsx` | Scrim.tsx — gradien gelap dari satu sisi supaya teks di atas foto lolos kontras. Masuk dan keluar dengan gerak |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/tekstur/SelectiveColorSpotlight.tsx` | SelectiveColorSpotlight.tsx — satu bagian aset tetap berwarna, sisanya pudar ke abu, redup, dan sedikit buram. |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/transisi/GridFlashReveal.tsx` | GridFlashReveal.tsx — adegan baru terbuka per petak grid, tiap petak boleh menyala sesaat (kilat petak) saat |
+| `claude/motion-graphic/scripts/remotion/ae-primitives/transisi/MosaicBlockReveal.tsx` | MosaicBlockReveal.tsx — adegan baru terbuka lewat blok mosaik ASIMETRIS (lebar kolom dan tinggi baris tidak sama), |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/transisi/SceneChain.tsx` | SceneChain.tsx — rangkaian adegan dengan transisi bertumpang: adegan lama tetap tampil di bawah selama transisi |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/transisi/WhipPanTransition.tsx` | WhipPanTransition.tsx — whip pan: adegan lama terlempar, adegan baru masuk, blur searah + regang + geser RGB tipis. |
 | `claude/motion-graphic/scripts/selects/cue_sumber.py` | Pindahkan cue (SFX, aset motion, titik musik) dari timeline lama ke timeline baru lewat WAKTU SUMBER. |
@@ -276,26 +307,18 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `projects/ai-change-everything/` | STATUS · ai-change-everything ("Pengganti kita sendiri") · mulai dari STATUS.md |
 | `projects/bali-digifest-day1/` | STATUS · Recap Day 1–3 · v11 · mulai dari STATUS.md |
 | `projects/behindwork-batch-1/` | STATUS · behindwork-batch-1 · mulai dari STATUS.md |
-| `projects/behindwork-launch/` | DECISIONS · behindwork-launch |
-| `projects/behindwork-v3-ep01/` | DECISIONS · behindwork-v3-ep01 |
-| `projects/behindwork-v3-ep03/` | DECISIONS · behindwork-v3-ep03 |
 | `projects/builder-trap-r2/` | STATUS · Builder Trap R2 v6 · 16 Nov 2026 · mulai dari STATUS.md |
 | `projects/builder-trap-show-your-work/` | Ledger · Builder trap / show your work (cinematic story) |
 | `projects/doac-5-klip/` |  |
 | `projects/flat-mirip-mirip/` | STATUS · flat-mirip-mirip · mulai dari STATUS.md |
 | `projects/jadisatu-60s/` | STATUS — The Gap (Jadisatu) · Remotion · mulai dari STATUS.md |
-| `projects/jadisatu-ecosystem-launch/` | STATUS · Jadisatu Ecosystem Launch Film — pelacak kerja sesi cloud (24–25 Nov 2026) · mulai dari STATUS.md |
 | `projects/jadisatu-launch/` |  |
 | `projects/jadisatu-trojan-v4/` | Keputusan yang diambil sendiri · Trojan v4 |
 | `projects/jensen-pain-suffering/` | STATUS jensen-pain-suffering (orkestrasi.md §2, §9) · mulai dari STATUS.md |
 | `projects/kegagalan-eps01/` | Kegagalan eps. 01 · status · mulai dari STATUS.md |
 | `projects/pengganti-kita-sendiri/` | STATUS: Pengganti Kita Sendiri (@siirfannih) · mulai dari STATUS.md |
 | `projects/personal-brand-day-02/` | Ledger · Personal branding, konten kedua challenge |
-| `projects/siirfan-claude-edit/` | DECISIONS · siirfan-claude-edit |
 | `projects/skill-development-journey-20261116/` | STATUS · Skill Development journey (siirfan) · titik lanjut sesi baru · mulai dari STATUS.md |
-| `projects/tuntunly-canvas/` |  · mulai dari STATUS.md |
-| `projects/tuntunly-launch/` | DECISIONS · Tuntunly Launch (`tuntunly-launch`) |
-| `projects/uji-builder-trap-12nov/` | Ledger · uji-builder-trap-12nov |
 | `projects/vibedesign-meta-carousel/` | STATUS · vibedesign-meta-carousel · mulai dari STATUS.md |
 | `projects/video-perkenalan-20261118/` | DECISIONS · video perkenalan v7 |
 
