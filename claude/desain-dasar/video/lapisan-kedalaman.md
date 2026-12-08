@@ -25,7 +25,7 @@ Sering ada **lapisan depan (L3)**: benda yang menutupi orang atau grafis (meja, 
 - objek menutupi huruf besar: tipografi menjadi set panggung;
 - latar dikaburkan penuh, teks tajam di atasnya: dua lapisan, untuk jeda.
 
-**Isyarat kedalaman** yang bisa dipakai: oklusi (tumpang tindih), skala (dekat besar), blur dan fokus, bayangan (kontak dan jatuh), perspektif atmosferik (jauh lebih pucat, kontras rendah, sedikit dingin), perspektif garis (kemiringan, titik hilang), parallax (lapisan bergerak dengan kecepatan berbeda), cutout dan mask, cahaya tepi pada subjek.
+**Isyarat kedalaman** yang bisa dipakai: oklusi (tumpang tindih), skala (dekat besar), blur dan fokus, bayangan (kontak dan jatuh), perspektif atmosferik (jauh lebih pucat, kontras rendah, sedikit dingin), perspektif garis (kemiringan, titik hilang), parallax (lapisan bergerak dengan kecepatan berbeda), cutout dan mask, cahaya tepi pada subjek (cutout orang dan cahaya tepi buatan di footage jadi butuh matte bersih: `talking-head.md`).
 
 ## Cara memutuskan
 

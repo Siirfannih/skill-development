@@ -29,7 +29,9 @@ Saat edit, tugas utamanya **membuat orang dan grafis berbagi satu ruang**: grafi
 5. **Transisi orang ↔ grafis** lewat gerak ruang (orang mengecil jadi kartu, kamera bergeser ke panel, panel masuk dari arah pandangan), bukan hanya potong keras ke panel terpisah.
 6. **Gerak berbeda per lapisan**: grafis bergerak pelan saat orang diam, atau kamera drift kecil yang menggerakkan lapisan dengan kecepatan berbeda.
 7. **Punch-in untuk penekanan**, jarang dan di jeda makna; bingkai baru tidak memotong dagu atau dahi dengan canggung, dan tidak memperlihatkan tepi kosong saat skala berubah.
-8. **Teks di belakang orang** (cutout) hanya bila matte bersih di frame itu (rambut, tepi tangan); periksa beberapa frame, bukan satu.
+8. **Cutout orang** untuk keperluan apa pun (teks di belakang orang, cahaya tepi buatan, latar diganti atau dikaburkan terpisah) hanya bila ada matte bersih dari alat matte di frame itu (rambut, tepi tangan); periksa beberapa frame, bukan satu. Potongan poligon atau mask gambar tangan tidak dipakai untuk orang: tepi rambut akan kasar dan halo terlihat.
+9. **Siluet hilang di footage jadi** (baju gelap di latar gelap, cahaya rekaman tidak bisa diulang): tanpa matte, angkat terang latar di sekitar badan lewat grade lembut berwarna footage itu sendiri (bukan aksen merek), atau terima siluet gelap dan taruh grafis terang di ruang latar supaya pemisahnya datang dari grafis. Cahaya tepi buatan hanya dengan matte bersih.
+10. **Aksen merek di video hanya milik grafis** (teks, kartu, penanda, satu baris terpilih). Aksen tidak dipakai sebagai cahaya, pendar, wash, atau grade footage: warna kulit dan ruangan tetap dari rekaman.
 
 ## Angka bawaan
 
@@ -38,14 +40,16 @@ Panduan, bisa diubah per proyek.
 - Area aman teks dan wajah: sekitar 5 % per sisi sebagai awal, lalu uji dengan overlay platform tujuan.
 - Teks yang menyertai ucapan: 1 sampai 3 kata per tampil, ≤ 2 baris (`kinetic-typography.md`).
 - Jarak teks ke subjek yang dirujuknya: dekat (sekitar ≤ 8 % tinggi frame) dan tidak lebih dekat ke tepi daripada ke subjek.
-- Pemisahan siluet: bila terang rata-rata badan dan latar di sekitarnya sama-sama sangat gelap (di bawah sekitar 15 % terang), siluet hilang; tambah cahaya tepi atau terangi latar.
+- Pemisahan siluet: bila terang rata-rata badan dan latar di sekitarnya sama-sama sangat gelap (di bawah sekitar 15 % terang), siluet hilang. Saat rekam: tambah cahaya tepi atau terangi latar. Di footage jadi: langkah 9 di atas.
+- Aksen merek per still: sekitar ≤ 10 % luas frame, hanya di grafis; nol di footage.
 - Lapisan di frame orang + grafis: minimal 3 (latar, orang, grafis atau benda depan).
 
 ## Salah vs benar
 
 | Salah | Benar | Kenapa |
 |---|---|---|
-| Orang berbaju hitam di depan dinding gelap, hanya wajah yang terang | Cahaya tepi di bahu, atau latar diterangi sedikit | Siluet utuh memisahkan orang dari latar |
+| Orang berbaju hitam di depan dinding gelap, hanya wajah yang terang | Saat rekam: cahaya tepi di bahu. Footage jadi: latar diangkat sedikit lewat grade, atau grafis terang di ruang latar | Siluet utuh memisahkan orang dari latar |
+| Orang dipotong poligon manual lalu diberi pendar warna aksen merek | Tanpa matte bersih, orang tidak dipotong; aksen hanya di kartu dan teks | Tepi kasar dan pendar warna terbaca murahan dan ramai |
 | Set kosong: orang + dinding saja | Ada meja atau mikrofon di depan, rak di belakang | Set berlapis memberi kedalaman sebelum grafis apa pun |
 | Potong keras bergantian: orang penuh, lalu panel putih penuh | Kartu muncul di ruang kosong set di samping orang | Orang dan grafis tampak berada di satu tempat |
 | Grafis putih dingin di atas footage oranye hangat | Footage di-grade, grafis mengambil suhu yang sama | Satu dunia warna |
@@ -58,6 +62,8 @@ Panduan, bisa diubah per proyek.
 - **Cek wajah**: tidak ada teks atau kartu yang menutup wajah di frame mana pun; pakai titik wajah atau matte bila tersedia (`claude/motion-graphic/references/persepsi.md`); bila tidak ada, tandai kotak wajah manual (koordinat px dari render, ditambah ruang kepala) dan cek tumpang tindihnya dengan setiap kartu dan teks.
 - **Cek grade**: footage dan grafis berdampingan dalam satu still; suhu dan kontras cocok. Alat grade repo: `claude/motion-graphic/references/grade.md`.
 - **Cek transisi skala** frame demi frame: tidak ada tepi hitam atau frame yang tidak terisi.
+- **Hitung aksen** per still kunci: luas warna aksen merek (px) dan letaknya; aksen di footage (kulit, dinding, pendar) = gagal.
+- **Cek tepi orang** bila ada cutout: crop 200 % di rambut, bahu, dan tangan; tepi bergerigi, halo, atau sisa latar = gagal, kembali ke langkah 9.
 
 ## Kode sumber
 

@@ -57,7 +57,7 @@ Bawaan, bisa diubah per proyek.
 - **Ukur** jarak kelompok, pita kosong terlebar beserta tugasnya, rasio ukuran tingkat (px dari render).
 - **Uji cermin** dan, bila perlu, pusat berat (`../dasar/basic-visual.md`).
 - **Kontras** semua teks (`../dasar/warna.md`), termasuk di atas foto.
-- **Cek makna per elemen** pada render ukuran asli: setiap garis label atau panah berakhir di bagian yang benar (mis. label "gula aren" di lapisan gula aren, bukan di lapisan sebelahnya), angka dan fakta sama dengan jawaban user, tanda baca menempel pada katanya di ukuran display (jarak huruf negatif bisa membuat titik terlihat lepas).
+- **Cek makna per elemen** pada render ukuran asli: setiap garis label atau panah berakhir di bagian yang benar (mis. label "gula aren" di lapisan gula aren, bukan di lapisan sebelahnya), angka dan fakta sama dengan jawaban user (termasuk yang dinyatakan ikon atau ilustrasi: jam, tanggal, peta; bila bentuknya tidak bisa menyatakan fakta, mis. jam analog untuk 22.00, pakai bentuk lain), tanda baca menempel pada katanya di ukuran display (jarak huruf negatif bisa membuat titik terlihat lepas).
 - Juri otomatis dan gerbangnya: `claude/vibedesign/juri/README.md` (bila bekerja di vibedesign).
 
 ## Kode sumber

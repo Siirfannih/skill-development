@@ -61,7 +61,7 @@ Bawaan, bisa diubah per proyek, kecuali ambang kontras yang merupakan batas kete
 - **Desain statis:** warna boleh menguasai wilayah besar dan membawa suasana; aksen tetap satu tugas.
 - **UI:** netral dominan; warna mengode aksi, seleksi, status, dan arah. Dua tema (terang dan gelap) masing-masing diperiksa.
 - **Slide/dokumen:** palet sama di semua halaman; warna menandai bab atau seri data yang sama di setiap grafik.
-- **Video:** warna mengikuti babak cerita (perubahan warna menandai perubahan keadaan); satu dunia warna dan cahaya per babak. Footage di-grade supaya suhu dan terangnya cocok dengan grafis (`../video/talking-head.md`). Kontras teks diukur di frame terburuk, bukan frame rata-rata.
+- **Video:** warna mengikuti babak cerita (perubahan warna menandai perubahan keadaan); satu dunia warna dan cahaya per babak. Footage di-grade supaya suhu dan terangnya cocok dengan grafis (`../video/talking-head.md`). Kontras teks diukur di frame terburuk, bukan frame rata-rata. Aksen merek hanya di grafis; footage tidak diwarnai aksen.
 
 ## Kode sumber
 

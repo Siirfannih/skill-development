@@ -23,7 +23,7 @@ Sistem ini dipakai banyak user dengan selera berbeda. Karena itu selera adalah m
 5. **Setiap pertanyaan membawa rekomendasi**, ditulis supaya jawaban "ya" berarti menerima rekomendasi. Sebutkan kenapa ditanya: apa yang akan berubah karena jawabannya.
 6. **Nyatakan tafsiran paling mungkin** untuk hal yang hampir pasti, lalu undang koreksi; jangan mengubah fakta yang jelas menjadi menu pilihan.
 7. **Tanyakan rasa lewat contoh, bukan istilah teknis**: "contoh mana yang paling dekat, dan apa yang kamu suka darinya?" lebih berguna dari "mau gaya minimalis atau brutalis?". Jangan tanya nilai teknis (px, hex, ms).
-8. **Terjemahkan kata gaya** yang kabur ("premium", "lebih dalam", "lebih hidup", "pop") menjadi keputusan yang terlihat, lalu konfirmasi (mis. "premium" = ruang kosong lega, satu fokus, palet sedikit, gerak tenang).
+8. **Terjemahkan kata gaya** yang kabur ("premium", "lebih dalam", "lebih hidup", "pop") menjadi keputusan yang terlihat, lalu konfirmasi (mis. "premium" = ruang kosong lega, satu fokus, palet sedikit, gerak tenang). Terjemahan ini ditulis di rencana dan dipakai lagi di juri sebagai cek rasa.
 9. **Untuk referensi**, tanyakan apa yang diambil darinya (susunan, ritme, rasa, gerak), bukan "salin yang mana". Warna, huruf, dan logo referensi tidak dibawa.
 10. **Tulis ulang brief** dalam tiga sampai tujuh baris (tujuan dan pesan, audiens, jenis hasil dan format, materi, rasa, batasan, keputusan yang masih terbuka), minta konfirmasi atau satu ronde koreksi, lalu **berhenti sebelum membangun**. Bila tidak ada jalur tanya (agen otomatis, antrean), jangan berhenti: tulis brief dan asumsi yang ditandai, lanjutkan, dan laporkan asumsinya di akhir.
 
