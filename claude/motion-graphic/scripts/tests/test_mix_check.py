@@ -123,6 +123,9 @@ class AmbangPuncakSfx(unittest.TestCase):
     def test_minus_4_gagal(self):
         self.assertTrue(any("puncak" in x for x in self._whoosh(4.0)))
 
+    def test_minus_22_gagal(self):
+        self.assertTrue(any("terlalu pelan" in x for x in self._whoosh(22.0)))
+
 
 class BerkasHilang(unittest.TestCase):
     def _tulis(self, d, nama):
@@ -209,6 +212,19 @@ class MusikDenganPetaBeat(unittest.TestCase):
 
     def test_lubang_gagal_tanpa_peta_lulus_dengan_peta(self):
         self.assertEqual(self.jalan(False), 1); self.assertEqual(self.jalan(True), 0)
+
+    def test_musik_tenggelam_gagal_walau_ada_peta_beat(self):
+        import contextlib, io, soundfile as sf
+        vo, mu, fx, sr, _ = mix_check._sintetis(musik_db=-20.0)
+        with tempfile.TemporaryDirectory() as d:
+            for n, x in (("stem_vo", vo), ("stem_music", mu), ("stem_sfx", fx), ("mix", vo + mu + fx)):
+                sf.write(os.path.join(d, n + ".wav"), x, sr)
+            open(os.path.join(d, "peta_beat.json"), "w").write("{}")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = mix_check.jalankan(d)
+        self.assertEqual(rc, 1)
+        self.assertIn("musik tenggelam", buf.getvalue())
 
 
 if __name__ == "__main__":

@@ -276,26 +276,19 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `projects/ai-change-everything/` | STATUS · ai-change-everything ("Pengganti kita sendiri") · mulai dari STATUS.md |
 | `projects/bali-digifest-day1/` | STATUS · Recap Day 1–3 · v11 · mulai dari STATUS.md |
 | `projects/behindwork-batch-1/` | STATUS · behindwork-batch-1 · mulai dari STATUS.md |
-| `projects/behindwork-launch/` | DECISIONS · behindwork-launch |
-| `projects/behindwork-v3-ep01/` | DECISIONS · behindwork-v3-ep01 |
-| `projects/behindwork-v3-ep03/` | DECISIONS · behindwork-v3-ep03 |
 | `projects/builder-trap-r2/` | STATUS · Builder Trap R2 v6 · 16 Nov 2026 · mulai dari STATUS.md |
 | `projects/builder-trap-show-your-work/` | Ledger · Builder trap / show your work (cinematic story) |
 | `projects/doac-5-klip/` |  |
 | `projects/flat-mirip-mirip/` | STATUS · flat-mirip-mirip · mulai dari STATUS.md |
 | `projects/jadisatu-60s/` | STATUS — The Gap (Jadisatu) · Remotion · mulai dari STATUS.md |
-| `projects/jadisatu-ecosystem-launch/` | STATUS · Jadisatu Ecosystem Launch Film — pelacak kerja sesi cloud (24–25 Nov 2026) · mulai dari STATUS.md |
 | `projects/jadisatu-launch/` |  |
 | `projects/jadisatu-trojan-v4/` | Keputusan yang diambil sendiri · Trojan v4 |
 | `projects/jensen-pain-suffering/` | STATUS jensen-pain-suffering (orkestrasi.md §2, §9) · mulai dari STATUS.md |
 | `projects/kegagalan-eps01/` | Kegagalan eps. 01 · status · mulai dari STATUS.md |
 | `projects/pengganti-kita-sendiri/` | STATUS: Pengganti Kita Sendiri (@siirfannih) · mulai dari STATUS.md |
 | `projects/personal-brand-day-02/` | Ledger · Personal branding, konten kedua challenge |
-| `projects/siirfan-claude-edit/` | DECISIONS · siirfan-claude-edit |
 | `projects/skill-development-journey-20261116/` | STATUS · Skill Development journey (siirfan) · titik lanjut sesi baru · mulai dari STATUS.md |
-| `projects/tuntunly-canvas/` |  · mulai dari STATUS.md |
-| `projects/tuntunly-launch/` | DECISIONS · Tuntunly Launch (`tuntunly-launch`) |
-| `projects/uji-builder-trap-12nov/` | Ledger · uji-builder-trap-12nov |
+| `projects/tuntunly-canvas-remake/` |  |
 | `projects/vibedesign-meta-carousel/` | STATUS · vibedesign-meta-carousel · mulai dari STATUS.md |
 | `projects/video-perkenalan-20261118/` | DECISIONS · video perkenalan v7 |
 

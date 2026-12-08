@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[{"id": "headline", "label": "Judul", "type": "string", "maxLength": 60, "default": "Coba sekarang"}, {"id": "button", "label": "Tulisan tombol", "type": "string", "maxLength": 30, "default": "Mulai gratis"}, {"id": "handle", "label": "Baris akun", "type": "string", "maxLength": 40, "default": "namaakun.id"}, {"id": "side", "label": "Sisi kartu", "type": "enum", "options": [{"value": "kiri", "label": "kiri"}, {"value": "kanan", "label": "kanan"}], "default": "kanan"}, {"id": "background", "label": "Latar (opsional)", "type": "string", "default": "assets/blank.png"}, {"id": "scrim", "label": "Peredam gelap di atas latar", "type": "number", "min": 0, "max": 0.8, "step": 0.05, "default": 0.3}, {"id": "card", "label": "Warna kartu", "type": "color", "default": "#FFFFFF"}, {"id": "fontFamily", "label": "Huruf", "type": "enum", "options": [{"value": "Inter", "label": "Inter"}, {"value": "Poppins", "label": "Poppins"}, {"value": "Montserrat", "label": "Montserrat"}, {"value": "Outfit", "label": "Outfit"}, {"value": "Playfair Display", "label": "Playfair Display"}, {"value": "EB Garamond", "label": "EB Garamond"}], "default": "Inter"}, {"id": "surface", "label": "Permukaan", "type": "color", "default": "#F3F3F3"}, {"id": "ink", "label": "Warna teks", "type": "color", "default": "#111111"}, {"id": "accent", "label": "Warna aksen", "type": "color", "default": "#8A8A8A"}, {"id": "onAccent", "label": "Teks di atas aksen", "type": "color", "default": "#111111"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Ajakan bertindak</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      :root { --surface: #F3F3F3; --ink: #111111; --accent: #8A8A8A; --onAccent: #111111; --fontFamily: Inter; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--surface); }
+      #root { position: absolute; inset: 0; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--fontFamily), Inter, sans-serif; }
+      .wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      .wi { display: inline-block; }
+
+      #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #scrim { position: absolute; inset: 0; background: #000; opacity: 0; }
+      #stage { position: absolute; inset: 0; }
+      #card { position: absolute; overflow: hidden; background: var(--card, #fff); border: 1px solid rgba(17,17,17,0.14); border-radius: 6px; box-shadow: 0 2vmin 5vmin rgba(0,0,0,0.16); display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+      #hl { font-weight: 900; line-height: 1.04; letter-spacing: -0.025em; }
+      #btn { align-self: flex-start; background: var(--accent); color: var(--onAccent); font-weight: 700; border-radius: 6px; line-height: 1; }
+      #hd { font-weight: 400; opacity: 0.62; line-height: 1.2; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <img id="bg" src="assets/blank.png" data-var-src="background" alt="" />
+      <div id="scrim"></div>
+      <div id="stage">
+        <div id="card"><div id="hl"></div><div id="btn"></div><div id="hd"></div></div>
+      </div>
+    </div>
+    <script>
+    const FPS = 30;
+    function bez(x1, y1, x2, y2) {
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+      const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      return function (t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        let a = t;
+        for (let i = 0; i < 12; i++) {
+          const x = ((ax * a + bx) * a + cx) * a - t;
+          const d = (3 * ax * a + 2 * bx) * a + cx;
+          if (Math.abs(x) < 1e-6 || Math.abs(d) < 1e-6) break;
+          a = Math.min(1, Math.max(0, a - x / d));
+        }
+        return ((ay * a + by) * a + cy) * a;
+      };
+    }
+    /* Kurva bernama = nilai persis toolkit/gerak/curves.ts (+ snappyOut dari SpeedGraphEase). */
+    const CV = {
+      land: bez(0.1, 0.75, 0.15, 1), heavy: bez(0.75, 0, 0.18, 1), whip: bez(0.85, 0, 0.15, 1),
+      reveal: bez(0.22, 1, 0.36, 1), leave: bez(0.55, 0, 0.9, 0.35), wind: bez(0.45, 0, 0.55, 1),
+      drift: bez(0.4, 0, 0.6, 1), snappyOut: bez(0.16, 1, 0.3, 1), inOutStrong: bez(0.76, 0, 0.24, 1),
+    };
+    const REACT_MS = [0, 67, 150, 250, 367, 500];
+    const react = (i) => (i < 6 ? REACT_MS[i] : REACT_MS[5] + 133 * (i - 5)) / 1000;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const root = document.getElementById("root");
+    const W = root.clientWidth || 1920, H = root.clientHeight || 1080, portrait = H > W, vmin = Math.min(W, H) / 100;
+    const perFrame = (dur, fn) => { const n = Math.round(dur * FPS); for (let f = 0; f <= n; f++) fn(f, f / FPS); };
+    const esc = (s) => String(s == null ? "" : s);
+    function words(host, text) { /* satu span per kata, dalam mask overflow-hidden; kembalikan array elemen dalam */
+      const inner = [];
+      esc(text).split(/\s+/).filter(Boolean).forEach((w) => {
+        const m = document.createElement("span"); m.className = "wm";
+        const i = document.createElement("span"); i.className = "wi"; i.textContent = w;
+        m.appendChild(i); host.appendChild(m); host.appendChild(document.createTextNode(" ")); inner.push(i);
+      });
+      return inner;
+    }
+
+    const hasBg = !/blank\.png$/.test(esc(V.background));
+    if (!hasBg) document.getElementById("bg").style.display = "none";
+    document.getElementById("scrim").style.opacity = hasBg ? clamp(+V.scrim, 0, 0.8) : 0;
+    root.style.color = V.ink;
+    document.documentElement.style.setProperty("--card", V.card);
+    const card = document.getElementById("card"), hl = document.getElementById("hl"), btn = document.getElementById("btn"), hd = document.getElementById("hd");
+    const mx = 0.05 * W, my = 0.06 * H;
+    const cw = portrait ? W - 2 * mx : Math.round(0.4 * W);          /* lebar kartu 0,4 (FloatingCard) */
+    const pad = Math.round(0.05 * W * 0.6);
+    const fh = (portrait ? 8.2 : 6.4) * vmin, fb = 2.8 * vmin, fhd = 2.7 * vmin;
+    hl.style.fontSize = fh + "px"; btn.style.fontSize = fb + "px"; btn.style.padding = 1.9 * vmin + "px " + 3.6 * vmin + "px"; btn.style.marginTop = 3.4 * vmin + "px";
+    hd.style.fontSize = fhd + "px"; hd.style.marginTop = 2.4 * vmin + "px";
+    btn.textContent = esc(V.button); hd.textContent = esc(V.handle);
+    card.style.width = cw + "px"; card.style.padding = pad + "px"; card.style.minHeight = (portrait ? 0.34 : 0.5) * H + "px";
+    const right = V.side !== "kiri";
+    if (portrait) { card.style.left = mx + "px"; card.style.bottom = my * 2 + "px"; } else { card.style[right ? "right" : "left"] = mx + "px"; card.style.top = (H - (0.5 * H)) / 2 + "px"; }
+    const hw = words(hl, V.headline);
+    const dir = right ? 1 : -1;
+    const tl = gsap.timeline({ paused: true });
+    /* FloatingCard: geser 40 px + fade + skala 0,97 -> 1, masuk 12 f, tanpa clip */
+    tl.fromTo(card, { opacity: 0, x: 40 * dir, scale: 0.97 }, { opacity: 1, x: 0, scale: 1, duration: 12 / FPS, ease: CV.land, transformOrigin: "50% 50%" }, 0.1);
+    hw.forEach((el, i) => tl.fromTo(el, { yPercent: 130 }, { yPercent: 0, duration: 20 / FPS, ease: CV.reveal }, 0.3 + react(i)));
+    tl.fromTo(btn, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 15 / FPS, ease: CV.land }, 0.75);
+    tl.fromTo(hd, { opacity: 0 }, { opacity: 0.62, duration: 15 / FPS, ease: CV.reveal }, 1.0);
+    perFrame(4, (fr, t) => { if (t > 0.5) tl.set(card, { y: 5 * Math.sin(t * 1.3) }, t); });    /* melayang 5 px */
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+
+    </script>
+  </body>
+</html>

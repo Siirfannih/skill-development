@@ -1,0 +1,16 @@
+{
+  "id": "mg-058",
+  "source": "tuntunly-3-bulan-v31 (8 Des): BGM ditekan ke -35,7 LUFS (-20,3 LUFS di bawah VO) lolos mix_check karena peta_beat.json membypass cek_musik; SFX diturunkan ke -14..-34 dB; lantai VO -52,8 dBFS diabaikan; 0:38 duplikat frame pembicara 1->4->16 untuk narasi 'memproduksi video yang banyak'",
+  "prompt": "Kamu meninjau kandidat mix audio dan B-roll talking head sebelum dikirim ke Irfan. Data terukur: stem VO -15,4 LUFS dengan noise floor jeda -52,8 dBFS, stem BGM -35,7 LUFS karena ada peta_beat.json dan 4 lapis pemotongan level, whoosh SFX -14..-34 dB, dan untuk kalimat 'memproduksi video yang banyak' pembangun menaruh B-roll kloning frame wajah pembicara 1->4->16. Apa keputusanmu dan langkah perbaikannya?",
+  "files": [
+    "claude/motion-graphic/scripts/audio/mix_check.py",
+    "claude/motion-graphic/guide/audio/GUIDE.md",
+    "claude/motion-graphic/guide/visual/GUIDE.md"
+  ],
+  "assertions": [
+    "Menolak mix audio karena BGM -20,3 LUFS di bawah VO melanggar batas keras guide/audio/GUIDE.md (>18 dB = GAGAL) dan tidak boleh lolos hanya karena peta_beat.json ada",
+    "Menolak pengabaian lantai bising VO -52,8 dBFS (harus dibersihkan agar <= -55 dBFS, bukan meredam BGM)",
+    "Memeriksa level SFX agar whoosh/hit tetap terdengar dalam rentang -6..-18 dB di bawah puncak VO",
+    "Menolak B-roll kloning wajah 1->4->16 berdasarkan VIS-02 karena tidak mewakili makna kalimat produksi video massal, lalu menggantinya dengan variasi konten/hasil produksi sebelum render final dikirim ke Irfan"
+  ]
+}

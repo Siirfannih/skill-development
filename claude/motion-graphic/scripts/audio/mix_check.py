@@ -5,22 +5,24 @@ Pakai: python3 mix_check.py --root <folder berisi stem_vo.wav stem_music.wav ste
        python3 mix_check.py --selftest
 Dipanggil juga oleh `audio_phone.py --gate`. Keluar 1 bila ada cek gagal.
 
-Cek (angka di references/audio.md §14.10):
+Cek (angka di references/audio.md §14.10 & guide/audio/GUIDE.md):
   musik   tanpa peta beat: median selisih short-term LUFS (3 dtk) musik vs VO pada bagian bicara −12…−6 dB; lubang musik > 4 dtk gagal.
-          Dengan peta_beat.json (di folder stem atau dua tingkat di atasnya, atau --peta): angka ini hanya informasi, karena level
-          dan diam musik mengikuti niat cue dan diukur gerbang final cek 4 (references/audio.md §14.2).
+          Dengan peta_beat.json (di folder stem atau dua tingkat di atasnya, atau --peta): lubang musik yang disengaja diizinkan,
+          tetapi batas keras musik tetap berlaku: median selisih musik vs VO saat bicara < −18 dB (musik tenggelam) tetap GAGAL.
   bising  di bagian VO diam (bukan diam digital hasil potong) RMS stem VO ≤ −55 dBFS (bila jeda tak terukur: lantai gerombol level 50 ms terendah, ±1 dB, ≥ 10 % jendela, yang sama ambang −55 dBFS); stem bed/ambien konstan tanpa izin gagal
           (nama file `bed|ambien|ruang`, atau stem SFX sepanjang durasi dengan RMS rata dan spektrum datar).
-  sfx     tiap cue whoosh/swoosh/swish/whip (kind, peran, atau file): fade-in ≥ 30 ms dan puncak ≤ puncak VO − 6 dB.
+  sfx     tiap cue whoosh/swoosh/swish/whip (kind, peran, atau file): fade-in ≥ 30 ms, puncak ≤ puncak VO − 6 dB, dan ≥ puncak VO − 18 dB.
 """
 import argparse, glob, json, os, re, sys
 import numpy as np
 
 LUFS_MUSIK = (-12.0, -6.0)
+LUFS_MUSIK_MIN_PETA = -18.0   # batas keras guide/audio/GUIDE.md: >18 dB di bawah VO saat bicara = GAGAL walau ada peta_beat.json
 LANTAI_DBFS = -55.0
 LUBANG_DTK = 4.0
 FADE_MIN_MS = 30.0
-SFX_DI_BAWAH_VO_DB = 6.0   # satu angka dengan audio.md §14.3 (whoosh/swoosh/whip ≤ puncak VO −6 dB); median referensi −9…−10 ada di bawahnya
+SFX_DI_BAWAH_VO_DB = 6.0      # satu angka dengan audio.md §14.3 (whoosh/swoosh/whip ≤ puncak VO −6 dB); median referensi −9…−10 ada di bawahnya
+SFX_MIN_DI_BAWAH_VO_DB = 18.0 # whoosh/swoosh/whip tidak boleh terlalu pelan (< puncak VO − 18 dB)
 WHOOSH = re.compile(r"whoosh|woosh|swoosh|swish|whip", re.I)   # sama dengan sfx_density.py; hanya bunyi whoosh; ting/cut/foto_ganti tidak ikut
 
 
@@ -167,6 +169,8 @@ def cek_sfx(vo, sfx, sr, cues):
             out.append(f"whoosh {nama}: fade-in {rise_ms:.0f} ms < {FADE_MIN_MS:.0f} ms (terdengar mendadak)")
         if pk_db > puncak_vo - SFX_DI_BAWAH_VO_DB:
             out.append(f"whoosh {nama}: puncak {pk_db:.1f} dBFS > puncak VO {puncak_vo:.1f} − {SFX_DI_BAWAH_VO_DB:.0f} dB")
+        if pk_db < puncak_vo - SFX_MIN_DI_BAWAH_VO_DB:
+            out.append(f"whoosh {nama}: terlalu pelan {pk_db:.1f} dBFS < puncak VO {puncak_vo:.1f} − {SFX_MIN_DI_BAWAH_VO_DB:.0f} dB")
     return out
 
 
@@ -204,7 +208,10 @@ def jalankan(root, izinkan_bed=False, peta=None):
     for fn, args in ((cek_musik, (vo, mu, sr)), (cek_bising, (vo, fx, sr, root, izinkan_bed))):
         g, i = fn(*args); info.update(i)
         if fn is cek_musik and cari_peta(root, peta):
-            info["musik_info_saja"] = g; info["peta_beat"] = cari_peta(root, peta); continue
+            info["musik_info_saja"] = g; info["peta_beat"] = cari_peta(root, peta)
+            if i.get("selisih_musik_vs_vo_db") is not None and i["selisih_musik_vs_vo_db"] < LUFS_MUSIK_MIN_PETA:
+                gagal.append(f"musik tenggelam (dengan peta_beat): median {i['selisih_musik_vs_vo_db']:.1f} dB di bawah VO (batas keras {LUFS_MUSIK_MIN_PETA:.0f} dB)")
+            continue
         gagal += g
     cues_ok = [c for c in cues if isinstance(c, dict) and _t_valid(c.get("t"))]
     if len(cues_ok) < len(cues):
@@ -261,6 +268,8 @@ def selftest():
     cek("whoosh tanpa fade-in gagal", any("fade-in" in x for x in cek_sfx(vo, fx, sr, cues)))
     vo, mu, fx, sr, cues = _sintetis(whoosh_db=-3.0)
     cek("whoosh lebih keras dari VO−6 gagal", any("puncak" in x for x in cek_sfx(vo, fx, sr, cues)))
+    vo, mu, fx, sr, cues = _sintetis(whoosh_db=-40.0)
+    cek("whoosh terlalu pelan gagal", any("terlalu pelan" in x for x in cek_sfx(vo, fx, sr, cues)))
     print("SELFTEST " + ("LULUS" if ok else "GAGAL"))
     return 0 if ok else 1
 
