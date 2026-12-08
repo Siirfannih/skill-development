@@ -16,6 +16,8 @@ Baca saat mulai build.
 
 **Jalur utama: Remotion, dan rakit lego untuk video berfootage** (di bawah). Semua langkah, gerbang, dan contoh di file ini mengacu ke jalur itu. After Effects bukan jalur bawaan: ia dipakai hanya bila user memintanya secara eksplisit, dan petunjuknya terpisah di `tools/AFTER-EFFECTS.md` (akar repo).
 
+**Jalur HyperFrames (talking head / eksperimental):** template siap pakai tersedia di `claude/motion-graphic/pabrik/hyperframes/`. Engine hanya bertugas merender gambar; seluruh gerbang keluaran universal (`scripts/audio/mix_check.py`, `scripts/audio/audio_phone.py --gate`, `scripts/baseline_lock.py` pada MP4, dan QC otonom 2-lapis di `references/kontrak-wajib.md`) tetap **wajib** lulus dan tidak boleh dilewati.
+
 **Engine kode (canvas + three.js, `window.seek(t)` deterministik)** dipakai untuk dunia 3D (ruang pixel contoh Jadisatu, kamera 3D, low-poly) dan plate dunia yang tidak praktis dibangun sebagai komponen Remotion 2D.
 - Render: Playwright → JPEG → ffmpeg; di Mac pakai Chrome for Testing + metal.
 - **Hibrida**: engine merender plate dunia tanpa teks naratif; teks, UI, kamera 2D, dan transisi dibangun di atasnya dengan Remotion.

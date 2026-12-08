@@ -33,7 +33,7 @@ Test: every changed layer points to one ledger row; anything that does not is re
 - **Sumber**: `Irfan` (the owner asked; the value `revisi_cek.py` expects), `usul` (a model idea, audit and Devil's Advocate included), or `usul-dipilih` (the owner picked it; quote the answer). TASK and `qc/cakupan-revisi.json` cite only `Irfan` and `usul-dipilih` rows; proposals are welcome in chat, never installed silently.
 - Words verbatim (a paraphrase may sit beside them). Cite the ledger ID before changing anything; no ID = ask first.
 
-**Scene lock = baseline frames.** Scenes the user approved are locked with `scripts/baseline_lock.py`:
+**Scene lock = baseline frames (bebas engine).** `scripts/baseline_lock.py` bekerja langsung pada **file MP4 apa pun** (Remotion, HyperFrames, atau FFmpeg), sehingga wajib dijalankan dan tidak boleh dilewati meski proyek berada di luar folder `projects/<proyek>/`. Scenes the user approved are locked with `scripts/baseline_lock.py`:
 ```bash
 python3 scripts/baseline_lock.py approve render.mp4 S08 12.0,13.5,15.2 --dir locks --note "D-014"
 python3 scripts/baseline_lock.py check render_baru.mp4 --dir locks --shift S08=+2.3   # before sending

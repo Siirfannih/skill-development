@@ -6,7 +6,7 @@ Satu `peta_beat.json` per video (templat `templates/peta_beat.json`) melayani vi
 Baca transkrip per kalimat. Beat baru dimulai saat isi berpindah: topik baru, aksi baru, angka/nama baru, perubahan nada (masalah → solusi, cerita → ajakan). Tiap beat = `{t, sebab}`; `sebab` = kata atau aksi persis di VO ("kata 'Finder'", "klik Run"). Tanpa sebab di VO, bukan beat.
 
 ## 2. Bentuk per beat: tanyakan apa yang dikatakan
-- **Aksi di produk** (buka, klik, ketik, hasil muncul)? → UI asli layar penuh dengan state yang hidup: kursor yang mengklik, isi nyata yang berubah. Aset dari `assets/ui/` (`direction.md` §Arah butir 12).
+- **Aksi di produk** (buka, klik, ketik, hasil muncul)? → UI asli layar penuh dengan state yang hidup: kursor yang mengklik, isi nyata yang berubah. Aset dari `assets/ui/` (`direction.md` §12).
 - **Navigasi atau struktur** (bagian ke-2, langkahnya tiga, berikutnya)? → chapter card, progress pill, roadmap kartu: penunjuk posisi, bukan isi.
 - **Opini atau cerita** (saya pikir, dulu saya, intinya)? → talking-head bersih. Overlay hanya lower-third kecil; tidak ada kartu besar di atas wajah. Bila harus menunjuk sesuatu, split-screen.
 - Tidak jelas masuk yang mana → tanyakan "kalau visual ini dihapus, apakah penonton kehilangan informasi?" Tidak = biarkan wajah.
