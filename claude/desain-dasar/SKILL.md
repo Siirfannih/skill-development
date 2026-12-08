@@ -9,6 +9,9 @@ Prinsip, bukan gaya. Sistem ini dipakai banyak user dengan selera, merek, dan al
 
 Tiap angka di sistem ini berlabel **bawaan**: titik awal yang masuk akal tanpa informasi lain, boleh diubah per proyek asal alasannya ditulis.
 
+- **Ukuran px** untuk konten (carousel, poster, video) mengacu pada sisi pendek kanvas 1080 px; kanvas lain dikali sisi pendek / 1080 (1080 x 1350, 1080 x 1920, dan 1920 x 1080 memakai angka yang sama). UI dan web memakai px CSS perangkat.
+- **Melanggar bawaan dengan sengaja** boleh, paling banyak satu atau dua per hasil. Tulis di rencana: aturan mana, alasan dari brief, dan batasnya (mis. "slide 4 penuh aksen, hanya slide puncak"). Di juri, cek bahwa pelanggaran itu terbaca disengaja: muncul sekali dan kontrasnya jelas. Bila pelanggaran mulai menular ke bagian lain, kembali ke rencana.
+
 ## Lapisan penerapan
 
 Prinsipnya sebagian besar sama; cara menerapkannya berbeda menurut jenis hasil.
@@ -25,7 +28,7 @@ Prinsipnya sebagian besar sama; cara menerapkannya berbeda menurut jenis hasil.
 Satu urutan untuk semua jenis hasil. Skill produksi (vibedesign, motion-graphic, Canvas) menambah gerbang dan alatnya sendiri di dalam langkah 3 sampai 5.
 
 0. **Bertanya.** Cari fakta sendiri dulu (file, merek workspace, aset, riwayat proyek). Tanyakan hanya yang mengubah hasil, per ronde, dengan jawaban rekomendasi. Detail: `bertanya.md`.
-1. **Pesan dan brief.** Satu kalimat pesan, siapa audiensnya, apa yang harus mereka pahami atau lakukan, materi asli yang tersedia, batasan. Tulis ulang sebagai brief singkat, minta konfirmasi, lalu berhenti sebelum membangun.
+1. **Pesan dan brief.** Satu kalimat pesan, siapa audiensnya, apa yang harus mereka pahami atau lakukan, materi asli yang tersedia, batasan. Tulis ulang sebagai brief singkat, minta konfirmasi, lalu berhenti sebelum membangun. Bila tidak ada jalur tanya (agen otomatis, antrean, uji), tulis brief beserta asumsi yang ditandai di rencana, lanjutkan, dan sebutkan asumsinya di laporan akhir.
 2. **Pilih lapisan penerapan.** Statis, UI, slide/dokumen, atau video (talking-head atau tanpa orang). Satu proyek bisa memakai dua; tulis bagian mana memakai yang mana.
 3. **Rencana tertulis**, sebelum piksel pertama:
    - peran hierarki: urutan baca 1 sampai n, satu pemimpin per tampilan atau momen;
@@ -35,7 +38,7 @@ Satu urutan untuk semua jenis hasil. Skill produksi (vibedesign, motion-graphic,
    - video: peta lapisan frame per momen (lapisan mana fokus, isyarat kedalaman apa, apa yang bergerak).
    Tinjau rencana terhadap brief: bagian yang akan sama untuk brief mirip apa pun direvisi supaya lahir dari isi brief ini.
 4. **Bangun** per bagian; render dan lihat sering, jangan menulis semuanya lalu render sekali.
-5. **Juri dengan alat ukur**, bukan perasaan: uji juling, rasio kontras, jarak antar-kelompok, render di ukuran rilis, keadaan ekstrem, dan pertanyaan makna/sistem/takaran (`dasar/basic-visual.md`). Yang tidak bisa diukur ditulis "dicek mata" beserta alasannya, bukan "lulus".
+5. **Juri dengan alat ukur**, bukan perasaan: uji juling, rasio kontras, jarak antar-kelompok, render di ukuran rilis, keadaan ekstrem, dan pertanyaan makna/sistem/takaran (`dasar/basic-visual.md`). Tambahkan **cek makna per elemen**: setiap penunjuk, label, angka, dan ikon menunjuk atau menyatakan hal yang benar, dan tanda baca menempel pada katanya di ukuran display. Yang tidak bisa diukur ditulis "dicek mata" beserta alasannya, bukan "lulus". Bila alat yang dirujuk tidak ada di lingkungan kerja, pakai cara cadangan di file rujukannya dan sebutkan cara yang dipakai.
 
 ## Bila … buka …
 

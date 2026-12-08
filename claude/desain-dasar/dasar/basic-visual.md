@@ -57,6 +57,7 @@ Bawaan, bisa diubah per proyek.
 - **Ukur jarak** dalam dan antar-kelompok dalam px dari render; hitung rasionya.
 - **Daftar ruang kosong besar** beserta tugasnya.
 - **Jawab makna/sistem/takaran** untuk setiap teknik yang dipakai; tulis jawabannya di catatan keputusan.
+- **Cek makna per elemen**: setiap penunjuk, label, ikon, dan angka menyatakan hal yang benar. Elemen yang rapi tapi menunjuk benda yang salah tetap cacat.
 
 ## Beda penerapan per lapisan
 

@@ -89,7 +89,7 @@ Panduan, bisa diubah per proyek dan per referensi user.
 - **Uji thumbnail**: pada ukuran kecil masih bisa ditunjuk satu objek tajam yang jadi fokus.
 - **Uji stiker**: tunjuk minimal satu titik di mana lapisan atas menyentuh atau menutupi dunia di bawahnya.
 - **Empat frame berurutan** (jarak sekitar 0,5 detik) di momen bergerak: apakah lapisan bergerak dengan kecepatan berbeda?
-- **Wajah dan teks**: teks tidak menutup wajah; cek dengan titik wajah atau matte bila alatnya tersedia (`claude/motion-graphic/references/persepsi.md`).
+- **Wajah dan teks**: teks tidak menutup wajah; cek dengan titik wajah atau matte bila alatnya tersedia (`claude/motion-graphic/references/persepsi.md`); bila tidak ada, pakai kotak wajah manual dalam px dari render.
 
 ## Kode sumber
 

@@ -33,7 +33,7 @@ Bawaan, bisa diubah per proyek dan per huruf.
 - Panjang baris isi: 45 sampai 75 karakter, sasaran sekitar 60 sampai 70.
 - Rasio skala: UI dan dokumen 1,125 sampai 1,333 per langkah; konten statis dan video lompatan ≥ 2x antara tingkat 1 dan 2 (`hierarki-visual.md`).
 - Ukuran minimum: isi web 16 px; teks UI 12 px hanya untuk data padat; berat ≥ 400 di bawah 18 px.
-- Teks yang harus dibaca di HP pada kanvas lebar 1080: tidak di bawah sekitar 22 sampai 24 px.
+- Teks yang harus dibaca di HP pada sisi pendek kanvas 1080: tidak di bawah sekitar 22 sampai 24 px.
 - Kapital penuh: hanya label pendek atau satu sampai dua kata penegas; tidak untuk paragraf.
 
 ## Salah vs benar

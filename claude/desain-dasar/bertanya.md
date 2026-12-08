@@ -25,7 +25,7 @@ Sistem ini dipakai banyak user dengan selera berbeda. Karena itu selera adalah m
 7. **Tanyakan rasa lewat contoh, bukan istilah teknis**: "contoh mana yang paling dekat, dan apa yang kamu suka darinya?" lebih berguna dari "mau gaya minimalis atau brutalis?". Jangan tanya nilai teknis (px, hex, ms).
 8. **Terjemahkan kata gaya** yang kabur ("premium", "lebih dalam", "lebih hidup", "pop") menjadi keputusan yang terlihat, lalu konfirmasi (mis. "premium" = ruang kosong lega, satu fokus, palet sedikit, gerak tenang).
 9. **Untuk referensi**, tanyakan apa yang diambil darinya (susunan, ritme, rasa, gerak), bukan "salin yang mana". Warna, huruf, dan logo referensi tidak dibawa.
-10. **Tulis ulang brief** dalam tiga sampai tujuh baris (tujuan dan pesan, audiens, jenis hasil dan format, materi, rasa, batasan, keputusan yang masih terbuka), minta konfirmasi atau satu ronde koreksi, lalu **berhenti sebelum membangun**.
+10. **Tulis ulang brief** dalam tiga sampai tujuh baris (tujuan dan pesan, audiens, jenis hasil dan format, materi, rasa, batasan, keputusan yang masih terbuka), minta konfirmasi atau satu ronde koreksi, lalu **berhenti sebelum membangun**. Bila tidak ada jalur tanya (agen otomatis, antrean), jangan berhenti: tulis brief dan asumsi yang ditandai, lanjutkan, dan laporkan asumsinya di akhir.
 
 ### Format ronde
 
@@ -78,7 +78,7 @@ Bawaan, bisa diubah menurut kebiasaan user.
 - Setiap pertanyaan bisa menjawab "apa yang berubah di hasil bila jawabannya lain?"; bila tidak, hapus pertanyaannya.
 - Tidak ada pertanyaan yang jawabannya ada di file, merek workspace, atau percakapan.
 - Setiap pertanyaan punya rekomendasi.
-- Brief tulis ulang dikonfirmasi user sebelum langkah membangun; asumsi yang belum dikonfirmasi tertulis sebagai asumsi.
+- Brief tulis ulang dikonfirmasi user sebelum langkah membangun; asumsi yang belum dikonfirmasi tertulis sebagai asumsi (tanpa jalur tanya: asumsi ikut dilaporkan di hasil akhir).
 
 ## Kode sumber
 

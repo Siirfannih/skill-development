@@ -55,7 +55,7 @@ Panduan, bisa diubah per proyek.
 
 - **Still pertama rekaman**: hitung bidang di set (latar, tengah, depan) dan periksa pemisahan siluet dengan mata dan dengan ukuran terang area badan vs latar.
 - **Uji stiker** dan **peta lapisan** (`lapisan-kedalaman.md`).
-- **Cek wajah**: tidak ada teks atau kartu yang menutup wajah di frame mana pun; pakai titik wajah atau matte bila tersedia (`claude/motion-graphic/references/persepsi.md`).
+- **Cek wajah**: tidak ada teks atau kartu yang menutup wajah di frame mana pun; pakai titik wajah atau matte bila tersedia (`claude/motion-graphic/references/persepsi.md`); bila tidak ada, tandai kotak wajah manual (koordinat px dari render, ditambah ruang kepala) dan cek tumpang tindihnya dengan setiap kartu dan teks.
 - **Cek grade**: footage dan grafis berdampingan dalam satu still; suhu dan kontras cocok. Alat grade repo: `claude/motion-graphic/references/grade.md`.
 - **Cek transisi skala** frame demi frame: tidak ada tepi hitam atau frame yang tidak terisi.
 

@@ -29,7 +29,7 @@ Panduan, bisa diubah per proyek dan per referensi user.
 - Durasi muncul per pecahan: sekitar 400 sampai 600 ms dengan ease-out.
 - Teks yang menyertai ucapan: 1 sampai 3 kata per tampil, ≤ 2 baris; teks utama tanpa ucapan ≤ sekitar 6 kata.
 - Waktu baca: teks tampil cukup lama untuk dibaca dua kali dengan tenang; sebagai awal sekitar 0,3 detik per kata ditambah sekitar 0,5 detik, lalu uji dengan membaca keras.
-- Ukuran pada kanvas 1080: teks yang harus dibaca tidak di bawah sekitar 24 px saat tampil; ukuran antar teks dalam satu adegan seragam atau melompat jelas (`../dasar/hierarki-visual.md`).
+- Ukuran pada sisi pendek kanvas 1080 (berlaku untuk 1080 x 1920 dan 1920 x 1080): teks yang harus dibaca tidak di bawah sekitar 24 px saat tampil; ukuran antar teks dalam satu adegan seragam atau melompat jelas (`../dasar/hierarki-visual.md`).
 - Blok bertumpuk: baris terpendek ≥ sekitar 85 % baris terpanjang.
 
 ## Salah vs benar

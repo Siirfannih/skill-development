@@ -50,7 +50,7 @@ Bawaan, bisa diubah per proyek, kecuali ambang kontras yang merupakan batas kete
 
 ## Cara mengecek
 
-- **Rasio kontras dihitung**, tidak ditaksir: alat juri kontras repo (`claude/vibedesign/juri/README.md`) atau penghitung WCAG apa pun. Angka yang tidak diukur tidak dilaporkan.
+- **Rasio kontras dihitung**, tidak ditaksir: alat juri kontras repo (`claude/vibedesign/juri/README.md`) atau penghitung WCAG apa pun. Bila keduanya tidak ada, hitung sendiri dari warna piksel render dengan rumus luminans relatif WCAG (skrip kecil). Angka yang tidak diukur tidak dilaporkan.
 - **Uji abu-abu**: desaturasi render; urutan baca harus tetap sama.
 - **Simulasi buta warna** (protan, deutan): makna tetap terbaca.
 - **Hitung aksen**: berapa tempat memakai warna aksen per tampilan; lebih dari satu tugas = periksa ulang.
