@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:02,400
+Tiga bulan lalu aku mulai skill-development
+
+2
+00:00:02,400 --> 00:00:05,200
+Awalnya cuma catatan kecil supaya edit video tidak selalu mulai dari nol
+
+3
+00:00:05,200 --> 00:00:07,600
+Setiap revisi aku tulis jadi aturan
+
+4
+00:00:07,600 --> 00:00:10,300
+Ada yang berhasil, banyak juga yang akhirnya dibuang
+
+5
+00:00:10,300 --> 00:00:13,000
+Pelan-pelan catatan itu berubah jadi alat
+
+6
+00:00:13,000 --> 00:00:15,500
+Sekarang subtitle ini dibuat oleh skrip biasa
+
+7
+00:00:15,500 --> 00:00:18,000
+Tanpa AI, dan teksnya tetap bisa diedit

@@ -1,0 +1,710 @@
+{
+  "id": "F176929A-D5D6-4AED-8BFF-6814E7F60328",
+  "name": "subtitle-poc-3-bulan",
+  "duration": 18000000,
+  "fps": 24,
+  "canvas_config": {
+    "width": 1920,
+    "height": 1080,
+    "ratio": "original"
+  },
+  "version": 360000,
+  "new_version": "110.0.0",
+  "platform": {
+    "app_source": "cc",
+    "os": "mac"
+  },
+  "last_modified_platform": {
+    "app_source": "cc",
+    "os": "mac"
+  },
+  "color_space": 0,
+  "create_time": 0,
+  "update_time": 0,
+  "source": "default",
+  "config": {
+    "maintrack_adsorb": true,
+    "video_mute": false
+  },
+  "keyframes": {
+    "adjusts": [],
+    "audios": [],
+    "effects": [],
+    "filters": [],
+    "handwrites": [],
+    "stickers": [],
+    "texts": [],
+    "videos": []
+  },
+  "keyframe_graph_list": [],
+  "relationships": [],
+  "materials": {
+    "audio_balances": [],
+    "audio_effects": [],
+    "audio_fades": [],
+    "audios": [],
+    "beats": [],
+    "canvases": [],
+    "chromas": [],
+    "color_curves": [],
+    "drafts": [],
+    "effects": [],
+    "handwrites": [],
+    "hsl": [],
+    "images": [],
+    "log_color_wheels": [],
+    "loudnesses": [],
+    "manual_deformations": [],
+    "material_animations": [],
+    "material_colors": [],
+    "placeholders": [],
+    "plugin_effects": [],
+    "primary_color_wheels": [],
+    "realtime_denoises": [],
+    "shapes": [],
+    "smart_crops": [],
+    "sound_channel_mappings": [],
+    "speeds": [
+      {
+        "id": "B7B5BACA-FE11-4A37-AAC2-C85B9EB56693",
+        "type": "speed",
+        "mode": 0,
+        "speed": 1.0,
+        "curve_speed": null
+      },
+      {
+        "id": "265E29ED-EDFE-409B-9D0D-A44B68CBDA4B",
+        "type": "speed",
+        "mode": 0,
+        "speed": 1.0,
+        "curve_speed": null
+      },
+      {
+        "id": "E43095FE-2A39-475C-862D-20F8AFF94EBD",
+        "type": "speed",
+        "mode": 0,
+        "speed": 1.0,
+        "curve_speed": null
+      },
+      {
+        "id": "1D8846FC-2567-4E35-AA95-516C43326F4A",
+        "type": "speed",
+        "mode": 0,
+        "speed": 1.0,
+        "curve_speed": null
+      },
+      {
+        "id": "7ABD643F-52D8-4275-A911-17FD7762C720",
+        "type": "speed",
+        "mode": 0,
+        "speed": 1.0,
+        "curve_speed": null
+      },
+      {
+        "id": "AACAA141-A4F0-4F28-AD9D-918A7A3AB9E0",
+        "type": "speed",
+        "mode": 0,
+        "speed": 1.0,
+        "curve_speed": null
+      },
+      {
+        "id": "B5A11923-9F5C-4AF6-94D5-17FF58E177F9",
+        "type": "speed",
+        "mode": 0,
+        "speed": 1.0,
+        "curve_speed": null
+      }
+    ],
+    "stickers": [],
+    "tail_leaders": [],
+    "text_templates": [],
+    "texts": [
+      {
+        "id": "9C818877-656D-4F89-9167-133677EF5330",
+        "type": "text",
+        "content": "{\"styles\": [{\"range\": [0, 43], \"size\": 5.0, \"bold\": true, \"italic\": true, \"underline\": false, \"fill\": {\"alpha\": 1.0, \"content\": {\"render_type\": \"solid\", \"solid\": {\"alpha\": 1.0, \"color\": [0.9098039215686274, 0.9568627450980393, 0.12549019607843137]}}}, \"strokes\": [], \"shadows\": [{\"alpha\": 0.5, \"angle\": -45, \"distance\": 3, \"diffuse\": 0.041666666666666664, \"content\": {\"solid\": {\"color\": [0.0, 0.0, 0.0]}}}]}], \"text\": \"tiga bulan lalu aku mulai skill-development\"}",
+        "alignment": 1,
+        "font_size": 5.0,
+        "font_name": "",
+        "font_title": "none",
+        "font_path": "",
+        "font_id": "",
+        "font_resource_id": "",
+        "fonts": [],
+        "text_color": "#E8F420",
+        "text_alpha": 1.0,
+        "global_alpha": 1.0,
+        "italic_degree": 0,
+        "underline": false,
+        "typesetting": 0,
+        "letter_spacing": 0.0,
+        "line_spacing": 0.02,
+        "line_feed": 1,
+        "line_max_width": 0.82,
+        "force_apply_line_max_width": false,
+        "check_flag": 39,
+        "has_shadow": true,
+        "shadow_color": "#000000",
+        "shadow_alpha": 0.5,
+        "shadow_angle": -45,
+        "shadow_distance": 3,
+        "shadow_smoothing": 0.75,
+        "shadow_point": {
+          "x": 0.38183766184073564,
+          "y": -0.38183766184073564
+        }
+      },
+      {
+        "id": "DD3F59E4-DBBD-4D5D-AC44-361D18D50FC7",
+        "type": "text",
+        "content": "{\"styles\": [{\"range\": [0, 72], \"size\": 5.0, \"bold\": true, \"italic\": true, \"underline\": false, \"fill\": {\"alpha\": 1.0, \"content\": {\"render_type\": \"solid\", \"solid\": {\"alpha\": 1.0, \"color\": [0.9098039215686274, 0.9568627450980393, 0.12549019607843137]}}}, \"strokes\": [], \"shadows\": [{\"alpha\": 0.5, \"angle\": -45, \"distance\": 3, \"diffuse\": 0.041666666666666664, \"content\": {\"solid\": {\"color\": [0.0, 0.0, 0.0]}}}]}], \"text\": \"awalnya cuma catatan kecil supaya edit\\nvideo tidak selalu mulai dari nol\"}",
+        "alignment": 1,
+        "font_size": 5.0,
+        "font_name": "",
+        "font_title": "none",
+        "font_path": "",
+        "font_id": "",
+        "font_resource_id": "",
+        "fonts": [],
+        "text_color": "#E8F420",
+        "text_alpha": 1.0,
+        "global_alpha": 1.0,
+        "italic_degree": 0,
+        "underline": false,
+        "typesetting": 0,
+        "letter_spacing": 0.0,
+        "line_spacing": 0.02,
+        "line_feed": 1,
+        "line_max_width": 0.82,
+        "force_apply_line_max_width": false,
+        "check_flag": 39,
+        "has_shadow": true,
+        "shadow_color": "#000000",
+        "shadow_alpha": 0.5,
+        "shadow_angle": -45,
+        "shadow_distance": 3,
+        "shadow_smoothing": 0.75,
+        "shadow_point": {
+          "x": 0.38183766184073564,
+          "y": -0.38183766184073564
+        }
+      },
+      {
+        "id": "92662E6E-37F4-4D71-9DF2-6D18B4F5DD44",
+        "type": "text",
+        "content": "{\"styles\": [{\"range\": [0, 35], \"size\": 5.0, \"bold\": true, \"italic\": true, \"underline\": false, \"fill\": {\"alpha\": 1.0, \"content\": {\"render_type\": \"solid\", \"solid\": {\"alpha\": 1.0, \"color\": [0.9098039215686274, 0.9568627450980393, 0.12549019607843137]}}}, \"strokes\": [], \"shadows\": [{\"alpha\": 0.5, \"angle\": -45, \"distance\": 3, \"diffuse\": 0.041666666666666664, \"content\": {\"solid\": {\"color\": [0.0, 0.0, 0.0]}}}]}], \"text\": \"setiap revisi aku tulis jadi aturan\"}",
+        "alignment": 1,
+        "font_size": 5.0,
+        "font_name": "",
+        "font_title": "none",
+        "font_path": "",
+        "font_id": "",
+        "font_resource_id": "",
+        "fonts": [],
+        "text_color": "#E8F420",
+        "text_alpha": 1.0,
+        "global_alpha": 1.0,
+        "italic_degree": 0,
+        "underline": false,
+        "typesetting": 0,
+        "letter_spacing": 0.0,
+        "line_spacing": 0.02,
+        "line_feed": 1,
+        "line_max_width": 0.82,
+        "force_apply_line_max_width": false,
+        "check_flag": 39,
+        "has_shadow": true,
+        "shadow_color": "#000000",
+        "shadow_alpha": 0.5,
+        "shadow_angle": -45,
+        "shadow_distance": 3,
+        "shadow_smoothing": 0.75,
+        "shadow_point": {
+          "x": 0.38183766184073564,
+          "y": -0.38183766184073564
+        }
+      },
+      {
+        "id": "D2BFFF64-2887-4092-AEAA-47ECDECCAD25",
+        "type": "text",
+        "content": "{\"styles\": [{\"range\": [0, 52], \"size\": 5.0, \"bold\": true, \"italic\": true, \"underline\": false, \"fill\": {\"alpha\": 1.0, \"content\": {\"render_type\": \"solid\", \"solid\": {\"alpha\": 1.0, \"color\": [0.9098039215686274, 0.9568627450980393, 0.12549019607843137]}}}, \"strokes\": [], \"shadows\": [{\"alpha\": 0.5, \"angle\": -45, \"distance\": 3, \"diffuse\": 0.041666666666666664, \"content\": {\"solid\": {\"color\": [0.0, 0.0, 0.0]}}}]}], \"text\": \"ada yang berhasil, banyak\\njuga yang akhirnya dibuang\"}",
+        "alignment": 1,
+        "font_size": 5.0,
+        "font_name": "",
+        "font_title": "none",
+        "font_path": "",
+        "font_id": "",
+        "font_resource_id": "",
+        "fonts": [],
+        "text_color": "#E8F420",
+        "text_alpha": 1.0,
+        "global_alpha": 1.0,
+        "italic_degree": 0,
+        "underline": false,
+        "typesetting": 0,
+        "letter_spacing": 0.0,
+        "line_spacing": 0.02,
+        "line_feed": 1,
+        "line_max_width": 0.82,
+        "force_apply_line_max_width": false,
+        "check_flag": 39,
+        "has_shadow": true,
+        "shadow_color": "#000000",
+        "shadow_alpha": 0.5,
+        "shadow_angle": -45,
+        "shadow_distance": 3,
+        "shadow_smoothing": 0.75,
+        "shadow_point": {
+          "x": 0.38183766184073564,
+          "y": -0.38183766184073564
+        }
+      },
+      {
+        "id": "26F2B71A-4214-4C2F-AA91-6318D3EAECE1",
+        "type": "text",
+        "content": "{\"styles\": [{\"range\": [0, 41], \"size\": 5.0, \"bold\": true, \"italic\": true, \"underline\": false, \"fill\": {\"alpha\": 1.0, \"content\": {\"render_type\": \"solid\", \"solid\": {\"alpha\": 1.0, \"color\": [0.9098039215686274, 0.9568627450980393, 0.12549019607843137]}}}, \"strokes\": [], \"shadows\": [{\"alpha\": 0.5, \"angle\": -45, \"distance\": 3, \"diffuse\": 0.041666666666666664, \"content\": {\"solid\": {\"color\": [0.0, 0.0, 0.0]}}}]}], \"text\": \"pelan-pelan catatan itu berubah jadi alat\"}",
+        "alignment": 1,
+        "font_size": 5.0,
+        "font_name": "",
+        "font_title": "none",
+        "font_path": "",
+        "font_id": "",
+        "font_resource_id": "",
+        "fonts": [],
+        "text_color": "#E8F420",
+        "text_alpha": 1.0,
+        "global_alpha": 1.0,
+        "italic_degree": 0,
+        "underline": false,
+        "typesetting": 0,
+        "letter_spacing": 0.0,
+        "line_spacing": 0.02,
+        "line_feed": 1,
+        "line_max_width": 0.82,
+        "force_apply_line_max_width": false,
+        "check_flag": 39,
+        "has_shadow": true,
+        "shadow_color": "#000000",
+        "shadow_alpha": 0.5,
+        "shadow_angle": -45,
+        "shadow_distance": 3,
+        "shadow_smoothing": 0.75,
+        "shadow_point": {
+          "x": 0.38183766184073564,
+          "y": -0.38183766184073564
+        }
+      },
+      {
+        "id": "F7C66CA4-FB4B-417A-AFA2-93CCEC5FE430",
+        "type": "text",
+        "content": "{\"styles\": [{\"range\": [0, 45], \"size\": 5.0, \"bold\": true, \"italic\": true, \"underline\": false, \"fill\": {\"alpha\": 1.0, \"content\": {\"render_type\": \"solid\", \"solid\": {\"alpha\": 1.0, \"color\": [0.9098039215686274, 0.9568627450980393, 0.12549019607843137]}}}, \"strokes\": [], \"shadows\": [{\"alpha\": 0.5, \"angle\": -45, \"distance\": 3, \"diffuse\": 0.041666666666666664, \"content\": {\"solid\": {\"color\": [0.0, 0.0, 0.0]}}}]}], \"text\": \"sekarang subtitle ini dibuat oleh skrip biasa\"}",
+        "alignment": 1,
+        "font_size": 5.0,
+        "font_name": "",
+        "font_title": "none",
+        "font_path": "",
+        "font_id": "",
+        "font_resource_id": "",
+        "fonts": [],
+        "text_color": "#E8F420",
+        "text_alpha": 1.0,
+        "global_alpha": 1.0,
+        "italic_degree": 0,
+        "underline": false,
+        "typesetting": 0,
+        "letter_spacing": 0.0,
+        "line_spacing": 0.02,
+        "line_feed": 1,
+        "line_max_width": 0.82,
+        "force_apply_line_max_width": false,
+        "check_flag": 39,
+        "has_shadow": true,
+        "shadow_color": "#000000",
+        "shadow_alpha": 0.5,
+        "shadow_angle": -45,
+        "shadow_distance": 3,
+        "shadow_smoothing": 0.75,
+        "shadow_point": {
+          "x": 0.38183766184073564,
+          "y": -0.38183766184073564
+        }
+      },
+      {
+        "id": "46D27251-3335-4A7C-8362-E1AF58A1B5BD",
+        "type": "text",
+        "content": "{\"styles\": [{\"range\": [0, 39], \"size\": 5.0, \"bold\": true, \"italic\": true, \"underline\": false, \"fill\": {\"alpha\": 1.0, \"content\": {\"render_type\": \"solid\", \"solid\": {\"alpha\": 1.0, \"color\": [0.9098039215686274, 0.9568627450980393, 0.12549019607843137]}}}, \"strokes\": [], \"shadows\": [{\"alpha\": 0.5, \"angle\": -45, \"distance\": 3, \"diffuse\": 0.041666666666666664, \"content\": {\"solid\": {\"color\": [0.0, 0.0, 0.0]}}}]}], \"text\": \"tanpa ai, dan teksnya tetap bisa diedit\"}",
+        "alignment": 1,
+        "font_size": 5.0,
+        "font_name": "",
+        "font_title": "none",
+        "font_path": "",
+        "font_id": "",
+        "font_resource_id": "",
+        "fonts": [],
+        "text_color": "#E8F420",
+        "text_alpha": 1.0,
+        "global_alpha": 1.0,
+        "italic_degree": 0,
+        "underline": false,
+        "typesetting": 0,
+        "letter_spacing": 0.0,
+        "line_spacing": 0.02,
+        "line_feed": 1,
+        "line_max_width": 0.82,
+        "force_apply_line_max_width": false,
+        "check_flag": 39,
+        "has_shadow": true,
+        "shadow_color": "#000000",
+        "shadow_alpha": 0.5,
+        "shadow_angle": -45,
+        "shadow_distance": 3,
+        "shadow_smoothing": 0.75,
+        "shadow_point": {
+          "x": 0.38183766184073564,
+          "y": -0.38183766184073564
+        }
+      }
+    ],
+    "time_marks": [],
+    "transitions": [],
+    "video_effects": [],
+    "video_trackings": [],
+    "videos": [],
+    "vocal_beautifys": [],
+    "vocal_separations": []
+  },
+  "tracks": [
+    {
+      "id": "4AFB2FBC-513E-4A7E-9FE2-AFD51C9AC754",
+      "type": "text",
+      "name": "",
+      "is_default_name": true,
+      "attribute": 0,
+      "flag": 0,
+      "segments": [
+        {
+          "id": "5891CBAF-352E-4BF4-B795-9B954DD5745C",
+          "material_id": "9C818877-656D-4F89-9167-133677EF5330",
+          "target_timerange": {
+            "start": 0,
+            "duration": 2400000
+          },
+          "source_timerange": null,
+          "extra_material_refs": [
+            "B7B5BACA-FE11-4A37-AAC2-C85B9EB56693"
+          ],
+          "clip": {
+            "alpha": 1.0,
+            "rotation": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": -0.8
+            },
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            }
+          },
+          "uniform_scale": {
+            "on": true,
+            "value": 1.0
+          },
+          "speed": 1.0,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "visible": true,
+          "reverse": false,
+          "common_keyframes": [],
+          "keyframe_refs": [],
+          "render_index": 14000,
+          "track_render_index": 14000,
+          "track_attribute": 0,
+          "enable_adjust": true,
+          "enable_color_curves": true,
+          "enable_color_wheels": true,
+          "enable_lut": true
+        },
+        {
+          "id": "19D70D93-61EE-457C-8650-D48FC2B5ECB4",
+          "material_id": "DD3F59E4-DBBD-4D5D-AC44-361D18D50FC7",
+          "target_timerange": {
+            "start": 2400000,
+            "duration": 2800000
+          },
+          "source_timerange": null,
+          "extra_material_refs": [
+            "265E29ED-EDFE-409B-9D0D-A44B68CBDA4B"
+          ],
+          "clip": {
+            "alpha": 1.0,
+            "rotation": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": -0.8
+            },
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            }
+          },
+          "uniform_scale": {
+            "on": true,
+            "value": 1.0
+          },
+          "speed": 1.0,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "visible": true,
+          "reverse": false,
+          "common_keyframes": [],
+          "keyframe_refs": [],
+          "render_index": 14000,
+          "track_render_index": 14000,
+          "track_attribute": 0,
+          "enable_adjust": true,
+          "enable_color_curves": true,
+          "enable_color_wheels": true,
+          "enable_lut": true
+        },
+        {
+          "id": "96BD959B-9EED-4E6E-BEA3-22E31A780A54",
+          "material_id": "92662E6E-37F4-4D71-9DF2-6D18B4F5DD44",
+          "target_timerange": {
+            "start": 5200000,
+            "duration": 2400000
+          },
+          "source_timerange": null,
+          "extra_material_refs": [
+            "E43095FE-2A39-475C-862D-20F8AFF94EBD"
+          ],
+          "clip": {
+            "alpha": 1.0,
+            "rotation": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": -0.8
+            },
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            }
+          },
+          "uniform_scale": {
+            "on": true,
+            "value": 1.0
+          },
+          "speed": 1.0,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "visible": true,
+          "reverse": false,
+          "common_keyframes": [],
+          "keyframe_refs": [],
+          "render_index": 14000,
+          "track_render_index": 14000,
+          "track_attribute": 0,
+          "enable_adjust": true,
+          "enable_color_curves": true,
+          "enable_color_wheels": true,
+          "enable_lut": true
+        },
+        {
+          "id": "3ECC4B84-F990-4D7C-A6EE-666BD119B4F8",
+          "material_id": "D2BFFF64-2887-4092-AEAA-47ECDECCAD25",
+          "target_timerange": {
+            "start": 7600000,
+            "duration": 2700000
+          },
+          "source_timerange": null,
+          "extra_material_refs": [
+            "1D8846FC-2567-4E35-AA95-516C43326F4A"
+          ],
+          "clip": {
+            "alpha": 1.0,
+            "rotation": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": -0.8
+            },
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            }
+          },
+          "uniform_scale": {
+            "on": true,
+            "value": 1.0
+          },
+          "speed": 1.0,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "visible": true,
+          "reverse": false,
+          "common_keyframes": [],
+          "keyframe_refs": [],
+          "render_index": 14000,
+          "track_render_index": 14000,
+          "track_attribute": 0,
+          "enable_adjust": true,
+          "enable_color_curves": true,
+          "enable_color_wheels": true,
+          "enable_lut": true
+        },
+        {
+          "id": "DEBBE412-EB91-4DA8-BDBE-EB6308D526E7",
+          "material_id": "26F2B71A-4214-4C2F-AA91-6318D3EAECE1",
+          "target_timerange": {
+            "start": 10300000,
+            "duration": 2700000
+          },
+          "source_timerange": null,
+          "extra_material_refs": [
+            "7ABD643F-52D8-4275-A911-17FD7762C720"
+          ],
+          "clip": {
+            "alpha": 1.0,
+            "rotation": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": -0.8
+            },
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            }
+          },
+          "uniform_scale": {
+            "on": true,
+            "value": 1.0
+          },
+          "speed": 1.0,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "visible": true,
+          "reverse": false,
+          "common_keyframes": [],
+          "keyframe_refs": [],
+          "render_index": 14000,
+          "track_render_index": 14000,
+          "track_attribute": 0,
+          "enable_adjust": true,
+          "enable_color_curves": true,
+          "enable_color_wheels": true,
+          "enable_lut": true
+        },
+        {
+          "id": "42ABFA81-EAD2-405F-A8D7-A0E356AF49C0",
+          "material_id": "F7C66CA4-FB4B-417A-AFA2-93CCEC5FE430",
+          "target_timerange": {
+            "start": 13000000,
+            "duration": 2500000
+          },
+          "source_timerange": null,
+          "extra_material_refs": [
+            "AACAA141-A4F0-4F28-AD9D-918A7A3AB9E0"
+          ],
+          "clip": {
+            "alpha": 1.0,
+            "rotation": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": -0.8
+            },
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            }
+          },
+          "uniform_scale": {
+            "on": true,
+            "value": 1.0
+          },
+          "speed": 1.0,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "visible": true,
+          "reverse": false,
+          "common_keyframes": [],
+          "keyframe_refs": [],
+          "render_index": 14000,
+          "track_render_index": 14000,
+          "track_attribute": 0,
+          "enable_adjust": true,
+          "enable_color_curves": true,
+          "enable_color_wheels": true,
+          "enable_lut": true
+        },
+        {
+          "id": "59C87BA9-FB17-445F-968F-151922171B4B",
+          "material_id": "46D27251-3335-4A7C-8362-E1AF58A1B5BD",
+          "target_timerange": {
+            "start": 15500000,
+            "duration": 2500000
+          },
+          "source_timerange": null,
+          "extra_material_refs": [
+            "B5A11923-9F5C-4AF6-94D5-17FF58E177F9"
+          ],
+          "clip": {
+            "alpha": 1.0,
+            "rotation": 0.0,
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": -0.8
+            },
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            }
+          },
+          "uniform_scale": {
+            "on": true,
+            "value": 1.0
+          },
+          "speed": 1.0,
+          "volume": 1.0,
+          "last_nonzero_volume": 1.0,
+          "visible": true,
+          "reverse": false,
+          "common_keyframes": [],
+          "keyframe_refs": [],
+          "render_index": 14000,
+          "track_render_index": 14000,
+          "track_attribute": 0,
+          "enable_adjust": true,
+          "enable_color_curves": true,
+          "enable_color_wheels": true,
+          "enable_lut": true
+        }
+      ]
+    }
+  ]
+}

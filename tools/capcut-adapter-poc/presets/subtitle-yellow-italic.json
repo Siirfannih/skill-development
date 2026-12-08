@@ -1,0 +1,36 @@
+{
+  "name": "subtitle-yellow-italic",
+  "canvas": { "width": 1920, "height": 1080, "fps": 24 },
+  "text": {
+    "color": "#E8F420",
+    "lowercase": true,
+    "bold": true,
+    "italic": true,
+    "align": "center",
+    "position_x": 0.0,
+    "position_y": -0.8,
+    "text_height_percent": 4.5,
+    "capcut_font_size": 5.0,
+    "min_words_per_line": 3,
+    "max_words_per_line": 7,
+    "max_line_width": 0.82
+  },
+  "shadow": {
+    "color": "#000000",
+    "alpha": 0.5,
+    "blur": 25,
+    "distance": 3,
+    "angle": -45
+  },
+  "fonts": [
+    {
+      "name": "TeX Gyre Heros Bold Italic",
+      "paths": ["~/Library/Fonts/texgyreheros-bolditalic.otf", "/Library/Fonts/texgyreheros-bolditalic.otf"]
+    },
+    {
+      "name": "Arimo Bold Italic",
+      "paths": ["~/Library/Fonts/Arimo-BoldItalic.ttf", "/Library/Fonts/Arimo-BoldItalic.ttf"]
+    },
+    { "name": "Helvetica Bold Italic", "paths": [] }
+  ]
+}
