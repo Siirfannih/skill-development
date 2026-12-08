@@ -44,13 +44,17 @@ export type FaceAwareSplitProps = {
   /** opsi hitung (rasio/zoom/napas); lebar/tinggi frame diisi otomatis */
   opsi?: Partial<Omit<OpsiFaceAware, "lebarFrame" | "tinggiFrame" | "sumberLebar" | "sumberTinggi" | "wajah">>;
   onPeringatan?: (hasil: HasilFaceAware) => void;
+  /** bungkus media pembicara, mis. <GradeFootage> untuk koreksi footage gelap */
+  bungkusPembicara?: (media: React.ReactNode) => React.ReactNode;
+  /** pemisah di batas pembicara | panel: "bayangan" = panel terangkat di atas pembicara; bawaan tanpa pemisah */
+  tepi?: "bayangan" | "tidak";
 };
 
 const LAYAR_VIDEO = /\.(mp4|webm|mov|m4v)(\?|$)/i;
 
 export const FaceAwareSplit: React.FC<FaceAwareSplitProps> = ({
   tema, src, sumberLebar, sumberTinggi, wajah, mulaiDetik = 0, children, latar, durasi,
-  wipeMasuk = 11, wipeKeluar = 11, batasKlipDasar, fadeIsi = 8, arah = "dari-kanan", opsi, onPeringatan,
+  wipeMasuk = 11, wipeKeluar = 11, batasKlipDasar, fadeIsi = 8, arah = "dari-kanan", opsi, onPeringatan, bungkusPembicara, tepi = "tidak",
 }) => {
   const frame = useCurrentFrame();
   const cfg = useVideoConfig();
@@ -81,7 +85,12 @@ export const FaceAwareSplit: React.FC<FaceAwareSplitProps> = ({
   return (
     <AbsoluteFill style={{ background: tema.surfaceAlt, fontFamily: tema.tipografi.body }}>
       <AbsoluteFill style={{ zIndex: 0 }}>{latar}</AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, top: 0, width: hasil.lebarPanel, height: H, overflow: "hidden", zIndex: 1 }}>{media}</div>
+      <div style={{ position: "absolute", left: 0, top: 0, width: hasil.lebarPanel, height: H, overflow: "hidden", zIndex: 1 }}>
+        {bungkusPembicara ? bungkusPembicara(media) : media}
+        {tepi === "bayangan" ? (
+          <div style={{ position: "absolute", top: 0, right: 0, width: Math.round(W * 0.03), height: H, opacity: tampil, background: "linear-gradient(to left, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0))" }} />
+        ) : null}
+      </div>
       <div style={{ position: "absolute", left: hasil.lebarPanel, top: 0, width: lebarKanan, height: H, overflow: "hidden", zIndex: 2, clipPath: clip, background: tema.surface }}>
         <div style={{ position: "absolute", inset: 0, boxSizing: "border-box", padding: `${padY}px ${padX}px`, overflow: "hidden", opacity: fadeMasuk * fadeKeluar, color: tema.ink }}>
           <Sequence from={isiMulai} layout="none">{children}</Sequence>

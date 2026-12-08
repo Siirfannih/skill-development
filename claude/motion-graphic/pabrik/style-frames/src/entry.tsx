@@ -1,7 +1,7 @@
 // entry.tsx · Root proyek uji style frame. Font dimuat dari public-dir (`fonts/`, salinan folder fonts/ repo) sebelum render.
 import React from "react";
 import { Composition, continueRender, delayRender, registerRoot, staticFile } from "remotion";
-import { MixedMedia, TypoHero, UiProof } from "./StyleFrames";
+import { MixedMedia, SplitSfx, TypoHero, UiProof } from "./StyleFrames";
 
 const HURUF: [string, string, string, string][] = [
   ["Instrument Serif", "instrument-serif", "400", "normal"], ["Instrument Serif", "instrument-serif", "400", "italic"],
@@ -20,6 +20,7 @@ const Root: React.FC = () => (
     <Composition id="TYPO-HERO" component={TypoHero} durationInFrames={90} {...p} />
     <Composition id="MIXED-MEDIA" component={MixedMedia} durationInFrames={150} {...p} />
     <Composition id="UI-PROOF" component={UiProof} durationInFrames={120} {...p} />
+    <Composition id="SPLIT-SFX" component={SplitSfx} durationInFrames={120} {...p} />
   </>
 );
 registerRoot(Root);

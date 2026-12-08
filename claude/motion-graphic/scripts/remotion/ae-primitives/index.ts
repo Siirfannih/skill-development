@@ -55,3 +55,7 @@ export * from "./talking-head/FloatingCallout";
 export * from "./aset/MediaSlot";
 export * from "./tekstur/PermukaanTaktil";
 export * from "./teks/JudulEditorial";
+
+// Perbaikan kualitas visual (8 Des, setelah review still): grade footage sebelum grafis, kolase kartu bukti berlapis.
+export * from "./tekstur/GradeFootage";
+export * from "./tata-letak/KolaseKartu";

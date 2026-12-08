@@ -159,7 +159,7 @@
    "nama": "FaceAwareSplit",
    "fungsi": "Split pembicara | panel konten. Lebar panel dan zoom dihitung dari kotak wajah (napas samping/atas, zoomMaks 1,25, rasio panel min/maks), bukan piksel tetap. Panel kanan overflow aman + padding dari tema + z-index jelas; isi baru dipasang setelah wipe masuk selesai; wipe keluar dibatasi batasKlipDasar. lolos:false -> saran pakai FloatingCard/FullStageCutaway.",
    "lokasi": "scripts/remotion/ae-primitives/tata-letak/FaceAwareSplit.tsx",
-   "props_schema": "TS (bukan zod): {tema: TokenTata; src; sumberLebar; sumberTinggi; wajah: {x0,y0,x1,y1}; mulaiDetik?; children; latar?; durasi?; wipeMasuk?=11; wipeKeluar?=11; batasKlipDasar?; fadeIsi?=8; arah?; opsi?: {napasSamping,napasAtas,rasioWajahTarget,zoomMaks,rasioPanelMin,rasioPanelMaks,pusatY}; onPeringatan?}",
+   "props_schema": "TS (bukan zod): {tema: TokenTata; src; sumberLebar; sumberTinggi; wajah: {x0,y0,x1,y1}; mulaiDetik?; children; latar?; durasi?; wipeMasuk?=11; wipeKeluar?=11; batasKlipDasar?; fadeIsi?=8; arah?; opsi?: {napasSamping,napasAtas,rasioWajahTarget,zoomMaks,rasioPanelMin,rasioPanelMaks,pusatY}; onPeringatan?} ; bungkusPembicara?: (media)=>node (mis. GradeFootage); tepi?: 'bayangan'|'tidak'",
    "metrik_akhir": {
     "typecheck": "tsc --noEmit lulus (tsconfig uji W1b, remotion 4.0.380, @types/react 19)",
     "uji_mandiri": "scripts/remotion/ae-primitives/tata-letak/uji-tata-letak.ts: 13/13",
@@ -1068,6 +1068,36 @@
     ]
    },
    "catatan": "Masker baris memotong huruf HANYA selama kata naik (f14), tidak di posisi akhir. Huruf j (Instrument Serif) menggantung ~12 px melewati margin kiri: optik, bukan terpotong."
+  },
+  {
+   "kartu_sumber": [
+    "review-still-8des"
+   ],
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-teruji-still",
+   "tanggal": "2026-12-08",
+   "kategori": "tekstur",
+   "nama": "GradeFootage",
+   "fungsi": "Koreksi footage sebelum grafis ditempel: eksposur, gamma, suhu/tint (white balance), kontras, saturasi, sorot lembut di wajah, vinyet dari warna tema. Nilai awal dari scripts/grade/ukur_grade.py, nilai akhir dengan mata. Panduan, bukan aturan.",
+   "lokasi": "scripts/remotion/ae-primitives/tekstur/GradeFootage.tsx",
+   "props_schema": "TS: {children; koreksi?: {eksposur?, gamma?, suhu?, tint?, saturasi?, kontras?}; sorot?: {x,y,r,kekuatan?}; vinyet?; warnaVinyet?; id?}"
+  },
+  {
+   "kartu_sumber": [
+    "review-still-8des"
+   ],
+   "spec": null,
+   "demo_stills": [],
+   "lembar": null,
+   "status": "baru-teruji-still",
+   "tanggal": "2026-12-08",
+   "kategori": "tata_letak",
+   "nama": "KolaseKartu",
+   "fungsi": "Beberapa kartu bukti (capture asli lewat MediaSlot) ditumpuk dengan kedalaman: rotasi kecil, bayangan dan parallax menurut z, masuk bertahap. Pengganti satu screenshot datar atau ruang kosong berisi gumpalan warna.",
+   "lokasi": "scripts/remotion/ae-primitives/tata-letak/KolaseKartu.tsx",
+   "props_schema": "TS: {tema: TokenKolase; kartu: {isi, x, y, lebar, tinggi?, rasioIsi?, rotasi?, z?, masuk?}[]; naik?=0.06; parallax?=0.012; from?; style?}"
   }
  ]
 }

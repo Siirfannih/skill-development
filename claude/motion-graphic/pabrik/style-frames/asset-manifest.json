@@ -36,6 +36,42 @@
         "attribution": "Tuntunly / Irfan",
         "license": "produk milik sendiri"
       }
+    },
+    {
+      "id": "capture/canvas-doc-shot-plan",
+      "category": "capture",
+      "type": "png",
+      "path": "assets/verified/captures/canvas-doc-shot-plan.png",
+      "width": 1440,
+      "height": 900,
+      "focalPoint": {
+        "x": 0.55,
+        "y": 0.2
+      },
+      "verified": true,
+      "source": {
+        "origin": "Tangkapan layar ASLI aplikasi Tuntunly Canvas oleh Playwright, 28 Nov 2026: ~/work/canvas-launch-pack/canvas-ui-shots/round2-worker/shots/document.png",
+        "attribution": "Tuntunly / Irfan",
+        "license": "produk milik sendiri"
+      }
+    },
+    {
+      "id": "capture/canvas-storyboard-review-ai",
+      "category": "capture",
+      "type": "png",
+      "path": "assets/verified/captures/canvas-storyboard-review-ai.png",
+      "width": 1440,
+      "height": 900,
+      "focalPoint": {
+        "x": 0.8,
+        "y": 0.35
+      },
+      "verified": true,
+      "source": {
+        "origin": "Tangkapan layar ASLI aplikasi Tuntunly Canvas oleh Playwright, 28 Nov 2026: ~/work/canvas-launch-pack/canvas-ui-shots/round2-worker/shots/storyboard-review-with-ai.png",
+        "attribution": "Tuntunly / Irfan",
+        "license": "produk milik sendiri"
+      }
     }
   ]
 }
