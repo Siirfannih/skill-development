@@ -28,6 +28,7 @@ Untuk desain statis berlaku butir 1-5 dan 7; butir 6 dan 8-10 khusus video. Buti
 | Path | Kapan dibuka |
 |---|---|
 | `DESIGN-CORE.md` | awal setiap sesi produksi |
+| `../desain-dasar/SKILL.md` | saat merancang atau menilai: prinsip dasar lintas jenis hasil (hierarki, warna, huruf, grid, layout, keseimbangan, cara bertanya); prinsip, bukan gaya |
 | `guide/README.md` → `guide/<urusan>/GUIDE.md` | saat langkahmu menyebut urusan itu (pesan, hierarki, tipografi, komposisi, warna, karakter, hindari) |
 | `cookbook/INDEX.md` | saat meracik; buka 2–4 kartu saja |
 | `cookbook/BEDAH.md` | saat ada referensi baru yang belum jadi kartu |
