@@ -5,6 +5,7 @@ Opened when a revision message arrives on a video or storyboard, before the firs
 ## Rules
 - **One round.** Feedback on render 1 is collected and worked at once into render 2; more rounds only when the user asks. Unclear feedback is asked about once, at the start. Reason: piecemeal revisions change approved scenes too.
 - **Approved parts stay untouched.** Only changed ranges are re-rendered; inside a revised block only the requested attributes change (colour, font, size, position, timing, motion). What the user did not mention counts as approved.
+- **No global gimmick injection & preserve locked style choices.** Fixing a focus or motion complaint on one beat must not inject a new global element across every scene, and tidying a layout must never silently drop style choices already locked in `DECISIONS.md`.
 - **Storyboards are a diff too.** "Too plain, improve it" means a diff on the latest version's code (colour, background, relayout, object content), never a fresh generator that throws away approved parts.
 - **Videos made before newer rules.** Write `qc/revisi.json` `{"basis": "<approved commit>", "alasan": ...}`; newer rules and gates (B13a, A9a, E23/E24, lego) apply only to changed parts, approved parts are not migrated unless asked. `render.sh final` then lints only changed files and runs `audio_order.py check --warisan`.
 - If the frames show no measurable problem with what the user named, say so with the numbers; do not substitute a different change to look responsive.
