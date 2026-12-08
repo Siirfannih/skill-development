@@ -1,12 +1,16 @@
 # Kontrak Wajib Pra-Eksekusi (1 Lembar · Bebas Engine)
 
-Standar keras yang berlaku pada semua engine (Remotion, HyperFrames, FFmpeg) dan **wajib disertakan ke setiap brief pekerja**. Ringkasan atau interpretasi Head tidak boleh melonggarkan angka di bawah ini.
+Standar keras yang berlaku pada semua engine (Remotion, HyperFrames, FFmpeg) dan **wajib disertakan ke setiap brief pekerja**. Ringkasan atau interpretasi Head tidak boleh melonggarkan alur kerja di bawah ini.
 
-## 1. Audio & Rough-Cut
-- **BGM wajib terdengar:** selisih `VO − BGM` saat bicara di kisaran `-12…-6 dB`. Jika memakai `peta_beat.json`, lubang/drop terencana tetap diizinkan, tetapi median BGM saat bicara **dilarang turun di bawah `-18 dB`** relatif VO (kecuali di jendela senyap yang tertulis eksplisit).
-- **SFX bertenaga:** cue whoosh/swoosh/whip berada dalam rentang **`-6…-18 dB` di bawah puncak VO** dengan fade-in `≥ 30 ms`.
-- **VO bersih sebelum mix:** lantai bising di jeda VO harus **`≤ -55 dBFS`** (dibereskan di VO, bukan membenamkan BGM); temuan gagal pada `mix_check.py` tidak boleh diabaikan.
-- **Keutuhan kalimat:** audit transkrip rough-cut terhadap sumber sebelum masuk tahap visual — pastikan nol pengulangan (*retake*), nol huruf akhir kata teriris, dan nol lompatan kalimat yang memutus konteks.
+## 1. Workflow & Keputusan Sound Design (Bukan Kunci Angka Mati)
+- **Bersihkan & kunci VO dulu:** audit transkrip rough-cut terhadap take asli (bebas pengulangan *retake*, bebas ujung kata teriris, bebas lompatan kalimat) dan bersihkan bising ruangan pada VO terlebih dahulu — jangan pernah membungkam BGM hanya untuk menutupi VO yang kotor.
+- **Atur dinamika BGM mengikuti cerita (bukan satu level rata):**
+  - *VO menang saat bicara:* suara narator selalu jernih di depan, sementara BGM duduk menopang sebagai lantai energi dan ritme (tetap terasa hidup sesuai karakter video, tidak berebut vokal dan tidak diturunkan sampai hilang/sunyi).
+  - *BGM naik saat transisi & montase:* angkat energi musik untuk mengisi momentum ketika tidak ada vokal utama atau saat pergantian dunia visual.
+  - *BGM dijeda (stop-down) di momen kunci:* turunkan atau hentikan musik sejenak tepat sebelum kalimat penekanan/punchline agar pesan mendarat kuat, lalu masuk kembali pada resolusi.
+  - *Ganti cue saat pindah babak:* sesuaikan aransemen dan energi musik dengan perubahan emosi, preferensi, serta tujuan tiap video.
+- **Gunakan SFX untuk menopang aksi nyata:** pasang whoosh, klik UI, goresan, atau hit hanya saat ada gerak atau perubahan visual yang memicunya — cukup bertenaga agar terasa fisik tanpa menenggelamkan VO.
+- **Peran skrip (`mix_check.py` / `audio_phone.py`):** skrip hanya menjadi pagar pengaman terhadap kesalahan ekstrem (musik lenyap, bising bocor, clipping), bukan pengganti keputusan dinamika sound design.
 
 ## 2. Visual, B-Roll & Tipografi
 - **Kesesuaian makna (`VIS-02`):** setiap B-roll dan motion graphic wajib menggambarkan secara literal apa yang sedang diucapkan (tidak menggandakan frame wajah pembicara untuk makna produksi massal atau menaruh klip yang berlawanan konteks).
