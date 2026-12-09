@@ -6,7 +6,7 @@ Menambah entri: simpan frame sebagai `<no>-<nama-pendek>.jpg` (lebar ≤ 1400 px
 
 ## 01 · Serif pucat raksasa + subtitle kotak
 ![](01-serif-pucat-raksasa.jpg)
-- **Dari:** Builder Trap (11 Nov), adegan ilustrasi orang bekerja di latar terang.
+- **Dari:** kasus arsip awal (`NEGATIF.md`), adegan ilustrasi orang bekerja di latar terang.
 - **Yang salah menurut Irfan:** huruf serif italic tipis berwarna abu pucat dibuat sangat besar sampai menyentuh tepi frame; komposisinya tidak cocok dengan frame dan tidak berhubungan dengan ilustrasi di bawahnya.
 - **Juga terlihat:** kotak subtitle di pita bawah ("ngebagiin apa yang") yang mengucapkan hal lain dari judul besar: dua lapisan teks.
 - **Pelajarannya:** huruf kedua harus sistem: serif Arthur Brooks dibawa tanpa peran dan tanpa alasan di proyek ini, pucat, dan dibesarkan sampai tepi. Serifnya sendiri bukan masalahnya (NEGATIF v2, koreksi Irfan 26 Nov 02:45); sistem, kontras, skala, dan hubungan dengan frame yang salah.
@@ -92,7 +92,7 @@ Lima frame dari `varian-A_r7` (talking head + adegan UI dan 3D, kiblat kartu 83 
 | ![](19-kt-menutup-wajah.jpg) | "3 guests" menimpa kepala orang kiri, "hotels: full" menimpa wajah dan label tulisan tangan orang kanan. | Posisi KT ditebak dari still, tanpa kotak wajah. Foto berisi tiga wajah dan label nama di atas kepala, jadi pita atas yang biasanya kosong justru terisi. | Petakan wajah dan label sebelum merancang (`scripts/lego/persepsi.py` untuk klip; untuk foto banyak wajah, detektor yang membaca semua wajah) dan cek kotak teks vs kotak wajah di setiap frame tampil. Bila tidak ada zona kosong: kata kunci pindah ke kanvas solid sebelum atau sesudah foto, foto dibiarkan bicara dengan gerak kamera. |
 
 - **Bukan pelajarannya:** "teks di atas foto orang salah". Teks boleh di zona yang terbukti kosong.
-- **Lantai terkait:** A2; `references/persepsi.md` §4 (cek tidak menutup wajah).
+- **Lantai terkait:** A2; `references/visual-motion.md` (cek tidak menutup wajah).
 
 ## 20 · Aset kecil atau tegak sebagai kotak di kanvas kosong
 

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · siirfannih-editorial</title>
+<style>
+  @font-face {
+    font-family: "Inter Local";
+    src: url("../../claude/motion-graphic/fonts/inter/inter-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Inter Local";
+    src: url("../../claude/motion-graphic/fonts/inter/inter-latin-700-italic.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "Caveat Local";
+    src: url("../../claude/motion-graphic/fonts/caveat/Caveat-Regular-static.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Instrument Serif Local";
+    src: url("../../claude/motion-graphic/fonts/instrument-serif/instrument-serif-latin-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+  }
+  :root {
+    --canvas: #e5e5e7;
+    --canvas-ink: #6e6e73;
+  }
+  :root {
+    --taste-ground: #d6d3c6;
+    --taste-ground-dark: #111114;
+    --taste-paper: #f7f4eb;
+    --taste-ink: #0c249e;
+    --taste-ink-dark: #141417;
+    --taste-ink-on-dark: #e8f420;
+    --taste-ink-soft: #5c5b55;
+    --taste-line: rgba(20, 20, 23, 0.14);
+    --taste-sans: "Inter Local", system-ui, sans-serif;
+    --taste-hand: "Caveat Local", cursive;
+    --taste-serif: "Instrument Serif Local", Georgia, serif;
+    --taste-radius: 14px;
+    --taste-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · siirfannih-editorial
+Source:   siirfannih editorial talking-head reels + rough-paper motion style
+Feels:    human, warm editorial collage, bold visual metaphors with living 12 fps hand-drawn ink
+Rules:    - Cream warm light ground #d6d3c6 pairs with blue ink #0c249e (contrast >= 7:1); yellow #e8f420 sits only on dark <= 30% luma
+          - Handwritten Caveat 400 display floats behind/beside subject; bottom subtitle stays clean at 700 italic 1.8x smaller
+          - Hand-drawn marker/paint strokes (stroke >= 6px with organic edge) match handwritten text; never thin 1px mechanical lines
+          - Visual worlds switch cleanly every 1.2–2.5s (full-bleed or 50/50 split); never shrink B-roll into small floating cards
+          - Motion uses 12 fps stepped hand boil (83ms) and C1 camera ease cubic-bezier(.22, 1, .36, 1) without blank frames
+Swaps:    TeX Gyre Heros -> Inter Local Bold Italic; Caveat static TTF bundled locally for deterministic headless renders
+Avoid:    yellow text on bright wall, floating postcard B-roll overlays, dark presentation slide decks, synthetic bold on Caveat
+-->
+
+<template id="palette" data-name="Palette · warm talking-head ground, dark B-roll ground, ink blue and highlight yellow" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink-dark); font: 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: var(--taste-radius); overflow: hidden; outline: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 14px 16px; margin-top: 20px; }
+    .keys i { display: block; width: 16px; height: 16px; border-radius: 4px; margin-bottom: 8px; outline: 1px solid var(--taste-line); }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:44;background:#d6d3c6"></div>
+      <div style="flex:26;background:#111114"></div>
+      <div style="flex:14;background:#f7f4eb"></div>
+      <div style="flex:9;background:#0c249e"></div>
+      <div style="flex:7;background:#e8f420"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#d6d3c6"></i>#d6d3c6<div class="role">ground · warm wall 44%</div></div>
+      <div><i style="background:#111114"></i>#111114<div class="role">ground-dark · B-roll 26%</div></div>
+      <div><i style="background:#f7f4eb"></i>#f7f4eb<div class="role">paper · notes & UI 14%</div></div>
+      <div><i style="background:#0c249e"></i>#0c249e<div class="role">ink · light ground 9%</div></div>
+      <div><i style="background:#e8f420"></i>#e8f420<div class="role">accent · dark ground 7%</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Caveat handwriting accent paired with crisp Inter subtitle sans" data-w="580">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink-dark); font-family: var(--taste-sans); }
+    .card { padding: 28px; display: grid; gap: 18px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+    .aa-hand { font-family: var(--taste-hand); font-size: 96px; line-height: 0.85; color: var(--taste-ink); }
+    .aa-sans { font-family: var(--taste-sans); font-size: 76px; font-weight: 700; font-style: italic; line-height: 0.9; color: var(--taste-ink-dark); letter-spacing: -0.02em; }
+    .meta { border-top: 1px solid var(--taste-line); padding-top: 12px; font-size: 13px; color: var(--taste-ink-soft); display: flex; justify-content: space-between; }
+  </style>
+  <div class="card">
+    <div class="pair">
+      <div>
+        <div class="aa-hand">Aa</div>
+        <div style="font-family:var(--taste-hand);font-size:28px;color:var(--taste-ink)">tulis tangan 400 alami</div>
+      </div>
+      <div>
+        <div class="aa-sans">Aa</div>
+        <div style="font-size:16px;font-weight:700;font-style:italic">subtitle 700 italic tenang</div>
+      </div>
+    </div>
+    <div class="meta"><span>Caveat 400 (accent &amp; notes)</span><span>Inter 700 italic (subtitle)</span></div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · giant behind-subject word down to bottom caption" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground-dark); color: #f4f4f5; font-family: var(--taste-sans); }
+    .rows { padding: 28px; display: grid; gap: 18px; }
+    .row { display: grid; grid-template-columns: 1fr 240px; align-items: baseline; gap: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 14px; }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .label { font-size: 12px; color: #a1a1aa; text-align: right; }
+  </style>
+  <div class="rows">
+    <div class="row"><span style="font:400 72px/0.9 var(--taste-hand);color:var(--taste-ink-on-dark)">tiga bulan</span><span class="label">behind-subject · 400 · 72/65 · 0</span></div>
+    <div class="row"><span style="font:400 44px/1 var(--taste-hand);color:#93c5fd;background:rgba(12,36,158,0.22);padding:4px 12px;border-radius:8px;justify-self:start">tetap terjaga</span><span class="label">kinetic note · 400 · 44/44 · 0</span></div>
+    <div class="row"><span style="font:700 italic 22px/1.2 var(--taste-sans);color:var(--taste-ink-on-dark)">while keeping quality intact</span><span class="label">subtitle · 700i · 22/26 · -0.01em</span></div>
+  </div>
+</template>
+
+<template id="signature" data-name="Signature · readable display behind subject and brush strikethrough" data-w="860">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-hand); }
+    .stage { position: relative; padding: 36px 40px; min-height: 300px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+    .hero-wall { position: relative; padding: 28px 24px; border-radius: var(--taste-radius); background: linear-gradient(155deg, #dfdcd0, #cbc6b5); overflow: hidden; }
+    .giant { font-size: 76px; line-height: 0.92; color: var(--taste-ink); letter-spacing: -0.01em; white-space: nowrap; text-align: center; }
+    .subject-sil { position: relative; margin: 12px auto 0; width: 120px; height: 96px; border-radius: 56px 56px 24px 24px; background: #1e2024; box-shadow: 0 14px 30px rgba(0,0,0,0.24); }
+    .dark-cut { padding: 28px 24px; border-radius: var(--taste-radius); background: var(--taste-ground-dark); color: var(--taste-ink-on-dark); text-align: center; }
+    .strike-wrap { position: relative; display: inline-block; font-size: 46px; line-height: 1.05; white-space: nowrap; }
+    .brush { position: absolute; left: -6%; right: -6%; top: 44%; height: 14px; }
+    .note { margin-top: 14px; font-family: var(--taste-sans); font-size: 13px; color: #a1a1aa; }
+  </style>
+  <div class="stage">
+    <div class="hero-wall">
+      <div class="giant">90 hari penuh</div>
+      <div class="subject-sil" aria-label="Siluet subjek di depan kata pembuka"></div>
+    </div>
+    <div class="dark-cut">
+      <div class="strike-wrap">konten generik
+        <svg class="brush" viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 11 C 62 6, 130 14, 195 7 T 256 10" stroke="#e8f420" stroke-width="6.5" stroke-linecap="round" fill="none" opacity="0.92"/>
+        </svg>
+      </div>
+      <div class="note">Coretan kuas tebal terikat pada teks, bukan garis 1px terpisah</div>
+    </div>
+  </div>
+</template>
+
+<template id="broll-modes" data-name="Layout · full-bleed B-roll and 50/50 split without floating cards" data-w="760">
+  <style>
+    :host { display: block; background: var(--taste-ground-dark); color: #f4f4f5; font-family: var(--taste-sans); }
+    .grid { padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .frame { border-radius: var(--taste-radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #1c1d22; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; height: 150px; }
+    .left { background: linear-gradient(145deg, #2b2d36, #191b20); display: grid; place-items: center; font-family: var(--taste-hand); font-size: 26px; color: #fca5a5; }
+    .right { background: linear-gradient(145deg, #1b2848, #0f172a); display: grid; place-items: center; font-family: var(--taste-hand); font-size: 26px; color: var(--taste-ink-on-dark); }
+    .full { height: 150px; background: radial-gradient(circle at 30% 25%, #374151, #111827); display: grid; place-items: center; font-family: var(--taste-serif); font-style: italic; font-size: 30px; color: #fff; }
+    .cap { padding: 10px 14px; font-size: 12px; color: #a1a1aa; }
+  </style>
+  <div class="grid">
+    <div class="frame">
+      <div class="full">Fullscreen Visual Layer</div>
+      <div class="cap">B-roll menyatu penuh 100% bingkai (bukan kartu melayang kecil)</div>
+    </div>
+    <div class="frame">
+      <div class="split"><div class="left">Mentah</div><div class="right">Terarah</div></div>
+      <div class="cap">Split-screen 50/50 penuh tinggi tanpa crop merusak fokus</div>
+    </div>
+  </div>
+</template>
+
+<template id="motion-boil" data-name="Motion · 12 fps stepped organic float and fade" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-hand); }
+    .box { padding: 36px 28px; display: grid; place-items: center; gap: 10px; }
+    .wiggle { font-size: 48px; animation: boil 0.66s steps(8, end) infinite; }
+    .sub { font-family: var(--taste-sans); font-size: 12px; color: var(--taste-ink-soft); }
+    @keyframes boil {
+      0%, 100% { transform: translate(0, 0) rotate(-0.8deg); }
+      25% { transform: translate(1.5px, -2px) rotate(0.6deg); }
+      50% { transform: translate(-1px, 1.5px) rotate(-0.4deg); }
+      75% { transform: translate(1px, 2px) rotate(0.9deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wiggle { animation: none; }
+    }
+  </style>
+  <div class="box">
+    <div class="wiggle">tumbuh alami 12 fps</div>
+    <div class="sub">Stepped float 2–3 px · jeda berhenti · hormati prefers-reduced-motion</div>
+  </div>
+</template>
+
+<template id="application" data-name="Application · creator workflow pill and CTA bar" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink-dark); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .copy h3 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
+    .copy p { margin: 0; font-size: 13px; color: var(--taste-ink-soft); }
+    .cta { font: 700 14px/1 var(--taste-sans); background: var(--taste-ink); color: #fff; border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer; transition: transform 180ms var(--taste-ease); }
+    .cta:hover { transform: translateY(-1px); }
+    .cta:focus-visible { outline: 3px solid var(--taste-ink-on-dark); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .cta { transition: none; }
+    }
+  </style>
+  <div class="wrap">
+    <div class="copy">
+      <h3>Akses Awal Gratis</h3>
+      <p>Kunci rasa satu kali, pakai berulang untuk semua episode.</p>
+    </div>
+    <button type="button" class="cta">Buka Kanvas</button>
+  </div>
+</template>
+</body>
+</html>

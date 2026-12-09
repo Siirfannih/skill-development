@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Timeline untuk editor dari rekaman talking head mentah (paket selects, `references/selects-editor.md`).
+"""Timeline untuk editor dari rekaman talking head mentah (paket selects, `references/build-engines.md`).
 
 Masukan klip.json:
   {"fps": "60000/1001", "tc_awal": "14:51:26;08",

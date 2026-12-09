@@ -73,9 +73,10 @@ for v in VOL:
 # VO clarity: speech band 300–4 kHz, VO vs everything else, 0.5 s windows where VO is talking
 bp = ss.butter(4, [300, 4000], 'band', fs=SR, output='sos')
 sv, so = ss.sosfilt(bp, vo), ss.sosfilt(bp, mu + fx)
+vo_db = db(vo)
 w = SR // 2; snr = []
 for i in range(0, n - w, w):
-    if db(vo[i:i + w]) > db(vo) - 12:
+    if db(vo[i:i + w]) > vo_db - 12:
         snr.append((i / SR, db(sv[i:i + w]) - db(so[i:i + w])))
 s_ = np.array([x[1] for x in snr])
 if not len(s_):
@@ -91,7 +92,7 @@ if '--list' in sys.argv:
 b26 = ss.butter(4, [2000, 6000], 'band', fs=SR, output='sos'); f26 = ss.sosfilt(b26, fx); m26 = ss.sosfilt(b26, mix)
 # reference = the voice's own 2–6 kHz presence (sibilance, consonants): the ear accepts that level all film long.
 v26 = ss.sosfilt(b26, vo); w16 = int(0.16 * SR)
-vref = np.percentile([db(v26[i:i + w16]) for i in range(0, n - w16, w16) if db(vo[i:i + w16]) > db(vo) - 12], 90)
+vref = np.percentile([db(v26[i:i + w16]) for i in range(0, n - w16, w16) if db(vo[i:i + w16]) > vo_db - 12], 90)
 harsh = []
 for c in cues:
     i = int(max(0, c['t'] - 0.02) * SR); j = i + w16

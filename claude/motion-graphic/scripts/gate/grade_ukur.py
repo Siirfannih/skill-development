@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ukur hasil color grading footage dengan angka sebelum dinilai dengan mata (`references/grade.md`).
+"""Ukur hasil color grading footage dengan angka sebelum dinilai dengan mata (`references/visual-motion.md`).
 
 Grading dinilai dari still berdampingan; angka ini menunjuk apa yang perlu dilihat, bukan juri selera. Frame pertama
 adalah basis (footage asli); frame berikutnya varian grading dari momen yang sama, urut sama per momen.

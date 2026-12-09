@@ -20,7 +20,7 @@ Pertanyaan penonton → 5–7 poin (1 slide 1 poin) → CTA. Jawaban bisa ditera
 - Tutup satu bagian: apakah bagian berikut terasa dijawab, bukan dimulai dari nol?
 - Hitung kata: durasi total sesuai brief?
 
-Detail lanjut: `motion-graphic/references/copywriting.md` (uji storyteller, teks layar dari VO).
+Detail lanjut: `motion-graphic/references/visual-motion.md` (teks layar dari VO, tabel beat).
 
 ## Memakai video referensi
 Referensi dipakai untuk dua hal saja: **struktur** dan **informasi**. Naskahnya selalu ditulis baru dari nol.

@@ -4,7 +4,7 @@ Kamu subagen untuk **satu fase saja**. Kamu tidak melihat percakapanku dengan su
 
 ## Baca dulu (urut, hanya ini)
 1. Paket konteks `handoff/PAKET-<n>.md` (`scripts/ops/paket_konteks.py`, ≤ 6 KB) dan `SERAH.md` proyek bila ada (`scripts/ops/serah_terima.py baca`); dokumen pesan/arah proyek tidak dibaca utuh.
-2. `claude/_bersama/NEGATIF.md` dan cabang fase ini: <mis. `references/audio.md` §14.0C–14.0D untuk fase 2>
+2. `claude/_bersama/NEGATIF.md` dan cabang fase ini: <mis. `references/audio-workflow.md` atau `references/build-engines.md`>
    Fase 3 (visual): `projects/<proyek>/RESEP.md`, `qc/kondisi/KONDISI.md`, `qc/spine/SPINE.md`, lalu **Brief bergambar** di bawah: buka semua gambar yang disebutnya. Kartu penuh tidak perlu dibaca; blok teknik yang dipakai sudah disalin Sutradara.
 3. `contract.json`, `audio/ORDER.json`
 

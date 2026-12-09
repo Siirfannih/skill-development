@@ -43,7 +43,7 @@ Irfan tetap pemutus akhir. Devil's advocate bukan menolak demi menolak: jika mas
 
 ## 2b. Empat aturan Karpathy untuk editing video (pasangan devil's advocate)
 
-Sumber: [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT), aslinya pedoman coding; di sini diterapkan ke editing video. Devil's advocate (§2a) menguji **masukan**; empat aturan ini menguji **cara kita mengerjakannya**. Keduanya dijalankan bersama, dan dicek lagi di gerbang QC (`motion-graphic/references/analysis-qa.md` §16.0).
+Sumber: [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT), aslinya pedoman coding; di sini diterapkan ke editing video. Devil's advocate (§2a) menguji **masukan**; empat aturan ini menguji **cara kita mengerjakannya**. Keduanya dijalankan bersama, dan dicek lagi di gerbang QC (`motion-graphic/references/revisi-orkestrasi.md`).
 
 1. **Pikir dulu sebelum mengedit.** Jangan berasumsi, jangan sembunyikan kebingungan, tampilkan tradeoff.
    - Nyatakan asumsi.

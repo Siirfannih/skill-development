@@ -90,8 +90,8 @@ Diukur 21 Nov 2026 pada 11 video referensi (stem demucs: suara vs musik+SFX; ear
 | 63 desktop stage | glitch hop music, house music | 113.1 (none) | -16.5 dB | +1.8 dB | air 6, taktil 5, impact 4, stab 2, mekanik 1, ui 1 |
 
 Yang bisa dipakai dari tabel ini:
-1. **Musik tidak dipompa di tiap jeda.** Median perubahan di jeda +0,6 dB (jangkauan −8,9…+6,0; hanya satu video sinematik naik +6 dB). Kenaikan lewat automasi ber-ramp, bukan auto-gain/kompresor (`../../references/audio.md` §14.2 langkah 5).
-2. **Musik duduk 6–20 dB di bawah suara** (median ±10,6 dB). Jangkauannya lebar, jadi batas proyek diturunkan dari VO proyek itu (`../../references/peta-beat.md` §7); angka ini pembanding.
+1. **Musik tidak dipompa di tiap jeda.** Median perubahan di jeda +0,6 dB (jangkauan −8,9…+6,0; hanya satu video sinematik naik +6 dB). Kenaikan lewat automasi ber-ramp, bukan auto-gain/kompresor (`../../references/audio-workflow.md`).
+2. **Musik duduk 6–20 dB di bawah suara** (median ±10,6 dB). Jangkauannya lebar, jadi batas proyek diturunkan dari VO proyek itu (`../../references/audio-workflow.md`); angka ini pembanding.
 3. **Genre dan tempo tidak satu resep.** Tempo 80–144 bpm; genre beragam (glitch hop, korporat/orkestra, house, techno, funk). Kategori musik tetap diturunkan dari tempo dan isi video (§14.0A) dan dipilih dengan `music_fit.py`.
 4. **Bed ruang tidak terdeteksi di referensi yang diukur** (earshot tidak memisahkan bed ±−36 LUFS dari musik di stem yang sama); pilar 1 tidak dipasang tanpa permintaan pemilik (§0).
 5. **Famili yang paling sering muncul:** `impact` (11 dari 11 video), `air` dan `stab` (9), `riser` (8), `taktil`, `ui`, `mekanik` (7). Event `stab` di stem musik+SFX sebagian berasal dari aksen musiknya sendiri.

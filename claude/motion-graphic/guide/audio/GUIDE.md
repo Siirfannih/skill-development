@@ -3,7 +3,7 @@
 **Tujuan.** Musik terasa satu tubuh dengan video: tempo searah dengan cut dan bicara, dan bentuknya (naik, turun, tahan, diam) mengikuti niat emosi tiap beat, bukan satu bed rata. Bukan selera siapa pun.
 
 ## Cara
-1. **Peta beat lalu spotting**: `../../references/peta-beat.md` dan `../../references/audio.md` §14.2 (ukur VO → niat per beat → cue dan hit point → pilih/edit per cue → automasi mengikuti VO → ukur dengan `music_map.py`).
+1. **Peta beat lalu spotting**: `../../references/audio-workflow.md` (ukur VO → niat per beat → cue dan hit point → pilih/edit per cue → automasi mengikuti VO → ukur dengan `music_map.py`).
 2. **Suasana tiap cue** dari tempo video (`scripts/audio/pace_read.py`) dan isi ucapan; kandidat berlisensi dari ≥ 2 sumber (`musik_cari.py`, folder Irfan, ElevenLabs dengan biaya disebut dulu, Epidemic bila tersedia `../sfx/FAMILI.md` §2; YouTube hanya untuk mengukur), diperingkat `music_fit.py` pada potongan yang dipakai dan dikenali dengan `earshot describe` (`audio.md` §14.0A).
 3. Suara sumber klip yang terukur bersih tidak diproses (`audio.md` §14.6); rekaman sendiri diukur dulu dan jedanya dibersihkan (`gate/pause_clean.py`). Musik yang menyesuaikan.
 
@@ -62,4 +62,4 @@
 Genre, instrumen, track mana dari kandidat yang lulus, titik drop, ganti musik per babak.
 
 ## Detail lanjut
-`../../references/audio.md` §14.0A, §14.2, §14.10
+`../../references/audio-workflow.md`

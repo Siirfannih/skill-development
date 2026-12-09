@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Regresi struktur dokumen: rujukan bagian menunjuk heading yang ada, path yang disebut ada, baris Fase 3 PETA.md memuat
-guide visual, tabel gerbang render R1-R5 ada di build.md, alur dua langkah ada di cookbook/README.md, lima invarian ada di
-byte 0 AGENTS.md, LANTAI.md dan MOTION-CORE.md sudah di archive/riwayat/, dan tidak ada template gaya tetap (formats/).
+"""Regresi struktur dokumen v2: rujukan menunjuk file yang ada, PETA.md memuat rute 5 fase + taste, kontrak wajib dan
+cookbook/README.md valid, lima invarian ada di byte 0 AGENTS.md, LANTAI.md dan MOTION-CORE.md sudah di archive/riwayat/,
+arsip v1 ada di archive/v1-legacy/, dan tidak ada template gaya tetap (formats/).
 Bunyi kalimat aturan tidak dikunci di sini."""
 import importlib.util, os, re, subprocess, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]; MG = ROOT / "claude/motion-graphic"
 RUJUK = re.compile(r"`([\w./<>-]+\.md)`\s*§\s?(\d+(?:\.\d+)*[A-Za-z]?)")
-PINTU = [ROOT / "AGENTS.md", ROOT / "claude/irfan-creative-workflow/SKILL.md", MG / "SKILL.md"]
+PINTU = [ROOT / "AGENTS.md", MG / "SKILL.md"]
 ARSIP = ROOT / "archive/riwayat"
 
 
@@ -42,21 +42,19 @@ class RujukanBagian(unittest.TestCase):
                     rusak.append(f"{f.relative_to(ROOT)}: {rel} §{nomor} tidak punya heading")
         self.assertEqual(rusak, [])
 
-    def test_storyboard_tidak_dirujuk_ke_bagian_16(self):
+    def test_tidak_ada_rujukan_ke_refs_arsip_di_pintu(self):
         for f in PINTU:
-            self.assertIsNone(re.search(r"storyboard\.md`?\s*§\s?16", baca(f)), f.name)
-        self.assertTrue(ada_bagian(baca(MG / "references/storyboard.md"), "5"))
+            teks = baca(f)
+            for lama in ("director-pass", "irfan-creative-workflow", "references/build.md", "references/dunia-visual.md", "references/revisi.md", "references/storyboard.md"):
+                self.assertNotIn(lama, teks, f"{f.name}: {lama}")
 
     def test_path_di_pintu_produksi_ada(self):
         hilang = []
-        for f in (MG / "references/build.md",):
-            teks = baca(f); teks = teks[teks.index("## 4. Gerbang render"):]
-            for rel in re.findall(r"`((?:\.\./)?(?:scripts|cookbook|references|guide|templates)/[\w./-]+\.(?:py|sh|md|ts))`", teks):
+        for f in (MG / "references/kontrak-wajib.md", MG / "references/build-engines.md"):
+            teks = baca(f)
+            for rel in re.findall(r"`((?:scripts|cookbook|references|guide|templates)/[\w./-]+\.(?:py|sh|md|ts))`", teks):
                 if not any((d / rel).exists() for d in (f.parent, MG)):
                     hilang.append(f"{f.name}: {rel}")
-            for rel in re.findall(r"(?:python3|bash) ((?:gate|audio|juri|cookbook)/[\w.]+)", teks):
-                if not (MG / "scripts" / rel).exists():
-                    hilang.append(f"{f.name}: scripts/{rel}")
         self.assertEqual(hilang, [])
 
 
@@ -64,18 +62,15 @@ class Peta(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location("peta", ROOT / "tools/peta.py"); self.peta = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.peta)
 
-    def fase3(self, teks):
-        return next(b for b in teks.splitlines() if b.startswith("| Fase 3 visual"))
-
-    def test_fase_3_memuat_guide_visual(self):
+    def test_rute_memuat_taste_dan_lima_fase(self):
         for teks in (baca(ROOT / "PETA.md"), self.peta.build()):
-            for g in ("guide/teks/GUIDE.md", "guide/visual/GUIDE.md", "guide/gerak/GUIDE.md"):
-                self.assertIn(f"`claude/motion-graphic/{g}`", self.fase3(teks))
+            for k in ("Fase 0 · Taste Lock", "Fase 1 · Rough-Cut", "Fase 2 · Beat", "Fase 3 · Engine Build", "Fase 4 · QC Otonom", "taste-workflow.md"):
+                self.assertIn(k, teks)
 
-    def test_regenerasi_menolak_rute_tanpa_guide_visual(self):
+    def test_regenerasi_menolak_rute_tanpa_guard(self):
         self.assertEqual(self.peta.jaga_rute(), [])
-        rusak = self.peta.RUTE.replace("`claude/motion-graphic/guide/visual/GUIDE.md`, ", "")
-        self.assertTrue(any("guide/visual/GUIDE.md" in k for k in self.peta.jaga_rute(rusak)))
+        rusak = self.peta.RUTE.replace("visual-motion.md", "HILANG.md")
+        self.assertTrue(self.peta.jaga_rute(rusak))
         self.peta.RUTE = rusak
         with self.assertRaises(SystemExit):
             self.peta.build()
@@ -83,7 +78,7 @@ class Peta(unittest.TestCase):
     def test_peta_memuat_rute_produksi(self):
         t = baca(ROOT / "PETA.md")
         b = next(x for x in t.splitlines() if x.startswith("| Sesi produksi video"))
-        self.assertIn("motion-graphic/SKILL.md", b); self.assertIn("scripts/cookbook/pilih_kartu.py", b)  # pintu: SKILL.md (bukan MOTION-CORE, kini arsip)
+        self.assertIn("motion-graphic/SKILL.md", b); self.assertIn("kontrak-wajib.md", b)
         self.assertNotIn("formats/", t); self.assertNotIn("Format Bible", t)
 
 
@@ -116,7 +111,7 @@ class Invarian(unittest.TestCase):
 
     def test_tidak_ada_template_gaya_tetap(self):
         self.assertFalse((MG / "formats").exists())
-        for f in (ROOT / "AGENTS.md", ROOT / "PETA.md", MG / "SKILL.md", MG / "references/build.md", ROOT / "tools/peta.py"):
+        for f in (ROOT / "AGENTS.md", ROOT / "PETA.md", MG / "SKILL.md", MG / "references/build-engines.md", ROOT / "tools/peta.py"):
             t = baca(f)
             for x in ("formats/", "Format Bible", "story-doc-16x9", "journey-talkinghead", "/FORMAT`", "format terkunci", "Format Terkunci"):
                 self.assertNotIn(x, t, f"{f.name}: {x}")
@@ -128,42 +123,38 @@ class PintuProduksi(unittest.TestCase):
             self.assertFalse((MG / n).exists(), n)
             self.assertTrue((ARSIP / n).is_file(), n)
 
-    def test_build_memuat_gerbang_dan_larangan(self):
-        t = baca(MG / "references/build.md")
-        for x in ("cek_komposisi.py", "audio_order.py", "sfx_potong.py", "audio_phone.py --root <folder stem> --gate", "render.sh <proyek> final",
-                  "gerbang_produksi.sh", "qc/ketat", "--ketat", "NOT RUN"):
+    def test_kontrak_wajib_memuat_gerbang_dan_larangan(self):
+        t = baca(MG / "references/kontrak-wajib.md")
+        for x in ("mix_check.py", "audio_phone.py --gate", "baseline_lock.py", "Audit Kode Pra-Render"):
             self.assertIn(x, t)
-        self.assertEqual(len(re.findall(r"^\| R[1-5] \|", t, flags=re.M)), 5)
 
     def test_cookbook_readme_memuat_alur_dua_langkah(self):
         t = baca(MG / "cookbook/README.md")
         alur = t[t.index("## 2."):t.index("## 3.")]
-        urut = ["Tanya sebelum meracik", "Langkah 1", "irfan-creative-workflow/SKILL.md", "pilih_kartu.py --cari", "2–4 kartu",
+        urut = ["Tanya sebelum meracik", "Langkah 1", "pilih_kartu.py --cari", "2–4 kartu",
                 "| Beat | Fungsi cerita | Pola (ID.Tn) |", "Langkah 2"]
         pos = [alur.find(x) for x in urut]
         self.assertNotIn(-1, pos, [x for x, p in zip(urut, pos) if p < 0]); self.assertEqual(pos, sorted(pos))
         for x in ("--pack 01..06", "--bergerak"):
             self.assertIn(x, alur)
-        self.assertIn("dari `toolkit/`", baca(MG / "SKILL.md") + baca(MG / "references/build.md"))
-        self.assertIn("`render.sh final` lulus", baca(MG / "references/build.md"))
 
-    def test_skill_md_adalah_pintu_dan_merutekan_alur(self):
+    def test_skill_md_adalah_pintu_v2_dan_merutekan_alur(self):
         skill = baca(MG / "SKILL.md")
-        for x in ("irfan-creative-workflow/SKILL.md", "scripts/cookbook/pilih_kartu.py", "2-4 kartu", "references/dunia-visual.md", "references/build.md",
-                  "render.sh <proyek> final", "build.md` (§4", "scripts/lihat.py", "negatif_cek.py", "**Hukum besi:**"):
+        for x in ("references/taste-workflow.md", "references/audio-workflow.md", "references/visual-motion.md",
+                  "references/build-engines.md", "references/revisi-orkestrasi.md", "references/kontrak-wajib.md",
+                  "taste/<slug>/index.html", "Audit Kode Pra-Render", "mix_check.py", "audio_phone.py --gate"):
             self.assertIn(x, skill)
-        self.assertTrue((MG / "scripts/cookbook/pilih_kartu.py").is_file())
 
     def test_arsip_lantai_dan_motion_core_ditandai(self):
         self.assertIn("pintu aktif: SKILL.md", baca(ARSIP / "MOTION-CORE.md")[:1500])
 
-    def test_pintu_atas_menunjuk_skill_md(self):
+    def test_pintu_atas_menunjuk_skill_md_dan_taste(self):
         a = baca(ROOT / "AGENTS.md")[:3000]
-        self.assertIn("claude/motion-graphic/SKILL.md", a); self.assertIn("pilih_kartu.py", a)
+        self.assertIn("claude/motion-graphic/SKILL.md", a); self.assertIn("taste/<proyek>/index.html", a)
 
-    def test_flashgrid_dirujuk_dan_ada(self):
-        t = baca(MG / "references/build.md") + baca(MG / "cookbook/README.md")
-        self.assertIn("FlashGrid.tsx", t)
+    def test_taste_dan_flashgrid_ada(self):
+        self.assertTrue((ROOT / "tools/taste/measure.mjs").is_file())
+        self.assertTrue((ROOT / "taste/siirfannih-editorial/index.html").is_file())
         self.assertTrue((MG / "scripts/remotion/FlashGrid.tsx").is_file())
 
 
@@ -191,7 +182,7 @@ class CookbookDomainPacks(unittest.TestCase):
         lama = ("01-camera-and-transitions/", "02-typography-and-captions/", "03-visual-formats/",
                 "04-pacing-and-structure/", "05-audio-and-sfx/", "06-script-and-story/", "cookbook/teknik/")
         aktif = [ROOT / "AGENTS.md", ROOT / "PETA.md", ROOT / "tools/peta.py",
-                 ROOT / "claude/irfan-creative-workflow/SKILL.md", MG / "SKILL.md", MG / "references/build.md",
+                 MG / "SKILL.md", MG / "references/build-engines.md", MG / "references/kontrak-wajib.md",
                  MG / "cookbook/README.md", MG / "scripts/remotion/Kursor.tsx", MG / "scripts/remotion/Penghitung.tsx"]
         temuan = [(f.relative_to(ROOT), p) for f in aktif for p in lama if p in baca(f)]
         self.assertEqual(temuan, [])

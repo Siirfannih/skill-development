@@ -9,15 +9,15 @@
 
 Cara kerja video, desain, dan naskah; satu model sudah cukup. File ini hanya pintu: buka file yang dirutekan tabel, saat langkahnya tiba.
 
-**Urutan otoritas** (yang awal menang): kata user di sesi ini → NEGATIF butir [mutlak] (4, 5, 9) → REF-SPEC → brief dan `projects/<proyek>/` → profil merek → tema dan kartu cookbook → `references/`, `guide/`. Instruksi user tidak ditolak dengan alasan aturan repo: risiko disebut satu kalimat, dikerjakan, dicatat di `DECISIONS.md`. Folder proyek lain bukan aturan dan tidak disalin.
+**Urutan otoritas** (yang awal menang): kata user di sesi ini → NEGATIF butir [mutlak] (4, 5, 9) → `taste/<proyek>/index.html` → brief dan `projects/<proyek>/` → `references/kontrak-wajib.md` → tema dan kartu cookbook → `references/`, `guide/`. Instruksi user tidak ditolak dengan alasan aturan repo: risiko disebut satu kalimat, dikerjakan, dicatat di `DECISIONS.md`. Folder proyek lain bukan aturan dan tidak disalin.
 
 | Pekerjaan | Buka |
 |---|---|
 | Cara bekerja dengan pemilik repo (bila skillnya tersedia) | `claude/working-with-irfan/SKILL.md` |
-| Sebelum storyboard, desain, atau kode animasi apa pun | `claude/director-pass/SKILL.md` (wajib, sekali per proyek) |
-| Video | `claude/motion-graphic/SKILL.md`, lalu `projects/<proyek>/`; kartu lewat `scripts/cookbook/pilih_kartu.py` (2–4 per video) |
-| Keluhan atas video yang sudah dirender, sekecil apa pun | `claude/motion-graphic/references/revisi.md` |
-| Naskah, konten, hook | `claude/script-workshop/SKILL.md`; naskah final → `claude/motion-graphic/references/storyboard.md` |
+| Video end-to-end (dari brief & taste sampai render & revisi) | `claude/motion-graphic/SKILL.md`, `claude/motion-graphic/references/kontrak-wajib.md`, lalu `projects/<proyek>/` |
+| Taste proyek (sebelum storyboard/desain/animasi) | `claude/motion-graphic/references/taste-workflow.md` + `taste/<proyek>/index.html` |
+| Keluhan atas video yang sudah dirender, sekecil apa pun | `claude/motion-graphic/references/revisi-orkestrasi.md` |
+| Naskah, konten, hook | `claude/script-workshop/SKILL.md`; naskah final → `claude/motion-graphic/references/visual-motion.md` |
 | Desain statis | `claude/vibedesign/DESIGN-CORE.md` |
 | Rencana tertulis (PRD) | `claude/autopilot-prd/SKILL.md` |
 | Jadisatu Canvas | `claude/jadisatu-canvas/SKILL.md` |

@@ -48,10 +48,11 @@ class SkillRamping(unittest.TestCase):
             self.assertNotIn(kata, d)
 
     def test_bagian_inti_berurutan(self):
-        urut = ["## Sebelum mulai", "## NEGATIF", "## Alur", "**Hukum besi:**", "## Profil merek", "## Bila ... buka ...", "## Alat"]
+        urut = ["## Alur 5 Fase (Satu Kali Panggil)", "## Aturan Otoritas & Anti-Slop", "<!-- NEGATIF:mulai -->"]
         pos = [self.t.find(x) for x in urut]
         self.assertNotIn(-1, pos); self.assertEqual(pos, sorted(pos))
-        self.assertEqual(len(re.findall(r"^\d\. \*\*", self.t[self.t.index("## Alur"):self.t.index("**Hukum besi:**")], flags=re.M)), 8)
+        for fase in ("0 · Taste Lock", "1 · Rough-Cut & Sound Design", "2 · Beat, B-Roll & Audit Pra-Render", "3 · Engine Build", "4 · QC Otonom 2-Lapis & Revisi Diff"):
+            self.assertIn(fase, self.t)
 
     def test_negatif_sepuluh_butir_dan_sinkron(self):
         k = (ROOT / "claude/_bersama/NEGATIF.md").read_text(encoding="utf-8")
@@ -68,23 +69,22 @@ class SkillRamping(unittest.TestCase):
         for rel in re.findall(r"`((?:references|scripts|templates|cookbook)/[\w./-]+\.(?:md|py|sh))`", self.t):
             self.assertTrue((MG / rel).exists(), rel)
 
-    def test_mtd_sudah_digabung_dan_dunia_visual_ada(self):
-        # skill penunjuk motion-theme-director dipensiunkan: tidak ada lagi di claude/, arsipnya (archive/<nama>/)
-        # membuat sync.sh mencabut instalasi lama; bahannya kini di motion-graphic/references/.
+    def test_arsip_v1_terpisah_dan_modul_v2_ada(self):
         self.assertFalse((ROOT / "claude/motion-theme-director/SKILL.md").exists())
         self.assertTrue((ROOT / "archive/motion-theme-director/SKILL.md").exists())
-        for rel in ("bedah-referensi.md", "preset-index.md", "tema/documentary-archive.md", "tema/talking-head-kinetic.md",
+        for skill in ("brief-gate", "director-pass", "video-reference-deconstructor", "audio-skill-engine", "irfan-creative-workflow"):
+            self.assertFalse((ROOT / f"claude/{skill}/SKILL.md").exists())
+            self.assertTrue((ROOT / f"archive/v1-legacy/claude-skills/{skill}/SKILL.md").exists())
+        for mod in ("taste-workflow.md", "audio-workflow.md", "visual-motion.md", "build-engines.md", "revisi-orkestrasi.md", "kontrak-wajib.md"):
+            self.assertTrue((MG / "references" / mod).exists(), mod)
+        for rel in ("tema/documentary-archive.md", "tema/talking-head-kinetic.md",
                     "tema/ui-produk-datar.md", "tema/tactile-paper-collage.md", "tema/editorial-metaphor-canvas.md",
                     "tema/minimalist-dataviz-kinetic.md"):
             self.assertTrue((MG / "references" / rel).exists(), rel)
-        dv = (MG / "references/dunia-visual.md").read_text(encoding="utf-8")
-        for x in ("Router tema", "Lima uji biner", "Arah gaya", "Kata di brief",
-                  "bedah-referensi.md", "tema/<tema>.md", "preset-index.md"):
-            self.assertIn(x, dv)
 
-    def test_referensi_baru_dibatasi_15kb(self):
-        for f in ("dunia-visual", "teks", "kamera-gerak", "revisi", "storyboard"):
-            self.assertLessEqual((MG / f"references/{f}.md").stat().st_size, 15 * 1024, f)
+    def test_referensi_v2_ramping_bawah_8kb(self):
+        for f in ("taste-workflow", "audio-workflow", "visual-motion", "build-engines", "revisi-orkestrasi", "kontrak-wajib"):
+            self.assertLessEqual((MG / f"references/{f}.md").stat().st_size, 8 * 1024, f)
 
     def test_motion_core_dan_lantai_ditandai_arsip(self):
         self.assertIn("pintu aktif: SKILL.md", (ARSIP / "LANTAI.md").read_text(encoding="utf-8")[:200])

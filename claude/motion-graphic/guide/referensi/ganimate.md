@@ -1,6 +1,6 @@
 # 17 _ganimate_ · "Editorial Explainer System": guideline editing
 
-> **Banner (NEGATIF v2, 26 Nov 2026):** dokumen ini menggambarkan referensi pilihan Irfan beserta alasannya. Huruf kedua, glow, bloom, dan gradien di dalamnya tidak dilarang karena namanya: pakai bila alasannya (makna yang dibawa) berlaku di proyek ini dan menjadi satu sistem (satu keluarga hue, satu arah cahaya, satu peran huruf). Bedah dulu jadi REF-SPEC (`../../references/bedah-referensi.md`); tanpa alasan, ambil mekaniknya (timing, urutan, skala, hierarki). Potongan kode glow di bawah = contoh dari referensi; salin hanya bila lolos makna, sistem, takaran.
+> **Banner (NEGATIF v2, 26 Nov 2026):** dokumen ini menggambarkan referensi pilihan Irfan beserta alasannya. Huruf kedua, glow, bloom, dan gradien di dalamnya tidak dilarang karena namanya: pakai bila alasannya (makna yang dibawa) berlaku di proyek ini dan menjadi satu sistem (satu keluarga hue, satu arah cahaya, satu peran huruf). Bedah dulu ke Taste Canvas (`../../references/taste-workflow.md`); tanpa alasan, ambil mekaniknya (timing, urutan, skala, hierarki). Potongan kode glow di bawah = contoh dari referensi; salin hanya bila lolos makna, sistem, takaran.
 
 > Dibedah Claude 9 Nov dari video kiriman Irfan (contact sheet di `sheets/`, scene detect ffmpeg, ebur128, spektrogram + onset librosa). Standar kualitas Irfan; kartu anatominya di `../../cookbook/` (cari lewat `../../cookbook/INDEX.md`). Bila bertentangan dengan `../../SKILL.md` (NEGATIF), NEGATIF menang; bagian "Benturan" berisi usulan yang belum disetujui.
 > Sumber: `_ganimate__DfICqhOvP-0.mp4` · 1280×720 (16:9) · 23,98 fps · 14,4 dtk · **showreel 2×2**: empat proyek motion explainer diputar bersamaan, panel bergantian isi.
@@ -157,12 +157,12 @@ Objek isometrik: SVG (bisa dianimasikan per bagian, sesuai aturan vektormu), dil
 ## 11. Benturan dengan aturan tetap Irfan + rekomendasi
 | Referensi melakukan | Aturanmu / motion-graphic | Opsi |
 |---|---|---|
-| Kotak kuning di belakang kata ("Source") — highlight blok | `references/teks.md`: kotak/stabilo hanya bila menyelesaikan keterbacaan | **A (disarankan):** pindahkan aksen ke **isi huruf** (kata hero berwarna, tanpa blok) atau garis bawah tipis yang tumbuh. B: izinkan blok sebagai pengecualian khusus mode C editorial — perlu persetujuanmu dan dicatat di RETRO. |
+| Kotak kuning di belakang kata ("Source") — highlight blok | `references/visual-motion.md`: kotak/stabilo hanya bila menyelesaikan keterbacaan | **A (disarankan):** pindahkan aksen ke **isi huruf** (kata hero berwarna, tanpa blok) atau garis bawah tipis yang tumbuh. B: izinkan blok sebagai pengecualian khusus mode C editorial — perlu persetujuanmu dan dicatat di `DECISIONS.md`. |
 | Label tag kotak teal di belakang teks | sama (blok di belakang kata) | Tag adalah **label objek diegetik** (callout), bukan highlight kalimat → layak dipakai; jaga tetap kecil dan menempel objek. |
 | Teks putih kecil mengapit objek di footage arsip | Teks tengah dulu, lalu visual; teks tidak di atas visual | "Everything [TV] around you" sudah kiri-kanan objek ✔. Pastikan ukuran ≥ 3,5 % untuk uji HP. |
 | Teal di latar navy | Jangan biru di latar gelap | Teal `#0099AB` vs navy = 5,85 : 1 (aman sebagai blok), tapi **teks putih di atas teal hanya 3,42 : 1** — kurang untuk teks kecil. **A (disarankan):** gelapkan tag ke `#007C8A` (putih ≈ 4,9 : 1) atau naikkan teks tag ke ≥ 3,5 % tinggi. Tetap jangan pakai teks teal di navy. |
 | Weight Medium semua | Font ramping ✔ | Sejalan, pertahankan. |
-| Mode D: kamera truck kontinu | Info diam (`references/kamera-gerak.md`) | Truck boleh karena geraknya *adalah* informasi (daftar bertambah); kecepatan konstan, tanpa gerak lain. |
+| Mode D: kamera truck kontinu | Info diam (`references/visual-motion.md`) | Truck boleh karena geraknya *adalah* informasi (daftar bertambah); kecepatan konstan, tanpa gerak lain. |
 
 ---
 

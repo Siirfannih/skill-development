@@ -68,4 +68,4 @@ script-workshop/
     ├── produk/       FAKTA.md: fitur & penawaran Jadisatu yang boleh diklaim
     └── hindari/      pola kesalahan berulang
 ```
-Bedah video referensi untuk editing: `motion-graphic` (`references/analysis-qa.md`, `guide/referensi/`), bukan skill ini.
+Bedah video referensi untuk editing: `motion-graphic` (`references/taste-workflow.md`, `guide/referensi/`), bukan skill ini.

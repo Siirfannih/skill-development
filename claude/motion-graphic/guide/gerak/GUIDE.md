@@ -3,7 +3,7 @@
 **Tujuan.** Setiap perpindahan terasa punya arah dan alasan; tidak ada yang "nongol" atau patah.
 
 ## Cara (pilih yang cocok)
-- Kapan elemen bergerak dan kapan diam: peta beat (`../../references/peta-beat.md` §4); di bawah ini caranya.
+- Kapan elemen bergerak dan kapan diam: peta beat (`../../references/visual-motion.md`); di bawah ini caranya.
 - Cut di ketukan: kata, beat musik, atau puncak gerak.
 - Easing ekspresif (spring / ease-out kuat); linear hanya untuk drift dan loop. Kurvanya dipilih per gerak dari `scripts/remotion/curves.ts` (Lantai B13a): tentukan dulu geraknya apa (dilempar masuk, mendarat berat, ganti keadaan, keluar), baru kurvanya; satu gerak utama + reaksi berjeda tidak rata.
 - Motion blur di gerak cepat. Teks masuk dengan blur→tajam atau mask, bukan fade polos.
@@ -37,4 +37,4 @@
 Kecepatan, gaya easing, jenis transisi, kamera, jumlah overshoot. Energi gerak mengikuti tempo video (lihat `../audio/`).
 
 ## Detail lanjut
-`../../references/kamera-gerak.md`
+`../../references/visual-motion.md`

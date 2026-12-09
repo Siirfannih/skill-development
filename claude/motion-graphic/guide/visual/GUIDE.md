@@ -76,7 +76,7 @@
   - Invarian: encode uji klip di bitrate platform tujuan, nilai di pemutar tujuan pada 100 %, dan pilih grading tanpa grain dengan hitam asli atau warna asli kamera bila blok muncul.
   - Karena: penonton melihat hasil kompresi, bukan master, dan gambar yang pecah terlihat murah.
   - Boleh: grain di footage terang dan bersih bila encode uji tidak memunculkan blok.
-  - Gerbang: tunjukkan frame 100 % dari encode uji di bidang gelap; blok kompresi terlihat = GAGAL (`references/grade.md`).
+  - Gerbang: tunjukkan frame 100 % dari encode uji di bidang gelap; blok kompresi terlihat = GAGAL (`references/visual-motion.md`).
 
 ## Cek cepat
 - Blur still 10 px: ada satu gumpalan yang menang? Dua sama kuat = rapikan.
@@ -87,4 +87,4 @@
 Gaya grafik (flat, kolase, foto, 3D), latar gelap/terang, layout, ukuran objek, jumlah ruang kosong. Pilih yang paling cocok dengan isi; tulis alasan satu baris.
 
 ## Detail lanjut
-`../../references/decision-guide.md` §1, §4, §5 · `direction.md` · `warna.md` (+ `scripts/palette_check.py`)
+`../../references/taste-workflow.md` · `../../references/visual-motion.md` · `references/palettes.json` (+ `scripts/palette_check.py`)
