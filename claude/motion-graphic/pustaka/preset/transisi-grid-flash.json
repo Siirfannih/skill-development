@@ -1,0 +1,42 @@
+{
+ "id": "transisi-grid-flash",
+ "nama": "Grid flash reveal",
+ "kategori": "transisi",
+ "fungsi": "Petak berkilat membuka adegan baru dengan pola diagonal/acak/cincin/sapu (kartu 14.T1, 63.T3).",
+ "kapan": [
+  "pergantian B-roll dengan sentakan kecil",
+  "pergantian babak UI yang dipicu klik (pola ring)"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "transisi.cut_keras",
+   "kapan": "kilat petak",
+   "sfx": [
+    "hit"
+   ]
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/transisi/GridFlashReveal.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/transisi/GridFlashReveal.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 50,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/GridFlashReveal.json"
+ },
+ "catatan": "Lint r2h 0 blocker: siap diport dengan skill remotion-to-hyperframes. Jangan > 3x per 10 dtk."
+}

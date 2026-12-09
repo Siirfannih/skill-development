@@ -1,0 +1,38 @@
+{
+ "id": "kamera-depth-stage",
+ "nama": "Spatial depth stage",
+ "kategori": "kamera",
+ "fungsi": "Lapis z + parallax + blur fokus (87.T3, 94.T5).",
+ "kapan": [
+  "kedalaman 2,5D berlapis"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "kamera.drift",
+   "kapan": "parallax"
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/kedalaman/SpatialDepthStage.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/kedalaman/SpatialDepthStage.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 40,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/SpatialDepthStage.json"
+ },
+ "catatan": "Rig I2 sudah punya data-z + DOF (L02 rack fokus); port tidak diperlukan."
+}

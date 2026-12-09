@@ -1,0 +1,69 @@
+{
+ "id": "kamera-c04-jahitan-kecepatan-puncak",
+ "nama": "C04 jahitan kecepatan puncak",
+ "kategori": "transisi",
+ "fungsi": "keluar ease-in, ganti adegan di frame tercepat, mendarat expo-out tanpa overshoot (rig kamera I2).",
+ "kapan": [
+  "menyambung dua adegan 2D"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 1.133,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#C04.durasi",
+   "rentang": [
+    1.0,
+    1.267
+   ]
+  },
+  "jarak": {
+   "tipe": "angka",
+   "default": 1.0,
+   "arti": "jarak",
+   "sumber_angka": "spec/kamera-preset.json#C04.jarak",
+   "rentang": [
+    0.5,
+    1.2
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "transisi.gerak",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak",
+   "sfx": [
+    "whoosh"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C04\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C04"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "C04"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C04: keluar 12-16 f -> potong -> mendarat 18-22 f (t potong = 14/34). Jarak tidak diberi V1: 0.5-1.2 lebar frame = asumsi, batas atas dari C07"
+}

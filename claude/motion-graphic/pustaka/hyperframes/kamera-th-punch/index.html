@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "punch", "label": "Waktu punch C09 (JSON array dtk; di kata sapaan/vonis)", "type": "string", "default": "[1.0, 2.6]"},
+  {"id": "push_awal", "label": "Push-in C02 pelan di awal shot (tegangan; 0 = tanpa)", "type": "number", "min": 0, "max": 1.15, "step": 0.01, "default": 1.06},
+  {"id": "footage", "label": "Footage (subjek di pusat bingkai: C09 berporos di pusat)", "type": "string", "default": "assets/footage.svg"},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kamera talking head: punch</title>
+    <!-- Preset pustaka: kamera-th-punch. Punch-in cepat lalu kembali (C09, 1,8x, 0,267 dtk; spec/kamera-preset.json paket I2)
+         di kata sapaan ("kamu") atau vonis. Event kamera.punch -> whoosh_pendek/thump (spec/sfx-kelas.json). Push C02 opsional
+         di awal shot supaya bingkai tidak diam (buku-editor bab 5). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/kamera_inti.js"></script>
+    <script src="lib/mg/kamera.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      #kam { position: absolute; inset: 0; }
+      .isi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="4" data-mg-segmen="talking_head">
+        <div class="mg-kamera" id="kam">
+          <div class="mg-dunia">
+            <div class="mg-lapis" data-z="0" data-penuh><img class="isi" src="assets/footage.svg" data-var-src="footage" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const fps = +V.fps || 24, kf = (t) => Math.round(t * fps) / fps;
+    const DUR = 4, tl = gsap.timeline({ paused: true });
+    const kam = MGKamera.rig("#kam");
+    let ts = []; try { ts = JSON.parse(V.punch).map(Number).filter((t) => t >= 0).sort((a, b) => a - b); } catch (e) {}
+    if (V.push_awal >= 1.05) kam.gerak("C02", 0, { durasi: Math.min(2.0, Math.max(1.0, (ts[0] || 2) - 0.05)), param: { zoom: +V.push_awal } });
+    ts.forEach((t) => kam.gerak("C09", kf(t)));
+    kam.pasang(tl, DUR);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

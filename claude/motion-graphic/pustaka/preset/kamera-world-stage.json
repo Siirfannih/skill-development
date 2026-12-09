@@ -1,0 +1,45 @@
+{
+ "id": "kamera-world-stage",
+ "nama": "WorldStage",
+ "kategori": "kamera",
+ "fungsi": "Satu dunia datar digerakkan sebagai grup oleh kamera 2D virtual.",
+ "kapan": [
+  "panggung UI oner"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "tiap geser",
+   "sfx": [
+    "swell"
+   ]
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "pabrik/kandidat/WorldStage/WorldStage.tsx",
+   "status": "rusak",
+   "asal": "pabrik"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/kandidat/WorldStage/LAPORAN.md"
+  },
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/registry.json"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 30,
+ "asal": "pabrik",
+ "r2h_lint": {
+  "blocker": 1,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/WorldStage.json"
+ },
+ "catatan": "pabrik: ditolak (dosa g, placeholder). Blocker r2h folder berasal dari entry.tsx harness pabrik kecuali WordBeat."
+}

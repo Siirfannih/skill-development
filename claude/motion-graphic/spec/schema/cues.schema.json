@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "motion-graphic/spec/schema/cues.schema.json",
+  "title": "cues.json: SFX yang DITURUNKAN dari events.json (dilarang ditulis tangan)",
+  "description": "Format netral E §6.2. Keluaran scripts/audio/turunkan_cue.py. Mixer apa pun memutar `berkas` mulai detik `t_mulai` (dari `mulai_dalam_berkas`), tanpa fade-in tambahan, sehingga puncak berkas jatuh di `t_puncak`.",
+  "type": "object",
+  "required": ["versi", "sumber", "cues"],
+  "properties": {
+    "versi": {"const": 1},
+    "sumber": {
+      "type": "object",
+      "required": ["events", "katalog", "kelas"],
+      "properties": {
+        "events": {"type": "string"}, "events_md5": {"type": "string"},
+        "katalog": {"type": "string"}, "katalog_md5": {"type": "string"},
+        "kelas": {"type": "string"}, "kelas_md5": {"type": "string"},
+        "alat": {"type": "string"}
+      }
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "event", "bagian", "kelas_event", "kelas_sfx", "berkas", "t_puncak", "t_mulai", "puncak_ms", "level_target_db_vs_vo", "durasi", "pitch", "alasan"],
+        "properties": {
+          "id": {"type": "string"},
+          "event": {"type": "string", "minLength": 1, "description": "id event pemicu; cue tanpa event ditolak"},
+          "bagian": {"enum": ["utama", "riser"], "description": "satu 'utama' per event; bagian lain hanya bila kelas mengizinkan (bagian_izin)"},
+          "kelas_event": {"type": "string"},
+          "segmen": {"enum": ["talking_head", "footage", "motion_graphic"]},
+          "kelas_sfx": {"type": "string"},
+          "berkas": {"type": "string"},
+          "varian_grup": {"type": "string"},
+          "t_puncak": {"type": "number", "description": "waktu puncak (atau onset untuk acuan onset) yang dituju di timeline"},
+          "t_mulai": {"type": "number", "minimum": 0, "description": "= t_puncak - puncak_ms/1000/pitch (acuan puncak) atau t_onset - onset_ms/1000/pitch (acuan onset); pitch diputar sebagai varispeed"},
+          "mulai_dalam_berkas": {"type": "number", "minimum": 0, "description": "detik awal berkas yang dilewati bila t_mulai terpotong di 0"},
+          "puncak_ms": {"type": "number"},
+          "onset_ms": {"type": "number"},
+          "acuan": {"enum": ["puncak", "onset", "akhir"]},
+          "level_target_db_vs_vo": {"type": "number", "description": "level SFX di pita 300-2500 Hz relatif VO di jendela event"},
+          "level_rentang_db": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "durasi": {"type": "number", "exclusiveMinimum": 0},
+          "pitch": {"type": "number", "exclusiveMinimum": 0},
+          "alasan": {"type": "string"}
+        }
+      }
+    }
+  }
+}

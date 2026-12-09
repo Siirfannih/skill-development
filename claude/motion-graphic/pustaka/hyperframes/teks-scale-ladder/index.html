@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "fps", "label": "FPS render (samakan dengan --fps; awal gerak dibulatkan ke grid frame ini)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24},
+  {"id": "kata", "label": "Kata raksasa (satu kata kunci)", "type": "string", "maxLength": 12, "default": "Lompat"},
+  {"id": "kecil", "label": "Kata kecil, dipisah | (maks 6, slot tetap)", "type": "string", "maxLength": 80, "default": "hanya|dua|ukuran|tak ada|tanpa|perantara"},
+  {"id": "huruf", "label": "Keluarga huruf", "type": "string", "default": "Inter"},
+  {"id": "berat_besar", "label": "Berat kata raksasa", "type": "number", "min": 600, "max": 900, "step": 100, "default": 800},
+  {"id": "berat_kecil", "label": "Berat kata kecil", "type": "number", "min": 200, "max": 500, "step": 100, "default": 300},
+  {"id": "lebar_rel", "label": "Lebar kata raksasa (fraksi lebar frame)", "type": "number", "min": 0.47, "max": 0.98, "step": 0.01, "default": 0.84},
+  {"id": "pusat_y", "label": "Pusat x-height (fraksi tinggi)", "type": "number", "min": 0.5, "max": 0.62, "step": 0.01, "default": 0.58},
+  {"id": "lebar_huruf_em", "label": "Perkiraan lebar huruf rata-rata (em)", "type": "number", "min": 0.45, "max": 0.85, "step": 0.01, "default": 0.74},
+  {"id": "tracking", "label": "Tracking (em)", "type": "number", "min": -0.08, "max": 0.02, "step": 0.01, "default": -0.04},
+  {"id": "kecil_rel", "label": "Ukuran kata kecil (fraksi tinggi)", "type": "number", "min": 0.04, "max": 0.12, "step": 0.005, "default": 0.07},
+  {"id": "jeda_huruf", "label": "Jeda antar huruf (frame @30)", "type": "number", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "geser", "label": "Geser masuk (fraksi lebar elemen)", "type": "number", "min": 0, "max": 0.2, "step": 0.01, "default": 0.08},
+  {"id": "mulai", "label": "Huruf pertama (frame @30)", "type": "number", "min": 0, "max": 30, "step": 1, "default": 6},
+  {"id": "mulai_kecil", "label": "Kata kecil pertama (frame @30)", "type": "number", "min": 0, "max": 60, "step": 1, "default": 26},
+  {"id": "dur_masuk", "label": "Panjang gerak masuk (frame @30)", "type": "number", "min": 6, "max": 20, "step": 1, "default": 12},
+  {"id": "tinta", "label": "Warna teks", "type": "color", "default": "#0E1426"},
+  {"id": "latar", "label": "Footage demo: latar", "type": "color", "default": "#F6F5FC"},
+  {"id": "permukaan", "label": "Footage demo: permukaan", "type": "color", "default": "#F1F1FA"},
+  {"id": "aksen", "label": "Footage demo: aksen", "type": "color", "default": "#6F86FF"},
+  {"id": "aksen2", "label": "Footage demo: aksen 2", "type": "color", "default": "#1B2748"},
+  {"id": "media", "label": "Footage (opsional, path gambar dalam proyek; kosong = footage demo sintetis)", "type": "string", "default": ""}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Teks scale ladder</title>
+    <!--
+      teks-scale-ladder — port r2h dari pabrik/kandidat/ScaleLadder/ (ScaleLadder.tsx + Demo.tsx DemoA, spec 46-T1).
+      Satu kata kunci melompat ke skala raksasa di atas footage, kata kecil tersebar, hanya dua tingkat ukuran, bertahan melewati cut.
+      Tata letak dihitung dalam fraksi W/H seperti sumbernya (sumber 1280x720, di sini 1920x1080 = skala 1,5 persis).
+      Kurva = Easing.bezier toolkit/gerak/curves.ts (land, reveal) sebagai fungsi ease GSAP; waktu = frame@30 / 30 dtk.
+      Event SFX: satu penanda tersembunyi kelas teks.blok_muncul + data-mg-kata-kunci (kata raksasa), SATU tween mulai di huruf pertama.
+      lib/mg/events_export.js disalin oleh adaptor/hyperframes/pasang.sh saat render. Tanpa Math.random/Date.now/timer.
+      Sumber kebenaran angka: pustaka/preset/*.json (implementer utama). Diff frame per frame: TRANSLATION_NOTES.md.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #F6F5FC; font-family: Inter, sans-serif; }
+      .penuh { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+      #footage svg { position: absolute; left: 0; top: 0; }
+      #footage img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+      #sosok { position: absolute; left: 0; }
+      #raksasa { position: absolute; left: 50%; display: flex; flex-direction: row; white-space: nowrap; line-height: 1; }
+      #raksasa span { display: inline-block; opacity: 0; }
+      .kecil { position: absolute; white-space: nowrap; line-height: 1; opacity: 0; }
+      #adegan2 { visibility: hidden; }
+    </style>
+  </head>
+  <body>
+    <!-- data-fps hanya laju pratinjau Studio/diff proyek; samakan dengan variabel fps. Render: --fps <n> + variabel fps yang sama. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-fps="24" data-width="1920" data-height="1080">
+      <div id="segmen" class="clip penuh" data-mg-segmen="talking_head" data-start="0" data-duration="3.2">
+        <!-- lapisan 1: footage (demo sintetis: deretan gedung lalu lorong, cut di 58/30 dtk; atau gambar dari variabel media) -->
+        <div id="footage" class="penuh">
+          <svg id="svg" width="1920" height="1080" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop id="st0" offset="0" stop-opacity="0.55" /><stop id="st1" offset="0.7" stop-opacity="0.08" /></linearGradient></defs>
+            <g id="adegan1"></g>
+            <g id="adegan2"></g>
+          </svg>
+          <div id="sosok"></div>
+        </div>
+        <!-- lapisan 2: kata raksasa, opak, tepi bersih -->
+        <div id="raksasa"></div>
+        <!-- lapisan 3: kata kecil -->
+        <div id="kecil"></div>
+        <!-- penanda event SFX: kata kunci raksasa muncul (onset = huruf pertama) -->
+        <i class="mg-penanda" id="penanda" data-mg-kelas="teks.blok_muncul" data-mg-kata-kunci="" style="display:none"></i>
+      </div>
+    </div>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <script>
+    (function () {
+      let V = {};
+      try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+      try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+      const FPS = Math.max(1, +V.fps || 24);
+      const num = (v, d) => (isFinite(+v) && v !== "" && v !== null ? +v : d);
+      const f30 = (n) => Math.round(((n / 30) * FPS)) / FPS; // frame@30 -> dtk, dibulatkan ke grid frame render (tepat di 30 fps)
+
+      function bez(x1, y1, x2, y2) {
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        const X = (a) => ((ax * a + bx) * a + cx) * a, dX = (a) => (3 * ax * a + 2 * bx) * a + cx;
+        return function (t) {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          let a = t;
+          for (let i = 0; i < 8; i++) { const d = dX(a); if (Math.abs(d) < 1e-7) break; const x = X(a) - t; if (Math.abs(x) < 1e-9) break; a -= x / d; }
+          if (!(a >= 0 && a <= 1) || Math.abs(X(a) - t) > 1e-7) { let lo = 0, hi = 1; a = t; for (let i = 0; i < 60; i++) { const x = X(a); if (Math.abs(x - t) < 1e-9) break; if (x < t) lo = a; else hi = a; a = (lo + hi) / 2; } }
+          return ((ay * a + by) * a + cy) * a;
+        };
+      }
+      const land = bez(0.1, 0.75, 0.15, 1), reveal = bez(0.22, 1, 0.36, 1);
+
+      const root = document.getElementById("root");
+      const W = 1920, H = 1080, DUR = +root.getAttribute("data-duration");
+      const P = {
+        kata: String(V.kata == null ? "" : V.kata), huruf: String(V.huruf || "Inter"),
+        beratBesar: num(V.berat_besar, 800), beratKecil: num(V.berat_kecil, 300), lebarRel: num(V.lebar_rel, 0.84), pusatY: num(V.pusat_y, 0.58),
+        lebarHurufEm: num(V.lebar_huruf_em, 0.74), tracking: num(V.tracking, -0.04), kecilRel: num(V.kecil_rel, 0.07), jedaHuruf: num(V.jeda_huruf, 2),
+        geser: num(V.geser, 0.08), mulai: num(V.mulai, 6), mulaiKecil: num(V.mulai_kecil, 26), durMasuk: num(V.dur_masuk, 12),
+        tinta: V.tinta || "#0E1426", latar: V.latar || "#F6F5FC", permukaan: V.permukaan || "#F1F1FA", aksen: V.aksen || "#6F86FF", aksen2: V.aksen2 || "#1B2748",
+      };
+      // slot kata kecil dari Demo.tsx (x pusat, y garis dasar; fraksi frame)
+      const SLOT = [[0.12, 0.3], [0.31, 0.29], [0.56, 0.3], [0.86, 0.29], [0.17, 0.89], [0.7, 0.9]];
+      const kecil = String(V.kecil == null ? "" : V.kecil).split("|").map((s) => s.trim()).filter(Boolean).slice(0, SLOT.length)
+        .map((teks, i) => ({ teks, x: SLOT[i][0], y: SLOT[i][1] }));
+      const tl = gsap.timeline({ paused: true });
+      root.style.background = P.latar; root.style.fontFamily = P.huruf;
+
+      /* ---- lapisan 1: footage ---- */
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, at, host) => { const e = document.createElementNS(NS, tag); Object.keys(at).forEach((k) => e.setAttribute(k, at[k])); host.appendChild(e); return e; };
+      const CUT = 58 / 30;
+      const sosok = document.getElementById("sosok");
+      Object.assign(sosok.style, { width: 0.022 * H + "px", height: 0.1 * H + "px", top: 0.78 * H + "px", marginLeft: 0.92 * W + "px", background: P.aksen2, borderRadius: 0.011 * H + "px " + 0.011 * H + "px 0 0" });
+      if (V.media) {
+        document.getElementById("svg").style.display = "none"; sosok.style.display = "none";
+        const im = document.createElement("img"); im.src = String(V.media); im.alt = ""; document.getElementById("footage").appendChild(im);
+      } else {
+        document.getElementById("st0").setAttribute("stop-color", P.aksen); document.getElementById("st1").setAttribute("stop-color", P.aksen);
+        const g1 = document.getElementById("adegan1"), g2 = document.getElementById("adegan2");
+        el("rect", { x: -100, y: 0, width: 1500, height: 720, fill: P.latar }, g1);
+        el("rect", { x: -100, y: 0, width: 1500, height: 720, fill: "url(#langit)" }, g1);
+        [[0, 330, 150], [150, 250, 130], [280, 380, 170], [450, 290, 120], [570, 420, 160], [730, 310, 140], [870, 370, 150], [1020, 270, 130], [1150, 340, 160]].forEach(([x, h, w], i) => {
+          el("rect", { x, y: 720 - h, width: w, height: h, fill: P.aksen2, opacity: 0.3 }, g1);
+          for (let r = 0; r < Math.floor(h / 44); r++) for (let c = 0; c < Math.floor(w / 36); c++)
+            el("rect", { x: x + 12 + c * 36, y: 720 - h + 14 + r * 44, width: 16, height: 22, fill: P.latar, opacity: (r * 3 + c + i) % 4 === 0 ? 0.9 : 0.35 }, g1);
+        });
+        el("rect", { x: -100, y: 650, width: 1500, height: 70, fill: P.aksen2, opacity: 0.4 }, g1);
+        el("rect", { x: -100, y: 0, width: 1500, height: 720, fill: P.permukaan }, g2);
+        el("polygon", { points: "-100,0 480,260 480,520 -100,720", fill: P.aksen2, opacity: 0.3 }, g2);
+        el("polygon", { points: "1400,0 800,260 800,520 1400,720", fill: P.aksen2, opacity: 0.3 }, g2);
+        el("rect", { x: 480, y: 260, width: 320, height: 260, fill: P.aksen, opacity: 0.4 }, g2);
+        el("polygon", { points: "-100,720 480,520 800,520 1400,720", fill: P.aksen2, opacity: 0.4 }, g2);
+        // geser kamera linear: adegan 1 -0,5 unit/frame@30, adegan 2 0,3x (frame absolut, Demo.tsx)
+        tl.fromTo(g1, { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(" + -0.5 * 30 * DUR + " 0)" }, duration: DUR, ease: "none" }, 0);
+        tl.fromTo(g2, { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(" + -0.15 * 30 * DUR + " 0)" }, duration: DUR, ease: "none" }, 0);
+        tl.set(g1, { visibility: "hidden" }, CUT - 1e-3);
+        tl.set(g2, { visibility: "visible" }, CUT - 1e-3);
+        tl.set(sosok, { top: 0.66 * H, marginLeft: 0.5 * W }, CUT - 1e-3);
+      }
+
+      /* ---- lapisan 2: kata raksasa ---- */
+      const huruf = Array.from(P.kata), n = Math.max(1, huruf.length);
+      const fs = (P.lebarRel * W) / (n * (P.lebarHurufEm + P.tracking));
+      const rk = document.getElementById("raksasa");
+      rk.textContent = "";
+      Object.assign(rk.style, { top: P.pusatY * H + "px", fontSize: fs + "px", fontWeight: P.beratBesar, color: P.tinta, fontFamily: P.huruf });
+      gsap.set(rk, { xPercent: -50, yPercent: -64 });
+      huruf.forEach((ch, i) => {
+        const sp = document.createElement("span"); sp.textContent = ch; sp.style.marginRight = P.tracking + "em"; rk.appendChild(sp);
+        const s = f30(P.mulai + i * P.jedaHuruf); // stagger(i, n, {gap, start}) = start + i*gap
+        tl.fromTo(sp, { x: -P.geser * fs * P.lebarHurufEm }, { x: 0, duration: P.durMasuk / 30, ease: land }, s);
+        tl.fromTo(sp, { opacity: 0 }, { opacity: 1, duration: 4 / 30, ease: reveal }, s);
+      });
+
+      /* ---- lapisan 3: kata kecil ---- */
+      const fsK = P.kecilRel * H, hostK = document.getElementById("kecil");
+      kecil.forEach((k, i) => {
+        const d = document.createElement("div"); d.className = "kecil"; d.textContent = k.teks;
+        Object.assign(d.style, { left: k.x * W + "px", top: k.y * H + "px", fontSize: fsK + "px", fontWeight: P.beratKecil, color: P.tinta, fontFamily: P.huruf });
+        hostK.appendChild(d);
+        const s = f30(P.mulaiKecil + Math.round((i / Math.max(1, kecil.length - 1)) * P.durMasuk * 2));
+        const w = k.teks.length * fsK * 0.45;
+        gsap.set(d, { xPercent: -50, yPercent: -80 });
+        tl.fromTo(d, { x: -P.geser * w }, { x: 0, duration: P.durMasuk / 30, ease: land }, s);
+        tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 5 / 30, ease: reveal }, s);
+      });
+
+      /* ---- event SFX: satu tween pada penanda, onset = huruf pertama kata raksasa ---- */
+      const pen = document.getElementById("penanda");
+      pen.setAttribute("data-mg-teks", P.kata);
+      if (P.kata.trim()) tl.fromTo(pen, { opacity: 0 }, { opacity: 1, duration: P.durMasuk / 30, ease: "power3.out" }, f30(P.mulai));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    })();
+    </script>
+  </body>
+</html>

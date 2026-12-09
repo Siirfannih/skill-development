@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "motion-graphic/spec/schema/sfx_katalog.schema.json",
+  "title": "sfx_katalog.json: ukuran tiap berkas SFX, diukur sekali",
+  "description": "Format netral E §6.2 (contoh: audit-e berkas_puncak.json). Keluaran scripts/audio/katalog_sfx.py. Kunci `berkas` = nama berkas; `path` = lokasi untuk mixer.",
+  "type": "object",
+  "required": ["versi", "sr_ukur", "berkas"],
+  "properties": {
+    "versi": {"const": 1},
+    "sr_ukur": {"type": "integer", "exclusiveMinimum": 0},
+    "metode": {"type": "string"},
+    "berkas": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "kelas", "puncak_ms", "onset_ms", "durasi", "lufs_s", "isi_tengah_db", "varian_grup"],
+        "properties": {
+          "path": {"type": "string"},
+          "md5": {"type": "string"},
+          "kelas": {"enum": ["hit", "klik", "whoosh", "whoosh_pendek", "thump", "riser", "swell", "tick", "pluck", "pop"]},
+          "varian_grup": {"type": "string"},
+          "puncak_ms": {"type": "number", "minimum": 0, "description": "puncak selubung (hop 5 ms, win 10 ms) dari awal berkas"},
+          "onset_ms": {"type": "number", "minimum": 0, "description": "titik pertama selubung >= puncak - 12 dB"},
+          "durasi": {"type": "number", "exclusiveMinimum": 0},
+          "lufs_s": {"type": "number", "description": "loudness terintegrasi (ITU-R BS.1770, pyloudnorm)"},
+          "isi_tengah_db": {"type": "number", "description": "energi pita 300-2500 Hz relatif pita lebar (dB)"},
+          "sr": {"type": "integer"},
+          "kanal": {"type": "integer"}
+        }
+      }
+    }
+  }
+}

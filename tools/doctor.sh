@@ -5,6 +5,7 @@
 #   ./tools/doctor.sh            periksa alat + pemasangan skill; tulis alat.md; exit 1 bila ada alat inti yang kurang
 #   ./tools/doctor.sh --fix      PEMASANG, bukan pemeriksa: menjalankan tools/sync.sh (symlink skill, hook SessionStart, rujukan di folder masuk remote) lalu periksa ulang
 #   ./tools/doctor.sh --repo     tambah cek pemeliharaan repo (PETA, cookbook, NEGATIF, sumber, font)
+#   ./tools/doctor.sh --pc       tambah probe server render lewat ssh (PC_HOST, PC_REPO, PC_PY, PC_EKSPOR_PY, PC_CAPCUT); alat yang belum ada dicetak "PASANG DULU: <perintah>" dan exit 1
 #   ./tools/doctor.sh --offline  jangan menyentuh jaringan (lewati `git fetch` status repo); tanpa jaringan fetch dilewati diam-diam
 # Boleh digabung (mis. --repo --offline). Folder akun dari CLAUDE_CONFIG_DIR (bawaan ~/.claude).
 # Python skrip repo: $MG_PY, lalu python3/python di PATH, lalu ~/work/mg-venv sebagai cadangan terakhir; font lokal: $FONTS_LOKAL (bawaan ~/fonts-lokal).
@@ -18,9 +19,9 @@ note() { echo "AWAS   $*"; warn=1; }
 ok()   { echo "OK     $*"; }
 catat() { baris+=("| $1 | $2 | $3 |"); }   # kemampuan | status | cara pakai / cara pasang
 
-mode=""; offline=0; fix=0
-for a in "$@"; do case "$a" in --fix) fix=1 ;; --repo) mode="--repo" ;; --offline) offline=1 ;; esac; done
-if [ "$fix" = 1 ]; then "$REPO/tools/sync.sh" || exit 1; echo; exec "$0" ${mode:+"$mode"} $([ "$offline" = 1 ] && echo --offline); fi
+mode=""; offline=0; fix=0; pc=0
+for a in "$@"; do case "$a" in --fix) fix=1 ;; --repo) mode="--repo" ;; --offline) offline=1 ;; --pc) pc=1 ;; esac; done
+if [ "$fix" = 1 ]; then "$REPO/tools/sync.sh" || exit 1; echo; exec "$0" ${mode:+"$mode"} $([ "$offline" = 1 ] && echo --offline) $([ "$pc" = 1 ] && echo --pc); fi
 
 echo "== Alat (indera model dan alat bangun) =="
 
@@ -84,6 +85,7 @@ if command -v node >/dev/null && command -v npx >/dev/null; then
   if [ "${mj:-0}" -ge 18 ]; then ok "Remotion: node $nv + npx (toolkit: claude/motion-graphic/toolkit/mulai.sh)"
     catat "Bangun dan render video (Remotion)" "siap" "\`claude/motion-graphic/toolkit/mulai.sh\`, \`scripts/juri/render.sh <proyek> draft\`"
   else bad "Remotion: node $nv terlalu lama (butuh ≥ 18)"; catat "Bangun dan render video (Remotion)" "KURANG" "pasang Node ≥ 18"; fi
+  [ "${mj:-0}" -ge 22 ] || note "node $nv: events_export.js dan lint tl_dump.js (puppeteer-core) butuh node ≥ 22.12; keduanya mencetak PASANG DULU dengan versi node"
 else bad "Remotion: node/npx tidak ada (pasang Node ≥ 18)"
   catat "Bangun dan render video (Remotion)" "KURANG" "pasang Node ≥ 18"; fi
 nrem=$(ls -d "$DEST"/remotion-*/ 2>/dev/null | wc -l | tr -d ' ')
@@ -98,6 +100,13 @@ if [ "$(uname)" = Darwin ]; then
   else bad "macOS: render.sh dan bench.sh butuh: brew install$kurang"; catat "macOS: render tanpa crash memori" "KURANG" "brew install$kurang"; fi
 fi
 
+# Validasi spec (edl.json, cues.json, preset pustaka): jsonschema wajib; tanpa itu roughcut.py, pustaka/indeks.py,
+# dan alat/ekspor keluar 2 "PASANG DULU" (bukan melewati validasi)
+if [ -n "$PY" ]; then
+  if punya jsonschema; then ok "validasi spec: jsonschema ($PY)"; catat "Validasi spec JSON (edl, cues, pustaka)" "siap" "\`$PY claude/motion-graphic/pustaka/indeks.py cek\`"
+  else bad "validasi spec: jsonschema tidak ada. PASANG DULU: $PY -m pip install jsonschema"; catat "Validasi spec JSON (edl, cues, pustaka)" "KURANG" "\`$PY -m pip install jsonschema\`"; fi
+fi
+
 # Alat tambahan (tidak menghentikan apa pun)
 if punya soundfile; then ok "ukur audio: numpy + soundfile"; catat "Ukur audio (level, potongan VO)" "siap" "\`$PY claude/motion-graphic/scripts/audio/…\`"
 else note "ukur audio: soundfile tidak ada (pip install soundfile)"; catat "Ukur audio (level, potongan VO)" "belum" "pip install soundfile"; fi
@@ -110,7 +119,66 @@ RP="${RENDER_PROFILE:-$HOME/work/render-profile.json}"
 if [ -f "$RP" ] && "${PY:-python3}" -c 'import json,socket,sys;sys.exit(json.load(open(sys.argv[1])).get("host")!=socket.gethostname())' "$RP" 2>/dev/null; then
   ok "profil render mesin ini ada ($RP)"
 elif command -v npx >/dev/null; then
-  note "mesin ini belum dibenchmark: sesi video pertama menjalankan tools/bench-render/bench.sh sekali (orkestrasi.md)"
+  note "mesin ini belum dibenchmark: jalankan tools/bench-render/bench.sh sekali sebelum render pertama (menulis $RP)"
+fi
+
+# Server render (PC): kerja berat (render, demucs, whisper, earshot) jalan di sana. Perintah selalu memuat jalur repo dan venv yang benar.
+if [ "$pc" = 1 ]; then
+  PC_HOST="${PC_HOST:-pc-server}"; PC_REPO="${PC_REPO:-\$HOME/work/skill-development}"; PC_PY="${PC_PY:-\$HOME/work/mg-venv/bin/python}"
+  echo; echo "== Server render ($PC_HOST) =="
+  pcsh() { ssh -o ConnectTimeout=8 -o BatchMode=yes "$PC_HOST" "$1" 2>/dev/null; }
+  pcjalan() { echo "ssh $PC_HOST 'cd $PC_REPO && $PC_PY claude/motion-graphic/$1'"; }
+  if ! pcsh true; then
+    bad "server render: $PC_HOST tidak terjangkau. PASANG DULU: pastikan ssh $PC_HOST berjalan (kunci, jaringan)"
+    catat "Server render" "KURANG" "ssh $PC_HOST tidak terjangkau"
+  else
+    ok "server render: $PC_HOST terjangkau"
+    pcsh "test -d $PC_REPO/claude/motion-graphic" && ok "repo di server: $PC_REPO" \
+      || { bad "repo di server tidak ada. PASANG DULU: ssh $PC_HOST 'git clone <url repo> $PC_REPO'"; catat "Repo di server" "KURANG" "git clone ke $PC_REPO"; }
+    if pcsh "test -x $PC_PY"; then
+      ok "venv server: $PC_PY"
+      # cv2: frame_statis, keterbacaan_hp, g12 (_indera_umum.py); pyloudnorm: mix_cues.py (temuan B2 F005 putaran 2)
+      for pair in numpy:numpy PIL:pillow playwright:playwright earshot:earshot faster_whisper:faster-whisper soundfile:soundfile scipy:scipy jsonschema:jsonschema cv2:opencv-python-headless pyloudnorm:pyloudnorm; do
+        m="${pair%%:*}"; p="${pair##*:}"
+        if pcsh "$PC_PY -c 'import $m'"; then ok "server: modul $m"
+        else bad "server: modul $m tidak ada. PASANG DULU: ssh $PC_HOST '$PC_PY -m pip install $p'"; catat "Modul $m di server" "KURANG" "ssh $PC_HOST '$PC_PY -m pip install $p'"; fi
+      done
+      pcsh "test -x \$(dirname $PC_PY)/earshot" && catat "Dengar audio (earshot di server)" "siap" "\`$(pcjalan scripts/audio/earshot_aman.py) compare|critique|timeline <file>\`" \
+        || { bad "server: perintah earshot tidak ada. PASANG DULU: ssh $PC_HOST '$PC_PY -m pip install earshot'"; catat "Dengar audio (earshot di server)" "KURANG" "pip install earshot di venv server"; }
+    else bad "venv server tidak ada ($PC_PY). PASANG DULU: ssh $PC_HOST 'python3 -m venv ~/work/mg-venv && ~/work/mg-venv/bin/pip install numpy pillow scipy soundfile playwright earshot faster-whisper jsonschema opencv-python-headless pyloudnorm'"
+      catat "Venv server" "KURANG" "buat venv di server"; fi
+    # Chromium harus benar-benar bisa DIJALANKAN (bukan hanya modul terimpor): cache browser di drive noexec
+    # (mis. symlink ~/.cache/ms-playwright ke NTFS) membuat alat visual gagal diam-diam (ditemukan 10 Des 2026).
+    if pcsh "$PC_PY -c 'from playwright.sync_api import sync_playwright as s
+with s() as p: p.chromium.launch().close()'"; then ok "server: Chromium bisa dijalankan (Playwright)"
+    else bad "server: Chromium tidak bisa dijalankan. PASANG DULU: ssh $PC_HOST '$PC_PY -m playwright install chromium' (bila cache ada di drive noexec: set PLAYWRIGHT_BROWSERS_PATH ke folder di disk ext4, mis. ~/work/.pw-exec)"
+      catat "Chromium di server" "KURANG" "playwright install chromium / PLAYWRIGHT_BROWSERS_PATH ke disk yang bisa exec"; fi
+    # node >= 22: puppeteer-core (adaptor/hyperframes/events_export.js, lint/tl_dump.js) butuh node >= 22.12. PATH ssh
+    # non-interaktif bisa jatuh ke node sistem lama (v18): PC_NODE menunjuk node yang dipakai pipeline.
+    PC_NODE="${PC_NODE:-node}"
+    nv="$(pcsh "$PC_NODE --version")"
+    if [ -n "$nv" ] && [ "$(echo "$nv" | sed 's/^v//; s/\..*//')" -ge 22 ] 2>/dev/null; then ok "server: node $nv (>= 22, puppeteer-core)"
+    else alt="$(pcsh '$HOME/.local/bin/node --version')"
+      bad "server: node ${nv:-tidak ada} di PATH ssh (< 22). PASANG DULU: node >= 22.12 untuk puppeteer-core (events_export.js, tl_dump.js)${alt:+; node $alt ada di ~/.local/bin: jalankan pipeline dengan PATH=\$HOME/.local/bin:\$PATH atau set PC_NODE=~/.local/bin/node}"
+      catat "node >= 22 di server" "KURANG" "node >= 22.12 (puppeteer-core); set PATH/PC_NODE"; fi
+    for b in ffmpeg ffprobe; do pcsh "command -v $b" >/dev/null && ok "server: $b" || { bad "server: $b tidak ada. PASANG DULU: ssh $PC_HOST 'sudo apt install ffmpeg'"; catat "$b di server" "KURANG" "apt install ffmpeg"; }; done
+    # Skrip aktif v3 (indera, meteran, rough cut, pustaka, ekspor), relatif ke claude/motion-graphic di repo server.
+    # Skrip lama yang sudah diganti (audio/mix_check.py, gate/sfx_density.py -> G1-G12, references/audio-editor.md) tidak diperiksa.
+    for f in scripts/juri/frame_audit.py scripts/audio/earshot_aman.py scripts/gerbang/g01_g10_audio.py scripts/gerbang/serah_gate.py \
+             scripts/gerbang/frame_statis.py scripts/gerbang/keterbacaan_hp.py scripts/audio/turunkan_cue.py scripts/audio/mix_cues.py \
+             scripts/audio/katalog_sfx.py scripts/roughcut/roughcut.py pustaka/indeks.py alat/ekspor/ke_otio.py alat/ekspor/ke_capcut.py \
+             alat/ekspor/ke_ae_jsx.py alat/ekspor/cek_pratinjau.py; do
+      if pcsh "test -f $PC_REPO/claude/motion-graphic/$f"; then ok "server: $f"; catat "$f di server" "siap" "\`$(pcjalan $f)\`"
+      else bad "server: $f tidak ada. PASANG DULU: ssh $PC_HOST 'cd $PC_REPO && git pull' (atau pcrun --sync <worktree>/claude/motion-graphic)"; catat "$f di server" "KURANG" "git pull di $PC_REPO atau pcrun --sync"; fi
+    done
+    # alat/ekspor memakai Python sendiri ($PC_EKSPOR_PY, bawaan = $PC_PY) dengan OpenTimelineIO + adapter; capcut-cli di $PC_CAPCUT
+    PC_EKSPOR_PY="${PC_EKSPOR_PY:-$PC_PY}"; PC_CAPCUT="${PC_CAPCUT:-\$HOME/.local/share/capcut-cli/dist/index.js}"
+    if pcsh "$PC_EKSPOR_PY -c 'import opentimelineio, jsonschema, numpy, soundfile'"; then ok "server: alat/ekspor ($PC_EKSPOR_PY: opentimelineio + jsonschema)"
+    else note "server: alat/ekspor belum siap di $PC_EKSPOR_PY. PASANG DULU (saat ekspor ke CapCut/Premiere/AE dibutuhkan): ssh $PC_HOST '$PC_EKSPOR_PY -m pip install opentimelineio otio-fcp-adapter otio-cmx3600-adapter jsonschema numpy soundfile' (atau set PC_EKSPOR_PY)"
+      catat "alat/ekspor di server" "belum" "pip install opentimelineio otio-fcp-adapter otio-cmx3600-adapter jsonschema numpy soundfile"; fi
+    pcsh "test -f $PC_CAPCUT" && ok "server: capcut-cli ($PC_CAPCUT)" \
+      || { note "server: capcut-cli tidak ada di $PC_CAPCUT. PASANG DULU (untuk alat/ekspor/ke_capcut.py): lihat claude/motion-graphic/alat/ekspor/README.md, atau set PC_CAPCUT / CAPCUT_CLI"; catat "capcut-cli di server" "belum" "alat/ekspor/README.md"; }
+  fi
 fi
 
 echo; echo "== Pemasangan skill =="

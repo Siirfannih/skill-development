@@ -1,0 +1,45 @@
+{
+ "id": "kamera-camera25d-toolkit",
+ "nama": "Camera25D (toolkit lama)",
+ "kategori": "kamera",
+ "fungsi": "Panggung berlapis: dorong/tarik, geser, orbit <= 8 derajat, parallax menurut kedalaman, blur fokus.",
+ "kapan": [
+  "(pakai rig I2)"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "tiap gerak",
+   "sfx": [
+    "swell"
+   ]
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "toolkit/kamera/Camera25D.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/kamera/Camera25D.tsx"
+  },
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/kamera/camera25d.js"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 30,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/Camera25D.json"
+ },
+ "catatan": "BEKU di toolkit/README.md; digantikan adaptor/inti/kamera_inti.js (I2, matematika sama untuk HF dan Remotion)."
+}

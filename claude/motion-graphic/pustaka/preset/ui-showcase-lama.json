@@ -1,0 +1,124 @@
+{
+ "id": "ui-showcase-lama",
+ "nama": "UI showcase (template HF lama)",
+ "kategori": "ui",
+ "fungsi": "FullStageCutaway + ContinuousCameraDrift + ArcCursor: tangkapan layar penuh dengan drift kamera dan kursor busur.",
+ "kapan": [
+  "demo produk di segmen MG"
+ ],
+ "parameter": {
+  "headline": {
+   "tipe": "teks",
+   "default": "Lihat hasilnya langsung",
+   "arti": "Judul"
+  },
+  "screenshot": {
+   "tipe": "teks",
+   "default": "assets/placeholder.png",
+   "arti": "Tangkapan layar"
+  },
+  "showCursor": {
+   "tipe": "boolean",
+   "default": true,
+   "arti": "Tampilkan kursor"
+  },
+  "targetX": {
+   "tipe": "angka",
+   "default": 0.68,
+   "arti": "Titik klik X",
+   "rentang": [
+    0.05,
+    0.95
+   ]
+  },
+  "targetY": {
+   "tipe": "angka",
+   "default": 0.58,
+   "arti": "Titik klik Y",
+   "rentang": [
+    0.05,
+    0.95
+   ]
+  },
+  "clickAt": {
+   "tipe": "angka",
+   "default": 2.6,
+   "arti": "Detik klik",
+   "rentang": [
+    1.3,
+    5.0
+   ]
+  },
+  "seed": {
+   "tipe": "angka",
+   "default": 1,
+   "arti": "Biji hesitasi",
+   "rentang": [
+    1,
+    99
+   ]
+  },
+  "fontFamily": {
+   "tipe": "pilihan",
+   "default": "Inter",
+   "arti": "Huruf",
+   "pilihan": [
+    "Inter",
+    "Poppins",
+    "Montserrat",
+    "Outfit",
+    "Playfair Display",
+    "EB Garamond"
+   ]
+  },
+  "surface": {
+   "tipe": "warna",
+   "default": "#F3F3F3",
+   "arti": "Permukaan"
+  },
+  "ink": {
+   "tipe": "warna",
+   "default": "#111111",
+   "arti": "Warna teks"
+  },
+  "accent": {
+   "tipe": "warna",
+   "default": "#8A8A8A",
+   "arti": "Warna aksen"
+  }
+ },
+ "events": [
+  {
+   "kelas": "objek.ui",
+   "kapan": "klik kursor",
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "kelas": "kamera.drift",
+   "kapan": "drift"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/ui-showcase/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/hyperframes/README.md (EDITORIAL_SAAS)"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 45,
+ "asal": "pabrik",
+ "duplikat": [
+  "ui-kartu-25d"
+ ],
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Komponen Remotion sumbernya tidak ada di worktree ini."
+}

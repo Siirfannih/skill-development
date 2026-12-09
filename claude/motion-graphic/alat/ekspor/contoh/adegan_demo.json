@@ -1,0 +1,20 @@
+{
+  "_tentang": "Adegan demo untuk ke_ae_jsx.py: tiga lapis pada kedalaman berbeda, push-in C02, orbit L01 + rack focus L02 tumpang tindih (saluran berbeda), rack zoom L03. Angka parameter = bawaan/rentang di spec/kamera-preset.json; bukaan 40 px = asumsi demo.",
+  "nama": "demo_kamera_mg",
+  "lebar": 1920, "tinggi": 1080, "fps": 24, "durasi": 6.0,
+  "kamera": {
+    "awal": {"lensa": 50, "bukaan": 40},
+    "gerak": [
+      {"preset": "C02", "mulai": 0.3, "durasi": 1.5, "param": {"zoom": 1.1}},
+      {"preset": "L01", "mulai": 2.0, "durasi": 3.0, "param": {"sudut": 12}},
+      {"preset": "L02", "mulai": 2.5, "durasi": 1.0, "param": {"fokus": 3900}},
+      {"preset": "L03", "mulai": 5.2, "durasi": 0.6, "param": {"lensa": 35}}
+    ]
+  },
+  "lapis": [
+    {"nama": "latar", "jenis": "solid", "warna": "#1D2433", "z": 1500, "kompensasi": true, "overscan": 1.12},
+    {"nama": "kartu", "jenis": "solid", "warna": "#F4F1EA", "lebar": 640, "tinggi": 360, "x": 380, "y": 40, "z": 400, "ry": -8},
+    {"nama": "judul", "jenis": "teks", "teks": "3 bulan", "ukuran": 140, "warna": "#E7F331", "y": -60, "z": 0}
+  ],
+  "marker": [{"t": 2.5, "teks": "rack focus ke latar"}]
+}

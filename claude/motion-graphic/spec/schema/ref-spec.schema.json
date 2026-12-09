@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ref-spec.schema.json",
+  "title": "REF-SPEC data: spesifikasi terukur hasil bedah referensi",
+  "description": "Tiap baris: [aspek, target, toleransi, cara_cek]. cara_cek = nama skrip/meteran (awalan 'skrip:' atau 'gerbang:') atau 'mata'. Mesin-baca; tidak berisi kode engine.",
+  "type": "object",
+  "required": ["versi", "proyek", "resolusi", "fps", "sumber", "peran_referensi", "perintah", "keputusan_pemilik", "peran"],
+  "additionalProperties": false,
+  "properties": {
+    "versi": {"type": "string"},
+    "proyek": {"type": "string"},
+    "resolusi": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+    "fps": {"type": "number", "exclusiveMinimum": 0, "description": "fps proyek; alat membaca fps dari media, nilai ini hanya keterangan"},
+    "sumber": {"type": "string"},
+    "peran_referensi": {"type": "object", "additionalProperties": {"type": "string"}},
+    "perintah": {"type": "object", "description": "kode cara ukur (Cn) ke perintah", "additionalProperties": {"type": "string"}},
+    "keputusan_pemilik": {"type": "array", "items": {"type": "string"}, "description": "keputusan yang memenangkan konflik antar-referensi"},
+    "peran": {
+      "type": "object",
+      "required": ["editing", "subtitle", "motion"],
+      "additionalProperties": false,
+      "properties": {
+        "editing": {"$ref": "#/$defs/baris_daftar"},
+        "subtitle": {"$ref": "#/$defs/baris_daftar"},
+        "motion": {"$ref": "#/$defs/baris_daftar"}
+      }
+    }
+  },
+  "$defs": {
+    "baris_daftar": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/baris"}},
+    "baris": {
+      "type": "object",
+      "required": ["id", "aspek", "target", "toleransi", "cara_cek", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[ESM][0-9]+$"},
+        "aspek": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1},
+        "toleransi": {"type": "string"},
+        "cara_cek": {"type": "string", "pattern": "^(mata|(skrip|gerbang):.+)$"},
+        "status": {"enum": ["target", "informasi", "diganti_keputusan"], "description": "target = dicek; informasi = pembanding, tidak memblokir; diganti_keputusan = angka referensi dikalahkan keputusan pemilik"},
+        "catatan": {"type": "string"}
+      }
+    }
+  }
+}

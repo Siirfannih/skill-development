@@ -1,0 +1,109 @@
+{
+ "id": "kamera-th-punch",
+ "nama": "Kamera talking head: snap punch (C09)",
+ "kategori": "kamera",
+ "fungsi": "Punch-in cepat 1,8x selama 0,267 dtk lalu kembali, di kata sapaan atau vonis; opsional push C02 pelan di awal shot.",
+ "kapan": [
+  "menyapa penonton ('kamu')",
+  "kata vonis singkat (rel slam 4 f)"
+ ],
+ "jangan": [
+  "lebih dari 1 punch per 2 dtk",
+  "subjek jauh dari pusat bingkai (C09 berporos di pusat)"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage"
+ ],
+ "parameter": {
+  "punch": {
+   "tipe": "json",
+   "default": "[1.0, 2.6]",
+   "arti": "Waktu punch C09 (JSON array dtk; di kata sapaan/vonis)"
+  },
+  "push_awal": {
+   "tipe": "angka",
+   "default": 1.06,
+   "arti": "Push-in C02 pelan di awal shot (tegangan; 0 = tanpa)",
+   "rentang": [
+    0,
+    1.15
+   ],
+   "sumber_angka": "spec/kamera-preset.json C02 zoom 1,05-1,15 (0 = mati)"
+  },
+  "footage": {
+   "tipe": "media",
+   "default": "assets/footage.svg",
+   "arti": "Footage (subjek di pusat bingkai: C09 berporos di pusat)"
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render (samakan dengan --fps)",
+   "rentang": [
+    12,
+    60
+   ],
+   "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+  }
+ },
+ "keyframe": {
+  "rujuk_kamera": [
+   "C09",
+   "C02"
+  ]
+ },
+ "events": [
+  {
+   "kelas": "kamera.punch",
+   "kapan": "awal tiap C09",
+   "sfx": [
+    "whoosh_pendek",
+    "thump"
+   ],
+   "per": "per_gerak"
+  },
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "C02 awal shot (bila push_awal >= 1,05)",
+   "sfx": [
+    "swell"
+   ],
+   "per": "sekali"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/kamera-th-punch/index.html",
+   "status": "jalan",
+   "asal": "native"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "demo": {
+  "mp4": "pustaka/demo/kamera-th-punch.mp4",
+  "strip": "pustaka/demo/kamera-th-punch-strip.jpg",
+  "events": "pustaka/demo/kamera-th-punch.events.json",
+  "dibuat": "2026-12-10",
+  "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+  "log": "pustaka/bukti/demo/kamera-th-punch.log",
+  "md5_mp4": "1eda2994f224bafd71e5a2a0d5a16b75"
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C09"
+  }
+ ],
+ "status": "siap",
+ "tingkat_jadi": 80,
+ "asal": "native",
+ "duplikat": [
+  "transisi-cut-in-punch"
+ ],
+ "catatan": "Beda dengan transisi-cut-in-punch: punch ini kembali sendiri (gerak), cut-in menahan bingkai rapat (potong)."
+}

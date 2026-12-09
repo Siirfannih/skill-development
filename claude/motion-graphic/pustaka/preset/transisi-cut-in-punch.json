@@ -1,0 +1,166 @@
+{
+ "id": "transisi-cut-in-punch",
+ "nama": "Cut-in punch (jump-zoom potong keras)",
+ "kategori": "transisi",
+ "fungsi": "Potong keras 0 frame dari bingkai lebar ke bingkai rapat pada footage yang sama (truck ke titik fokus + zoom), opsional napas C19 dan potong kembali ke lebar.",
+ "kapan": [
+  "ganti skala sebagai tanda baca di talking head panjang",
+  "awal frasa penekanan (potong 4-6 f sebelum kata, D E4)",
+  "keluar dari set MG ke footage penuh (edl 26,1)"
+ ],
+ "jangan": [
+  "jump-zoom beruntun tanpa tujuan (R13 1:34-1:46: 7 jump-zoom tanpa bunyi, tetap statis)",
+  "skala yang sama dengan potongan sebelumnya"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage"
+ ],
+ "parameter": {
+  "potong": {
+   "tipe": "angka",
+   "default": 1.0,
+   "arti": "Waktu cut-in ke bingkai rapat (dtk; taruh 4-6 f sebelum kata pertama frasa, D E4)",
+   "rentang": [
+    0.2,
+    3
+   ],
+   "sumber_angka": "D E4 potongan mendahului kata 4-6 f"
+  },
+  "kembali": {
+   "tipe": "angka",
+   "default": 2.6,
+   "arti": "Waktu cut-out ke bingkai lebar (dtk; 0 = tidak kembali)",
+   "rentang": [
+    0,
+    3.9
+   ]
+  },
+  "zoom": {
+   "tipe": "angka",
+   "default": 1.4,
+   "arti": "Skala bingkai rapat (1,15-1,8)",
+   "rentang": [
+    1.15,
+    1.8
+   ],
+   "sumber_angka": "asumsi implementer: 1,15 (C02 maks) - 1,8 (C09) spec/kamera-preset.json; E/D tidak memberi angka jump-zoom"
+  },
+  "fokus_x": {
+   "tipe": "angka",
+   "default": 57,
+   "arti": "Titik fokus x (% lebar; wajah/benda yang dibicarakan)",
+   "rentang": [
+    0,
+    100
+   ]
+  },
+  "fokus_y": {
+   "tipe": "angka",
+   "default": 40,
+   "arti": "Titik fokus y (% tinggi)",
+   "rentang": [
+    0,
+    100
+   ]
+  },
+  "napas": {
+   "tipe": "boolean",
+   "default": true,
+   "arti": "Napas kamera C19 di bingkai rapat"
+  },
+  "footage": {
+   "tipe": "media",
+   "default": "assets/footage.svg",
+   "arti": "Footage"
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render (samakan dengan --fps)",
+   "rentang": [
+    12,
+    60
+   ],
+   "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+  }
+ },
+ "keyframe": {
+  "rujuk_kamera": [
+   "C19"
+  ],
+  "satuan_t": "dtk",
+  "lintasan": {
+   "kamera": [
+    {
+     "t": 0,
+     "zoom": 1
+    },
+    {
+     "t": 1.0,
+     "zoom": 1.4,
+     "ease": "lompat"
+    },
+    {
+     "t": 2.6,
+     "zoom": 1,
+     "ease": "lompat"
+    }
+   ]
+  },
+  "catatan": "kunci manual rig (lompat + potong), kelas kamera.jump_zoom"
+ },
+ "events": [
+  {
+   "kelas": "kamera.jump_zoom",
+   "kapan": "frame potong masuk dan potong kembali",
+   "sfx": [
+    "whoosh_pendek",
+    "thump"
+   ],
+   "per": "per_gerak"
+  },
+  {
+   "kelas": "kamera.drift",
+   "kapan": "napas C19 di bingkai rapat (tak berbunyi)",
+   "per": "sekali"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/transisi-cut-in-punch/index.html",
+   "status": "jalan",
+   "asal": "native"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "demo": {
+  "mp4": "pustaka/demo/transisi-cut-in-punch.mp4",
+  "strip": "pustaka/demo/transisi-cut-in-punch-strip.jpg",
+  "events": "pustaka/demo/transisi-cut-in-punch.events.json",
+  "dibuat": "2026-12-10",
+  "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+  "log": "pustaka/bukti/demo/transisi-cut-in-punch.log",
+  "md5_mp4": "0a916cfb229173bbe3293afd0f334fee"
+ },
+ "sumber": [
+  {
+   "jenis": "audit",
+   "rujukan": "audit-claude-2026-12-10/E-sound-transisi.md §6.3 kamera.punch/jump-zoom"
+  },
+  {
+   "jenis": "referensi",
+   "rujukan": "edl 26,1 punch-in hard cut (D a5)"
+  }
+ ],
+ "status": "siap",
+ "tingkat_jadi": 80,
+ "asal": "native",
+ "pakai_bersama": [
+  "kamera-th-push-halus"
+ ]
+}

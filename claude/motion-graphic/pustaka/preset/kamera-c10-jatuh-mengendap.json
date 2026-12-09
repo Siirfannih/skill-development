@@ -1,0 +1,79 @@
+{
+ "id": "kamera-c10-jatuh-mengendap",
+ "nama": "C10 jatuh mengendap",
+ "kategori": "transisi",
+ "fungsi": "adegan baru jatuh vertikal dan mengendap, roll ikut meluruh (rig kamera I2).",
+ "kapan": [
+  "adegan baru jatuh ke tempatnya"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 1.333,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#C10.durasi",
+   "rentang": [
+    1.333,
+    1.333
+   ]
+  },
+  "jatuh": {
+   "tipe": "angka",
+   "default": 0.15,
+   "arti": "jatuh",
+   "sumber_angka": "spec/kamera-preset.json#C10.jatuh",
+   "rentang": [
+    0.1,
+    0.3
+   ]
+  },
+  "roll": {
+   "tipe": "angka",
+   "default": 4,
+   "arti": "roll",
+   "sumber_angka": "spec/kamera-preset.json#C10.roll",
+   "rentang": [
+    0,
+    6
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "transisi.gerak",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak",
+   "sfx": [
+    "whoosh"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C10\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C10"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "C10"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C10: masuk vertikal meluruh selama 40 f + roll <= 6 derajat meluruh. Jarak jatuh 0.1-0.3 tinggi frame = asumsi (V1 tidak memberi angka)"
+}

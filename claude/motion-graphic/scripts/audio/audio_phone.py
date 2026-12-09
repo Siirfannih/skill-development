@@ -1,4 +1,4 @@
-"""v16 audio QA: does every SFX survive a phone speaker at 20 / 50 / 100 % volume, is the VO always clear,
+"""DEPRECATED (references/audio-editor.md §5; KEPUTUSAN #10: audio tidak diuji di HP; pakai scripts/gerbang/g01_g10_audio.py). v16 audio QA: does every SFX survive a phone speaker at 20 / 50 / 100 % volume, is the VO always clear,
 and is any SFX harsh (2–6 kHz)?  Uses render/mix.wav + stems + render/cues.json.
 
 Phone model: mono, 4th-order HPF 320 Hz (small speakers reproduce almost nothing below), LPF 11 kHz.

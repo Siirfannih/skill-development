@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mix_check.py: gerbang audio berbasis stem. Mengukur yang tidak dilihat audio_phone.py (yang hanya mengukur kejelasan VO).
+"""mix_check.py (DEPRECATED, bukan penentu serah: references/audio-editor.md §5; pakai scripts/gerbang/g01_g10_audio.py G3, G6-G9): gerbang audio lama berbasis stem.
 
 Pakai: python3 mix_check.py --root <folder berisi stem_vo.wav stem_music.wav stem_sfx.wav mix.wav [cues.json]> [--izinkan-bed]
        python3 mix_check.py --selftest

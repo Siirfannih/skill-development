@@ -1,0 +1,31 @@
+{
+ "fps": 24,
+ "durasi": 2,
+ "sumber_ekspor": "adaptor/hyperframes/events_export.js",
+ "segmen": [
+  {
+   "t0": 0,
+   "t1": 2,
+   "jenis": "talking_head",
+   "catatan": "#segmen"
+  }
+ ],
+ "events": [
+  {
+   "frame": 18,
+   "t": 0.75,
+   "kelas": "transisi.flash",
+   "lapis": "transisi",
+   "v_max_frame": 18,
+   "durasi_gerak": 0.0833,
+   "ease": "expo.out",
+   "teks": "vonis: bukan lagi",
+   "sumber": "main:tween#3 #penanda",
+   "id": "ev-001",
+   "wajib_bunyi": true
+  }
+ ],
+ "catatan_ekspor": [
+  "struktur tidak ditandai ([data-mg-babak]/[data-mg-engsel] atau --struktur): meteran G10 akan minta struktur"
+ ]
+}

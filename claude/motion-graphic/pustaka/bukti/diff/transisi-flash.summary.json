@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "pass": true,
+ "reference": "/home/irfan/work/i5-r2h/remotion/out/FlashKilat.mp4",
+ "yours": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/hf.mp4",
+ "mode": "video",
+ "window": [ 0, 2 ],
+ "thresholds": { "mean": 0.95, "p05": 0.85, "cell": 0.75 },
+ "ssim": { "frames": 48, "mean": 0.9968, "p05": 0.9965, "min": 0.9965, "cell_p05": 0.979 },
+ "missing_content": {
+  "share": 0,
+  "spans": [],
+  "pass": true,
+  "texture": {
+   "share": 0,
+   "spans": []
+  }
+ },
+ "worst": [
+  {
+   "t": 0.083,
+   "frame": 2,
+   "ssim": 0.9965,
+   "cell": {
+    "roi": [ 960, 270, 480, 270 ],
+    "ssim": 0.979,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/worst-01-cell.png"
+   }
+  },
+  {
+   "t": 0.583,
+   "frame": 14,
+   "ssim": 0.9965,
+   "cell": {
+    "roi": [ 960, 270, 480, 270 ],
+    "ssim": 0.979,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/worst-02-cell.png"
+   }
+  },
+  {
+   "t": 1.083,
+   "frame": 26,
+   "ssim": 0.9967,
+   "cell": {
+    "roi": [ 960, 270, 480, 270 ],
+    "ssim": 0.979,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/worst-03-cell.png"
+   }
+  },
+  {
+   "t": 1.583,
+   "frame": 38,
+   "ssim": 0.9967,
+   "cell": {
+    "roi": [ 960, 270, 480, 270 ],
+    "ssim": 0.979,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/worst-04-cell.png"
+   }
+  }
+ ],
+ "cuts": {
+  "reference": [ 0.75, 0.833 ],
+  "yours": [ 0.75, 0.833 ],
+  "missing": [],
+  "extra": [],
+  "not_cuts": [],
+  "pass": true
+ },
+ "duration": { "reference": 2, "yours": 2, "pass": true },
+ "sound": { "original": false, "yours": false, "pass": true },
+ "sheet": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/worst.jpg",
+ "log": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/ssim.log",
+ "frames": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-flash/kilat/frames.tsv",
+ "warnings": [],
+ "_meta": { "version": "0.9.99", "latestVersion": "0.10.28", "updateAvailable": true, "checkedAt": "2026-12-09T18:00:22.070Z" }
+}

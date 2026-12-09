@@ -1,9 +1,11 @@
-# Fase 2 · Beat, Makna B-Roll & Audit Kode Pra-Render
+# Langkah 3-4 · Beat, makna B-roll, dan audit kode pra-render
+
+Kapan dan kenapa (komposisi, ritme, kamera, transisi): `buku-editor.md` §3–6. File ini berisi cara kerjanya.
 
 Sebagian besar revisi berulang lahir karena model baru sadar cacat warna, posisi, FPS, atau tumpang-tindih *setelah* render penuh. Fase ini mengunci makna visual per kalimat dan memaksa **audit kode sebelum renderer dijalankan**.
 
 ## 1. Tabel Beat Sebelum Kode
-Tulis tabel ringkas di `DECISIONS.md` / beat map proyek dengan 3 kolom wajib per adegan:
+Peta beat: `peta-beat.md`. Tulis tabel ringkas di `DECISIONS.md` / beat map proyek dengan 3 kolom wajib per adegan:
 1. **Kalimat yang diucapkan & rentang waktu** (mengacu pada transkrip VO yang sudah dikunci, bukan draf lama).
 2. **Makna visual & B-roll literal (`VIS-02`):** apa yang tampil di layar dan bagaimana ia langsung menjelaskan kalimat tersebut.
 3. **Sumber aset & mode tampilan:** apakah full-bleed, split-screen, UI produk asli, atau tipografi di atas wajah.
@@ -14,10 +16,11 @@ Aturan keras isi visual:
 - **UI produk asli:** ambil komponen nyata dari repo (`UI/tuntunly-canvas-v16/`, `projects/tuntunly-canvas-remake/remotion/src/blok/`) dan pastikan isi layar sesuai topik kalimat yang diucapkan.
 
 ## 2. Tipografi, Coretan & Kamera
-- Gunakan `:root` dan CSS dari `taste/<slug>/index.html`. Satu sistem huruf utama plus maksimal satu huruf aksen ber-peran tetap (misal tulisan tangan).
+- Gunakan `:root` dan CSS dari `taste/<slug>/index.html`. Huruf mengikuti matriks peran di `teks.md` (Display, Aksen, Subtitle, Mikroteks; satu keluarga per peran, peran tetap). Subtitle: y 86 % + bayangan lembut (KEPUTUSAN #4).
 - **Kontras latar terang vs gelap:** warna tinta teks di dinding terang harus punya kontras tinggi tanpa mengandalkan bayangan gelap raksasa/halo; warna cerah hanya di latar gelap atau di atas video/panel redup.
 - **Keseragaman tekstur coretan:** jika teks memakai tulisan tangan, coretan/panah/lingkaran wajib memakai goresan *hand-drawn* bertekstur sepadan — bukan garis vektor lurus tipis mekanis.
 - **Teks mengikuti elemen target:** highlight, garis bawah, atau coretan harus berada di dalam wadah elemen teksnya sendiri (CSS/transform relatif), bukan koordinat absolut terpisah.
+- **Kamera:** preset dan keyframe di `kamera.md` dan `spec/kamera-preset.json`.
 - **Kamera mengalir & terbaca di HP:** fokus UI/teks harus cukup besar di layar 360 px tanpa menyisakan bidang kosong `> 60%`; teks hero tidak boleh tertutup kepala atau bertabrakan dengan subtitle.
 
 ## 3. Audit Kode Pra-Render (Wajib Sebelum Render Penuh)
@@ -25,5 +28,17 @@ Periksa langsung dari berkas sumber dan aset sebelum menjalankan render video pe
 1. **Audit Kontras Warna vs Latar:** cek nilai hex warna teks di kode terhadap warna piksel area latar pada 1 still sumber; tolak kombinasi kontras rendah sebelum render.
 2. **Audit Struktur B-Roll & Anchor Aksen:** pastikan nol B-roll kartu melayang tanpa alasan dan semua highlight/coretan menempel pada DOM/grup teks targetnya.
 3. **Audit Timeline Tween & Transisi ↔ SFX:** cek tidak ada dua animasi kamera/efek (misal fisheye vs zoom-out) yang durasinya bertabrakan di tengah jalan, serta cocokkan 100% timestamp transisi/flash visual dengan daftar cue di skrip mix audio.
-4. **Audit FPS & Kualitas Klip Sumber (`ffprobe`):** pastikan tidak ada klip B-roll ber-FPS ganjil (misal `18 fps` dengan frame ganda tiap 4 frame) yang masuk mentah ke timeline `24/30 fps` tanpa dedup/interpolasi gerak.
-5. **Audit Gate Tampilan HTML (`measure.mjs`):** jika memakai komponen berbasis HTML/CSS (`taste/` atau blok UI), jalankan `node tools/taste/measure.mjs` atau snapshot still awal untuk memastikan nol font gagal muat, nol kotak kosong, dan nol *edge clipping* saat kamera bergerak.
+4. **Audit FPS & Kualitas Klip Sumber (`ffprobe`):** pastikan tidak ada klip B-roll ber-FPS ganjil (misal `18 fps` dengan frame ganda tiap 4 frame) yang masuk mentah ke timeline (fps proyek dibaca dari media, mis. 24 untuk Tuntunly) tanpa dedup/interpolasi gerak.
+5. **Tonton di skala layar HP** (teks, subtitle, UI, komposisi; `scripts/gerbang/keterbacaan_hp.py` mengukur, mata memutuskan).
+6. **Audit tampilan HTML (`measure.mjs`):** jika memakai komponen berbasis HTML/CSS (`taste/` atau blok UI), jalankan `node tools/taste/measure.mjs` atau snapshot still awal untuk memastikan nol font gagal muat, nol kotak kosong, dan nol *edge clipping* saat kamera bergerak.
+
+## 4. Kata gaya brief jadi keputusan yang bisa dilihat (NEGATIF 3)
+Dipakai tanpa referensi; dengan referensi, terjemahan dari ref-spec.
+| Kata | Terjemahan visual |
+|---|---|
+| "premium" | ruang kosong, satu fokus, hierarki jelas, sedikit elemen |
+| "kedalaman" | skala, oklusi, parallax dulu; bayangan dan blur menyusul sebagai bagian satu sistem material |
+| "Apple" / "bersih" | huruf sans presisi, ruang negatif, satu aksen, gerak halus tanpa bounce |
+| "energik" | potongan pendek, kata per kata, transisi bervariasi 1-5 frame, SFX menempel |
+| "editorial" | skala huruf ekstrem, teks di belakang subjek, satu aksen script |
+Tulis terjemahan di `DECISIONS.md` sebelum mendesain.

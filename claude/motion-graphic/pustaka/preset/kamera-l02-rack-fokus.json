@@ -1,0 +1,62 @@
+{
+ "id": "kamera-l02-rack-fokus",
+ "nama": "L02 rack fokus",
+ "kategori": "kamera",
+ "fungsi": "bidang fokus pindah dari satu kedalaman ke kedalaman lain (rig kamera I2).",
+ "kapan": [
+  "memindahkan perhatian antar lapis tanpa memotong (teks depan -> subjek -> latar)"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 1.0,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#L02.durasi",
+   "rentang": [
+    0.4,
+    2.0
+   ]
+  },
+  "fokus": {
+   "tipe": "angka",
+   "default": null,
+   "arti": "fokus",
+   "sumber_angka": "spec/kamera-preset.json#L02.fokus"
+  }
+ },
+ "events": [
+  {
+   "kelas": "kamera.drift",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"L02\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#L02"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "L02"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: After Effects Depth of Field: Focus Distance dikeyframe (rack focus). Rentang durasi = asumsi I2"
+}

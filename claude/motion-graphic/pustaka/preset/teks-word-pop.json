@@ -1,0 +1,75 @@
+{
+ "id": "teks-word-pop",
+ "nama": "Kata pop (T19)",
+ "kategori": "teks",
+ "fungsi": "Kata per kata pop skala (TeksBlok T19).",
+ "kapan": [
+  "penekanan per kata di MG"
+ ],
+ "parameter": {
+  "text": {
+   "tipe": "teks",
+   "default": "Kata utama lalu reaksi",
+   "arti": "Teks"
+  },
+  "size": {
+   "tipe": "angka",
+   "default": 11,
+   "arti": "Ukuran teks (% sisi pendek)",
+   "rentang": [
+    3,
+    30
+   ]
+  },
+  "fontFamily": {
+   "tipe": "pilihan",
+   "default": "Inter",
+   "arti": "Huruf",
+   "pilihan": [
+    "Inter",
+    "Poppins",
+    "Montserrat",
+    "Outfit",
+    "Playfair Display",
+    "EB Garamond"
+   ]
+  },
+  "ink": {
+   "tipe": "warna",
+   "default": "#111111",
+   "arti": "Warna teks"
+  },
+  "background": {
+   "tipe": "warna",
+   "default": "#00000000",
+   "arti": "Latar"
+  }
+ },
+ "events": [
+  {
+   "kelas": "teks.blok_muncul",
+   "kapan": "kata pertama",
+   "sfx": [
+    "tick"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/text-word-pop/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/hyperframes/README.md"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 50,
+ "asal": "pabrik",
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan."
+}

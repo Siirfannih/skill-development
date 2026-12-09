@@ -1,0 +1,20 @@
+{
+  "versi": 1,
+  "nama": "subtitle_albertusaxel",
+  "_tentang": "Gaya subtitle netral untuk ekspor editor (ke_capcut.py). Angka dari spec/ref-spec/tuntunly.json grup S dan references/teks.md (KEPUTUSAN-IRFAN #4). Bila pustaka/preset punya preset subtitle, pakai itu lewat --gaya; berkas ini hanya bawaan sampai paket I5 menyediakannya.",
+  "warna": "#E7F331",
+  "warna_sumber": "S1: pembanding alb #E7F331 (status informasi; warna proyek R13 boleh menggantikan)",
+  "tebal": true,
+  "miring": true,
+  "huruf_kecil": true,
+  "buang_tanda_baca": true,
+  "gaya_sumber": "S2 + references/teks.md: bold italic, huruf kecil semua tanpa tanda baca",
+  "y_pusat": 0.86,
+  "y_sumber": "S10: pusat y = 86 % H, +/-2 %",
+  "tinggi_font_frac": 0.0333,
+  "tinggi_font_sumber": "S8: font-size 34-38 px @1080 -> 36/1080",
+  "bayangan": {"warna": "#000000", "opasitas": 0.6, "blur_px_1080": 6, "jarak_px_1080": 2, "sudut": -45},
+  "bayangan_sumber": "S11: bayangan lembut gelap blur ~6 px, opasitas ~60 %; jarak dan sudut = asumsi I7",
+  "animasi": "hard cut (tanpa animasi masuk/keluar)",
+  "animasi_sumber": "S7"
+}

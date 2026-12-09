@@ -1,0 +1,41 @@
+{
+ "id": "kamera-spatial-anchor",
+ "nama": "Spatial anchor camera (2D)",
+ "kategori": "kamera",
+ "fungsi": "Satu kamera 2D bergerak di atas satu dunia, berpindah antar jangkar (kartu 39, 63, 65).",
+ "kapan": [
+  "panggung UI dengan kamera virtual"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "tiap perpindahan jangkar",
+   "sfx": [
+    "swell"
+   ]
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/kamera/SpatialAnchorCamera.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/kamera/SpatialAnchorCamera.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 40,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/SpatialAnchorCamera.json"
+ },
+ "catatan": "Digantikan rig I2 (adaptor/hyperframes/kamera.js + adaptor/remotion/Kamera.tsx); simpan sebagai rujukan."
+}

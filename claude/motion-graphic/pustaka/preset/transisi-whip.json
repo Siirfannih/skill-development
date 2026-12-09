@@ -1,0 +1,197 @@
+{
+  "id": "transisi-whip",
+  "nama": "Whip pan (strip/tumpang)",
+  "kategori": "transisi",
+  "fungsi": "Sentak menyamping 4-12 f dengan blur arah, regang, dan geser RGB dari kecepatan; adegan lama dan baru satu pita (strip) atau baru meluncur di atas (tumpang).",
+  "kapan": [
+    "lompat tempat atau waktu",
+    "ganti topik dengan energi naik (buku-editor bab 6)",
+    "sambungan antar bukti cepat"
+  ],
+  "jangan": [
+    "saat kata yang lewat adalah punchline (tak terbaca)",
+    "berturut-turut dengan whip lain",
+    "sebagai pengganti hard cut tanpa alasan"
+  ],
+  "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+  ],
+  "parameter": {
+    "fps": {
+      "tipe": "bulat",
+      "default": 24,
+      "arti": "FPS render (samakan dengan --fps)",
+      "rentang": [
+        12,
+        60
+      ],
+      "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    },
+    "mulai": {
+      "tipe": "angka",
+      "default": 0.75,
+      "arti": "Mulai whip (dtk)",
+      "rentang": [
+        0,
+        1.5
+      ]
+    },
+    "frames": {
+      "tipe": "bulat",
+      "default": 8,
+      "arti": "Panjang whip (frame @30, diskalakan ke fps)",
+      "rentang": [
+        4,
+        12
+      ],
+      "sumber_angka": "ae-primitives presets.ts DURASI.whip 8 f @30; sii whip 4-6 f (D a5)"
+    },
+    "arah": {
+      "tipe": "pilihan",
+      "default": "left",
+      "arti": "Arah konten bergeser",
+      "pilihan": [
+        "left",
+        "right",
+        "up",
+        "down"
+      ]
+    },
+    "kekuatan": {
+      "tipe": "pilihan",
+      "default": "normal",
+      "arti": "Kekuatan",
+      "pilihan": [
+        "lembut",
+        "normal",
+        "keras"
+      ]
+    },
+    "gaya": {
+      "tipe": "pilihan",
+      "default": "strip",
+      "arti": "Gaya",
+      "pilihan": [
+        "strip",
+        "tumpang"
+      ]
+    },
+    "chroma": {
+      "tipe": "boolean",
+      "default": true,
+      "arti": "Geser RGB tipis di puncak"
+    },
+    "teks_a": {
+      "tipe": "teks",
+      "default": "ADEGAN A",
+      "arti": "Teks adegan lama"
+    },
+    "teks_b": {
+      "tipe": "teks",
+      "default": "ADEGAN B",
+      "arti": "Teks adegan baru"
+    },
+    "latar_a": {
+      "tipe": "warna",
+      "default": "#EDE8DD",
+      "arti": "Latar adegan lama"
+    },
+    "latar_b": {
+      "tipe": "warna",
+      "default": "#15171C",
+      "arti": "Latar adegan baru"
+    },
+    "media_a": {
+      "tipe": "json",
+      "default": "",
+      "arti": "Gambar adegan lama (opsional, path dalam proyek)"
+    },
+    "media_b": {
+      "tipe": "json",
+      "default": "",
+      "arti": "Gambar adegan baru (opsional, path dalam proyek)"
+    }
+  },
+  "keyframe": {
+    "satuan_t": "relatif",
+    "lintasan": {
+      "adegan": [
+        {
+          "t": 0,
+          "geser_lebar": 0
+        },
+        {
+          "t": 1,
+          "geser_lebar": 1,
+          "ease": "whip"
+        }
+      ]
+    },
+    "catatan": "blur/regang/RGB = fungsi kecepatan per frame (shutter 200 derajat), puncak di tengah"
+  },
+  "events": [
+    {
+      "kelas": "transisi.whip",
+      "kapan": "awal whip; v_max di tengah (strip) atau awal (tumpang)",
+      "sfx": [
+        "whoosh"
+      ],
+      "per": "sekali"
+    }
+  ],
+  "adaptor": {
+    "hyperframes": {
+      "path": "pustaka/hyperframes/transisi-whip/index.html",
+      "status": "jalan",
+      "asal": "port-r2h",
+      "catatan_terjemah": "pustaka/hyperframes/transisi-whip/TRANSLATION_NOTES.md"
+    },
+    "remotion": {
+      "path": "scripts/remotion/ae-primitives/transisi/WhipPanTransition.tsx",
+      "status": "jalan",
+      "asal": "toolkit"
+    }
+  },
+  "demo": {
+    "mp4": "pustaka/demo/transisi-whip.mp4",
+    "strip": "pustaka/demo/transisi-whip-strip.jpg",
+    "events": "pustaka/demo/transisi-whip.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/transisi-whip.log",
+    "md5_mp4": "1459fe2af00f3e5291827e87bda69201"
+  },
+  "sumber": [
+    {
+      "jenis": "ae-primitives",
+      "rujukan": "scripts/remotion/ae-primitives/transisi/WhipPanTransition.tsx"
+    },
+    {
+      "jenis": "kartu",
+      "rujukan": "scripts/remotion/ae-primitives/README.md (kartu 19.T3, 65.T2, 71.T4)"
+    },
+    {
+      "jenis": "referensi",
+      "rujukan": "sii 19,5-19,9 whip ke langit (D a5)"
+    }
+  ],
+  "status": "siap",
+  "tingkat_jadi": 85,
+  "asal": "port-r2h",
+  "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/WhipPanTransition.json"
+  },
+  "diff": {
+    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2 min-mean 0,95 / p05 0,85 / cell 0,75",
+    "asli": "PC ~/work/i5-r2h (Remotion 4.0.380, PNG bt709)",
+    "ssim_mean": 0.9965,
+    "ssim_p05": 0.9951,
+    "lulus": true,
+    "log": "pustaka/bukti/diff/transisi-whip.summary.json"
+  },
+  "catatan": "Menggantikan port lama pabrik/hyperframes/transition-whip (4 cacat: blur tanpa bantalan, tanpa RGB, tanpa tumpang, FPS 30 terkunci)."
+}

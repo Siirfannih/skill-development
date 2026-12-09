@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "mulai", "label": "Awal zoom (dtk komposisi)", "type": "number", "min": 0, "max": 2.5, "step": 0.04, "default": 1.0},
+  {"id": "durasi", "label": "Lama zoom sampai potong (dtk; C05 0,3-0,6)", "type": "number", "min": 0.3, "max": 0.6, "step": 0.01, "default": 0.45},
+  {"id": "zoom", "label": "Zoom di frame potong (C05 2-15)", "type": "number", "min": 2, "max": 15, "step": 0.5, "default": 9},
+  {"id": "footage", "label": "Adegan A (footage)", "type": "string", "default": "assets/footage.svg"},
+  {"id": "objek_teks", "label": "Isi objek yang ditembus (kata/angka/ikon teks)", "type": "string", "default": "1"},
+  {"id": "objek_ukuran", "label": "Diameter objek (% tinggi)", "type": "number", "min": 8, "max": 50, "step": 1, "default": 22},
+  {"id": "warna_objek", "label": "Warna objek = warna latar adegan B (C05)", "type": "color", "default": "#E7F331"},
+  {"id": "tinta", "label": "Warna tinta di atas objek/latar B", "type": "color", "default": "#111111"},
+  {"id": "judul_b", "label": "Teks adegan B", "type": "string", "default": "satu alur"},
+  {"id": "huruf", "label": "Huruf", "type": "string", "default": "Poppins"},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Transisi zoom-through objek</title>
+    <!-- Preset pustaka: transisi-zoom-through. Gerak = preset kamera C05 (spec/kamera-preset.json, paket I2) lewat rig
+         adaptor/hyperframes/kamera.js: dolly menembus objek di pusat bingkai, potong di puncak; adegan B berlatar warna objek.
+         Event transisi.zoom_through datang dari rig (frame potong) -> SFX riser rata-akhir + hit (spec/sfx-kelas.json).
+         Objek ditaruh di pusat bingkai karena dolly rig berporos di POI pusat. lib/mg/* dipasang oleh pasang.sh. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/kamera_inti.js"></script>
+    <script src="lib/mg/kamera.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      #kam { position: absolute; inset: 0; }
+      .isi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #objek { position: absolute; left: 50%; top: 50%; border-radius: 50%; display: grid; place-items: center;
+               transform: translate(-50%, -50%); font-weight: 800; letter-spacing: -0.03em; }
+      #b { position: absolute; inset: 0; visibility: hidden; display: grid; place-items: center; }
+      #b-teks { font-weight: 800; letter-spacing: -0.03em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="3" data-mg-segmen="talking_head">
+        <div class="mg-kamera" id="kam">
+          <div class="mg-dunia">
+            <div class="mg-lapis" data-z="0"><img class="isi" src="assets/footage.svg" data-var-src="footage" alt="" /></div>
+            <div class="mg-lapis" data-z="0"><div id="objek"></div></div>
+          </div>
+        </div>
+        <div id="b"><div id="b-teks"></div></div>
+      </div>
+    </div>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const H = document.getElementById("root").clientHeight || 1080, fps = +V.fps || 24;
+    const kf = (t) => Math.round(t * fps) / fps;
+    const DUR = 3, tl = gsap.timeline({ paused: true });
+
+    const ob = document.getElementById("objek"), dOb = V.objek_ukuran / 100 * H;
+    Object.assign(ob.style, { width: dOb + "px", height: dOb + "px", background: V.warna_objek, color: V.tinta,
+      fontFamily: V.huruf + ", Poppins, sans-serif", fontSize: (dOb * 0.62) + "px" });
+    ob.textContent = V.objek_teks;
+    const b = document.getElementById("b"), bt = document.getElementById("b-teks");
+    b.style.background = V.warna_objek;
+    Object.assign(bt.style, { color: V.tinta, fontFamily: V.huruf + ", Poppins, sans-serif", fontSize: (0.16 * H) + "px" });
+    bt.textContent = V.judul_b;
+
+    // kamera: C05 dari spec I2 (rentang dicek rig; di luar rentang = error kecuali bebas)
+    const t0 = kf(V.mulai), tPotong = kf(V.mulai + V.durasi);
+    const kam = MGKamera.rig("#kam");
+    kam.gerak("C05", t0, { durasi: tPotong - t0, param: { zoom: +V.zoom } });
+    kam.pasang(tl, DUR);
+    // adegan B muncul di frame potong (hard cut), isi mendarat 0,3 dtk tanpa overshoot
+    tl.set(b, { visibility: "visible" }, tPotong);
+    tl.set("#kam", { visibility: "hidden" }, tPotong);
+    tl.fromTo(bt, { scale: 1.18 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, tPotong);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5578 @@
+{
+ "versi": 1,
+ "_tentang": "DIBANGUN oleh pustaka/indeks.py dari pustaka/preset/*.json; jangan disunting tangan. Skema: pustaka/schema/preset.schema.json. Panduan: pustaka/README.md.",
+ "dibangun_oleh": "pustaka/indeks.py bangun",
+ "jumlah": {
+  "total": 69,
+  "status:siap": 11,
+  "kategori:subtitle": 1,
+  "kategori:teks": 9,
+  "status:kandidat": 29,
+  "status:perlu-adaptor": 29,
+  "kategori:transisi": 13,
+  "kategori:kamera": 18,
+  "kategori:ui": 5,
+  "kategori:aksen": 4,
+  "kategori:latar": 17,
+  "kategori:sfx-rangkaian": 2
+ },
+ "preset": [
+  {
+   "id": "subtitle-albertusaxel",
+   "nama": "Subtitle gaya albertusaxel",
+   "kategori": "subtitle",
+   "fungsi": "Lapisan subtitle tetap: kuning #E7F331, grotesk bold italic, huruf kecil tanpa tanda baca, 1 baris, ~3 kata per potongan, hard cut, pusat y 86 % dengan bayangan lembut. Memotong sendiri dari kata whisper.",
+   "kapan": [
+    "setiap bagian ber-VO (cakupan >= 80 % durasi VO, D S13)",
+    "video 16:9 tanpa letterbox (KEPUTUSAN #4)"
+   ],
+   "jangan": [
+    "menambah highlight kata aktif atau warna kedua (D S6)",
+    "fade/pop masuk (D S7: hard cut)",
+    "kotak latar di belakang subtitle",
+    "memindah subtitle saat bertabrakan: yang dipindah elemen lain (buku-editor bab 3)"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "kata": {
+     "tipe": "json",
+     "default": "[{\"w\": \"Jujur,\", \"t0\": 0.3, \"t1\": 0.64}, {\"w\": \"aku\", \"t0\": 0.98, \"t1\": 1.24}, {\"w\": \"dulu\", \"t0\": 1.28, \"t1\": 1.58}, {\"w\": \"ngerasa\", \"t0\": 1.62, \"t1\": 2.03}, {\"w\": \"video\", \"t0\": 2.06, \"t1\": 2.4}, {\"w\": \"kayak\", \"t0\": 2.44, \"t1\": 2.77}, {\"w\": \"gini\", \"t0\": 2.81, \"t1\": 3.12}, {\"w\": \"butuh\", \"t0\": 3.15, \"t1\": 3.49}, {\"w\": \"tim\", \"t0\": 3.53, \"t1\": 3.79}, {\"w\": \"besar.\", \"t0\": 3.83, \"t1\": 4.17}, {\"w\": \"Ternyata\", \"t0\": 4.51, \"t1\": 4.95}, {\"w\": \"cukup\", \"t0\": 4.99, \"t1\": 5.33}, {\"w\": \"satu\", \"t0\": 5.37, \"t1\": 5.67}, {\"w\": \"orang\", \"t0\": 5.71, \"t1\": 6.04}, {\"w\": \"dan\", \"t0\": 6.08, \"t1\": 6.34}, {\"w\": \"satu\", \"t0\": 6.38, \"t1\": 6.68}, {\"w\": \"alur\", \"t0\": 6.72, \"t1\": 7.02}, {\"w\": \"yang\", \"t0\": 7.06, \"t1\": 7.36}, {\"w\": \"rapi.\", \"t0\": 7.4, \"t1\": 7.7}]",
+     "arti": "Kata VO + waktu (JSON [{w,t0,t1}] dari whisper, detik komposisi)"
+    },
+    "maks_kata": {
+     "tipe": "angka",
+     "default": 3,
+     "arti": "Maks kata per potongan (D S4: median 3)",
+     "rentang": [
+      1,
+      5
+     ],
+     "sumber_angka": "D S4 median 3 (p90 <= 7)"
+    },
+    "jeda_putus": {
+     "tipe": "angka",
+     "default": 0.3,
+     "arti": "Jeda VO yang memutus potongan (dtk)",
+     "rentang": [
+      0.15,
+      0.8
+     ],
+     "sumber_angka": "asumsi implementer: potong di jeda VO; D S5 median 1,27 dtk"
+    },
+    "ekor": {
+     "tipe": "angka",
+     "default": 0.15,
+     "arti": "Tahan setelah kata terakhir bila ada jeda (dtk)",
+     "rentang": [
+      0,
+      0.5
+     ]
+    },
+    "maks_lebar": {
+     "tipe": "angka",
+     "default": 88,
+     "arti": "Lebar maks (% lebar frame; D S9 maks 90)",
+     "rentang": [
+      40,
+      90
+     ],
+     "sumber_angka": "D S9 maks <= 90 % W"
+    },
+    "offset_frame": {
+     "tipe": "bulat",
+     "default": 0,
+     "arti": "Geser awal potongan (frame; D S12 +-2)",
+     "rentang": [
+      -2,
+      2
+     ],
+     "sumber_angka": "D S12 +-2 f"
+    },
+    "warna": {
+     "tipe": "warna",
+     "default": "#E7F331",
+     "arti": "Warna (D S1 #E7F331)",
+     "sumber_angka": "D S1 #E7F331 (+-12/kanal)"
+    },
+    "huruf": {
+     "tipe": "teks",
+     "default": "Inter",
+     "arti": "Keluarga huruf (grotesk)"
+    },
+    "tebal": {
+     "tipe": "angka",
+     "default": 700,
+     "arti": "Ketebalan",
+     "rentang": [
+      600,
+      900
+     ]
+    },
+    "miring": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Italic"
+    },
+    "huruf_kecil": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Huruf kecil semua"
+    },
+    "buang_tanda_baca": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Buang tanda baca"
+    },
+    "ukuran": {
+     "tipe": "angka",
+     "default": 36,
+     "arti": "Ukuran huruf px @1080 (D S8 34-38)",
+     "rentang": [
+      30,
+      44
+     ],
+     "sumber_angka": "D S8 ~40 px kotak = huruf 34-38 px @1080"
+    },
+    "y": {
+     "tipe": "angka",
+     "default": 86,
+     "arti": "Pusat y (% tinggi; KEPUTUSAN #4: 86)",
+     "rentang": [
+      84,
+      88
+     ],
+     "sumber_angka": "KEPUTUSAN-IRFAN #4 + D S10 86 +-2 %"
+    },
+    "bayangan_blur": {
+     "tipe": "angka",
+     "default": 6,
+     "arti": "Blur bayangan px (D S11 ~6)",
+     "rentang": [
+      0,
+      12
+     ],
+     "sumber_angka": "D S11 blur ~6 px"
+    },
+    "bayangan_opasitas": {
+     "tipe": "angka",
+     "default": 0.6,
+     "arti": "Opasitas bayangan (D S11 ~0,6)",
+     "rentang": [
+      0,
+      0.9
+     ],
+     "sumber_angka": "D S11 ~60 %"
+    },
+    "footage": {
+     "tipe": "media",
+     "default": "assets/footage.svg",
+     "arti": "Footage di bawah subtitle (demo; kosongkan saat ditumpuk)"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "satuan_t": "dtk",
+    "catatan": "tanpa interpolasi: visibility diset di frame awal/akhir potongan (hard cut, D S7)"
+   },
+   "events": [],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/subtitle-albertusaxel/index.html",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "isi variabel kata dengan kata whisper [{w,t0,t1}] dalam detik komposisi; kosongkan footage bila ditumpuk di atas adegan"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/subtitle-albertusaxel.mp4",
+    "strip": "pustaka/demo/subtitle-albertusaxel-strip.jpg",
+    "events": "pustaka/demo/subtitle-albertusaxel.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/subtitle-albertusaxel.log",
+    "md5_mp4": "68e1997f40f8704f1e9ac8ada3669847"
+   },
+   "sumber": [
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/D-spek-referensi.md a4 + b2 (S1-S13)"
+    },
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/KEPUTUSAN-IRFAN-2026-12-10.md #4"
+    },
+    {
+     "jenis": "referensi",
+     "rujukan": "albertusaxel (alb): 82 potongan / 141,3 dtk"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 85,
+   "asal": "native",
+   "catatan": "Tidak mengeluarkan event SFX: subtitle menyalin VO dan tampil 84 % durasi; tick per potongan akan melanggar 'SFX hanya dengan mekanisme visual yang jelas' dan kepadatan TH (4 cue/2 dtk). KEPUTUSAN #1b (a) dipenuhi oleh teks display (teks-kinetik-*), bukan subtitle. PERLU KEPUTUSAN Irfan bila subtitle juga harus berbunyi. Ganti huruf: font selain yang dibundel HyperFrames butuh @font-face di assets/fonts."
+  },
+  {
+   "id": "teks-kinetik-belakang-subjek",
+   "nama": "Teks kinetik raksasa di belakang subjek (matte)",
+   "kategori": "teks",
+   "fungsi": "Varian teks-kinetik-raksasa dengan urutan lapis footage -> teks -> potongan subjek beralpha, sehingga kepala/badan menutup sebagian kata (teks hidup di dalam adegan, ciri taste #1 D c).",
+   "kapan": [
+    ">= 3 momen per 35 dtk teks di belakang subjek (D E11)",
+    "kata vonis yang ditaruh di belakang kepala (alb 'KONSISTEN', sii 'met')"
+   ],
+   "jangan": [
+    "matte yang transform-nya tidak identik dengan footage (bug 'dua orang' / #a-fish, buku-editor bab 6)",
+    "menutup wajah dengan teks",
+    "dipakai tanpa matte subjek nyata (hasilnya hanya teks depan)"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage"
+   ],
+   "parameter": {
+    "kata": {
+     "tipe": "json",
+     "default": "[{\"w\": \"ini\", \"t\": 0.35}, {\"w\": \"bukan\", \"t\": 0.62, \"aksen\": true}, {\"w\": \"soal\", \"t\": 0.98}, {\"w\": \"alat\", \"t\": 1.22}]",
+     "arti": "Kata + onset VO (JSON [{w,t,aksen?,u?}], t dtk komposisi; u = ukuran %H khusus)"
+    },
+    "pola_baris": {
+     "tipe": "teks",
+     "default": "1,1,2",
+     "arti": "Jumlah kata per baris, dipisah koma (mis. 2,1,1,2)"
+    },
+    "lapis": {
+     "tipe": "pilihan",
+     "default": "belakang-subjek",
+     "arti": "Lapisan",
+     "pilihan": [
+      "depan",
+      "belakang-subjek"
+     ]
+    },
+    "footage": {
+     "tipe": "media",
+     "default": "assets/footage.svg",
+     "arti": "Footage"
+    },
+    "subjek": {
+     "tipe": "media",
+     "default": "assets/subjek.svg",
+     "arti": "Matte subjek: potongan subjek beralpha, sejajar 1:1 dengan footage (PNG/WebM alpha)"
+    },
+    "x": {
+     "tipe": "angka",
+     "default": 38,
+     "arti": "Kiri tumpukan (% lebar)",
+     "rentang": [
+      0,
+      90
+     ]
+    },
+    "y": {
+     "tipe": "angka",
+     "default": 11,
+     "arti": "Atas tumpukan (% tinggi)",
+     "rentang": [
+      0,
+      90
+     ]
+    },
+    "rata": {
+     "tipe": "pilihan",
+     "default": "kiri",
+     "arti": "Rata",
+     "pilihan": [
+      "zigzag",
+      "kiri",
+      "kanan"
+     ]
+    },
+    "zigzag": {
+     "tipe": "angka",
+     "default": 5,
+     "arti": "Geser zig-zag (% lebar)",
+     "rentang": [
+      0,
+      20
+     ]
+    },
+    "ukuran": {
+     "tipe": "angka",
+     "default": 9,
+     "arti": "Ukuran kata biasa (% tinggi; D E13 5-14)",
+     "rentang": [
+      5,
+      14
+     ],
+     "sumber_angka": "D E13 5-14 % H"
+    },
+    "skala_aksen": {
+     "tipe": "angka",
+     "default": 1.55,
+     "arti": "Kali ukuran kata aksen (D E13 kontras >= 2x)",
+     "rentang": [
+      1,
+      3
+     ],
+     "sumber_angka": "D E13 kontras skala >= 2x (bawaan 1,75 x 8 = 14 % H, batas atas E13)"
+    },
+    "warna": {
+     "tipe": "warna",
+     "default": "#FFFFFF",
+     "arti": "Warna kata (D E14 putih)",
+     "sumber_angka": "D E14 putih"
+    },
+    "warna_aksen": {
+     "tipe": "warna",
+     "default": "#E7F331",
+     "arti": "Warna kata aksen (D E14 kuning #E7F331 atau kobalt #013BA2)",
+     "sumber_angka": "D E14 kuning #E7F331 (d2: satu kuning) atau kobalt #013BA2"
+    },
+    "huruf": {
+     "tipe": "teks",
+     "default": "Poppins",
+     "arti": "Huruf (D E12 sans geometris ExtraBold, mirip Poppins)",
+     "sumber_angka": "D E12 sans geometris ExtraBold (mirip Poppins)"
+    },
+    "tebal": {
+     "tipe": "angka",
+     "default": 800,
+     "arti": "Ketebalan",
+     "rentang": [
+      700,
+      900
+     ]
+    },
+    "huruf_kecil": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Huruf kecil"
+    },
+    "masuk_frame": {
+     "tipe": "bulat",
+     "default": 3,
+     "arti": "Lama masuk (frame; D E10 2-3)",
+     "rentang": [
+      2,
+      4
+     ],
+     "sumber_angka": "D E10 geser 2-3 f"
+    },
+    "geser": {
+     "tipe": "angka",
+     "default": 3,
+     "arti": "Jarak geser naik (% tinggi)",
+     "rentang": [
+      0,
+      6
+     ],
+     "sumber_angka": "asumsi implementer (D: 'geser naik pendek')"
+    },
+    "blur": {
+     "tipe": "angka",
+     "default": 10,
+     "arti": "Blur gerak awal (px @1080)",
+     "rentang": [
+      0,
+      24
+     ],
+     "sumber_angka": "asumsi implementer (D E10: dengan motion blur)"
+    },
+    "offset_frame": {
+     "tipe": "bulat",
+     "default": 0,
+     "arti": "Geser terhadap onset VO (frame; D E9 +-2)",
+     "rentang": [
+      -2,
+      2
+     ],
+     "sumber_angka": "D E9 +-2 f dari onset VO"
+    },
+    "keluar": {
+     "tipe": "angka",
+     "default": 3.2,
+     "arti": "Waktu keluar hard cut (dtk komposisi)",
+     "rentang": [
+      0.5,
+      30
+     ]
+    },
+    "bayangan_opasitas": {
+     "tipe": "angka",
+     "default": 0.35,
+     "arti": "Bayangan jatuh lembut (0 = mati; bukan halo)",
+     "rentang": [
+      0,
+      0.6
+     ]
+    },
+    "tick_per_kata": {
+     "tipe": "boolean",
+     "default": false,
+     "arti": "Tick SFX per kata (MG; E 6.3 kt_tick per-word)"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "satuan_t": "frame@24",
+    "catatan": "sama dengan teks-kinetik-raksasa; lapis = belakang-subjek"
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "kata pertama tumpukan",
+     "sfx": [
+      "tick"
+     ],
+     "per": "per_blok"
+    },
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "kata aksen",
+     "sfx": [
+      "pluck"
+     ],
+     "per": "per_kata"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/teks-kinetik-raksasa/index.html",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "lapis=belakang-subjek; subjek = potongan subjek beralpha (mis. npx hyperframes remove-background / matte roto) yang sejajar 1:1 dengan footage; nilai demo di pustaka/hyperframes/teks-kinetik-raksasa/demo-belakang-subjek.json"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/teks-kinetik-belakang-subjek.mp4",
+    "strip": "pustaka/demo/teks-kinetik-belakang-subjek-strip.jpg",
+    "events": "pustaka/demo/teks-kinetik-belakang-subjek.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/teks-kinetik-belakang-subjek.log",
+    "md5_mp4": "a40a46792191e7218752a7cacdc75300"
+   },
+   "sumber": [
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/D-spek-referensi.md c1 + b1 E11"
+    },
+    {
+     "jenis": "referensi",
+     "rujukan": "albertusaxel 'KONSISTEN' di belakang kepala; siirfannih 'the' di belakang kepala t=13,2"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 70,
+   "asal": "native",
+   "duplikat": [
+    "teks-kinetik-raksasa"
+   ],
+   "catatan": "Satu adaptor dengan teks-kinetik-raksasa (variabel lapis). 70 %: matte subjek per proyek harus dibuat dulu (roto/remove-background) dan diperiksa tepinya di strip."
+  },
+  {
+   "id": "teks-kinetik-raksasa",
+   "nama": "Teks kinetik raksasa per kata (sii)",
+   "kategori": "teks",
+   "fungsi": "Tumpukan kata raksasa dekat subjek; tiap kata muncul pada onset VO-nya dengan geser naik 2-3 f + blur gerak, ease-out tanpa bounce, keluar hard cut; satu kata aksen berwarna dua kali lebih besar.",
+   "kapan": [
+    "kalimat emosional yang perlu dibaca per kata (keluhan 'perkata bukan perkalimat')",
+    "footage pengisi atau ruang kosong di samping subjek",
+    "menandai kata kunci/vonis dengan aksen"
+   ],
+   "jangan": [
+    "lebih dari 6 kata per layar (D E11)",
+    "lower-third di tengah bawah",
+    "dua lapis teks mengucapkan hal berbeda",
+    "bounce/overshoot"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "kata": {
+     "tipe": "json",
+     "default": "[{\"w\": \"aku\", \"t\": 0.40}, {\"w\": \"cuma\", \"t\": 0.62}, {\"w\": \"butuh\", \"t\": 0.88}, {\"w\": \"satu\", \"t\": 1.20, \"aksen\": true}, {\"w\": \"langkah\", \"t\": 1.55}, {\"w\": \"kecil\", \"t\": 1.86}]",
+     "arti": "Kata + onset VO (JSON [{w,t,aksen?,u?}], t dtk komposisi; u = ukuran %H khusus)"
+    },
+    "pola_baris": {
+     "tipe": "teks",
+     "default": "2,1,1,2",
+     "arti": "Jumlah kata per baris, dipisah koma (mis. 2,1,1,2)"
+    },
+    "lapis": {
+     "tipe": "pilihan",
+     "default": "depan",
+     "arti": "Lapisan",
+     "pilihan": [
+      "depan",
+      "belakang-subjek"
+     ]
+    },
+    "footage": {
+     "tipe": "media",
+     "default": "assets/footage.svg",
+     "arti": "Footage"
+    },
+    "subjek": {
+     "tipe": "media",
+     "default": "assets/subjek.svg",
+     "arti": "Matte subjek: potongan subjek beralpha, sejajar 1:1 dengan footage (PNG/WebM alpha)"
+    },
+    "x": {
+     "tipe": "angka",
+     "default": 7,
+     "arti": "Kiri tumpukan (% lebar)",
+     "rentang": [
+      0,
+      90
+     ]
+    },
+    "y": {
+     "tipe": "angka",
+     "default": 16,
+     "arti": "Atas tumpukan (% tinggi)",
+     "rentang": [
+      0,
+      90
+     ]
+    },
+    "rata": {
+     "tipe": "pilihan",
+     "default": "zigzag",
+     "arti": "Rata",
+     "pilihan": [
+      "zigzag",
+      "kiri",
+      "kanan"
+     ]
+    },
+    "zigzag": {
+     "tipe": "angka",
+     "default": 5,
+     "arti": "Geser zig-zag (% lebar)",
+     "rentang": [
+      0,
+      20
+     ]
+    },
+    "ukuran": {
+     "tipe": "angka",
+     "default": 8,
+     "arti": "Ukuran kata biasa (% tinggi; D E13 5-14)",
+     "rentang": [
+      5,
+      14
+     ],
+     "sumber_angka": "D E13 5-14 % H"
+    },
+    "skala_aksen": {
+     "tipe": "angka",
+     "default": 1.75,
+     "arti": "Kali ukuran kata aksen (D E13 kontras >= 2x)",
+     "rentang": [
+      1,
+      3
+     ],
+     "sumber_angka": "D E13 kontras skala >= 2x (bawaan 1,75 x 8 = 14 % H, batas atas E13)"
+    },
+    "warna": {
+     "tipe": "warna",
+     "default": "#FFFFFF",
+     "arti": "Warna kata (D E14 putih)",
+     "sumber_angka": "D E14 putih"
+    },
+    "warna_aksen": {
+     "tipe": "warna",
+     "default": "#E7F331",
+     "arti": "Warna kata aksen (D E14 kuning #E7F331 atau kobalt #013BA2)",
+     "sumber_angka": "D E14 kuning #E7F331 (d2: satu kuning) atau kobalt #013BA2"
+    },
+    "huruf": {
+     "tipe": "teks",
+     "default": "Poppins",
+     "arti": "Huruf (D E12 sans geometris ExtraBold, mirip Poppins)",
+     "sumber_angka": "D E12 sans geometris ExtraBold (mirip Poppins)"
+    },
+    "tebal": {
+     "tipe": "angka",
+     "default": 800,
+     "arti": "Ketebalan",
+     "rentang": [
+      700,
+      900
+     ]
+    },
+    "huruf_kecil": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Huruf kecil"
+    },
+    "masuk_frame": {
+     "tipe": "bulat",
+     "default": 3,
+     "arti": "Lama masuk (frame; D E10 2-3)",
+     "rentang": [
+      2,
+      4
+     ],
+     "sumber_angka": "D E10 geser 2-3 f"
+    },
+    "geser": {
+     "tipe": "angka",
+     "default": 3,
+     "arti": "Jarak geser naik (% tinggi)",
+     "rentang": [
+      0,
+      6
+     ],
+     "sumber_angka": "asumsi implementer (D: 'geser naik pendek')"
+    },
+    "blur": {
+     "tipe": "angka",
+     "default": 10,
+     "arti": "Blur gerak awal (px @1080)",
+     "rentang": [
+      0,
+      24
+     ],
+     "sumber_angka": "asumsi implementer (D E10: dengan motion blur)"
+    },
+    "offset_frame": {
+     "tipe": "bulat",
+     "default": 0,
+     "arti": "Geser terhadap onset VO (frame; D E9 +-2)",
+     "rentang": [
+      -2,
+      2
+     ],
+     "sumber_angka": "D E9 +-2 f dari onset VO"
+    },
+    "keluar": {
+     "tipe": "angka",
+     "default": 3.4,
+     "arti": "Waktu keluar hard cut (dtk komposisi)",
+     "rentang": [
+      0.5,
+      30
+     ]
+    },
+    "bayangan_opasitas": {
+     "tipe": "angka",
+     "default": 0.35,
+     "arti": "Bayangan jatuh lembut (0 = mati; bukan halo)",
+     "rentang": [
+      0,
+      0.6
+     ]
+    },
+    "tick_per_kata": {
+     "tipe": "boolean",
+     "default": false,
+     "arti": "Tick SFX per kata (MG; E 6.3 kt_tick per-word)"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "satuan_t": "frame@24",
+    "lintasan": {
+     "kata": [
+      {
+       "t": 0,
+       "y_persen_h": 3,
+       "opasitas": 0,
+       "blur_px": 10
+      },
+      {
+       "t": 3,
+       "y_persen_h": 0,
+       "opasitas": 1,
+       "blur_px": 0,
+       "ease": "expo.out (GSAP; setara 'reveal' spec/kurva.json)"
+      }
+     ],
+     "tumpukan": [
+      {
+       "t": 0,
+       "terlihat": true
+      },
+      {
+       "t": 82,
+       "terlihat": false,
+       "ease": "lompat"
+      }
+     ]
+    },
+    "catatan": "t dihitung dari onset VO tiap kata (+offset_frame); keluar = hard cut pada variabel keluar"
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "kata pertama tumpukan",
+     "sfx": [
+      "tick"
+     ],
+     "per": "per_blok"
+    },
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "kata aksen (data-mg-kata-kunci -> warna bunyi beda)",
+     "sfx": [
+      "pluck"
+     ],
+     "per": "per_kata",
+     "catatan": "tick_per_kata=true menambah teks.kata_kinetik per kata (MG, E 6.3)"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/teks-kinetik-raksasa/index.html",
+     "status": "jalan",
+     "asal": "native"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/teks-kinetik-raksasa.mp4",
+    "strip": "pustaka/demo/teks-kinetik-raksasa-strip.jpg",
+    "events": "pustaka/demo/teks-kinetik-raksasa.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/teks-kinetik-raksasa.log",
+    "md5_mp4": "bf8cccfab643b199cba0f206900c2639"
+   },
+   "sumber": [
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/D-spek-referensi.md a3 + b1 E9-E14"
+    },
+    {
+     "jenis": "referensi",
+     "rujukan": "siirfannih (sii) t=13,2 'freedom explore', t=24,8 'met'"
+    },
+    {
+     "jenis": "vault",
+     "rujukan": "cookbook/_vault/02-typography-and-captions"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 80,
+   "asal": "native",
+   "pakai_bersama": [
+    "subtitle-albertusaxel",
+    "kamera-th-push-halus"
+   ],
+   "catatan": "Waktu kata wajib dari whisper (onset VO), bukan ditebak. Posisi x/y dipilih dari ruang kosong di samping subjek (buku-editor bab 3)."
+  },
+  {
+   "id": "teks-scale-ladder",
+   "nama": "Scale ladder: satu kata raksasa + kata kecil tersebar",
+   "kategori": "teks",
+   "fungsi": "Satu kata kunci melompat ke skala raksasa di atas footage dengan kata kecil tersebar di sekitarnya, tanpa ukuran perantara.",
+   "kapan": [
+    "hook pembuka",
+    "kata kunci tunggal yang harus menempel di ingatan"
+   ],
+   "jangan": [
+    "kalimat panjang",
+    "dipakai berturut-turut dengan teks-kinetik-raksasa di shot yang sama"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps; awal gerak dibulatkan ke grid frame ini)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    },
+    "kata": {
+     "tipe": "teks",
+     "default": "Lompat",
+     "arti": "Kata raksasa (satu kata kunci)"
+    },
+    "kecil": {
+     "tipe": "teks",
+     "default": "hanya|dua|ukuran|tak ada|tanpa|perantara",
+     "arti": "Kata kecil, dipisah | (maks 6, slot tetap)"
+    },
+    "huruf": {
+     "tipe": "teks",
+     "default": "Inter",
+     "arti": "Keluarga huruf"
+    },
+    "berat_besar": {
+     "tipe": "angka",
+     "default": 800,
+     "arti": "Berat kata raksasa",
+     "rentang": [
+      600,
+      900
+     ]
+    },
+    "berat_kecil": {
+     "tipe": "angka",
+     "default": 300,
+     "arti": "Berat kata kecil",
+     "rentang": [
+      200,
+      500
+     ]
+    },
+    "lebar_rel": {
+     "tipe": "angka",
+     "default": 0.84,
+     "arti": "Lebar kata raksasa (fraksi lebar frame)",
+     "rentang": [
+      0.47,
+      0.98
+     ]
+    },
+    "pusat_y": {
+     "tipe": "angka",
+     "default": 0.58,
+     "arti": "Pusat x-height (fraksi tinggi)",
+     "rentang": [
+      0.5,
+      0.62
+     ]
+    },
+    "lebar_huruf_em": {
+     "tipe": "angka",
+     "default": 0.74,
+     "arti": "Perkiraan lebar huruf rata-rata (em)",
+     "rentang": [
+      0.45,
+      0.85
+     ]
+    },
+    "tracking": {
+     "tipe": "angka",
+     "default": -0.04,
+     "arti": "Tracking (em)",
+     "rentang": [
+      -0.08,
+      0.02
+     ]
+    },
+    "kecil_rel": {
+     "tipe": "angka",
+     "default": 0.07,
+     "arti": "Ukuran kata kecil (fraksi tinggi)",
+     "rentang": [
+      0.04,
+      0.12
+     ]
+    },
+    "jeda_huruf": {
+     "tipe": "angka",
+     "default": 2,
+     "arti": "Jeda antar huruf (frame @30)",
+     "rentang": [
+      1,
+      4
+     ]
+    },
+    "geser": {
+     "tipe": "angka",
+     "default": 0.08,
+     "arti": "Geser masuk (fraksi lebar elemen)",
+     "rentang": [
+      0,
+      0.2
+     ]
+    },
+    "mulai": {
+     "tipe": "angka",
+     "default": 6,
+     "arti": "Huruf pertama (frame @30)",
+     "rentang": [
+      0,
+      30
+     ]
+    },
+    "mulai_kecil": {
+     "tipe": "angka",
+     "default": 26,
+     "arti": "Kata kecil pertama (frame @30)",
+     "rentang": [
+      0,
+      60
+     ]
+    },
+    "dur_masuk": {
+     "tipe": "angka",
+     "default": 12,
+     "arti": "Panjang gerak masuk (frame @30)",
+     "rentang": [
+      6,
+      20
+     ]
+    },
+    "tinta": {
+     "tipe": "warna",
+     "default": "#0E1426",
+     "arti": "Warna teks"
+    },
+    "latar": {
+     "tipe": "warna",
+     "default": "#F6F5FC",
+     "arti": "Footage demo: latar"
+    },
+    "permukaan": {
+     "tipe": "warna",
+     "default": "#F1F1FA",
+     "arti": "Footage demo: permukaan"
+    },
+    "aksen": {
+     "tipe": "warna",
+     "default": "#6F86FF",
+     "arti": "Footage demo: aksen"
+    },
+    "aksen2": {
+     "tipe": "warna",
+     "default": "#1B2748",
+     "arti": "Footage demo: aksen 2"
+    },
+    "media": {
+     "tipe": "media",
+     "default": "",
+     "arti": "Footage (opsional, path gambar dalam proyek; kosong = footage demo sintetis)"
+    }
+   },
+   "keyframe": {
+    "satuan_t": "relatif",
+    "catatan": "skala lompat (tanpa ukuran perantara), dari pabrik/spec/46-T1.json"
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "huruf pertama kata raksasa (kata kunci)",
+     "sfx": [
+      "pluck"
+     ],
+     "per": "sekali"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/teks-scale-ladder/index.html",
+     "status": "jalan",
+     "asal": "port-r2h",
+     "catatan_terjemah": "pustaka/hyperframes/teks-scale-ladder/TRANSLATION_NOTES.md"
+    },
+    "remotion": {
+     "path": "pabrik/kandidat/ScaleLadder/ScaleLadder.tsx",
+     "status": "jalan",
+     "asal": "pabrik"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/teks-scale-ladder.mp4",
+    "strip": "pustaka/demo/teks-scale-ladder-strip.jpg",
+    "events": "pustaka/demo/teks-scale-ladder.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/teks-scale-ladder.log",
+    "md5_mp4": "26a5daa84e9951c8124407b92c9df5fa"
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/spec/46-T1.json"
+    },
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/registry.json (ScaleLadder: teruji-sebagian)"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 70,
+   "asal": "port-r2h",
+   "r2h_lint": {
+    "blocker": 1,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/ScaleLadder.json"
+   },
+   "diff": {
+    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2",
+    "asli": "PC ~/work/i5-r2h (Remotion Demo.tsx pabrik)",
+    "ssim_mean": 0.9904,
+    "ssim_p05": 0.9876,
+    "lulus": true,
+    "log": "pustaka/bukti/diff/teks-scale-ladder.summary.json"
+   },
+   "catatan": "Blocker r2h berasal dari entry.tsx harness pabrik (useLayoutEffect), bukan komponen (komponen 0). Diff memakai Arimo di sisi HF supaya sama dengan render Remotion; bawaan preset Inter. Spec pabrik dari keyframe statis: kurva perkiraan.",
+   "duplikat": [
+    "hook-lama"
+   ]
+  },
+  {
+   "id": "hook-lama",
+   "nama": "Hook (template HF lama dari ScaleLadder)",
+   "kategori": "teks",
+   "fungsi": "Template Canvas hook: kata kunci raksasa + kata kecil, port lama ScaleLadder.",
+   "kapan": [
+    "hook pembuka (pakai teks-scale-ladder)"
+   ],
+   "parameter": {
+    "keyword": {
+     "tipe": "teks",
+     "default": "Mulai",
+     "arti": "Kata kunci"
+    },
+    "small1": {
+     "tipe": "teks",
+     "default": "satu",
+     "arti": "Kata kecil 1"
+    },
+    "small2": {
+     "tipe": "teks",
+     "default": "langkah",
+     "arti": "Kata kecil 2"
+    },
+    "small3": {
+     "tipe": "teks",
+     "default": "saja",
+     "arti": "Kata kecil 3"
+    },
+    "background": {
+     "tipe": "teks",
+     "default": "assets/blank.png",
+     "arti": "Latar (opsional)"
+    },
+    "scrim": {
+     "tipe": "angka",
+     "default": 0.35,
+     "arti": "Peredam gelap di atas latar",
+     "rentang": [
+      0,
+      0.8
+     ]
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "surface": {
+     "tipe": "warna",
+     "default": "#F3F3F3",
+     "arti": "Permukaan"
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "accent": {
+     "tipe": "warna",
+     "default": "#8A8A8A",
+     "arti": "Warna aksen"
+    }
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "kata raksasa",
+     "sfx": [
+      "pluck"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/hook/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 40,
+   "asal": "pabrik",
+   "duplikat": [
+    "teks-scale-ladder"
+   ],
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Digantikan teks-scale-ladder (port terverifikasi diff)."
+  },
+  {
+   "id": "teks-anchored-caption",
+   "nama": "Caption terkunci tengah (AnchoredCaption)",
+   "kategori": "teks",
+   "fungsi": "Satu-dua kata berukuran tetap terkunci di pusat bingkai, diganti di tempat dengan potongan keras.",
+   "kapan": [
+    "montase kata cepat di pusat (rel burst)"
+   ],
+   "parameter": {
+    "text": {
+     "tipe": "teks",
+     "default": "Satu kata sekali",
+     "arti": "Teks"
+    },
+    "perCut": {
+     "tipe": "angka",
+     "default": 1,
+     "arti": "Kata per potongan",
+     "rentang": [
+      1,
+      2
+     ]
+    },
+    "hold": {
+     "tipe": "angka",
+     "default": 0.4,
+     "arti": "Detik tiap potongan",
+     "rentang": [
+      0.15,
+      2
+     ]
+    },
+    "size": {
+     "tipe": "angka",
+     "default": 12,
+     "arti": "Ukuran teks (% sisi pendek)",
+     "rentang": [
+      3,
+      30
+     ]
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "background": {
+     "tipe": "warna",
+     "default": "#00000000",
+     "arti": "Latar"
+    }
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "tiap ganti kata",
+     "sfx": [
+      "tick"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/text-anchored-words/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    },
+    "remotion": {
+     "path": "pabrik/kandidat/AnchoredCaption/AnchoredCaption.tsx",
+     "status": "jalan",
+     "asal": "pabrik"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/spec/90-T1.json"
+    },
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/registry.json (AnchoredCaption: teruji)"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "pabrik",
+   "r2h_lint": {
+    "blocker": 1,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/AnchoredCaption.json"
+   },
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Remotion: pabrik 'teruji' (3 putaran). Blocker r2h = entry.tsx harness, komponen 0."
+  },
+  {
+   "id": "teks-tulisan-tangan-blok",
+   "nama": "Blok tulisan tangan per kata (R7 q-tanya)",
+   "kategori": "teks",
+   "fungsi": "Elemen kustom #q-tanya yang sudah jalan di proyek; dipanen untuk dipakai ulang.",
+   "kapan": [
+    "isi sesudah ditinjau: beat apa yang dilayani elemen ini di proyek asal"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "dari panen: periksa waktu dan jumlah tween per elemen bertanda",
+     "sfx": [
+      "tick"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/kandidat/teks-tulisan-tangan-blok/index.html",
+     "status": "belum-diuji",
+     "asal": "panen",
+     "pemakaian": "angka masih keras; jadikan data-composition-variables lalu indeks.py variabel"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "proyek",
+     "rujukan": "/home/irfan/work/tuntunly-3-bulan-hf/r7/hf/index.html#q-tanya",
+     "catatan": "md5 index.html 2675d822bf1d5ab9172d344099e2aacd; t0 2.900 dtk; 10 pernyataan GSAP; aset tidak tersalin: -"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 30,
+   "asal": "panen",
+   "catatan": "Dipanen dengan event dari data-mg-kelas/--kelas. Belum dirender di pustaka; belum diparameterkan."
+  },
+  {
+   "id": "teks-word-pop",
+   "nama": "Kata pop (T19)",
+   "kategori": "teks",
+   "fungsi": "Kata per kata pop skala (TeksBlok T19).",
+   "kapan": [
+    "penekanan per kata di MG"
+   ],
+   "parameter": {
+    "text": {
+     "tipe": "teks",
+     "default": "Kata utama lalu reaksi",
+     "arti": "Teks"
+    },
+    "size": {
+     "tipe": "angka",
+     "default": 11,
+     "arti": "Ukuran teks (% sisi pendek)",
+     "rentang": [
+      3,
+      30
+     ]
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "background": {
+     "tipe": "warna",
+     "default": "#00000000",
+     "arti": "Latar"
+    }
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "kata pertama",
+     "sfx": [
+      "tick"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/text-word-pop/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 50,
+   "asal": "pabrik",
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan."
+  },
+  {
+   "id": "teks-word-rise",
+   "nama": "Kata naik dari mask (T01)",
+   "kategori": "teks",
+   "fungsi": "Kata per kata naik dari mask overflow (TeksBlok T01).",
+   "kapan": [
+    "judul/blok per kata di MG"
+   ],
+   "parameter": {
+    "text": {
+     "tipe": "teks",
+     "default": "Kata demi kata, naik perlahan",
+     "arti": "Teks"
+    },
+    "size": {
+     "tipe": "angka",
+     "default": 11,
+     "arti": "Ukuran teks (% sisi pendek)",
+     "rentang": [
+      3,
+      30
+     ]
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "background": {
+     "tipe": "warna",
+     "default": "#00000000",
+     "arti": "Latar"
+    }
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "kata pertama",
+     "sfx": [
+      "tick"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/text-word-rise/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 50,
+   "asal": "pabrik",
+   "duplikat": [
+    "teks-kinetik-raksasa"
+   ],
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan."
+  },
+  {
+   "id": "teks-word-beat",
+   "nama": "WordBeat",
+   "kategori": "teks",
+   "fungsi": "Kalimat pendek satu kata per ketukan pada skala raksasa dengan blur gerak dan bentuk kecil sebagai tanda baca.",
+   "kapan": [
+    "montase kata burst rel"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "teks.kata_kinetik",
+     "kapan": "tiap kata",
+     "sfx": [
+      "tick"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "pabrik/kandidat/WordBeat/WordBeat.tsx",
+     "status": "rusak",
+     "asal": "pabrik"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/kandidat/WordBeat/LAPORAN.md"
+    },
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/registry.json"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 30,
+   "asal": "pabrik",
+   "r2h_lint": {
+    "blocker": 3,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/WordBeat.json"
+   },
+   "catatan": "pabrik: ditolak (dosa c); r2h: useState di WordBeat.tsx:150-151 = blocker nyata. Blocker r2h folder berasal dari entry.tsx harness pabrik kecuali WordBeat."
+  },
+  {
+   "id": "transisi-cut-in-punch",
+   "nama": "Cut-in punch (jump-zoom potong keras)",
+   "kategori": "transisi",
+   "fungsi": "Potong keras 0 frame dari bingkai lebar ke bingkai rapat pada footage yang sama (truck ke titik fokus + zoom), opsional napas C19 dan potong kembali ke lebar.",
+   "kapan": [
+    "ganti skala sebagai tanda baca di talking head panjang",
+    "awal frasa penekanan (potong 4-6 f sebelum kata, D E4)",
+    "keluar dari set MG ke footage penuh (edl 26,1)"
+   ],
+   "jangan": [
+    "jump-zoom beruntun tanpa tujuan (R13 1:34-1:46: 7 jump-zoom tanpa bunyi, tetap statis)",
+    "skala yang sama dengan potongan sebelumnya"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage"
+   ],
+   "parameter": {
+    "potong": {
+     "tipe": "angka",
+     "default": 1.0,
+     "arti": "Waktu cut-in ke bingkai rapat (dtk; taruh 4-6 f sebelum kata pertama frasa, D E4)",
+     "rentang": [
+      0.2,
+      3
+     ],
+     "sumber_angka": "D E4 potongan mendahului kata 4-6 f"
+    },
+    "kembali": {
+     "tipe": "angka",
+     "default": 2.6,
+     "arti": "Waktu cut-out ke bingkai lebar (dtk; 0 = tidak kembali)",
+     "rentang": [
+      0,
+      3.9
+     ]
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 1.4,
+     "arti": "Skala bingkai rapat (1,15-1,8)",
+     "rentang": [
+      1.15,
+      1.8
+     ],
+     "sumber_angka": "asumsi implementer: 1,15 (C02 maks) - 1,8 (C09) spec/kamera-preset.json; E/D tidak memberi angka jump-zoom"
+    },
+    "fokus_x": {
+     "tipe": "angka",
+     "default": 57,
+     "arti": "Titik fokus x (% lebar; wajah/benda yang dibicarakan)",
+     "rentang": [
+      0,
+      100
+     ]
+    },
+    "fokus_y": {
+     "tipe": "angka",
+     "default": 40,
+     "arti": "Titik fokus y (% tinggi)",
+     "rentang": [
+      0,
+      100
+     ]
+    },
+    "napas": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Napas kamera C19 di bingkai rapat"
+    },
+    "footage": {
+     "tipe": "media",
+     "default": "assets/footage.svg",
+     "arti": "Footage"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "rujuk_kamera": [
+     "C19"
+    ],
+    "satuan_t": "dtk",
+    "lintasan": {
+     "kamera": [
+      {
+       "t": 0,
+       "zoom": 1
+      },
+      {
+       "t": 1.0,
+       "zoom": 1.4,
+       "ease": "lompat"
+      },
+      {
+       "t": 2.6,
+       "zoom": 1,
+       "ease": "lompat"
+      }
+     ]
+    },
+    "catatan": "kunci manual rig (lompat + potong), kelas kamera.jump_zoom"
+   },
+   "events": [
+    {
+     "kelas": "kamera.jump_zoom",
+     "kapan": "frame potong masuk dan potong kembali",
+     "sfx": [
+      "whoosh_pendek",
+      "thump"
+     ],
+     "per": "per_gerak"
+    },
+    {
+     "kelas": "kamera.drift",
+     "kapan": "napas C19 di bingkai rapat (tak berbunyi)",
+     "per": "sekali"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/transisi-cut-in-punch/index.html",
+     "status": "jalan",
+     "asal": "native"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/transisi-cut-in-punch.mp4",
+    "strip": "pustaka/demo/transisi-cut-in-punch-strip.jpg",
+    "events": "pustaka/demo/transisi-cut-in-punch.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/transisi-cut-in-punch.log",
+    "md5_mp4": "0a916cfb229173bbe3293afd0f334fee"
+   },
+   "sumber": [
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/E-sound-transisi.md §6.3 kamera.punch/jump-zoom"
+    },
+    {
+     "jenis": "referensi",
+     "rujukan": "edl 26,1 punch-in hard cut (D a5)"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 80,
+   "asal": "native",
+   "pakai_bersama": [
+    "kamera-th-push-halus"
+   ]
+  },
+  {
+   "id": "transisi-flash",
+   "nama": "Flash cut termotivasi (kilat/exposure/overexpose/negatif)",
+   "kategori": "transisi",
+   "fungsi": "Kilat 1-4 f di titik potong atau di dalam adegan, dengan mode solid, overexpose, atau negatif; wajib membawa motivasi (kata/beat pemicu). Opsional kata raksasa 1 frame gaya sii.",
+   "kapan": [
+    "puncak cerita / kata vonis (sii 19,1 'THE LEAP')",
+    "pembalikan masalah -> solusi ('bukan lagi')",
+    "maksimal 1-2x kilat putih penuh per video (X12)"
+   ],
+   "jangan": [
+    "kalimat biasa (R13 36,2 dtk: flash tanpa motivasi dan tanpa bunyi)",
+    "ditabur di setiap cut",
+    "audiens sensitif kilat"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "motivasi": {
+     "tipe": "teks",
+     "default": "vonis: bukan lagi",
+     "arti": "Motivasi (kata/ketukan pemicu; WAJIB, kosong = kilat tidak dipasang)",
+     "sumber_angka": "buku-editor bab 6 + E §2.3: flash hanya di momen bermakna"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    },
+    "mulai": {
+     "tipe": "angka",
+     "default": 0.75,
+     "arti": "Frame pertama kilat (dtk)",
+     "rentang": [
+      0,
+      1.8
+     ]
+    },
+    "mode": {
+     "tipe": "pilihan",
+     "default": "kilat",
+     "arti": "Mode",
+     "pilihan": [
+      "kilat",
+      "overexpose",
+      "negatif"
+     ]
+    },
+    "tahan": {
+     "tipe": "angka",
+     "default": 2,
+     "arti": "Tahan intensitas penuh (frame @30, diskalakan ke fps)",
+     "rentang": [
+      1,
+      4
+     ]
+    },
+    "luruh": {
+     "tipe": "angka",
+     "default": 0,
+     "arti": "Luruh sesudah tahan (frame @30; 0 = padam seketika; kilat/overexpose)",
+     "rentang": [
+      0,
+      6
+     ]
+    },
+    "warna": {
+     "tipe": "warna",
+     "default": "#FFFFFF",
+     "arti": "Warna bidang kilat"
+    },
+    "kecerahan": {
+     "tipe": "angka",
+     "default": 2.2,
+     "arti": "Kecerahan puncak (overexpose)",
+     "rentang": [
+      1.2,
+      4
+     ]
+    },
+    "kedip": {
+     "tipe": "angka",
+     "default": 0,
+     "arti": "Negatif berkedip tiap N frame @30 (0 = penuh)",
+     "rentang": [
+      0,
+      4
+     ]
+    },
+    "abu": {
+     "tipe": "angka",
+     "default": 0,
+     "arti": "Desaturasi saat negatif (0..1)",
+     "rentang": [
+      0,
+      1
+     ]
+    },
+    "potong": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Kilat menutup potongan A ke B"
+    },
+    "kata_flash": {
+     "tipe": "json",
+     "default": "",
+     "arti": "Kata raksasa 1 frame (opsional)"
+    },
+    "kata_warna": {
+     "tipe": "pilihan",
+     "default": "#013BA2",
+     "arti": "Warna kata raksasa",
+     "pilihan": [
+      "#013BA2",
+      "#E7F331"
+     ]
+    },
+    "teks_a": {
+     "tipe": "teks",
+     "default": "ADEGAN A",
+     "arti": "Teks adegan lama"
+    },
+    "teks_b": {
+     "tipe": "teks",
+     "default": "ADEGAN B",
+     "arti": "Teks adegan baru"
+    },
+    "latar_a": {
+     "tipe": "warna",
+     "default": "#EDE8DD",
+     "arti": "Latar adegan lama"
+    },
+    "latar_b": {
+     "tipe": "warna",
+     "default": "#15171C",
+     "arti": "Latar adegan baru"
+    },
+    "media_a": {
+     "tipe": "json",
+     "default": "",
+     "arti": "Gambar adegan lama (opsional, path dalam proyek)"
+    },
+    "media_b": {
+     "tipe": "json",
+     "default": "",
+     "arti": "Gambar adegan baru (opsional, path dalam proyek)"
+    }
+   },
+   "keyframe": {
+    "satuan_t": "frame@24",
+    "lintasan": {
+     "kilat": [
+      {
+       "t": 0,
+       "intensitas": 1,
+       "ease": "lompat"
+      },
+      {
+       "t": 2,
+       "intensitas": 1
+      },
+      {
+       "t": 2,
+       "intensitas": 0,
+       "ease": "lompat"
+      }
+     ]
+    },
+    "catatan": "tahan N frame intensitas penuh tanpa naik/turun (GRK-01); luruh opsional"
+   },
+   "events": [
+    {
+     "kelas": "transisi.flash",
+     "kapan": "frame kilat pertama",
+     "sfx": [
+      "hit"
+     ],
+     "per": "sekali",
+     "catatan": "mode negatif mengeluarkan transisi.flash_negatif (alias kelas yang sama); motivasi kosong = tanpa kilat dan tanpa event"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/transisi-flash/index.html",
+     "status": "jalan",
+     "asal": "port-r2h",
+     "catatan_terjemah": "pustaka/hyperframes/transisi-flash/TRANSLATION_NOTES.md"
+    },
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/aksen/FlashCut.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/transisi-flash.mp4",
+    "strip": "pustaka/demo/transisi-flash-strip.jpg",
+    "events": "pustaka/demo/transisi-flash.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/transisi-flash.log",
+    "md5_mp4": "9fee7f83af61dceb04eae4acde11442d"
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/aksen/FlashCut.tsx"
+    },
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/aksen/InvertFlash.tsx"
+    },
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/E-sound-transisi.md §2.3 (flash ref selalu ber-hit)"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 80,
+   "asal": "port-r2h",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/FlashCut.json"
+   },
+   "diff": {
+    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2",
+    "asli": "PC ~/work/i5-r2h (Remotion FlashCut/InvertFlash)",
+    "ssim_mean": 0.9968,
+    "ssim_p05": 0.9965,
+    "lulus": true,
+    "log": "pustaka/bukti/diff/transisi-flash.summary.json"
+   },
+   "catatan": "Mode region InvertFlash dan bentuk difference-overlay belum diport (TRANSLATION_NOTES)."
+  },
+  {
+   "id": "transisi-whip",
+   "nama": "Whip pan (strip/tumpang)",
+   "kategori": "transisi",
+   "fungsi": "Sentak menyamping 4-12 f dengan blur arah, regang, dan geser RGB dari kecepatan; adegan lama dan baru satu pita (strip) atau baru meluncur di atas (tumpang).",
+   "kapan": [
+    "lompat tempat atau waktu",
+    "ganti topik dengan energi naik (buku-editor bab 6)",
+    "sambungan antar bukti cepat"
+   ],
+   "jangan": [
+    "saat kata yang lewat adalah punchline (tak terbaca)",
+    "berturut-turut dengan whip lain",
+    "sebagai pengganti hard cut tanpa alasan"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    },
+    "mulai": {
+     "tipe": "angka",
+     "default": 0.75,
+     "arti": "Mulai whip (dtk)",
+     "rentang": [
+      0,
+      1.5
+     ]
+    },
+    "frames": {
+     "tipe": "bulat",
+     "default": 8,
+     "arti": "Panjang whip (frame @30, diskalakan ke fps)",
+     "rentang": [
+      4,
+      12
+     ],
+     "sumber_angka": "ae-primitives presets.ts DURASI.whip 8 f @30; sii whip 4-6 f (D a5)"
+    },
+    "arah": {
+     "tipe": "pilihan",
+     "default": "left",
+     "arti": "Arah konten bergeser",
+     "pilihan": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    },
+    "kekuatan": {
+     "tipe": "pilihan",
+     "default": "normal",
+     "arti": "Kekuatan",
+     "pilihan": [
+      "lembut",
+      "normal",
+      "keras"
+     ]
+    },
+    "gaya": {
+     "tipe": "pilihan",
+     "default": "strip",
+     "arti": "Gaya",
+     "pilihan": [
+      "strip",
+      "tumpang"
+     ]
+    },
+    "chroma": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Geser RGB tipis di puncak"
+    },
+    "teks_a": {
+     "tipe": "teks",
+     "default": "ADEGAN A",
+     "arti": "Teks adegan lama"
+    },
+    "teks_b": {
+     "tipe": "teks",
+     "default": "ADEGAN B",
+     "arti": "Teks adegan baru"
+    },
+    "latar_a": {
+     "tipe": "warna",
+     "default": "#EDE8DD",
+     "arti": "Latar adegan lama"
+    },
+    "latar_b": {
+     "tipe": "warna",
+     "default": "#15171C",
+     "arti": "Latar adegan baru"
+    },
+    "media_a": {
+     "tipe": "json",
+     "default": "",
+     "arti": "Gambar adegan lama (opsional, path dalam proyek)"
+    },
+    "media_b": {
+     "tipe": "json",
+     "default": "",
+     "arti": "Gambar adegan baru (opsional, path dalam proyek)"
+    }
+   },
+   "keyframe": {
+    "satuan_t": "relatif",
+    "lintasan": {
+     "adegan": [
+      {
+       "t": 0,
+       "geser_lebar": 0
+      },
+      {
+       "t": 1,
+       "geser_lebar": 1,
+       "ease": "whip"
+      }
+     ]
+    },
+    "catatan": "blur/regang/RGB = fungsi kecepatan per frame (shutter 200 derajat), puncak di tengah"
+   },
+   "events": [
+    {
+     "kelas": "transisi.whip",
+     "kapan": "awal whip; v_max di tengah (strip) atau awal (tumpang)",
+     "sfx": [
+      "whoosh"
+     ],
+     "per": "sekali"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/transisi-whip/index.html",
+     "status": "jalan",
+     "asal": "port-r2h",
+     "catatan_terjemah": "pustaka/hyperframes/transisi-whip/TRANSLATION_NOTES.md"
+    },
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/transisi/WhipPanTransition.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/transisi-whip.mp4",
+    "strip": "pustaka/demo/transisi-whip-strip.jpg",
+    "events": "pustaka/demo/transisi-whip.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/transisi-whip.log",
+    "md5_mp4": "1459fe2af00f3e5291827e87bda69201"
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/transisi/WhipPanTransition.tsx"
+    },
+    {
+     "jenis": "kartu",
+     "rujukan": "scripts/remotion/ae-primitives/README.md (kartu 19.T3, 65.T2, 71.T4)"
+    },
+    {
+     "jenis": "referensi",
+     "rujukan": "sii 19,5-19,9 whip ke langit (D a5)"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 85,
+   "asal": "port-r2h",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/WhipPanTransition.json"
+   },
+   "diff": {
+    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2 min-mean 0,95 / p05 0,85 / cell 0,75",
+    "asli": "PC ~/work/i5-r2h (Remotion 4.0.380, PNG bt709)",
+    "ssim_mean": 0.9965,
+    "ssim_p05": 0.9951,
+    "lulus": true,
+    "log": "pustaka/bukti/diff/transisi-whip.summary.json"
+   },
+   "catatan": "Menggantikan port lama pabrik/hyperframes/transition-whip (4 cacat: blur tanpa bantalan, tanpa RGB, tanpa tumpang, FPS 30 terkunci)."
+  },
+  {
+   "id": "transisi-zoom-through",
+   "nama": "Zoom-through objek (C05)",
+   "kategori": "transisi",
+   "fungsi": "Dolly menembus objek di pusat bingkai dengan ease-in ekspo, potong di puncak; adegan berikut berlatar warna objek dan isinya mendarat 0,3 dtk.",
+   "kapan": [
+    "masuk ke huruf, ikon, kartu, angka",
+    "benda berima antar adegan",
+    "footage -> segmen motion graphic"
+   ],
+   "jangan": [
+    "zoom preset generik tanpa objek tujuan",
+    "objek di pinggir bingkai (rig berporos di pusat; pindahkan objek ke pusat dulu)"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "mulai": {
+     "tipe": "angka",
+     "default": 1.0,
+     "arti": "Awal zoom (dtk komposisi)",
+     "rentang": [
+      0,
+      2.5
+     ]
+    },
+    "durasi": {
+     "tipe": "angka",
+     "default": 0.45,
+     "arti": "Lama zoom sampai potong (dtk; C05 0,3-0,6)",
+     "rentang": [
+      0.3,
+      0.6
+     ],
+     "sumber_angka": "spec/kamera-preset.json#C05.durasi"
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 9,
+     "arti": "Zoom di frame potong (C05 2-15)",
+     "rentang": [
+      2,
+      15
+     ],
+     "sumber_angka": "spec/kamera-preset.json#C05.zoom"
+    },
+    "footage": {
+     "tipe": "media",
+     "default": "assets/footage.svg",
+     "arti": "Adegan A (footage)"
+    },
+    "objek_teks": {
+     "tipe": "teks",
+     "default": "1",
+     "arti": "Isi objek yang ditembus (kata/angka/ikon teks)"
+    },
+    "objek_ukuran": {
+     "tipe": "angka",
+     "default": 22,
+     "arti": "Diameter objek (% tinggi)",
+     "rentang": [
+      8,
+      50
+     ]
+    },
+    "warna_objek": {
+     "tipe": "warna",
+     "default": "#E7F331",
+     "arti": "Warna objek = warna latar adegan B (C05)",
+     "sumber_angka": "spec/kamera-preset.json C05: warna latar berikutnya = warna objek"
+    },
+    "tinta": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna tinta di atas objek/latar B"
+    },
+    "judul_b": {
+     "tipe": "teks",
+     "default": "satu alur",
+     "arti": "Teks adegan B"
+    },
+    "huruf": {
+     "tipe": "teks",
+     "default": "Poppins",
+     "arti": "Huruf"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "rujuk_kamera": [
+     "C05"
+    ],
+    "satuan_t": "relatif",
+    "catatan": "kunci kamera dibaca dari spec/kamera-preset.json C05 oleh rig; tidak disalin"
+   },
+   "events": [
+    {
+     "kelas": "transisi.zoom_through",
+     "kapan": "frame potong (dari rig)",
+     "sfx": [
+      "riser",
+      "hit"
+     ],
+     "per": "sekali",
+     "catatan": "riser rata-akhir ke frame potong + hit pendaratan (sfx-kelas bagian_izin)"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/transisi-zoom-through/index.html",
+     "status": "jalan",
+     "asal": "native"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native",
+     "pemakaian": "rig Remotion paket I2 dengan C05; adegan B dirakit proyek"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/transisi-zoom-through.mp4",
+    "strip": "pustaka/demo/transisi-zoom-through-strip.jpg",
+    "events": "pustaka/demo/transisi-zoom-through.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/transisi-zoom-through.log",
+    "md5_mp4": "58902a312f3a9be9e3e3c36017e4c2fe"
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C05"
+    },
+    {
+     "jenis": "vault",
+     "rujukan": "cookbook/_vault/01-camera-and-transitions"
+    },
+    {
+     "jenis": "referensi",
+     "rujukan": "rel zoom-through (D a5)"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 75,
+   "asal": "native"
+  },
+  {
+   "id": "kamera-c03-push-through-layar",
+   "nama": "C03 push through layar",
+   "kategori": "transisi",
+   "fungsi": "dorong menembus layar/jendela, potong di kecepatan puncak (rig kamera I2).",
+   "kapan": [
+    "masuk ke UI atau layar di dalam adegan"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 0.433,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C03.durasi",
+     "rentang": [
+      0.4,
+      0.467
+     ]
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 3.0,
+     "arti": "zoom",
+     "sumber_angka": "spec/kamera-preset.json#C03.zoom",
+     "rentang": [
+      2.5,
+      3.5
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "transisi.zoom_through",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "riser",
+      "hit"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C03\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C03"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C03"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C03: +-3x selama +-12-14 f, ease-in kuat, potong di kecepatan puncak"
+  },
+  {
+   "id": "kamera-c04-jahitan-kecepatan-puncak",
+   "nama": "C04 jahitan kecepatan puncak",
+   "kategori": "transisi",
+   "fungsi": "keluar ease-in, ganti adegan di frame tercepat, mendarat expo-out tanpa overshoot (rig kamera I2).",
+   "kapan": [
+    "menyambung dua adegan 2D"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 1.133,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C04.durasi",
+     "rentang": [
+      1.0,
+      1.267
+     ]
+    },
+    "jarak": {
+     "tipe": "angka",
+     "default": 1.0,
+     "arti": "jarak",
+     "sumber_angka": "spec/kamera-preset.json#C04.jarak",
+     "rentang": [
+      0.5,
+      1.2
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "transisi.gerak",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "whoosh"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C04\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C04"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C04"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C04: keluar 12-16 f -> potong -> mendarat 18-22 f (t potong = 14/34). Jarak tidak diberi V1: 0.5-1.2 lebar frame = asumsi, batas atas dari C07"
+  },
+  {
+   "id": "kamera-c05-zoom-through-objek",
+   "nama": "C05 zoom through objek",
+   "kategori": "transisi",
+   "fungsi": "zoom menembus objek; warna latar berikutnya = warna objek (rig kamera I2).",
+   "kapan": [
+    "masuk ke huruf, ikon, kartu"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 0.45,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C05.durasi",
+     "rentang": [
+      0.3,
+      0.6
+     ]
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 2.0,
+     "arti": "zoom",
+     "sumber_angka": "spec/kamera-preset.json#C05.zoom",
+     "rentang": [
+      2.0,
+      15.0
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "transisi.zoom_through",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "riser",
+      "hit"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C05\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C05"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C05"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C05: +-2x (atau 100->1500 %) selama 9-18 f, expo ease-in"
+  },
+  {
+   "id": "kamera-c07-whip-pan",
+   "nama": "C07 whip pan",
+   "kategori": "transisi",
+   "fungsi": "sentak menyamping, potong di dalam blur, mendarat keras dengan roll yang mengendap (rig kamera I2).",
+   "kapan": [
+    "energi naik, ganti topik"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 0.25,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C07.durasi",
+     "rentang": [
+      0.1,
+      0.333
+     ]
+    },
+    "jarak": {
+     "tipe": "angka",
+     "default": 1.2,
+     "arti": "jarak",
+     "sumber_angka": "spec/kamera-preset.json#C07.jarak",
+     "rentang": [
+      1.2,
+      1.2
+     ]
+    },
+    "roll": {
+     "tipe": "angka",
+     "default": 6,
+     "arti": "roll",
+     "sumber_angka": "spec/kamera-preset.json#C07.roll",
+     "rentang": [
+      5,
+      8
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "transisi.gerak",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "whoosh"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C07\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C07"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C07"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C07: +-1.2x lebar frame selama 3-10 f, roll mengendap 5-8 derajat, pendaratan keras"
+  },
+  {
+   "id": "kamera-c10-jatuh-mengendap",
+   "nama": "C10 jatuh mengendap",
+   "kategori": "transisi",
+   "fungsi": "adegan baru jatuh vertikal dan mengendap, roll ikut meluruh (rig kamera I2).",
+   "kapan": [
+    "adegan baru jatuh ke tempatnya"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 1.333,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C10.durasi",
+     "rentang": [
+      1.333,
+      1.333
+     ]
+    },
+    "jatuh": {
+     "tipe": "angka",
+     "default": 0.15,
+     "arti": "jatuh",
+     "sumber_angka": "spec/kamera-preset.json#C10.jatuh",
+     "rentang": [
+      0.1,
+      0.3
+     ]
+    },
+    "roll": {
+     "tipe": "angka",
+     "default": 4,
+     "arti": "roll",
+     "sumber_angka": "spec/kamera-preset.json#C10.roll",
+     "rentang": [
+      0,
+      6
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "transisi.gerak",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "whoosh"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C10\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C10"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C10"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C10: masuk vertikal meluruh selama 40 f + roll <= 6 derajat meluruh. Jarak jatuh 0.1-0.3 tinggi frame = asumsi (V1 tidak memberi angka)"
+  },
+  {
+   "id": "transisi-mosaic",
+   "nama": "Mosaic block reveal",
+   "kategori": "transisi",
+   "fungsi": "Adegan baru terungkap petak demi petak (MosaicBlockReveal).",
+   "kapan": [
+    "B-roll berenergi (tile grid 5-7 f, vault 14)"
+   ],
+   "parameter": {
+    "fromMedia": {
+     "tipe": "media",
+     "default": "assets/blank.png",
+     "arti": "Adegan lama (opsional)"
+    },
+    "toMedia": {
+     "tipe": "media",
+     "default": "assets/blank-b.png",
+     "arti": "Adegan baru (opsional)"
+    },
+    "fromColor": {
+     "tipe": "warna",
+     "default": "#E6E6E6",
+     "arti": "Warna adegan lama"
+    },
+    "toColor": {
+     "tipe": "warna",
+     "default": "#2B2B2B",
+     "arti": "Warna adegan baru"
+    },
+    "flashColor": {
+     "tipe": "warna",
+     "default": "#8A8A8A",
+     "arti": "Warna nyala blok"
+    },
+    "frames": {
+     "tipe": "bulat",
+     "default": 8,
+     "arti": "Panjang (frame @30)",
+     "rentang": [
+      6,
+      10
+     ]
+    },
+    "columns": {
+     "tipe": "angka",
+     "default": 6,
+     "arti": "Kolom",
+     "rentang": [
+      2,
+      12
+     ]
+    },
+    "rows": {
+     "tipe": "angka",
+     "default": 4,
+     "arti": "Baris",
+     "rentang": [
+      2,
+      10
+     ]
+    },
+    "seed": {
+     "tipe": "angka",
+     "default": 7,
+     "arti": "Biji acak",
+     "rentang": [
+      1,
+      999
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "transisi.cut_keras",
+     "kapan": "petak pertama",
+     "sfx": [
+      "hit"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/transition-mosaic/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 45,
+   "asal": "pabrik",
+   "duplikat": [
+    "transisi-grid-flash"
+   ],
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan."
+  },
+  {
+   "id": "transisi-whip-lama",
+   "nama": "Whip pan (template HF lama)",
+   "kategori": "transisi",
+   "fungsi": "Port lama WhipPanTransition (gaya strip saja).",
+   "kapan": [
+    "(pakai transisi-whip)"
+   ],
+   "parameter": {
+    "fromMedia": {
+     "tipe": "media",
+     "default": "assets/blank.png",
+     "arti": "Adegan lama (opsional)"
+    },
+    "toMedia": {
+     "tipe": "media",
+     "default": "assets/blank-b.png",
+     "arti": "Adegan baru (opsional)"
+    },
+    "fromColor": {
+     "tipe": "warna",
+     "default": "#E6E6E6",
+     "arti": "Warna adegan lama"
+    },
+    "toColor": {
+     "tipe": "warna",
+     "default": "#2B2B2B",
+     "arti": "Warna adegan baru"
+    },
+    "direction": {
+     "tipe": "pilihan",
+     "default": "left",
+     "arti": "Arah",
+     "pilihan": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ]
+    },
+    "intensity": {
+     "tipe": "pilihan",
+     "default": "normal",
+     "arti": "Kekuatan",
+     "pilihan": [
+      "lembut",
+      "normal",
+      "keras"
+     ]
+    },
+    "frames": {
+     "tipe": "bulat",
+     "default": 8,
+     "arti": "Panjang (frame @30)",
+     "rentang": [
+      4,
+      12
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "transisi.whip",
+     "kapan": "awal whip",
+     "sfx": [
+      "whoosh"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/transition-whip/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 30,
+   "asal": "pabrik",
+   "duplikat": [
+    "transisi-whip"
+   ],
+   "catatan": "DIGANTIKAN transisi-whip: port ini punya 4 cacat (TRANSLATION_NOTES transisi-whip). Jangan dipakai."
+  },
+  {
+   "id": "transisi-grid-flash",
+   "nama": "Grid flash reveal",
+   "kategori": "transisi",
+   "fungsi": "Petak berkilat membuka adegan baru dengan pola diagonal/acak/cincin/sapu (kartu 14.T1, 63.T3).",
+   "kapan": [
+    "pergantian B-roll dengan sentakan kecil",
+    "pergantian babak UI yang dipicu klik (pola ring)"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "transisi.cut_keras",
+     "kapan": "kilat petak",
+     "sfx": [
+      "hit"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/transisi/GridFlashReveal.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/transisi/GridFlashReveal.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 50,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/GridFlashReveal.json"
+   },
+   "catatan": "Lint r2h 0 blocker: siap diport dengan skill remotion-to-hyperframes. Jangan > 3x per 10 dtk."
+  },
+  {
+   "id": "transisi-scene-chain",
+   "nama": "Scene chain (perakit transisi)",
+   "kategori": "transisi",
+   "fungsi": "Merangkai adegan dengan transisi cut|whip|grid|flash tanpa frame hitam di sambungan.",
+   "kapan": [
+    "merangkai banyak adegan pendek dengan ragam transisi (E8 >= 4 jenis / 35 dtk)"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "transisi.cut_keras",
+     "kapan": "tiap sambungan (kelas menurut jenis)",
+     "sfx": [
+      "hit"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/transisi/SceneChain.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/transisi/SceneChain.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/SceneChain.json"
+   },
+   "catatan": "Di HyperFrames peran perakit dipegang timeline komposisi; port hanya bila dibutuhkan."
+  },
+  {
+   "id": "kamera-th-punch",
+   "nama": "Kamera talking head: snap punch (C09)",
+   "kategori": "kamera",
+   "fungsi": "Punch-in cepat 1,8x selama 0,267 dtk lalu kembali, di kata sapaan atau vonis; opsional push C02 pelan di awal shot.",
+   "kapan": [
+    "menyapa penonton ('kamu')",
+    "kata vonis singkat (rel slam 4 f)"
+   ],
+   "jangan": [
+    "lebih dari 1 punch per 2 dtk",
+    "subjek jauh dari pusat bingkai (C09 berporos di pusat)"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage"
+   ],
+   "parameter": {
+    "punch": {
+     "tipe": "json",
+     "default": "[1.0, 2.6]",
+     "arti": "Waktu punch C09 (JSON array dtk; di kata sapaan/vonis)"
+    },
+    "push_awal": {
+     "tipe": "angka",
+     "default": 1.06,
+     "arti": "Push-in C02 pelan di awal shot (tegangan; 0 = tanpa)",
+     "rentang": [
+      0,
+      1.15
+     ],
+     "sumber_angka": "spec/kamera-preset.json C02 zoom 1,05-1,15 (0 = mati)"
+    },
+    "footage": {
+     "tipe": "media",
+     "default": "assets/footage.svg",
+     "arti": "Footage (subjek di pusat bingkai: C09 berporos di pusat)"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "rujuk_kamera": [
+     "C09",
+     "C02"
+    ]
+   },
+   "events": [
+    {
+     "kelas": "kamera.punch",
+     "kapan": "awal tiap C09",
+     "sfx": [
+      "whoosh_pendek",
+      "thump"
+     ],
+     "per": "per_gerak"
+    },
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "C02 awal shot (bila push_awal >= 1,05)",
+     "sfx": [
+      "swell"
+     ],
+     "per": "sekali"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/kamera-th-punch/index.html",
+     "status": "jalan",
+     "asal": "native"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/kamera-th-punch.mp4",
+    "strip": "pustaka/demo/kamera-th-punch-strip.jpg",
+    "events": "pustaka/demo/kamera-th-punch.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/kamera-th-punch.log",
+    "md5_mp4": "1eda2994f224bafd71e5a2a0d5a16b75"
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C09"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 80,
+   "asal": "native",
+   "duplikat": [
+    "transisi-cut-in-punch"
+   ],
+   "catatan": "Beda dengan transisi-cut-in-punch: punch ini kembali sendiri (gerak), cut-in menahan bingkai rapat (potong)."
+  },
+  {
+   "id": "kamera-th-push-halus",
+   "nama": "Kamera talking head: push halus + zoom mikro + napas",
+   "kategori": "kamera",
+   "fungsi": "Membuat shot talking head > 2 dtk tetap hidup tanpa potong: push-in pelan C02, zoom mikro C01 di kata kunci, napas C19 saat tahan.",
+   "kapan": [
+    "shot > 2 dtk yang harus hidup (buku-editor bab 5)",
+    "membangun tegangan menuju kalimat kunci",
+    "menandai kata yang diucapkan"
+   ],
+   "jangan": [
+    "zoom preset di setiap shot",
+    "dua gerak kamera bertabrakan",
+    "easing linear selain drift"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage"
+   ],
+   "parameter": {
+    "mulai": {
+     "tipe": "angka",
+     "default": 0.2,
+     "arti": "Awal push-in C02 (dtk)",
+     "rentang": [
+      0,
+      3
+     ]
+    },
+    "durasi": {
+     "tipe": "angka",
+     "default": 1.6,
+     "arti": "Lama push-in (dtk; C02 1,0-2,0)",
+     "rentang": [
+      1.0,
+      2.0
+     ],
+     "sumber_angka": "spec/kamera-preset.json#C02.durasi"
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 1.12,
+     "arti": "Zoom akhir push-in (C02 1,05-1,15)",
+     "rentang": [
+      1.05,
+      1.15
+     ],
+     "sumber_angka": "spec/kamera-preset.json#C02.zoom"
+    },
+    "mikro_t": {
+     "tipe": "angka",
+     "default": 2.2,
+     "arti": "Awal zoom mikro C01 di kata kunci (dtk; 0 = tanpa)",
+     "rentang": [
+      0,
+      3.4
+     ]
+    },
+    "mikro_zoom": {
+     "tipe": "angka",
+     "default": 1.08,
+     "arti": "Zoom mikro (C01 1,04-1,16)",
+     "rentang": [
+      1.04,
+      1.16
+     ],
+     "sumber_angka": "spec/kamera-preset.json#C01.zoom"
+    },
+    "mikro_durasi": {
+     "tipe": "angka",
+     "default": 0.6,
+     "arti": "Lama zoom mikro (dtk; C01 0,433-0,833)",
+     "rentang": [
+      0.433,
+      0.833
+     ],
+     "sumber_angka": "spec/kamera-preset.json#C01.durasi"
+    },
+    "napas": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Napas C19 sesudah gerak (tak berbunyi)"
+    },
+    "footage": {
+     "tipe": "media",
+     "default": "assets/footage.svg",
+     "arti": "Footage"
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "rujuk_kamera": [
+     "C02",
+     "C01",
+     "C19"
+    ],
+    "catatan": "kunci dibaca rig dari spec/kamera-preset.json"
+   },
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "awal C02 dan awal C01",
+     "sfx": [
+      "swell"
+     ],
+     "per": "per_gerak"
+    },
+    {
+     "kelas": "kamera.drift",
+     "kapan": "C19 (tak berbunyi)",
+     "per": "sekali"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/kamera-th-push-halus/index.html",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "rig adaptor/hyperframes/kamera.js (I2); footage di mg-lapis data-z=0"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/kamera-th-push-halus.mp4",
+    "strip": "pustaka/demo/kamera-th-push-halus-strip.jpg",
+    "events": "pustaka/demo/kamera-th-push-halus.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/kamera-th-push-halus.log",
+    "md5_mp4": "5fb2104e323f288d9114e6cb5776608b"
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C02"
+    },
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C01"
+    },
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/KEPUTUSAN-IRFAN-2026-12-10.md #1b (c) kamera bergerak = SFX"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 85,
+   "asal": "native"
+  },
+  {
+   "id": "kamera-c01-zoom-mikro-kata-kunci",
+   "nama": "C01 zoom mikro kata kunci",
+   "kategori": "kamera",
+   "fungsi": "micro zoom pada kata kunci, mulai di kata itu (rig kamera I2).",
+   "kapan": [
+    "hampir tiap shot; menandai kata yang diucapkan"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 0.6,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C01.durasi",
+     "rentang": [
+      0.433,
+      0.833
+     ]
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 1.08,
+     "arti": "zoom",
+     "sumber_angka": "spec/kamera-preset.json#C01.zoom",
+     "rentang": [
+      1.04,
+      1.16
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "swell"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C01\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C01"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C01"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C01: 1.04-1.16x selama 13-25 f"
+  },
+  {
+   "id": "kamera-c02-push-in",
+   "nama": "C02 push in",
+   "kategori": "kamera",
+   "fungsi": "dorong masuk pelan (rig kamera I2).",
+   "kapan": [
+    "membangun tegangan; shot > 2 dtk yang butuh hidup"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 1.5,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C02.durasi",
+     "rentang": [
+      1.0,
+      2.0
+     ]
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 1.15,
+     "arti": "zoom",
+     "sumber_angka": "spec/kamera-preset.json#C02.zoom",
+     "rentang": [
+      1.05,
+      1.15
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "swell"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C02\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C02"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C02"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C02: 100->115 % selama 1-2 dtk. Batas bawah 1.05 = asumsi (V1 hanya memberi 115 %)"
+  },
+  {
+   "id": "kamera-c06-reveal-out",
+   "nama": "C06 reveal out",
+   "kategori": "kamera",
+   "fungsi": "mundur dari detail ke konteks, lalu tahan (rig kamera I2).",
+   "kapan": [
+    "detail -> konteks"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 2.0,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C06.durasi",
+     "rentang": [
+      1.8,
+      2.2
+     ]
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 3.5,
+     "arti": "zoom",
+     "sumber_angka": "spec/kamera-preset.json#C06.zoom",
+     "rentang": [
+      3.0,
+      4.0
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "swell"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C06\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C06"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C06"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C06: 3-4x selama +-60 f (9 f percepat, 50 f perlambat), tahan >= 4 dtk. Rentang durasi +-0,2 dtk = asumsi dari tanda +-"
+  },
+  {
+   "id": "kamera-c08-truk-lateral-daftar",
+   "nama": "C08 truk lateral daftar",
+   "kategori": "kamera",
+   "fungsi": "geser menyamping kecepatan tetap, satu butir per kata VO (rig kamera I2).",
+   "kapan": [
+    "daftar >= 4 butir"
+   ],
+   "parameter": {
+    "jarak": {
+     "tipe": "angka",
+     "default": null,
+     "arti": "jarak",
+     "sumber_angka": "spec/kamera-preset.json#C08.jarak"
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.drift",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C08\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C08"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C08"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C08: kecepatan tetap, satu butir per kata VO"
+  },
+  {
+   "id": "kamera-c09-snap-punch-kamu",
+   "nama": "C09 snap punch kamu",
+   "kategori": "kamera",
+   "fungsi": "punch-in cepat lalu kembali (rig kamera I2).",
+   "kapan": [
+    "menyapa penonton ('kamu')"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 0.267,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#C09.durasi",
+     "rentang": [
+      0.267,
+      0.267
+     ]
+    },
+    "zoom": {
+     "tipe": "angka",
+     "default": 1.8,
+     "arti": "zoom",
+     "sumber_angka": "spec/kamera-preset.json#C09.zoom",
+     "rentang": [
+      1.8,
+      1.8
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.punch",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "whoosh_pendek"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C09\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C09"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C09"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C09: 1.8x selama 4 f, kembali 4 f"
+  },
+  {
+   "id": "kamera-c19-drift-napas",
+   "nama": "C19 drift napas",
+   "kategori": "kamera",
+   "fungsi": "napas kamera saat tahan: skala 1-3 % pelan (rig kamera I2).",
+   "kapan": [
+    "tahan > 1 dtk yang alasannya ada di peta beat (elemen yang dibaca tetap diam; kamera yang bernapas)"
+   ],
+   "parameter": {
+    "zoom": {
+     "tipe": "angka",
+     "default": 1.02,
+     "arti": "zoom",
+     "sumber_angka": "spec/kamera-preset.json#C19.zoom",
+     "rentang": [
+      1.01,
+      1.03
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.drift",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C19\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#C19"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "C19"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C19: 1-3 % skala atau rotasi/orbit pelan saat tahan; E §6.3 kamera.drift > 0,6 dtk tidak berbunyi"
+  },
+  {
+   "id": "kamera-drift-lama",
+   "nama": "Camera drift (template HF lama)",
+   "kategori": "kamera",
+   "fungsi": "ContinuousCameraDrift: kamera melayang terus pelan.",
+   "kapan": [
+    "tahan panjang di MG"
+   ],
+   "parameter": {
+    "media": {
+     "tipe": "media",
+     "default": "assets/placeholder.png",
+     "arti": "Isi adegan"
+    },
+    "mode": {
+     "tipe": "pilihan",
+     "default": "pushIn",
+     "arti": "Mode",
+     "pilihan": [
+      "pushIn",
+      "parallax",
+      "keduanya"
+     ]
+    },
+    "from": {
+     "tipe": "angka",
+     "default": 1,
+     "arti": "Skala awal",
+     "rentang": [
+      0.8,
+      1.5
+     ]
+    },
+    "to": {
+     "tipe": "angka",
+     "default": 1.025,
+     "arti": "Skala akhir",
+     "rentang": [
+      0.8,
+      1.5
+     ]
+    },
+    "ampX": {
+     "tipe": "angka",
+     "default": 0.006,
+     "arti": "Amplitudo geser X (rasio lebar)",
+     "rentang": [
+      0,
+      0.05
+     ]
+    },
+    "ampY": {
+     "tipe": "angka",
+     "default": 0.0035,
+     "arti": "Amplitudo geser Y (rasio tinggi)",
+     "rentang": [
+      0,
+      0.05
+     ]
+    },
+    "period": {
+     "tipe": "angka",
+     "default": 9,
+     "arti": "Periode putaran (detik)",
+     "rentang": [
+      2,
+      30
+     ]
+    },
+    "seed": {
+     "tipe": "angka",
+     "default": 1,
+     "arti": "Biji fase",
+     "rentang": [
+      1,
+      99
+     ]
+    },
+    "reduce": {
+     "tipe": "boolean",
+     "default": false,
+     "arti": "Tanpa gerak"
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.drift",
+     "kapan": "sepanjang adegan"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/motion-camera-drift/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 40,
+   "asal": "pabrik",
+   "duplikat": [
+    "kamera-c19-drift-napas"
+   ],
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Pakai rig I2 C19/L01."
+  },
+  {
+   "id": "kamera-l01-orbit",
+   "nama": "L01 orbit",
+   "kategori": "kamera",
+   "fungsi": "kamera mengitari POI; subjek tetap di tengah, latar dan depan bergeser berlawanan (rig kamera I2).",
+   "kapan": [
+    "memperkenalkan objek/UI sebagai benda di ruang; tahan panjang yang butuh hidup tanpa memotong"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 5.0,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#L01.durasi",
+     "rentang": [
+      2.0,
+      8.0
+     ]
+    },
+    "sudut": {
+     "tipe": "angka",
+     "default": 15,
+     "arti": "sudut",
+     "sumber_angka": "spec/kamera-preset.json#L01.sudut",
+     "rentang": [
+      -40,
+      40
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.drift",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"L01\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#L01"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "L01"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: After Effects Orbit Camera tool (two-node camera mengitari Point of Interest). Rentang = asumsi I2"
+  },
+  {
+   "id": "kamera-l02-rack-fokus",
+   "nama": "L02 rack fokus",
+   "kategori": "kamera",
+   "fungsi": "bidang fokus pindah dari satu kedalaman ke kedalaman lain (rig kamera I2).",
+   "kapan": [
+    "memindahkan perhatian antar lapis tanpa memotong (teks depan -> subjek -> latar)"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 1.0,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#L02.durasi",
+     "rentang": [
+      0.4,
+      2.0
+     ]
+    },
+    "fokus": {
+     "tipe": "angka",
+     "default": null,
+     "arti": "fokus",
+     "sumber_angka": "spec/kamera-preset.json#L02.fokus"
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.drift",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"L02\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#L02"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "L02"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: After Effects Depth of Field: Focus Distance dikeyframe (rack focus). Rentang durasi = asumsi I2"
+  },
+  {
+   "id": "kamera-l03-rack-zoom",
+   "nama": "L03 rack zoom",
+   "kategori": "kamera",
+   "fungsi": "ganti lensa saat kamera diam: bingkai menyempit/melebar, perspektif ikut berubah (rig kamera I2).",
+   "kapan": [
+    "penekanan optik tanpa dolly; dipasangkan dengan dolly berlawanan untuk efek vertigo"
+   ],
+   "parameter": {
+    "durasi": {
+     "tipe": "dtk",
+     "default": 0.8,
+     "arti": "lama gerak",
+     "sumber_angka": "spec/kamera-preset.json#L03.durasi",
+     "rentang": [
+      0.3,
+      3.0
+     ]
+    },
+    "lensa": {
+     "tipe": "angka",
+     "default": null,
+     "arti": "lensa",
+     "sumber_angka": "spec/kamera-preset.json#L03.lensa",
+     "rentang": [
+      15,
+      200
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+     "per": "per_gerak",
+     "sfx": [
+      "swell"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "adaptor/hyperframes/kamera.js",
+     "status": "jalan",
+     "asal": "native",
+     "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"L03\", mulai, {durasi, param})"
+    },
+    "remotion": {
+     "path": "adaptor/remotion/Kamera.tsx",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/kamera-preset.json#L03"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 55,
+   "asal": "i2-spec",
+   "keyframe": {
+    "rujuk_kamera": [
+     "L03"
+    ]
+   },
+   "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: After Effects Camera Settings: Focal Length/Zoom dikeyframe. Rentang 15-200 mm = preset AE"
+  },
+  {
+   "id": "kamera-punch-lama",
+   "nama": "Punch-in talking head (template HF lama)",
+   "kategori": "kamera",
+   "fungsi": "TalkingHeadPunchIn: punch ke wajah.",
+   "kapan": [
+    "(pakai kamera-th-punch / transisi-cut-in-punch)"
+   ],
+   "parameter": {
+    "media": {
+     "tipe": "media",
+     "default": "assets/placeholder.png",
+     "arti": "Isi adegan"
+    },
+    "beats": {
+     "tipe": "teks",
+     "default": "1.0, 2.6, 4.2",
+     "arti": "Detik ketukan"
+    },
+    "peak": {
+     "tipe": "angka",
+     "default": 1.07,
+     "arti": "Skala puncak",
+     "rentang": [
+      1.01,
+      1.3
+     ]
+    },
+    "rise": {
+     "tipe": "angka",
+     "default": 4,
+     "arti": "Naik (frame @30)",
+     "rentang": [
+      1,
+      20
+     ]
+    },
+    "fall": {
+     "tipe": "angka",
+     "default": 16,
+     "arti": "Turun (frame @30)",
+     "rentang": [
+      1,
+      60
+     ]
+    },
+    "pivotX": {
+     "tipe": "angka",
+     "default": 0.5,
+     "arti": "Titik tumpu X",
+     "rentang": [
+      0,
+      1
+     ]
+    },
+    "pivotY": {
+     "tipe": "angka",
+     "default": 0.4,
+     "arti": "Titik tumpu Y",
+     "rentang": [
+      0,
+      1
+     ]
+    }
+   },
+   "events": [
+    {
+     "kelas": "kamera.punch",
+     "kapan": "punch",
+     "sfx": [
+      "whoosh_pendek"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/motion-punch-in/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 35,
+   "asal": "pabrik",
+   "duplikat": [
+    "kamera-th-punch"
+   ],
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Digantikan preset rig I2."
+  },
+  {
+   "id": "kamera-camera25d-toolkit",
+   "nama": "Camera25D (toolkit lama)",
+   "kategori": "kamera",
+   "fungsi": "Panggung berlapis: dorong/tarik, geser, orbit <= 8 derajat, parallax menurut kedalaman, blur fokus.",
+   "kapan": [
+    "(pakai rig I2)"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "tiap gerak",
+     "sfx": [
+      "swell"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "toolkit/kamera/Camera25D.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/kamera/Camera25D.tsx"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/kamera/camera25d.js"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 30,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/Camera25D.json"
+   },
+   "catatan": "BEKU di toolkit/README.md; digantikan adaptor/inti/kamera_inti.js (I2, matematika sama untuk HF dan Remotion)."
+  },
+  {
+   "id": "kamera-depth-stage",
+   "nama": "Spatial depth stage",
+   "kategori": "kamera",
+   "fungsi": "Lapis z + parallax + blur fokus (87.T3, 94.T5).",
+   "kapan": [
+    "kedalaman 2,5D berlapis"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "kamera.drift",
+     "kapan": "parallax"
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/kedalaman/SpatialDepthStage.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/kedalaman/SpatialDepthStage.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/SpatialDepthStage.json"
+   },
+   "catatan": "Rig I2 sudah punya data-z + DOF (L02 rack fokus); port tidak diperlukan."
+  },
+  {
+   "id": "kamera-motion-blur-wrapper",
+   "nama": "Motion blur wrapper",
+   "kategori": "kamera",
+   "fungsi": "Pembungkus blur gerak untuk anak yang bergerak.",
+   "kapan": [
+    "gerak kamera cepat di Remotion"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/kamera/MotionBlurWrapper.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/kamera/MotionBlurWrapper.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/MotionBlurWrapper.json"
+   },
+   "catatan": "Tanpa event. Di HyperFrames pakai render --page-motion-blur (lihat spec/kamera-preset.json C03 blur)."
+  },
+  {
+   "id": "kamera-spatial-anchor",
+   "nama": "Spatial anchor camera (2D)",
+   "kategori": "kamera",
+   "fungsi": "Satu kamera 2D bergerak di atas satu dunia, berpindah antar jangkar (kartu 39, 63, 65).",
+   "kapan": [
+    "panggung UI dengan kamera virtual"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "tiap perpindahan jangkar",
+     "sfx": [
+      "swell"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/kamera/SpatialAnchorCamera.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/kamera/SpatialAnchorCamera.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/SpatialAnchorCamera.json"
+   },
+   "catatan": "Digantikan rig I2 (adaptor/hyperframes/kamera.js + adaptor/remotion/Kamera.tsx); simpan sebagai rujukan."
+  },
+  {
+   "id": "kamera-world-stage",
+   "nama": "WorldStage",
+   "kategori": "kamera",
+   "fungsi": "Satu dunia datar digerakkan sebagai grup oleh kamera 2D virtual.",
+   "kapan": [
+    "panggung UI oner"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "tiap geser",
+     "sfx": [
+      "swell"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "pabrik/kandidat/WorldStage/WorldStage.tsx",
+     "status": "rusak",
+     "asal": "pabrik"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/kandidat/WorldStage/LAPORAN.md"
+    },
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/registry.json"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 30,
+   "asal": "pabrik",
+   "r2h_lint": {
+    "blocker": 1,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/WorldStage.json"
+   },
+   "catatan": "pabrik: ditolak (dosa g, placeholder). Blocker r2h folder berasal dari entry.tsx harness pabrik kecuali WordBeat."
+  },
+  {
+   "id": "ui-kartu-25d",
+   "nama": "Kartu UI di bingkai kertas 2,5D (editlobby)",
+   "kategori": "ui",
+   "fungsi": "UI (tangkapan layar atau UI sintetis) ditanam di bingkai kertas miring 2,5D di dunia berkamera yang tidak pernah diam; kartu masuk 7 f ease-out, label tempel, kursor klik tombol; satu sistem warna 6 peran.",
+   "kapan": [
+    "menunjukkan produk/alur kerja di segmen motion graphic",
+    "subjek/UI dibingkai objek desain (D M5)",
+    "mode oner edl: kamera bergerak terus tanpa potong"
+   ],
+   "jangan": [
+    "kata narasi di dalam kolom UI (TKS-14)",
+    "warna di luar 6 peran",
+    "teks yang membesar sendiri padahal kameranya yang harus zoom (R-022)"
+   ],
+   "segmen": [
+    "motion_graphic"
+   ],
+   "parameter": {
+    "ui_media": {
+     "tipe": "media",
+     "default": "",
+     "arti": "Tangkapan layar UI (kosong = UI sintetis bawaan)"
+    },
+    "judul_ui": {
+     "tipe": "teks",
+     "default": "rencana konten",
+     "arti": "Judul di UI sintetis"
+    },
+    "butir": {
+     "tipe": "teks",
+     "default": "riset topik|tulis naskah|rekam suara|potong video",
+     "arti": "Butir UI sintetis (dipisah |)"
+    },
+    "tombol": {
+     "tipe": "teks",
+     "default": "buat video",
+     "arti": "Teks tombol yang diklik"
+    },
+    "label": {
+     "tipe": "teks",
+     "default": "satu alur",
+     "arti": "Label tempel di luar kartu (kosong = tanpa)"
+    },
+    "latar": {
+     "tipe": "warna",
+     "default": "#E9E7EC",
+     "arti": "Warna latar (netral; D d2 latar edl diwarnai ulang)",
+     "sumber_angka": "D d2: latar edl diwarnai ulang ke netral terang"
+    },
+    "permukaan": {
+     "tipe": "warna",
+     "default": "#FFFFFF",
+     "arti": "Warna kertas/kartu"
+    },
+    "tinta": {
+     "tipe": "warna",
+     "default": "#16161A",
+     "arti": "Warna tinta"
+    },
+    "redup": {
+     "tipe": "warna",
+     "default": "#8C8A93",
+     "arti": "Warna tinta redup"
+    },
+    "aksen": {
+     "tipe": "warna",
+     "default": "#013BA2",
+     "arti": "Aksen 1 (D E14 kobalt)",
+     "sumber_angka": "D E14 kobalt #013BA2"
+    },
+    "aksen2": {
+     "tipe": "warna",
+     "default": "#E7F331",
+     "arti": "Aksen 2 (D E14 kuning)",
+     "sumber_angka": "D E14/d2 kuning #E7F331"
+    },
+    "rot_y": {
+     "tipe": "angka",
+     "default": -14,
+     "arti": "Kemiringan kartu Y (derajat)",
+     "rentang": [
+      -30,
+      30
+     ]
+    },
+    "rot_x": {
+     "tipe": "angka",
+     "default": 6,
+     "arti": "Kemiringan kartu X (derajat)",
+     "rentang": [
+      -20,
+      20
+     ]
+    },
+    "masuk": {
+     "tipe": "angka",
+     "default": 0.25,
+     "arti": "Kartu masuk (dtk)",
+     "rentang": [
+      0,
+      2
+     ]
+    },
+    "masuk_frame": {
+     "tipe": "bulat",
+     "default": 7,
+     "arti": "Lama masuk kartu (frame; D M2 3-8)",
+     "rentang": [
+      3,
+      8
+     ],
+     "sumber_angka": "D M2 3-8 f"
+    },
+    "klik": {
+     "tipe": "angka",
+     "default": 1.75,
+     "arti": "Waktu klik tombol (dtk; 0 = tanpa kursor)",
+     "rentang": [
+      0,
+      3.3
+     ]
+    },
+    "push_zoom": {
+     "tipe": "angka",
+     "default": 1.1,
+     "arti": "Push kamera C02 (1,05-1,15)",
+     "rentang": [
+      1.05,
+      1.15
+     ],
+     "sumber_angka": "spec/kamera-preset.json#C02.zoom"
+    },
+    "orbit": {
+     "tipe": "angka",
+     "default": 5,
+     "arti": "Orbit lambat sepanjang adegan (derajat; parallax, tak berbunyi)",
+     "rentang": [
+      0,
+      10
+     ]
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render (samakan dengan --fps)",
+     "rentang": [
+      12,
+      60
+     ],
+     "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    }
+   },
+   "keyframe": {
+    "rujuk_kamera": [
+     "C02",
+     "C01",
+     "C19"
+    ],
+    "satuan_t": "frame@24",
+    "lintasan": {
+     "kartu": [
+      {
+       "t": 0,
+       "y_px": 90,
+       "rotY": -16,
+       "opasitas": 0
+      },
+      {
+       "t": 7,
+       "y_px": 0,
+       "rotY": 0,
+       "opasitas": 1,
+       "ease": "expo.out"
+      }
+     ]
+    },
+    "catatan": "orbit lambat rotY linear sepanjang adegan (kamera.drift); kursor power3.inOut ke tombol"
+   },
+   "events": [
+    {
+     "kelas": "objek.kartu",
+     "kapan": "kartu masuk",
+     "sfx": [
+      "pop"
+     ],
+     "per": "per_objek"
+    },
+    {
+     "kelas": "objek.pop",
+     "kapan": "label tempel",
+     "sfx": [
+      "pop"
+     ],
+     "per": "per_objek"
+    },
+    {
+     "kelas": "objek.ui",
+     "kapan": "klik tombol",
+     "sfx": [
+      "pop"
+     ],
+     "per": "per_objek"
+    },
+    {
+     "kelas": "kamera.push_halus",
+     "kapan": "C02 dan C01 di klik",
+     "sfx": [
+      "swell"
+     ],
+     "per": "per_gerak"
+    },
+    {
+     "kelas": "kamera.drift",
+     "kapan": "orbit + C19 (tak berbunyi)",
+     "per": "per_gerak"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/ui-kartu-25d/index.html",
+     "status": "jalan",
+     "asal": "native"
+    }
+   },
+   "demo": {
+    "mp4": "pustaka/demo/ui-kartu-25d.mp4",
+    "strip": "pustaka/demo/ui-kartu-25d-strip.jpg",
+    "events": "pustaka/demo/ui-kartu-25d.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/ui-kartu-25d.log",
+    "md5_mp4": "58effcb5992c2a531b7f4e27f1e481e4"
+   },
+   "sumber": [
+    {
+     "jenis": "audit",
+     "rujukan": "audit-claude-2026-12-10/D-spek-referensi.md a5 edl + b3 M3/M5/M6/M7"
+    },
+    {
+     "jenis": "kartu",
+     "rujukan": "cookbook/01-motion-camera-transitions/63-virtual-camera-desktop-stage.md"
+    },
+    {
+     "jenis": "kartu",
+     "rujukan": "cookbook/01-motion-camera-transitions/65-camera-dive-into-ui.md"
+    }
+   ],
+   "status": "siap",
+   "tingkat_jadi": 65,
+   "asal": "native",
+   "duplikat": [
+    "ui-showcase-lama"
+   ],
+   "catatan": "65 %: isi UI, label, dan waktu klik harus diisi per proyek; tanpa tekstur kertas fisik dan tanpa tangan kartun edl (celah)."
+  },
+  {
+   "id": "ui-cta",
+   "nama": "CTA kartu mengambang",
+   "kategori": "ui",
+   "fungsi": "FloatingCard + teks T01 untuk ajakan di akhir video.",
+   "kapan": [
+    "penutup / ajakan"
+   ],
+   "parameter": {
+    "headline": {
+     "tipe": "teks",
+     "default": "Coba sekarang",
+     "arti": "Judul"
+    },
+    "button": {
+     "tipe": "teks",
+     "default": "Mulai gratis",
+     "arti": "Tulisan tombol"
+    },
+    "handle": {
+     "tipe": "teks",
+     "default": "namaakun.id",
+     "arti": "Baris akun"
+    },
+    "side": {
+     "tipe": "pilihan",
+     "default": "kanan",
+     "arti": "Sisi kartu",
+     "pilihan": [
+      "kiri",
+      "kanan"
+     ]
+    },
+    "background": {
+     "tipe": "teks",
+     "default": "assets/blank.png",
+     "arti": "Latar (opsional)"
+    },
+    "scrim": {
+     "tipe": "angka",
+     "default": 0.3,
+     "arti": "Peredam gelap di atas latar",
+     "rentang": [
+      0,
+      0.8
+     ]
+    },
+    "card": {
+     "tipe": "warna",
+     "default": "#FFFFFF",
+     "arti": "Warna kartu"
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "surface": {
+     "tipe": "warna",
+     "default": "#F3F3F3",
+     "arti": "Permukaan"
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "accent": {
+     "tipe": "warna",
+     "default": "#8A8A8A",
+     "arti": "Warna aksen"
+    },
+    "onAccent": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Teks di atas aksen"
+    }
+   },
+   "events": [
+    {
+     "kelas": "objek.kartu",
+     "kapan": "kartu masuk",
+     "sfx": [
+      "pop"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/cta/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md (TACTILE_CREATOR)"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 45,
+   "asal": "pabrik",
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan."
+  },
+  {
+   "id": "ui-showcase-lama",
+   "nama": "UI showcase (template HF lama)",
+   "kategori": "ui",
+   "fungsi": "FullStageCutaway + ContinuousCameraDrift + ArcCursor: tangkapan layar penuh dengan drift kamera dan kursor busur.",
+   "kapan": [
+    "demo produk di segmen MG"
+   ],
+   "parameter": {
+    "headline": {
+     "tipe": "teks",
+     "default": "Lihat hasilnya langsung",
+     "arti": "Judul"
+    },
+    "screenshot": {
+     "tipe": "teks",
+     "default": "assets/placeholder.png",
+     "arti": "Tangkapan layar"
+    },
+    "showCursor": {
+     "tipe": "boolean",
+     "default": true,
+     "arti": "Tampilkan kursor"
+    },
+    "targetX": {
+     "tipe": "angka",
+     "default": 0.68,
+     "arti": "Titik klik X",
+     "rentang": [
+      0.05,
+      0.95
+     ]
+    },
+    "targetY": {
+     "tipe": "angka",
+     "default": 0.58,
+     "arti": "Titik klik Y",
+     "rentang": [
+      0.05,
+      0.95
+     ]
+    },
+    "clickAt": {
+     "tipe": "angka",
+     "default": 2.6,
+     "arti": "Detik klik",
+     "rentang": [
+      1.3,
+      5.0
+     ]
+    },
+    "seed": {
+     "tipe": "angka",
+     "default": 1,
+     "arti": "Biji hesitasi",
+     "rentang": [
+      1,
+      99
+     ]
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "surface": {
+     "tipe": "warna",
+     "default": "#F3F3F3",
+     "arti": "Permukaan"
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "accent": {
+     "tipe": "warna",
+     "default": "#8A8A8A",
+     "arti": "Warna aksen"
+    }
+   },
+   "events": [
+    {
+     "kelas": "objek.ui",
+     "kapan": "klik kursor",
+     "sfx": [
+      "pop"
+     ]
+    },
+    {
+     "kelas": "kamera.drift",
+     "kapan": "drift"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/ui-showcase/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md (EDITORIAL_SAAS)"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 45,
+   "asal": "pabrik",
+   "duplikat": [
+    "ui-kartu-25d"
+   ],
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Komponen Remotion sumbernya tidak ada di worktree ini."
+  },
+  {
+   "id": "ui-split-panel",
+   "nama": "Split pembicara | panel",
+   "kategori": "ui",
+   "fungsi": "Pembicara di satu sisi, panel informasi di sisi lain (FaceAwareSplit).",
+   "kapan": [
+    "pembicara + data/daftar berdampingan"
+   ],
+   "parameter": {
+    "title": {
+     "tipe": "teks",
+     "default": "Tiga hal yang berubah",
+     "arti": "Judul panel"
+    },
+    "point1": {
+     "tipe": "teks",
+     "default": "Waktu kerja lebih singkat",
+     "arti": "Poin 1"
+    },
+    "point2": {
+     "tipe": "teks",
+     "default": "Hasil lebih konsisten",
+     "arti": "Poin 2"
+    },
+    "point3": {
+     "tipe": "teks",
+     "default": "Revisi lebih sedikit",
+     "arti": "Poin 3"
+    },
+    "media": {
+     "tipe": "media",
+     "default": "assets/placeholder.mp4",
+     "arti": "Video pembicara"
+    },
+    "mediaWidth": {
+     "tipe": "angka",
+     "default": 1920,
+     "arti": "Lebar sumber (px)",
+     "rentang": [
+      64,
+      8000
+     ]
+    },
+    "mediaHeight": {
+     "tipe": "angka",
+     "default": 1080,
+     "arti": "Tinggi sumber (px)",
+     "rentang": [
+      64,
+      8000
+     ]
+    },
+    "faceX0": {
+     "tipe": "angka",
+     "default": 0.36,
+     "arti": "Wajah kiri",
+     "rentang": [
+      0,
+      1
+     ]
+    },
+    "faceY0": {
+     "tipe": "angka",
+     "default": 0.1,
+     "arti": "Wajah atas",
+     "rentang": [
+      0,
+      1
+     ]
+    },
+    "faceX1": {
+     "tipe": "angka",
+     "default": 0.64,
+     "arti": "Wajah kanan",
+     "rentang": [
+      0,
+      1
+     ]
+    },
+    "faceY1": {
+     "tipe": "angka",
+     "default": 0.62,
+     "arti": "Wajah bawah",
+     "rentang": [
+      0,
+      1
+     ]
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "surface": {
+     "tipe": "warna",
+     "default": "#F3F3F3",
+     "arti": "Permukaan"
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "accent": {
+     "tipe": "warna",
+     "default": "#8A8A8A",
+     "arti": "Warna aksen"
+    }
+   },
+   "events": [
+    {
+     "kelas": "objek.kartu",
+     "kapan": "panel masuk",
+     "sfx": [
+      "pop"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/split-panel/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/hyperframes/README.md (CLEAN_EDUCATOR)"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 45,
+   "asal": "pabrik",
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan."
+  },
+  {
+   "id": "ui-action-script",
+   "nama": "UIActionScript",
+   "kategori": "ui",
+   "fungsi": "Jendela UI gelap mengambang: prompt diketik cepat, kamera melompat ke kotak prompt.",
+   "kapan": [
+    "demo prompt AI di MG"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "objek.ui",
+     "kapan": "ketik/klik",
+     "sfx": [
+      "pop"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "pabrik/kandidat/UIActionScript/UIActionScript.tsx",
+     "status": "rusak",
+     "asal": "pabrik"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/kandidat/UIActionScript/LAPORAN.md"
+    },
+    {
+     "jenis": "pabrik",
+     "rujukan": "pabrik/registry.json"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 35,
+   "asal": "pabrik",
+   "r2h_lint": {
+    "blocker": 1,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/UIActionScript.json"
+   },
+   "catatan": "pabrik: ditolak (dosa j, teks tertutup 100 %). Blocker r2h folder berasal dari entry.tsx harness pabrik kecuali WordBeat."
+  },
+  {
+   "id": "teks-highlighter-sweep",
+   "nama": "Highlighter sweep",
+   "kategori": "aksen",
+   "fungsi": "Sapuan stabilo di belakang frasa (HighlighterSweep).",
+   "kapan": [
+    "menandai frasa di blok teks (kartu 48, 92)"
+   ],
+   "parameter": {
+    "text": {
+     "tipe": "teks",
+     "default": "Edit video jadi lebih cepat",
+     "arti": "Teks"
+    },
+    "size": {
+     "tipe": "angka",
+     "default": 11,
+     "arti": "Ukuran teks (% sisi pendek)",
+     "rentang": [
+      3,
+      30
+     ]
+    },
+    "fontFamily": {
+     "tipe": "pilihan",
+     "default": "Inter",
+     "arti": "Huruf",
+     "pilihan": [
+      "Inter",
+      "Poppins",
+      "Montserrat",
+      "Outfit",
+      "Playfair Display",
+      "EB Garamond"
+     ]
+    },
+    "ink": {
+     "tipe": "warna",
+     "default": "#111111",
+     "arti": "Warna teks"
+    },
+    "highlight": {
+     "tipe": "teks",
+     "default": "lebih cepat",
+     "arti": "Frasa yang disorot"
+    },
+    "accent": {
+     "tipe": "warna",
+     "default": "#D4D4D4",
+     "arti": "Warna sorot"
+    },
+    "background": {
+     "tipe": "warna",
+     "default": "#00000000",
+     "arti": "Latar"
+    }
+   },
+   "events": [
+    {
+     "kelas": "teks.blok_muncul",
+     "kapan": "sapuan mulai",
+     "sfx": [
+      "tick"
+     ]
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pabrik/hyperframes/text-highlighter/index.html",
+     "status": "belum-diuji",
+     "asal": "pabrik",
+     "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+    },
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/teks/HighlighterSweep.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/teks/HighlighterSweep.tsx"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 50,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/HighlighterSweep.json"
+   },
+   "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Port lama, belum diverifikasi diff."
+  },
+  {
+   "id": "aksen-directional-blur",
+   "nama": "Directional blur dari kecepatan",
+   "kategori": "aksen",
+   "fungsi": "Blur arah + geser RGB yang dihitung dari kecepatan (shutter 200 derajat); dipakai whip dan gerak cepat lain.",
+   "kapan": [
+    "gerak cepat yang butuh blur gerak nyata"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/inti/DirectionalBlur.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/inti/DirectionalBlur.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 60,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/DirectionalBlur.json"
+   },
+   "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya --page-motion-blur."
+  },
+  {
+   "id": "aksen-invert-flash",
+   "nama": "Invert flash (region/flicker)",
+   "kategori": "aksen",
+   "fungsi": "Inversi 2 f seluruh bingkai, area tertentu (region), atau kedip (flicker) di kata pembalikan.",
+   "kapan": [
+    "pembalikan 'bukan lagi' (23.T4)",
+    "pengungkapan logo setelah grid foto (86.T5, region)"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "transisi.flash_negatif",
+     "kapan": "frame inversi",
+     "sfx": [
+      "hit"
+     ]
+    }
+   ],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/aksen/InvertFlash.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/aksen/InvertFlash.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 50,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/InvertFlash.json"
+   },
+   "duplikat": [
+    "transisi-flash"
+   ],
+   "catatan": "Mode penuh sudah ada di transisi-flash (mode negatif). Mode region belum diport."
+  },
+  {
+   "id": "aksen-selective-color",
+   "nama": "Selective color spotlight",
+   "kategori": "aksen",
+   "fungsi": "Desaturasi seluruh bingkai kecuali satu area/warna (19.T1, 39.T1).",
+   "kapan": [
+    "makna 'kelabu' dengan satu titik warna",
+    "menyorot satu objek"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/tekstur/SelectiveColorSpotlight.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/tekstur/SelectiveColorSpotlight.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 45,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/SelectiveColorSpotlight.json"
+   },
+   "catatan": "Tanpa event kecuali dipicu potong. Filter CSS pada footage dilarang kontrak HyperFrames: butuh pendekatan lain saat port."
+  },
+  {
+   "id": "bahan-bleed-macro",
+   "nama": "Bahan bleed-macro",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/bleed-macro.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/bleed-macro.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-foto-grade",
+   "nama": "Bahan foto-grade",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/foto-grade.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/foto-grade.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-gradien",
+   "nama": "Bahan gradien",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/gradien.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/gradien.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-kaca-kilau",
+   "nama": "Bahan kaca-kilau",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/kaca-kilau.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/kaca-kilau.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-kedalaman-lapis",
+   "nama": "Bahan kedalaman-lapis",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/kedalaman-lapis.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/kedalaman-lapis.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-kertas-grain",
+   "nama": "Bahan kertas-grain",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/kertas-grain.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/kertas-grain.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-kolam-cahaya",
+   "nama": "Bahan kolam-cahaya",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/kolam-cahaya.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/kolam-cahaya.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-matriks-titik",
+   "nama": "Bahan matriks-titik",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/matriks-titik.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/matriks-titik.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "bahan-studio-terang",
+   "nama": "Bahan studio-terang",
+   "kategori": "latar",
+   "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+   "kapan": [
+    "merancang arah gaya permukaan (references/visual-motion.md)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/studio-terang.html"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/bahan/lembar/studio-terang.jpg"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 20,
+   "asal": "inventaris",
+   "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+  },
+  {
+   "id": "latar-generative-zona",
+   "nama": "Generative background (zona)",
+   "kategori": "latar",
+   "fungsi": "Latar bergradien CSS ringan, pusat zona di luar frame.",
+   "kapan": [
+    "latar MG bila REF-SPEC/brief memintanya (toolkit/README.md aturan 2: bawaan mati)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {
+    "remotion": {
+     "path": "toolkit/latar/GenerativeBG.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/GenerativeBG.tsx"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/generative-bg.js"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 50,
+   "asal": "inventaris",
+   "catatan": "Kembaran JS (toolkit/latar/generative-bg.js) deterministik berparameter frame: bisa masuk HyperFrames level Hosted (skill r2h). Tanpa event."
+  },
+  {
+   "id": "latar-grain",
+   "nama": "Film grain",
+   "kategori": "latar",
+   "fungsi": "Butiran per frame berbiji; disarankan 0,04-0,12.",
+   "kapan": [
+    "latar MG bila REF-SPEC/brief memintanya (toolkit/README.md aturan 2: bawaan mati)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {
+    "remotion": {
+     "path": "toolkit/latar/Grain.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/Grain.tsx"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/grain.js"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 50,
+   "asal": "inventaris",
+   "catatan": "Kembaran JS (toolkit/latar/grain.js) deterministik berparameter frame: bisa masuk HyperFrames level Hosted (skill r2h). Tanpa event."
+  },
+  {
+   "id": "latar-light-wave",
+   "nama": "Light wave background",
+   "kategori": "latar",
+   "fungsi": "Shader GLSL: ambient wash + core di luar frame, falloff Gaussian, grain <= 0,02.",
+   "kapan": [
+    "latar MG bila REF-SPEC/brief memintanya (toolkit/README.md aturan 2: bawaan mati)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {
+    "remotion": {
+     "path": "toolkit/latar/LightWaveBg.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/LightWaveBg.tsx"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/light-wave-bg.js"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 50,
+   "asal": "inventaris",
+   "catatan": "Kembaran JS (toolkit/latar/light-wave-bg.js) deterministik berparameter frame: bisa masuk HyperFrames level Hosted (skill r2h). Tanpa event."
+  },
+  {
+   "id": "latar-preset-editorial-polos",
+   "nama": "Preset latar editorial-polos",
+   "kategori": "latar",
+   "fungsi": "Nilai bernama untuk toolkit/latar (warna, core, ambient) siap pakai.",
+   "kapan": [
+    "latar MG yang sudah disetujui proyek sebelumnya"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/presets/editorial-polos.json"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "catatan": "Data, bukan kode. Dipakai oleh latar-light-wave/latar-generative-zona."
+  },
+  {
+   "id": "latar-preset-hangat-netral",
+   "nama": "Preset latar hangat-netral",
+   "kategori": "latar",
+   "fungsi": "Nilai bernama untuk toolkit/latar (warna, core, ambient) siap pakai.",
+   "kapan": [
+    "latar MG yang sudah disetujui proyek sebelumnya"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/presets/hangat-netral.json"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "catatan": "Data, bukan kode. Dipakai oleh latar-light-wave/latar-generative-zona."
+  },
+  {
+   "id": "latar-preset-researchly-glow",
+   "nama": "Preset latar researchly-glow",
+   "kategori": "latar",
+   "fungsi": "Nilai bernama untuk toolkit/latar (warna, core, ambient) siap pakai.",
+   "kapan": [
+    "latar MG yang sudah disetujui proyek sebelumnya"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/presets/researchly-glow.json"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "catatan": "Data, bukan kode. Dipakai oleh latar-light-wave/latar-generative-zona."
+  },
+  {
+   "id": "latar-preset-zona-lembut",
+   "nama": "Preset latar zona-lembut",
+   "kategori": "latar",
+   "fungsi": "Nilai bernama untuk toolkit/latar (warna, core, ambient) siap pakai.",
+   "kapan": [
+    "latar MG yang sudah disetujui proyek sebelumnya"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "toolkit",
+     "rujukan": "toolkit/latar/presets/zona-lembut.json"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 40,
+   "asal": "inventaris",
+   "catatan": "Data, bukan kode. Dipakai oleh latar-light-wave/latar-generative-zona."
+  },
+  {
+   "id": "latar-scrim",
+   "nama": "Scrim (peredam gambar)",
+   "kategori": "latar",
+   "fungsi": "Lapisan peredam gradien di atas footage supaya teks terbaca.",
+   "kapan": [
+    "tekstur ramai di belakang teks (buku-editor bab 3, TKS-17)"
+   ],
+   "parameter": {},
+   "events": [],
+   "adaptor": {
+    "remotion": {
+     "path": "scripts/remotion/ae-primitives/tekstur/Scrim.tsx",
+     "status": "jalan",
+     "asal": "toolkit"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "ae-primitives",
+     "rujukan": "scripts/remotion/ae-primitives/tekstur/Scrim.tsx"
+    }
+   ],
+   "status": "perlu-adaptor",
+   "tingkat_jadi": 50,
+   "asal": "inventaris",
+   "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/Scrim.json"
+   },
+   "catatan": "Tanpa event (tidak bergerak)."
+  },
+  {
+   "id": "sfx-rangkaian-grid-naik",
+   "nama": "Rangkaian pop bernada naik (grid)",
+   "kategori": "sfx-rangkaian",
+   "fungsi": "Objek grid/stagger berbunyi satu rangkaian pop dengan pitch naik menurut urutan_grid (0,95-1,12).",
+   "kapan": [
+    "kartu/ikon muncul berurutan di MG"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "objek.muncul",
+     "kapan": "tiap objek",
+     "sfx": [
+      "pop"
+     ],
+     "per": "per_objek"
+    }
+   ],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/sfx-kelas.json"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "guide/sfx/FAMILI.json"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 60,
+   "asal": "inventaris",
+   "catatan": "Netral engine via turunkan_cue.py; adaptor cukup memberi data-mg-kelas objek.* per objek (lihat ui-kartu-25d). urutan_grid belum diisi events_export.js (celah I2)."
+  },
+  {
+   "id": "sfx-rangkaian-zoom-through",
+   "nama": "Rangkaian riser + hit zoom-through",
+   "kategori": "sfx-rangkaian",
+   "fungsi": "Riser yang berakhir tepat di frame potong + hit pendaratan, dihitung satu bunyi (bagian_izin kelas transisi.zoom_through).",
+   "kapan": [
+    "setiap transisi.zoom_through / push-through (C03, C05)"
+   ],
+   "parameter": {},
+   "events": [
+    {
+     "kelas": "transisi.zoom_through",
+     "kapan": "frame potong",
+     "sfx": [
+      "riser",
+      "hit"
+     ]
+    }
+   ],
+   "adaptor": {},
+   "sumber": [
+    {
+     "jenis": "spec",
+     "rujukan": "spec/sfx-kelas.json"
+    },
+    {
+     "jenis": "toolkit",
+     "rujukan": "guide/sfx/FAMILI.json"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 60,
+   "asal": "inventaris",
+   "catatan": "Netral engine: diwujudkan scripts/audio/turunkan_cue.py dari events.json; tidak butuh adaptor. Famili bunyi: riser + impact (FAMILI.json)."
+  }
+ ]
+}

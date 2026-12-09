@@ -1,0 +1,45 @@
+{
+ "fps": 24,
+ "durasi": 4,
+ "sumber_ekspor": "adaptor/hyperframes/events_export.js",
+ "segmen": [
+  {
+   "t0": 0,
+   "t1": 4,
+   "jenis": "talking_head",
+   "catatan": "#segmen"
+  }
+ ],
+ "events": [
+  {
+   "frame": 8,
+   "t": 0.3333333333333333,
+   "kelas": "teks.blok_muncul",
+   "lapis": "teks",
+   "v_max_frame": 8,
+   "durasi_gerak": 0,
+   "ease": "function(t){return 1-Math.pow(1-t,r)}",
+   "teks": "inibukansoalalat",
+   "sumber": "main:tween#0 #tumpukan",
+   "id": "ev-001",
+   "wajib_bunyi": true
+  },
+  {
+   "frame": 15,
+   "t": 0.625,
+   "kelas": "teks.blok_muncul",
+   "lapis": "teks",
+   "v_max_frame": 15,
+   "durasi_gerak": 0.125,
+   "ease": "expo.out",
+   "teks": "bukan",
+   "kata_kunci": true,
+   "sumber": "main:tween#2 #kata",
+   "id": "ev-002",
+   "wajib_bunyi": true
+  }
+ ],
+ "catatan_ekspor": [
+  "struktur tidak ditandai ([data-mg-babak]/[data-mg-engsel] atau --struktur): meteran G10 akan minta struktur"
+ ]
+}

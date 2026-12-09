@@ -24,10 +24,10 @@ Pemetaan ini menyambungkan ID historis ke modul v2 (`references/{kontrak-wajib,t
 | B13b | `references/visual-motion.md` | `scripts/juri/motion_lint.py` |
 | C14 | `SKILL.md` (NEGATIF 5) | `scripts/gate/tabrakan_cek.py`; lihat L2 |
 | C14a | `SKILL.md` (NEGATIF 2) | `scripts/banding.py` + `scripts/gate/permukaan_cek.py` (inventaris, NEGATIF v2) |
-| C15 | `SKILL.md` (Fase 4 QC) + `references/visual-motion.md` | `scripts/gate/tabrakan_cek.py`, `scripts/gate/cek_komposisi.py` |
-| C16 | `SKILL.md` (Fase 4 QC) + `references/visual-motion.md` | `scripts/gate/cek_komposisi.py` (tanda `TEPI`) |
+| C15 | `SKILL.md` (Alur editor langkah 6) + `references/visual-motion.md` | `scripts/gate/tabrakan_cek.py`, `scripts/gate/cek_komposisi.py` |
+| C16 | `SKILL.md` (Alur editor langkah 6) + `references/visual-motion.md` | `scripts/gate/cek_komposisi.py` (tanda `TEPI`) |
 | C17 | `SKILL.md` (Fase 2–4) + `references/visual-motion.md` | `scripts/lihat.py` (zoom penuh + crop 100 %) |
-| C18 | `SKILL.md` (Fase 4 QC) + `references/visual-motion.md` | `scripts/gate/negatif_cek.py`; lihat per lapis |
+| C18 | `SKILL.md` (Alur editor langkah 6) + `references/visual-motion.md` | `scripts/gate/negatif_cek.py`; lihat per lapis |
 | C18a | `references/taste-workflow.md` + `references/visual-motion.md` | `scripts/palette_check.py` |
 | C18b | `SKILL.md` (NEGATIF 10) | `scripts/juri/motion_lint.py` |
 | D19 | `references/visual-motion.md` | lihat per lapis (L1) |
@@ -44,11 +44,11 @@ Pemetaan ini menyambungkan ID historis ke modul v2 (`references/{kontrak-wajib,t
 | E24 | `references/audio-workflow.md` | `scripts/gate/sfx_density.py` |
 | E25 | `references/audio-workflow.md` | `scripts/audio/music_fit.py` |
 | E25a | `references/audio-workflow.md` | `scripts/audio/audio_phone.py` |
-| F26 | `SKILL.md` (Alur 5 Fase) + `references/kontrak-wajib.md` | `scripts/juri/tahap.py`, `scripts/juri/render.sh` |
-| F26a | `SKILL.md` (Alur 5 Fase) + `references/visual-motion.md` | `scripts/lihat.py` |
+| F26 | `SKILL.md` (Alur editor) + `references/kontrak-wajib.md` | `scripts/juri/tahap.py`, `scripts/juri/render.sh` |
+| F26a | `SKILL.md` (Alur editor) + `references/visual-motion.md` | `scripts/lihat.py` |
 | F27 | `references/revisi-orkestrasi.md` | `scripts/juri/revisi_cek.py` |
-| F28 | `SKILL.md` (Alur 5 Fase) | - |
-| F28a | `SKILL.md` (Alur 5 Fase) | - |
-| F28b | `SKILL.md` (Alur 5 Fase) | - |
-| F28c | `SKILL.md` (Alur 5 Fase) | - |
+| F28 | `SKILL.md` (Alur editor) | - |
+| F28a | `SKILL.md` (Alur editor) | - |
+| F28b | `SKILL.md` (Alur editor) | - |
+| F28c | `SKILL.md` (Alur editor) | - |
 | F29 | `references/kontrak-wajib.md` | `scripts/juri/render.sh` |

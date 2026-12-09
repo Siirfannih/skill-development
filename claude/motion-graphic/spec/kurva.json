@@ -1,0 +1,22 @@
+{
+  "$schema": "schema/kamera.schema.json#/$defs/berkasKurva",
+  "versi": 1,
+  "_tentang": "Kurva bernama, netral engine. Bezier = cubic-bezier CSS (x1, y1, x2, y2). Pegas = osilator teredam murni fungsi waktu: respons (dtk, periode tak teredam) dan redaman (rasio redaman zeta). Dibaca adaptor/inti/kamera_inti.js (HyperFrames dan Remotion memakai kode yang sama). Nama dan nilai bezier = toolkit/gerak/curves.js; pegas = V1 references/kamera-gerak.md §Curves.",
+  "kurva": {
+    "linear": {"jenis": "linear", "pakai": "drift, putaran loop, truk lateral C08 (kecepatan rata)", "sumber": "V1 kamera-gerak.md §Curves: linear hanya untuk drift/loop/kunci per frame"},
+    "land": {"jenis": "bezier", "titik": [0.1, 0.75, 0.15, 1], "pakai": "masuk dari luar frame, kamera mendarat", "sumber": "toolkit/gerak/curves.js CURVE.land"},
+    "heavy": {"jenis": "bezier", "titik": [0.75, 0, 0.18, 1], "pakai": "objek besar dan kamera (push)", "sumber": "toolkit/gerak/curves.js CURVE.heavy"},
+    "whip": {"jenis": "bezier", "titik": [0.85, 0, 0.15, 1], "pakai": "perubahan keadaan, balik dari punch", "sumber": "toolkit/gerak/curves.js CURVE.whip"},
+    "reveal": {"jenis": "bezier", "titik": [0.22, 1, 0.36, 1], "pakai": "teks keluar dari mask", "sumber": "toolkit/gerak/curves.js CURVE.reveal"},
+    "leave": {"jenis": "bezier", "titik": [0.55, 0, 0.9, 0.35], "pakai": "keluar", "sumber": "toolkit/gerak/curves.js CURVE.leave"},
+    "wind": {"jenis": "bezier", "titik": [0.45, 0, 0.55, 1], "pakai": "ancang-ancang", "sumber": "toolkit/gerak/curves.js CURVE.wind"},
+    "drift": {"jenis": "bezier", "titik": [0.4, 0, 0.6, 1], "pakai": "napas kamera saat tahan (C19)", "sumber": "toolkit/gerak/curves.js CURVE.drift"},
+    "masuk": {"jenis": "bezier", "titik": [0.16, 1, 0.3, 1], "pakai": "pendaratan expo-out (C04, C07, C09)", "sumber": "V1 kamera-gerak.md §Curves: enter cubic-bezier(0.16,1,0.3,1)"},
+    "keluar": {"jenis": "bezier", "titik": [0.7, 0, 0.84, 0], "pakai": "ease-in kuat: potong di kecepatan puncak (C03, C04, C05, C07)", "sumber": "V1 kamera-gerak.md §Curves: exit cubic-bezier(0.7,0,0.84,0)"},
+    "reveal_out": {"jenis": "bezier", "titik": [0.2, 0, 0.15, 1], "pakai": "C06 reveal-out", "sumber": "dihitung, bukan dipilih: V1 C06 '9 f accel, 50 f decel' = kecepatan puncak di 9/59 = 0,153 durasi; bezier ini puncaknya di 0,156 (scripts/tests/test_indera_v3.py memeriksa)"},
+    "pegas_snappy": {"jenis": "pegas", "respons": 0.22, "redaman": 0.8, "pakai": "pil, tombol", "sumber": "V1 kamera-gerak.md §Curves springs snappy 0.22/0.8"},
+    "pegas_default": {"jenis": "pegas", "respons": 0.4, "redaman": 0.86, "pakai": "kartu, panel, kamera", "sumber": "V1 kamera-gerak.md §Curves springs default 0.4/0.86"},
+    "pegas_heavy": {"jenis": "pegas", "respons": 0.5, "redaman": 1.0, "pakai": "teks besar, logo", "sumber": "V1 kamera-gerak.md §Curves springs heavy 0.5/1.0"},
+    "pegas_playful": {"jenis": "pegas", "respons": 0.5, "redaman": 0.45, "pakai": "maskot saja", "sumber": "V1 kamera-gerak.md §Curves springs playful 0.5/0.45"}
+  }
+}

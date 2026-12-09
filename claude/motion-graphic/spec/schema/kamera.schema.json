@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "motion-graphic/spec/schema/kamera.schema.json",
+  "title": "kamera-preset.json: kamera dua simpul ala After Effects, netral engine (C01-C19, L01-L03)",
+  "description": "Keyframe relatif {t, x, y, z, zoom, rotX, rotY, roll, pan, tilt, lensa, fokus, bukaan, blur, ease} + blok rig (film, lensa, DOF). Dibaca adaptor/inti/kamera_inti.js. $defs/berkasKurva memvalidasi spec/kurva.json.",
+  "type": "object",
+  "required": [
+    "versi",
+    "preset"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "versi": {
+      "const": 1
+    },
+    "_tentang": {
+      "type": "string"
+    },
+    "_satuan": {
+      "type": "object"
+    },
+    "preset": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[CL][0-9]{2}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/preset"
+      }
+    },
+    "rig": {
+      "type": "object",
+      "required": [
+        "film_mm",
+        "lensa_mm_bawaan",
+        "dof",
+        "dekat_min"
+      ],
+      "properties": {
+        "_tentang": {
+          "type": "string"
+        },
+        "film_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "film_sumber": {
+          "type": "string"
+        },
+        "lensa_mm_bawaan": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lensa_preset_mm": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "lensa_sumber": {
+          "type": "string"
+        },
+        "dof": {
+          "type": "object",
+          "required": [
+            "blur_maks_px",
+            "blur_min_px"
+          ],
+          "properties": {
+            "blur_maks_px": {
+              "type": "number",
+              "minimum": 0
+            },
+            "blur_min_px": {
+              "type": "number",
+              "minimum": 0
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "dekat_min": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "dekat_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nilai": {
+      "description": "angka, atau parameter '$nama' / '-$nama' / '$nama*0.5'",
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^-?\\$[a-z_]+(\\*[0-9.]+)?$"
+        }
+      ]
+    },
+    "rentang": {
+      "type": "object",
+      "required": [
+        "min",
+        "maks",
+        "bawaan"
+      ],
+      "properties": {
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maks": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bawaan": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "catatan": {
+          "type": "string"
+        }
+      }
+    },
+    "kunci": {
+      "type": "object",
+      "required": [
+        "t"
+      ],
+      "properties": {
+        "t": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "x": {
+          "$ref": "#/$defs/nilai"
+        },
+        "y": {
+          "$ref": "#/$defs/nilai"
+        },
+        "zoom": {
+          "$ref": "#/$defs/nilai"
+        },
+        "rotX": {
+          "$ref": "#/$defs/nilai"
+        },
+        "rotY": {
+          "$ref": "#/$defs/nilai"
+        },
+        "roll": {
+          "$ref": "#/$defs/nilai"
+        },
+        "ease": {
+          "type": "string",
+          "description": "nama di spec/kurva.json"
+        },
+        "lompat": {
+          "type": "boolean"
+        },
+        "potong": {
+          "type": "boolean"
+        },
+        "z": {
+          "$ref": "#/$defs/nilai"
+        },
+        "pan": {
+          "$ref": "#/$defs/nilai"
+        },
+        "tilt": {
+          "$ref": "#/$defs/nilai"
+        },
+        "lensa": {
+          "$ref": "#/$defs/nilai"
+        },
+        "fokus": {
+          "$ref": "#/$defs/nilai"
+        },
+        "bukaan": {
+          "$ref": "#/$defs/nilai"
+        },
+        "blur": {
+          "$ref": "#/$defs/nilai"
+        }
+      },
+      "additionalProperties": false
+    },
+    "preset": {
+      "type": "object",
+      "required": [
+        "nama",
+        "gerak",
+        "kapan",
+        "durasi_dtk",
+        "kunci",
+        "kelas_event",
+        "sumber"
+      ],
+      "properties": {
+        "nama": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "gerak": {
+          "type": "string"
+        },
+        "kapan": {
+          "type": "string"
+        },
+        "durasi_dtk": {
+          "$ref": "#/$defs/rentang"
+        },
+        "tahan_setelah_dtk": {
+          "type": "number",
+          "minimum": 0
+        },
+        "parameter": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/rentang"
+          }
+        },
+        "kunci": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/kunci"
+          }
+        },
+        "blur": {
+          "type": "object"
+        },
+        "kelas_event": {
+          "type": "string",
+          "pattern": "^(transisi|kamera|teks|objek)\\.[a-z_\\-]+$",
+          "description": "nama kelas di spec/sfx-kelas.json (paket I1)"
+        },
+        "sumber": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "berkasKurva": {
+      "type": "object",
+      "required": [
+        "versi",
+        "kurva"
+      ],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "versi": {
+          "const": 1
+        },
+        "_tentang": {
+          "type": "string"
+        },
+        "kurva": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "jenis",
+              "sumber"
+            ],
+            "properties": {
+              "jenis": {
+                "enum": [
+                  "linear",
+                  "bezier",
+                  "pegas"
+                ]
+              },
+              "titik": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "respons": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "redaman": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "pakai": {
+                "type": "string"
+              },
+              "sumber": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "jenis": {
+                      "const": "bezier"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "titik"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "jenis": {
+                      "const": "pegas"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "respons",
+                    "redaman"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

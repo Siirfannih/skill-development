@@ -1,0 +1,38 @@
+{
+ "id": "teks-tulisan-tangan-blok",
+ "nama": "Blok tulisan tangan per kata (R7 q-tanya)",
+ "kategori": "teks",
+ "fungsi": "Elemen kustom #q-tanya yang sudah jalan di proyek; dipanen untuk dipakai ulang.",
+ "kapan": [
+  "isi sesudah ditinjau: beat apa yang dilayani elemen ini di proyek asal"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "teks.blok_muncul",
+   "kapan": "dari panen: periksa waktu dan jumlah tween per elemen bertanda",
+   "sfx": [
+    "tick"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/kandidat/teks-tulisan-tangan-blok/index.html",
+   "status": "belum-diuji",
+   "asal": "panen",
+   "pemakaian": "angka masih keras; jadikan data-composition-variables lalu indeks.py variabel"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "proyek",
+   "rujukan": "/home/irfan/work/tuntunly-3-bulan-hf/r7/hf/index.html#q-tanya",
+   "catatan": "md5 index.html 2675d822bf1d5ab9172d344099e2aacd; t0 2.900 dtk; 10 pernyataan GSAP; aset tidak tersalin: -"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 30,
+ "asal": "panen",
+ "catatan": "Dipanen dengan event dari data-mg-kelas/--kelas. Belum dirender di pustaka; belum diparameterkan."
+}

@@ -1,0 +1,107 @@
+{
+ "id": "teks-anchored-caption",
+ "nama": "Caption terkunci tengah (AnchoredCaption)",
+ "kategori": "teks",
+ "fungsi": "Satu-dua kata berukuran tetap terkunci di pusat bingkai, diganti di tempat dengan potongan keras.",
+ "kapan": [
+  "montase kata cepat di pusat (rel burst)"
+ ],
+ "parameter": {
+  "text": {
+   "tipe": "teks",
+   "default": "Satu kata sekali",
+   "arti": "Teks"
+  },
+  "perCut": {
+   "tipe": "angka",
+   "default": 1,
+   "arti": "Kata per potongan",
+   "rentang": [
+    1,
+    2
+   ]
+  },
+  "hold": {
+   "tipe": "angka",
+   "default": 0.4,
+   "arti": "Detik tiap potongan",
+   "rentang": [
+    0.15,
+    2
+   ]
+  },
+  "size": {
+   "tipe": "angka",
+   "default": 12,
+   "arti": "Ukuran teks (% sisi pendek)",
+   "rentang": [
+    3,
+    30
+   ]
+  },
+  "fontFamily": {
+   "tipe": "pilihan",
+   "default": "Inter",
+   "arti": "Huruf",
+   "pilihan": [
+    "Inter",
+    "Poppins",
+    "Montserrat",
+    "Outfit",
+    "Playfair Display",
+    "EB Garamond"
+   ]
+  },
+  "ink": {
+   "tipe": "warna",
+   "default": "#111111",
+   "arti": "Warna teks"
+  },
+  "background": {
+   "tipe": "warna",
+   "default": "#00000000",
+   "arti": "Latar"
+  }
+ },
+ "events": [
+  {
+   "kelas": "teks.blok_muncul",
+   "kapan": "tiap ganti kata",
+   "sfx": [
+    "tick"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/text-anchored-words/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  },
+  "remotion": {
+   "path": "pabrik/kandidat/AnchoredCaption/AnchoredCaption.tsx",
+   "status": "jalan",
+   "asal": "pabrik"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/spec/90-T1.json"
+  },
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/registry.json (AnchoredCaption: teruji)"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "pabrik",
+ "r2h_lint": {
+  "blocker": 1,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/AnchoredCaption.json"
+ },
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Remotion: pabrik 'teruji' (3 putaran). Blocker r2h = entry.tsx harness, komponen 0."
+}

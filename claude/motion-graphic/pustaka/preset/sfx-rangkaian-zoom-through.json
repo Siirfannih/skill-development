@@ -1,0 +1,35 @@
+{
+ "id": "sfx-rangkaian-zoom-through",
+ "nama": "Rangkaian riser + hit zoom-through",
+ "kategori": "sfx-rangkaian",
+ "fungsi": "Riser yang berakhir tepat di frame potong + hit pendaratan, dihitung satu bunyi (bagian_izin kelas transisi.zoom_through).",
+ "kapan": [
+  "setiap transisi.zoom_through / push-through (C03, C05)"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "transisi.zoom_through",
+   "kapan": "frame potong",
+   "sfx": [
+    "riser",
+    "hit"
+   ]
+  }
+ ],
+ "adaptor": {},
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/sfx-kelas.json"
+  },
+  {
+   "jenis": "toolkit",
+   "rujukan": "guide/sfx/FAMILI.json"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 60,
+ "asal": "inventaris",
+ "catatan": "Netral engine: diwujudkan scripts/audio/turunkan_cue.py dari events.json; tidak butuh adaptor. Famili bunyi: riser + impact (FAMILI.json)."
+}

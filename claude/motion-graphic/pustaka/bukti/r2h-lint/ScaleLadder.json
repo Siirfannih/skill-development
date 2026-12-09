@@ -1,0 +1,17 @@
+{
+  "files_scanned": 3,
+  "blockers": 1,
+  "warnings": 0,
+  "infos": 0,
+  "findings": [
+    {
+      "file": "pabrik/kandidat/ScaleLadder/entry.tsx",
+      "line": 44,
+      "column": 3,
+      "severity": "blocker",
+      "rule": "r2hf/use-effect-deps",
+      "message": "useEffect/useLayoutEffect with non-empty deps \u2014 side effects don't translate to HF's seek-driven model",
+      "recommendation": "Move the side-effect work into a build step, or use the runtime interop pattern"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "kamera-punch-lama",
+ "nama": "Punch-in talking head (template HF lama)",
+ "kategori": "kamera",
+ "fungsi": "TalkingHeadPunchIn: punch ke wajah.",
+ "kapan": [
+  "(pakai kamera-th-punch / transisi-cut-in-punch)"
+ ],
+ "parameter": {
+  "media": {
+   "tipe": "media",
+   "default": "assets/placeholder.png",
+   "arti": "Isi adegan"
+  },
+  "beats": {
+   "tipe": "teks",
+   "default": "1.0, 2.6, 4.2",
+   "arti": "Detik ketukan"
+  },
+  "peak": {
+   "tipe": "angka",
+   "default": 1.07,
+   "arti": "Skala puncak",
+   "rentang": [
+    1.01,
+    1.3
+   ]
+  },
+  "rise": {
+   "tipe": "angka",
+   "default": 4,
+   "arti": "Naik (frame @30)",
+   "rentang": [
+    1,
+    20
+   ]
+  },
+  "fall": {
+   "tipe": "angka",
+   "default": 16,
+   "arti": "Turun (frame @30)",
+   "rentang": [
+    1,
+    60
+   ]
+  },
+  "pivotX": {
+   "tipe": "angka",
+   "default": 0.5,
+   "arti": "Titik tumpu X",
+   "rentang": [
+    0,
+    1
+   ]
+  },
+  "pivotY": {
+   "tipe": "angka",
+   "default": 0.4,
+   "arti": "Titik tumpu Y",
+   "rentang": [
+    0,
+    1
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "kamera.punch",
+   "kapan": "punch",
+   "sfx": [
+    "whoosh_pendek"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/motion-punch-in/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/hyperframes/README.md"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 35,
+ "asal": "pabrik",
+ "duplikat": [
+  "kamera-th-punch"
+ ],
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Digantikan preset rig I2."
+}

@@ -1,0 +1,145 @@
+{
+ "id": "ui-split-panel",
+ "nama": "Split pembicara | panel",
+ "kategori": "ui",
+ "fungsi": "Pembicara di satu sisi, panel informasi di sisi lain (FaceAwareSplit).",
+ "kapan": [
+  "pembicara + data/daftar berdampingan"
+ ],
+ "parameter": {
+  "title": {
+   "tipe": "teks",
+   "default": "Tiga hal yang berubah",
+   "arti": "Judul panel"
+  },
+  "point1": {
+   "tipe": "teks",
+   "default": "Waktu kerja lebih singkat",
+   "arti": "Poin 1"
+  },
+  "point2": {
+   "tipe": "teks",
+   "default": "Hasil lebih konsisten",
+   "arti": "Poin 2"
+  },
+  "point3": {
+   "tipe": "teks",
+   "default": "Revisi lebih sedikit",
+   "arti": "Poin 3"
+  },
+  "media": {
+   "tipe": "media",
+   "default": "assets/placeholder.mp4",
+   "arti": "Video pembicara"
+  },
+  "mediaWidth": {
+   "tipe": "angka",
+   "default": 1920,
+   "arti": "Lebar sumber (px)",
+   "rentang": [
+    64,
+    8000
+   ]
+  },
+  "mediaHeight": {
+   "tipe": "angka",
+   "default": 1080,
+   "arti": "Tinggi sumber (px)",
+   "rentang": [
+    64,
+    8000
+   ]
+  },
+  "faceX0": {
+   "tipe": "angka",
+   "default": 0.36,
+   "arti": "Wajah kiri",
+   "rentang": [
+    0,
+    1
+   ]
+  },
+  "faceY0": {
+   "tipe": "angka",
+   "default": 0.1,
+   "arti": "Wajah atas",
+   "rentang": [
+    0,
+    1
+   ]
+  },
+  "faceX1": {
+   "tipe": "angka",
+   "default": 0.64,
+   "arti": "Wajah kanan",
+   "rentang": [
+    0,
+    1
+   ]
+  },
+  "faceY1": {
+   "tipe": "angka",
+   "default": 0.62,
+   "arti": "Wajah bawah",
+   "rentang": [
+    0,
+    1
+   ]
+  },
+  "fontFamily": {
+   "tipe": "pilihan",
+   "default": "Inter",
+   "arti": "Huruf",
+   "pilihan": [
+    "Inter",
+    "Poppins",
+    "Montserrat",
+    "Outfit",
+    "Playfair Display",
+    "EB Garamond"
+   ]
+  },
+  "surface": {
+   "tipe": "warna",
+   "default": "#F3F3F3",
+   "arti": "Permukaan"
+  },
+  "ink": {
+   "tipe": "warna",
+   "default": "#111111",
+   "arti": "Warna teks"
+  },
+  "accent": {
+   "tipe": "warna",
+   "default": "#8A8A8A",
+   "arti": "Warna aksen"
+  }
+ },
+ "events": [
+  {
+   "kelas": "objek.kartu",
+   "kapan": "panel masuk",
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/split-panel/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/hyperframes/README.md (CLEAN_EDUCATOR)"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 45,
+ "asal": "pabrik",
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan."
+}

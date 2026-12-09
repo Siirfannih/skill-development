@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "motivasi", "label": "Motivasi (kata/ketukan pemicu; WAJIB, kosong = kilat tidak dipasang)", "type": "string", "maxLength": 80, "default": "vonis: bukan lagi"},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24},
+  {"id": "mulai", "label": "Frame pertama kilat (dtk)", "type": "number", "min": 0, "max": 1.8, "step": 0.01, "unit": "s", "default": 0.75},
+  {"id": "mode", "label": "Mode", "type": "enum", "options": [{"value": "kilat", "label": "kilat (bidang warna penuh)"}, {"value": "overexpose", "label": "overexpose (isi dicerahkan)"}, {"value": "negatif", "label": "negatif (inversi warna)"}], "default": "kilat"},
+  {"id": "tahan", "label": "Tahan intensitas penuh (frame @30, diskalakan ke fps)", "type": "number", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "luruh", "label": "Luruh sesudah tahan (frame @30; 0 = padam seketika; kilat/overexpose)", "type": "number", "min": 0, "max": 6, "step": 1, "default": 0},
+  {"id": "warna", "label": "Warna bidang kilat", "type": "color", "default": "#FFFFFF"},
+  {"id": "kecerahan", "label": "Kecerahan puncak (overexpose)", "type": "number", "min": 1.2, "max": 4, "step": 0.1, "default": 2.2},
+  {"id": "kedip", "label": "Negatif berkedip tiap N frame @30 (0 = penuh)", "type": "number", "min": 0, "max": 4, "step": 1, "default": 0},
+  {"id": "abu", "label": "Desaturasi saat negatif (0..1)", "type": "number", "min": 0, "max": 1, "step": 0.05, "default": 0},
+  {"id": "potong", "label": "Kilat menutup potongan A ke B", "type": "boolean", "default": true},
+  {"id": "kata_flash", "label": "Kata raksasa 1 frame (opsional)", "type": "string", "maxLength": 16, "default": ""},
+  {"id": "kata_warna", "label": "Warna kata raksasa", "type": "enum", "options": [{"value": "#013BA2", "label": "kobalt #013BA2"}, {"value": "#E7F331", "label": "kuning #E7F331"}], "default": "#013BA2"},
+  {"id": "teks_a", "label": "Teks adegan lama", "type": "string", "maxLength": 24, "default": "ADEGAN A"},
+  {"id": "teks_b", "label": "Teks adegan baru", "type": "string", "maxLength": 24, "default": "ADEGAN B"},
+  {"id": "latar_a", "label": "Latar adegan lama", "type": "color", "default": "#EDE8DD"},
+  {"id": "latar_b", "label": "Latar adegan baru", "type": "color", "default": "#15171C"},
+  {"id": "media_a", "label": "Gambar adegan lama (opsional, path dalam proyek)", "type": "string", "default": ""},
+  {"id": "media_b", "label": "Gambar adegan baru (opsional, path dalam proyek)", "type": "string", "default": ""}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Transisi flash</title>
+    <!--
+      transisi-flash — port r2h dari scripts/remotion/ae-primitives/aksen/FlashCut.tsx (mode kilat/overexpose, selubung tahan+luruh)
+      dan aksen/InvertFlash.tsx (mode negatif, bentuk "membungkus isi": filter invert + grayscale opsional, kedip opsional).
+      ATURAN PEMAKAIAN: flash tanpa motivasi TIDAK BOLEH dipakai. Variabel `motivasi` menyatakan kata/ketukan pemicu
+      (vonis, punchline, angka, potongan beat). Bila `motivasi` kosong, komposisi ini tidak memasang kilat sama sekali dan
+      tidak mengeluarkan event (konsol memberi peringatan). Teks motivasi ikut ke event lewat data-mg-teks.
+      Intensitas penuh tanpa naik/turun (GRK-01); 1 frame tetap 1 frame karena semua dihitung dari indeks frame bulat.
+      Event SFX: satu penanda tersembunyi (.mg-penanda) dengan SATU tween; kelas transisi.flash (kilat/overexpose)
+      atau transisi.flash_negatif (negatif). tl.set per-frame tidak pernah menarget elemen ber-data-mg-kelas.
+      lib/mg/events_export.js disalin oleh adaptor/hyperframes/pasang.sh saat render. Tanpa Math.random/Date.now/timer.
+      Sumber kebenaran angka: pustaka/preset/*.json (implementer utama); file ini adaptor HyperFrames. Diff: TRANSLATION_NOTES.md.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+      .penuh { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+      #adeganB { visibility: hidden; }
+      #kilat { opacity: 0; background: #FFFFFF; }
+      #kata { visibility: hidden; display: flex; align-items: center; justify-content: center; font-family: Inter, sans-serif; font-weight: 900; font-size: 300px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; color: #013BA2; }
+      /* adegan sintetis: SAMA persis dengan src/adegan.tsx di proyek Remotion pembanding */
+      .adegan { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+      .adegan .blok { position: absolute; left: 140px; top: 160px; width: 560px; height: 440px; }
+      .adegan .garis { position: absolute; left: 0; top: 720px; width: 1920px; height: 220px; }
+      .adegan .garis2 { position: absolute; left: 780px; top: 500px; width: 1000px; height: 160px; }
+      .adegan .judul { position: absolute; left: 780px; top: 250px; font-family: Inter, sans-serif; font-weight: 900; font-size: 180px; line-height: 1; white-space: nowrap; letter-spacing: -0.02em; }
+      .adegan img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <!-- data-fps hanya laju pratinjau Studio/diff proyek; samakan dengan variabel fps. Render: --fps <n> + variabel fps yang sama. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2" data-fps="24" data-width="1920" data-height="1080">
+      <div id="segmen" class="clip penuh" data-mg-segmen="talking_head" data-start="0" data-duration="2">
+        <!-- isi: mode overexpose/negatif memasang filter di sini (FlashCut/InvertFlash "membungkus isi") -->
+        <div id="isi" class="penuh">
+          <div id="adeganA" class="adegan"><div class="blok"></div><div class="garis"></div><div class="garis2"></div><div class="judul" data-var-text="teks_a">ADEGAN A</div></div>
+          <div id="adeganB" class="adegan"><div class="blok"></div><div class="garis"></div><div class="garis2"></div><div class="judul" data-var-text="teks_b">ADEGAN B</div></div>
+        </div>
+        <!-- mode kilat: bidang warna penuh di atas isi -->
+        <div id="kilat" class="penuh"></div>
+        <!-- kata raksasa 1 frame (gaya sii: kuning #E7F331 / kobalt #013BA2), di atas kilat -->
+        <div id="kata" class="penuh" data-var-text="kata_flash"></div>
+        <!-- penanda event SFX (kelas diganti transisi.flash_negatif untuk mode negatif) -->
+        <i class="mg-penanda" id="penanda" data-mg-kelas="transisi.flash" style="display:none"></i>
+      </div>
+    </div>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <script>
+    (function () {
+      let V = {};
+      try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+      try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+      const FPS = Math.max(1, +V.fps || 24);
+      const EPS = 1e-3;
+      const T = (frame) => Math.max(0, frame / FPS - EPS);
+      const bool = (v) => v !== false && v !== "false";
+
+      /* CURVE.leave = Easing.bezier(0.55, 0, 0.9, 0.35) dari toolkit/gerak/curves.ts */
+      function bez(x1, y1, x2, y2) {
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        const X = (a) => ((ax * a + bx) * a + cx) * a, dX = (a) => (3 * ax * a + 2 * bx) * a + cx;
+        return function (t) {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          let a = t;
+          for (let i = 0; i < 8; i++) { const d = dX(a); if (Math.abs(d) < 1e-7) break; const x = X(a) - t; if (Math.abs(x) < 1e-9) break; a -= x / d; }
+          if (!(a >= 0 && a <= 1) || Math.abs(X(a) - t) > 1e-7) { let lo = 0, hi = 1; a = t; for (let i = 0; i < 60; i++) { const x = X(a); if (Math.abs(x - t) < 1e-9) break; if (x < t) lo = a; else hi = a; a = (lo + hi) / 2; } }
+          return ((ay * a + by) * a + cy) * a;
+        };
+      }
+      const leave = bez(0.55, 0, 0.9, 0.35);
+      const fr = (n30, fps) => Math.max(1, Math.round((n30 * fps) / 30));
+
+      /* ---- adegan ---- */
+      const TINTA = { A: ["#16161A", "#D9480F"], B: ["#F4F1EA", "#2F6FED"] };
+      [["A", V.latar_a, V.teks_a, V.media_a], ["B", V.latar_b, V.teks_b, V.media_b]].forEach(([k, latar, teks, media]) => {
+        const el = document.getElementById("adegan" + k), [tinta, aksen] = TINTA[k];
+        el.style.background = latar || (k === "A" ? "#EDE8DD" : "#15171C");
+        el.querySelector(".blok").style.background = aksen;
+        el.querySelector(".garis").style.background = "repeating-linear-gradient(90deg, " + tinta + " 0px, " + tinta + " 28px, transparent 28px, transparent 72px)";
+        el.querySelector(".garis2").style.background = "repeating-linear-gradient(0deg, " + aksen + " 0px, " + aksen + " 14px, transparent 14px, transparent 40px)";
+        const j = el.querySelector(".judul"); j.style.color = tinta; if (teks != null) j.textContent = String(teks);
+        if (media) { const im = document.createElement("img"); im.src = String(media); im.alt = ""; el.appendChild(im); }
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const at = Math.max(0, Math.round((+V.mulai || 0) * FPS));
+      const isi = document.getElementById("isi"), kilat = document.getElementById("kilat"), kata = document.getElementById("kata");
+      const A = document.getElementById("adeganA"), B = document.getElementById("adeganB");
+      const pen = document.getElementById("penanda");
+
+      // potongan A -> B di frame kilat pertama (tetap ada walau kilat dibatalkan karena motivasi kosong)
+      if (bool(V.potong)) { tl.set(A, { visibility: "hidden" }, T(at)); tl.set(B, { visibility: "visible" }, T(at)); }
+
+      const motivasi = String(V.motivasi == null ? "" : V.motivasi).trim();
+      if (!motivasi) {
+        console.warn("transisi-flash: motivasi kosong -> kilat TIDAK dipasang (flash tanpa motivasi tidak boleh dipakai)");
+        pen.removeAttribute("data-mg-kelas");
+      } else {
+        const mode = ["kilat", "overexpose", "negatif"].indexOf(V.mode) >= 0 ? V.mode : "kilat";
+        const tahan = fr(Math.round(+V.tahan || 2), FPS);
+        let n; // jumlah frame terlihat
+        if (mode === "negatif") {
+          // InvertFlash: penuh selama `tahan` frame; kedip = selang-seling tiap `every` frame
+          const every = Math.round(+V.kedip || 0) > 0 ? fr(Math.round(+V.kedip), FPS) : 0;
+          const abu = Math.min(1, Math.max(0, +V.abu || 0));
+          const fOn = "invert(1)" + (abu > 0 ? " grayscale(" + abu + ")" : "");
+          n = tahan;
+          for (let i = 0; i < tahan; i++) {
+            const on = every === 0 || Math.floor(i / every) % 2 === 0;
+            tl.set(isi, { css: { filter: on ? fOn : "none" } }, T(at + i));
+          }
+          tl.set(isi, { css: { filter: "none" } }, T(at + tahan));
+          pen.setAttribute("data-mg-kelas", "transisi.flash_negatif");
+        } else {
+          // FlashCut.flashEnvelope: 1 selama tahan; lalu 1 - CURVE.leave((d+1)/(luruh+1)); lalu 0
+          const luruh = Math.max(0, Math.round((Math.max(0, Math.round(+V.luruh || 0)) * FPS) / 30));
+          const env = (i) => (i < tahan ? 1 : i - tahan < luruh ? 1 - leave((i - tahan + 1) / (luruh + 1)) : 0);
+          n = tahan + luruh;
+          const b = Math.max(1, +V.kecerahan || 2.2);
+          kilat.style.background = V.warna || "#FFFFFF";
+          for (let i = 0; i <= n; i++) {
+            const e = env(i), t = T(at + i);
+            if (mode === "kilat") tl.set(kilat, { opacity: e }, t);
+            else tl.set(isi, { css: { filter: e > 0 ? "brightness(" + (1 + (b - 1) * e) + ")" : "none" } }, t);
+          }
+          pen.setAttribute("data-mg-kelas", "transisi.flash");
+        }
+        // kata raksasa: tepat 1 frame di frame kilat pertama
+        const kataTeks = String(V.kata_flash == null ? "" : V.kata_flash).trim();
+        if (kataTeks) {
+          kata.textContent = kataTeks;
+          kata.style.color = V.kata_warna === "#E7F331" ? "#E7F331" : "#013BA2";
+          tl.set(kata, { visibility: "visible" }, T(at));
+          tl.set(kata, { visibility: "hidden" }, T(at + 1));
+        }
+        // event SFX: satu tween pada penanda; kilat = puncak di frame pertama -> ease expo.out (v_max di awal)
+        pen.setAttribute("data-mg-teks", motivasi);
+        tl.fromTo(pen, { opacity: 0 }, { opacity: 1, duration: n / FPS, ease: "expo.out" }, at / FPS);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    })();
+    </script>
+  </body>
+</html>

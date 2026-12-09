@@ -1,0 +1,32 @@
+{
+ "id": "latar-grain",
+ "nama": "Film grain",
+ "kategori": "latar",
+ "fungsi": "Butiran per frame berbiji; disarankan 0,04-0,12.",
+ "kapan": [
+  "latar MG bila REF-SPEC/brief memintanya (toolkit/README.md aturan 2: bawaan mati)"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {
+  "remotion": {
+   "path": "toolkit/latar/Grain.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/Grain.tsx"
+  },
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/grain.js"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 50,
+ "asal": "inventaris",
+ "catatan": "Kembaran JS (toolkit/latar/grain.js) deterministik berparameter frame: bisa masuk HyperFrames level Hosted (skill r2h). Tanpa event."
+}

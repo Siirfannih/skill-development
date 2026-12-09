@@ -1,0 +1,33 @@
+{
+ "id": "kamera-motion-blur-wrapper",
+ "nama": "Motion blur wrapper",
+ "kategori": "kamera",
+ "fungsi": "Pembungkus blur gerak untuk anak yang bergerak.",
+ "kapan": [
+  "gerak kamera cepat di Remotion"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/kamera/MotionBlurWrapper.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/kamera/MotionBlurWrapper.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 40,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/MotionBlurWrapper.json"
+ },
+ "catatan": "Tanpa event. Di HyperFrames pakai render --page-motion-blur (lihat spec/kamera-preset.json C03 blur)."
+}

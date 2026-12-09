@@ -1,0 +1,33 @@
+{
+ "fps": 24,
+ "durasi": 3,
+ "sumber_ekspor": "adaptor/hyperframes/events_export.js",
+ "segmen": [
+  {
+   "t0": 0,
+   "t1": 3,
+   "jenis": "talking_head",
+   "catatan": "#segmen"
+  }
+ ],
+ "events": [
+  {
+   "frame": 35,
+   "t": 1.4583333333333333,
+   "kelas": "transisi.zoom_through",
+   "lapis": "transisi",
+   "v_max_frame": 35,
+   "durasi_gerak": 0.4583,
+   "skala": [
+    1,
+    9
+   ],
+   "sumber": "#kam kamera C05 @1.000",
+   "id": "ev-001",
+   "wajib_bunyi": true
+  }
+ ],
+ "catatan_ekspor": [
+  "struktur tidak ditandai ([data-mg-babak]/[data-mg-engsel] atau --struktur): meteran G10 akan minta struktur"
+ ]
+}

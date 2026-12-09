@@ -1,0 +1,111 @@
+# Kamera: panduan editor
+
+Kamera adalah mata penonton. Setiap gerak menjawab satu pertanyaan: **ke mana penonton harus melihat sekarang, dan
+seberapa kuat?** Dokumen ini dimulai dari keputusan editor (kapan dan kenapa kamera bergerak), baru kemudian cara
+memakai rig. Angka gerak ada di `spec/kamera-preset.json`, bukan di sini.
+
+## 1. Kapan kamera bergerak
+
+| Alasan | Tanda di naskah/VO | Gerak yang cocok |
+|---|---|---|
+| **Menunjuk** | kata kunci, angka, nama fitur | C01 zoom mikro di kata itu; C09 punch untuk "kamu" |
+| **Membangun tegangan** | kalimat menanjak, jeda sebelum jawaban | C02 push-in pelan 1-2 dtk |
+| **Masuk ke dalam** | "lihat di sini", membuka UI/kartu | C03 push-through layar, C05 zoom-through objek |
+| **Memberi konteks** | detail lalu gambaran besar | C06 reveal-out |
+| **Ganti topik / energi naik** | "tapi", "nah", ketukan musik | C07 whip-pan, C04 jahitan kecepatan puncak |
+| **Mengurutkan** | daftar 4 butir atau lebih | C08 truk lateral mengikuti butir |
+| **Mendarat** | adegan baru mulai | C10 jatuh mengendap |
+| **Ruang dan kedalaman** | memperkenalkan objek/UI sebagai benda | L01 orbit, L02 rack focus, L03 rack zoom |
+| **Bernapas** | tahan yang memang disengaja (penonton membaca) | C19 drift napas |
+
+Aturan praktis:
+
+- **Gerak tegas atau tidak sama sekali.** Shot yang lebih dari 2 dtk butuh gerak yang disengaja: push ≥ 10 %, pan ≥ ½
+  frame, atau zoom ≥ 2x (V1 kamera-gerak B10, dikutip di `scripts/gerbang/frame_statis.py`). Gerak 2-3 % yang tidak
+  punya alasan terbaca sebagai goyang, bukan arahan.
+- **Satu pertanyaan, satu gerak.** Dua gerak boleh bertumpuk hanya bila menjawab hal yang sama: orbit sambil dolly
+  pelan ke subjek, atau rack focus saat orbit memindahkan perhatian. Rig menolak dua gerak yang memakai saluran yang
+  sama di waktu yang sama.
+- **Yang dibaca diam, kamera yang bergerak.** Teks dan UI yang sedang dibaca tetap di tempat dalam dunianya. Hidupnya
+  datang dari kamera (parallax), bukan dari teks yang ikut melayang.
+- **Tahan perlu alasan.** Frame yang sama lebih dari 2 dtk tanpa alasan di `tahan` peta beat
+  (`references/peta-beat.md`) adalah titik bosan. `scripts/gerbang/frame_statis.py` mengukurnya dari MP4 dan memberi
+  saran gerak per rentang.
+- **Ukuran di HP menentukan zoom.** Kalau UI terlalu kecil di layar HP (`scripts/gerbang/keterbacaan_hp.py`), jawaban
+  pertama biasanya kamera: push-in ke bagian yang sedang dibicarakan supaya UI ikut membesar.
+
+## 2. Cara berpikir seperti kamera After Effects
+
+Rig ini meniru kamera 3D After Effects supaya editor yang terbiasa AE bisa langsung berpikir dengan istilah yang sama.
+
+- **Kamera dua simpul.** Kamera punya posisi dan *Point of Interest* (POI). Kamera selalu memandang POI (auto-orient).
+  Orbit memutar kamera *mengelilingi* POI, jadi subjek tetap di tengah sementara depan dan latar bergeser berlawanan
+  arah: inilah yang membuat layar terasa sebagai ruang, bukan satu lapis datar.
+- **Gerak dasar** (saluran di spec):
+
+  | Saluran | Arti |
+  |---|---|
+  | `rotY`, `rotX` | orbit kiri-kanan, atas-bawah (derajat) |
+  | `zoom` | dolly maju-mundur (kali, 1 = jarak dasar) |
+  | `x`, `y` | truck dan pedestal (kamera dan POI bergeser bersama) |
+  | `pan`, `tilt` | kamera tetap di tempat, arah pandang berputar (POI bergerak) |
+  | `roll` | memutar horizon |
+- **Lensa.** `lensa` dalam mm dengan film 36 mm horizontal (bawaan AE). Sudut pandang AoV = 2·atan(18/lensa); 50 mm
+  memberi 39,6°. Perspektif CSS = zoom px = lebar/2 / tan(AoV/2) (2666,7 px untuk 50 mm di 1920 px). Lensa lebar
+  (15-24 mm) melebih-lebihkan kedalaman dan cocok untuk orbit dramatis. Lensa panjang (80-135 mm) memipihkan lapis dan
+  cocok untuk detail tenang. Preset: 15, 20, 24, 35, 50, 80, 135 mm.
+- **Rack zoom (L03)** mengubah lensa tanpa memindah kamera, sehingga ukuran subjek berubah tetapi parallax tidak.
+  Dipasangkan dengan dolly berlawanan, hasilnya efek vertigo.
+- **Depth of field.** `fokus` adalah jarak bidang tajam (px dari kamera), `bukaan` adalah Aperture (px; F-stop = zoom /
+  bukaan), dan `blur` adalah Blur Level (%). Kaburnya lapis sebanding dengan |jarak − fokus| / jarak, dan dibatasi
+  `rig.dof.blur_maks_px` (asumsi 20 px, lihat spec). **Rack focus (L02)** memindahkan perhatian antar lapis tanpa
+  memotong. Contohnya teks dunia, lalu subjek, lalu latar.
+- **Lapis 3D.** Setiap lapis punya `z` (koordinat AE: + = menjauh), posisi, rotasi X/Y/Z, skala, dan anchor point.
+  `kompensasi` membuat lapis jauh/dekat tampil 100 % di kamera bawaan (mudah disusun, parallax tetap benar). `penuh`
+  dipakai untuk latar penutup frame, ditambah overscan supaya tepi tidak terlihat saat orbit.
+
+## 3. Memakai rig
+
+Satu rig untuk HyperFrames dan Remotion. Keduanya membaca spec yang sama (`spec/kamera-preset.json`, `spec/kurva.json`,
+skema `spec/schema/kamera.schema.json`) dan matematika yang sama (`adaptor/inti/kamera_inti.js`). Gerak bernama sama
+menghasilkan gambar yang sama di kedua engine.
+
+**HyperFrames** (`adaptor/hyperframes/kamera.js`, contoh lengkap `adaptor/hyperframes/contoh-kamera.html`):
+
+1. Salin pustaka ke proyek: `adaptor/hyperframes/pasang.sh <proyek>`. Skrip ini membundel ulang spec, lalu menyalin
+   `lib/mg/*` (HyperFrames tidak boleh mengambil berkas saat render).
+2. Markup: `.mg-kamera > .mg-dunia > .mg-lapis[data-z]`. Atribut lapis: `data-z`, `data-x`, `data-y`, `data-rx`,
+   `data-ry`, `data-rz`, `data-skala`, `data-jangkar`, `data-kompensasi`, `data-penuh`, `data-dof="mati"`.
+3. Skrip:
+   ```js
+   const kam = MGKamera.rig("#kam", { lensa: 35, awal: { rotY: -18, bukaan: 45 } });
+   kam.kunci([{ t: 0, fokus: kam.kedalaman("#l-teks", 0) }])
+      .gerak("L01", 0.2, { durasi: 5.6, param: { sudut: 36 } })
+      .gerak("L02", 1.6, { durasi: 1.2, param: { fokus: kam.kedalaman("#l-subjek", 2.8) } });
+   kam.pasang(tl, DURASI);
+   ```
+   `pasang` memasang satu tween proksi sepanjang komposisi. Keadaan kamera adalah fungsi murni waktu, jadi seek acak
+   tetap deterministik. Jangan men-tween dunia atau lapis dengan GSAP lain; animasikan anak di dalam lapis.
+4. Lapis berisi `<video>` tidak diberi blur DOF (kontrak HyperFrames: tanpa CSS filter pada footage) kecuali
+   `data-dof="paksa"`.
+
+**Remotion** (`adaptor/remotion/Kamera.tsx`): `<Kamera lensa={35} awal={...} gerak={[{ kode: "L01", mulai: 0.2, ... }]}>`
+berisi `<Lapis z={...} kompensasi>`. Propertinya sama dengan atribut HyperFrames.
+
+**Suara mengikuti kamera.** `adaptor/hyperframes/events_export.js` (atau `jalurKamera(...).events(fps)` di Remotion)
+mengekspor setiap gerak sebagai event netral dengan frame kecepatan puncak (`v_max_frame`). Whoosh dan hit ditaruh di
+frame itu, bukan di awal gerak. Orbit, drift, dan rack focus berkelas `kamera.drift` (tidak wajib berbunyi). Push
+berkelas `kamera.push_halus`.
+
+## 4. Memeriksa hasil
+
+Kamera dinilai dari video, bukan dari kode:
+
+- Tonton render-nya, lalu buat strip 10 fps untuk melihat parallax dan rack focus frame demi frame.
+- `scripts/gerbang/frame_statis.py <mp4>`: rentang frame yang sama lebih dari 2 dtk, plus saran gerak per rentang.
+- `scripts/gerbang/keterbacaan_hp.py <mp4>`: ukuran teks di skala HP. Push-in sering menjadi jawabannya.
+- Angka alat ukur dilampirkan ke penyerahan. Yang memutuskan tetap editor yang sudah menonton dan mendengar
+  (`scripts/gerbang/serah_gate.py`).
+
+`toolkit/kamera/` adalah rig 2,5D lama yang dibekukan untuk kompatibilitas (lihat README-nya). Pekerjaan baru memakai
+rig di `adaptor/`.

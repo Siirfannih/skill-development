@@ -1,0 +1,35 @@
+{
+  "_tentang": "Ambang alat ukur keterbacaan di HP (scripts/gerbang/keterbacaan_hp.py). Netral engine. Setiap angka membawa sumber atau status asumsi; ubah di sini, bukan di kode.",
+  "hp": {
+    "lebar_pt": 390,
+    "tinggi_pt": 844,
+    "status": "asumsi: ukuran logis iPhone 12-15 (6,1 inci) sebagai HP umum; HP lain berbeda beberapa persen",
+    "pratinjau_px_per_pt": 1
+  },
+  "huruf": {
+    "min_pt": 11,
+    "min_sumber": "Apple Human Interface Guidelines, Typography: ukuran teks minimum iOS 11 pt (bawaan 17 pt)",
+    "nyaman_pt": 17,
+    "nyaman_sumber": "Apple Human Interface Guidelines, Typography: ukuran bawaan Body iOS 17 pt (dilaporkan, bukan ambang)",
+    "rasio_tinggi_x": 0.52,
+    "rasio_status": "asumsi: tinggi-x huruf sans umum kira-kira 0,5 em (Helvetica ~0,52, Inter ~0,55, Roboto ~0,53); alat mengukur pita inti (tinggi-x, atau tinggi kapital untuk teks huruf besar semua)",
+    "besar_pt": 18,
+    "besar_sumber": "WCAG 2.2 definisi 'large scale text': minimal 18 pt (atau 14 pt tebal); dipakai untuk memilih ambang kontras"
+  },
+  "kontras": {
+    "normal": 4.5,
+    "besar": 3.0,
+    "sumber": "WCAG 2.2 SC 1.4.3 Contrast (Minimum); rasio (L1+0,05)/(L2+0,05) dengan luminans relatif sRGB",
+    "status": "mirip WCAG: warna teks dan latar diambil dari median piksel kelas teks/latar di kotak baris (video, bukan DOM); garis tepi dan bayangan ikut dihitung sebagai teks bila menyatu dengan huruf"
+  },
+  "tampilan": {
+    "feed": "video lanskap/kotak ditonton di feed potret: lebar video = lebar HP",
+    "vertikal": "video 9:16 ditonton layar penuh: lebar video = lebar HP, UI aplikasi menutup tepi"
+  },
+  "zona_ui_vertikal": {
+    "_status": "asumsi: perkiraan kasar dari tata letak umum aplikasi (judul/akun di bawah, tombol aksi di kanan, tab di atas), dinyatakan sebagai pecahan tinggi/lebar video. Belum diukur dari tangkapan layar versi aplikasi terbaru; ukur ulang sebelum dipakai sebagai patokan keras.",
+    "tiktok": {"atas": 0.12, "bawah": 0.22, "kiri": 0.04, "kanan": 0.15},
+    "reels": {"atas": 0.12, "bawah": 0.24, "kiri": 0.04, "kanan": 0.13},
+    "shorts": {"atas": 0.10, "bawah": 0.22, "kiri": 0.04, "kanan": 0.14}
+  }
+}

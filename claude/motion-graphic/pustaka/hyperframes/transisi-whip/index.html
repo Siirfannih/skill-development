@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24},
+  {"id": "mulai", "label": "Mulai whip (dtk)", "type": "number", "min": 0, "max": 1.5, "step": 0.01, "unit": "s", "default": 0.75},
+  {"id": "frames", "label": "Panjang whip (frame @30, diskalakan ke fps)", "type": "number", "min": 4, "max": 12, "step": 1, "default": 8},
+  {"id": "arah", "label": "Arah konten bergeser", "type": "enum", "options": [{"value": "left", "label": "kiri (adegan baru dari kanan)"}, {"value": "right", "label": "kanan"}, {"value": "up", "label": "atas"}, {"value": "down", "label": "bawah"}], "default": "left"},
+  {"id": "kekuatan", "label": "Kekuatan", "type": "enum", "options": [{"value": "lembut", "label": "lembut"}, {"value": "normal", "label": "normal"}, {"value": "keras", "label": "keras"}], "default": "normal"},
+  {"id": "gaya", "label": "Gaya", "type": "enum", "options": [{"value": "strip", "label": "strip (satu pita kamera)"}, {"value": "tumpang", "label": "tumpang (B meluncur di atas A)"}], "default": "strip"},
+  {"id": "chroma", "label": "Geser RGB tipis di puncak", "type": "boolean", "default": true},
+  {"id": "teks_a", "label": "Teks adegan lama", "type": "string", "maxLength": 24, "default": "ADEGAN A"},
+  {"id": "teks_b", "label": "Teks adegan baru", "type": "string", "maxLength": 24, "default": "ADEGAN B"},
+  {"id": "latar_a", "label": "Latar adegan lama", "type": "color", "default": "#EDE8DD"},
+  {"id": "latar_b", "label": "Latar adegan baru", "type": "color", "default": "#15171C"},
+  {"id": "media_a", "label": "Gambar adegan lama (opsional, path dalam proyek)", "type": "string", "default": ""},
+  {"id": "media_b", "label": "Gambar adegan baru (opsional, path dalam proyek)", "type": "string", "default": ""}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Transisi whip pan</title>
+    <!--
+      transisi-whip — port r2h dari scripts/remotion/ae-primitives/transisi/WhipPanTransition.tsx (+ inti/DirectionalBlur, inti/gerak).
+      Bootstrap: pabrik/hyperframes/transition-whip/index.html (tidak pernah diverifikasi; di sini dibetulkan: blur "opaque" ber-bantalan,
+      lapis masuk tanpa bantalan, geser RGB, gaya tumpang, fps sebagai variabel). Diff frame per frame: TRANSLATION_NOTES.md.
+      Sumber kebenaran angka preset: pustaka/preset/*.json (implementer utama); file ini adaptor HyperFrames.
+      Event SFX: satu penanda tersembunyi (.mg-penanda, data-mg-kelas="transisi.whip") dengan SATU tween; efek per-frame (tl.set)
+      tidak pernah menarget elemen ber-data-mg-kelas. lib/mg/events_export.js disalin oleh adaptor/hyperframes/pasang.sh saat render.
+      Deterministik: tanpa Math.random/Date.now/timer; semua pose dihitung dari indeks frame, aman di-seek.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+      .penuh { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+      #panggung { overflow: hidden; }
+      #LB { visibility: hidden; }
+      .defs { position: absolute; width: 0; height: 0; }
+      /* adegan sintetis: SAMA persis dengan src/adegan.tsx di proyek Remotion pembanding */
+      .adegan { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+      .adegan .blok { position: absolute; left: 140px; top: 160px; width: 560px; height: 440px; }
+      .adegan .garis { position: absolute; left: 0; top: 720px; width: 1920px; height: 220px; }
+      .adegan .garis2 { position: absolute; left: 780px; top: 500px; width: 1000px; height: 160px; }
+      .adegan .judul { position: absolute; left: 780px; top: 250px; font-family: Inter, sans-serif; font-weight: 900; font-size: 180px; line-height: 1; white-space: nowrap; letter-spacing: -0.02em; }
+      .adegan img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <!-- data-fps hanya laju pratinjau Studio/diff proyek; samakan dengan variabel fps. Render: --fps <n> + variabel fps yang sama. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2" data-fps="24" data-width="1920" data-height="1080">
+      <div id="segmen" class="clip penuh" data-mg-segmen="talking_head" data-start="0" data-duration="2">
+        <div id="panggung" class="penuh">
+          <!-- lapis keluar (A): transform di luar, filter di dalam (filter bekerja di ruang lokal, lalu ditransform) -->
+          <div id="LA" class="penuh"><div class="penuh"><svg class="defs" id="dA" aria-hidden="true"></svg>
+            <div id="IA" class="penuh">
+              <div id="adeganA" class="adegan"><div class="blok"></div><div class="garis"></div><div class="garis2"></div><div class="judul" data-var-text="teks_a">ADEGAN A</div></div>
+            </div></div></div>
+          <!-- lapis masuk (B), di atas A -->
+          <div id="LB" class="penuh"><div class="penuh"><svg class="defs" id="dB" aria-hidden="true"></svg>
+            <div id="IB" class="penuh">
+              <div id="adeganB" class="adegan"><div class="blok"></div><div class="garis"></div><div class="garis2"></div><div class="judul" data-var-text="teks_b">ADEGAN B</div></div>
+            </div></div></div>
+        </div>
+        <!-- penanda event SFX: satu tween, puncak kecepatan = puncak gerak whip -->
+        <i class="mg-penanda" id="penanda" data-mg-kelas="transisi.whip" style="display:none"></i>
+      </div>
+    </div>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <script>
+    (function () {
+      /* ---- variabel: default dari data-composition-variables, ditimpa getVariables() ---- */
+      let V = {};
+      try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+      try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+      const FPS = Math.max(1, +V.fps || 24);
+      const EPS = 1e-3; // set per-frame sedikit sebelum waktu frame supaya seek k/fps selalu mengenainya
+
+      /* ---- kurva: nilai persis toolkit/gerak/curves.ts (Easing.bezier Remotion) ---- */
+      function bez(x1, y1, x2, y2) {
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        const X = (a) => ((ax * a + bx) * a + cx) * a, dX = (a) => (3 * ax * a + 2 * bx) * a + cx;
+        return function (t) {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          let a = t;
+          for (let i = 0; i < 8; i++) { const d = dX(a); if (Math.abs(d) < 1e-7) break; const x = X(a) - t; if (Math.abs(x) < 1e-9) break; a -= x / d; }
+          if (!(a >= 0 && a <= 1) || Math.abs(X(a) - t) > 1e-7) { let lo = 0, hi = 1; a = t; for (let i = 0; i < 60; i++) { const x = X(a); if (Math.abs(x - t) < 1e-9) break; if (x < t) lo = a; else hi = a; a = (lo + hi) / 2; } }
+          return ((ay * a + by) * a + cy) * a;
+        };
+      }
+      const CURVE = { whip: bez(0.85, 0, 0.15, 1), land: bez(0.1, 0.75, 0.15, 1) };
+      /* ---- angka: scripts/remotion/ae-primitives/presets.ts (WHIP, DURASI.whip) ---- */
+      const WHIP = {
+        lembut: { maxBlur: 24, shutter: 180, maxChroma: 2, stretch: 0.12, throw: 0.35 },
+        normal: { maxBlur: 40, shutter: 200, maxChroma: 4, stretch: 0.2, throw: 0.45 },
+        keras: { maxBlur: 64, shutter: 270, maxChroma: 6, stretch: 0.3, throw: 0.6 },
+      };
+      const fr = (n30, fps) => Math.max(1, Math.round((n30 * fps) / 30));
+      const clamp01 = (x) => Math.min(1, Math.max(0, x));
+      const MIN = 0.05;
+
+      const root = document.getElementById("root");
+      const W = 1920, H = 1080;
+      const I = WHIP[V.kekuatan] || WHIP.normal;
+      const gaya = V.gaya === "tumpang" ? "tumpang" : "strip";
+      const arah = ["left", "right", "up", "down"].indexOf(V.arah) >= 0 ? V.arah : "left";
+      const ax = arah === "left" || arah === "right" ? "x" : "y";
+      const sgn = arah === "left" || arah === "up" ? 1 : -1;
+      const L = ax === "x" ? W : H;
+      const dur = fr(Math.min(12, Math.max(4, Math.round(+V.frames || 8))), FPS);
+      const at = Math.max(0, Math.round((+V.mulai || 0) * FPS));
+      const pakaiChroma = V.chroma !== false && V.chroma !== "false";
+
+      /* ---- adegan ---- */
+      const TINTA = { A: ["#16161A", "#D9480F"], B: ["#F4F1EA", "#2F6FED"] };
+      [["A", V.latar_a, V.teks_a, V.media_a], ["B", V.latar_b, V.teks_b, V.media_b]].forEach(([k, latar, teks, media]) => {
+        const el = document.getElementById("adegan" + k), [tinta, aksen] = TINTA[k];
+        el.style.background = latar || (k === "A" ? "#EDE8DD" : "#15171C");
+        el.querySelector(".blok").style.background = aksen;
+        el.querySelector(".garis").style.background = "repeating-linear-gradient(90deg, " + tinta + " 0px, " + tinta + " 28px, transparent 28px, transparent 72px)";
+        el.querySelector(".garis2").style.background = "repeating-linear-gradient(0deg, " + aksen + " 0px, " + aksen + " 14px, transparent 14px, transparent 40px)";
+        const j = el.querySelector(".judul"); j.style.color = tinta; if (teks != null) j.textContent = String(teks);
+        if (media) { const im = document.createElement("img"); im.src = String(media); im.alt = ""; el.appendChild(im); }
+      });
+
+      /* ---- filter DirectionalBlur: x/y satu sumbu; "opaque" (lapis keluar) = bantalan ±pad + potong ke SourceAlpha ---- */
+      const region = ax === "x" ? 'x="-100%" y="-5%" width="300%" height="110%"' : 'x="-5%" y="-100%" width="110%" height="300%"';
+      function filterSvg(id, opaque, chroma) {
+        let s = '<filter id="' + id + '" ' + region + ' color-interpolation-filters="sRGB">';
+        if (opaque) s += '<feOffset in="SourceGraphic" dx="0" dy="0" result="l" data-k="padl"/><feOffset in="SourceGraphic" dx="0" dy="0" result="r" data-k="padr"/>' +
+          '<feMerge result="pad"><feMergeNode in="l"/><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge>';
+        s += '<feGaussianBlur in="' + (opaque ? "pad" : "SourceGraphic") + '" stdDeviation="0 0" result="b" data-k="blur"/>';
+        if (chroma) s += '<feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>' +
+          '<feOffset in="r" dx="0" dy="0" result="r2" data-k="cr"/>' +
+          '<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>' +
+          '<feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bl"/>' +
+          '<feOffset in="bl" dx="0" dy="0" result="b2" data-k="cb"/>' +
+          '<feBlend in="r2" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen" result="c"/>';
+        if (opaque) s += '<feComposite in="' + (chroma ? "c" : "b") + '" in2="SourceAlpha" operator="in"/>';
+        return s + "</filter>";
+      }
+      document.getElementById("dA").innerHTML = filterSvg("fA0", true, false) + filterSvg("fA1", true, true);
+      document.getElementById("dB").innerHTML = filterSvg("fB0", false, false) + filterSvg("fB1", false, true);
+      const prim = (fid, k) => document.querySelector("#" + fid + ' [data-k="' + k + '"]');
+
+      /* ---- gerak: whipOffset/puncak/blur/chroma persis WhipPanTransition.tsx + gerak.ts ---- */
+      const whipOffset = (f, phase) => {
+        const t = clamp01(f / dur);
+        if (gaya === "strip") { const u = CURVE.whip(t); return phase === "out" ? -u : 1 - u; }
+        const u = CURVE.land(t);
+        return phase === "out" ? -I.throw * u : 1 - u;
+      };
+      const puncak = (phase) => {
+        let m = 1e-6;
+        for (let i = 0; i <= 40; i++) { const f = (i / 40) * dur; m = Math.max(m, Math.abs(whipOffset(f + 0.5, phase) - whipOffset(f - 0.5, phase))); }
+        return m;
+      };
+      const blurDariKecepatan = (v, shutter, max) => Math.min(max, (Math.abs(v) * (shutter / 360)) / 2.5);
+      const chromaDariKecepatan = (v, rasio, max) => Math.min(max, Math.abs(v) * rasio);
+
+      const tl = gsap.timeline({ paused: true });
+      const T = (frame) => Math.max(0, frame / FPS - EPS);
+      const lapis = { out: ["LA", "IA", "A"], in: ["LB", "IB", "B"] };
+      const pk = { out: puncak("out"), in: puncak("in") };
+
+      function pose(phase, f, frameGlobal) {
+        const [lid, iid, k] = lapis[phase];
+        const off = (g) => whipOffset(g, phase) * L * sgn;
+        const pos = off(f), v = Math.abs(off(f + 0.5) - off(f - 0.5)), vn = v / (pk[phase] * L);
+        const amount = blurDariKecepatan(v, I.shutter, I.maxBlur);
+        const chroma = pakaiChroma ? chromaDariKecepatan(v, 0.01, I.maxChroma) : 0;
+        const st = 1 + I.stretch * vn, t = T(frameGlobal);
+        tl.set(document.getElementById(lid), ax === "x" ? { x: pos, y: 0, scaleX: st, scaleY: 1 } : { x: 0, y: pos, scaleX: 1, scaleY: st }, t);
+        const aktif = amount < MIN && chroma < MIN ? null : chroma >= MIN ? "f" + k + "1" : "f" + k + "0";
+        tl.set(document.getElementById(iid), { css: { filter: aktif ? "url(#" + aktif + ")" : "none" } }, t);
+        if (!aktif) return;
+        const sx = ax === "y" ? 0 : amount, sy = ax === "y" ? amount : 0;
+        tl.set(prim(aktif, "blur"), { attr: { stdDeviation: sx + " " + sy } }, t);
+        if (phase === "out") {
+          const pad = Math.ceil(amount * 3 + chroma + 2), px = ax === "y" ? 0 : pad, py = ax === "y" ? pad : 0;
+          tl.set(prim(aktif, "padl"), { attr: { dx: -px, dy: -py } }, t);
+          tl.set(prim(aktif, "padr"), { attr: { dx: px, dy: py } }, t);
+        }
+        if (aktif.endsWith("1")) {
+          const cx = ax === "y" ? 0 : chroma, cy = ax === "y" ? chroma : 0;
+          tl.set(prim(aktif, "cr"), { attr: { dx: cx, dy: cy } }, t);
+          tl.set(prim(aktif, "cb"), { attr: { dx: -cx, dy: -cy } }, t);
+        }
+      }
+
+      const LA = document.getElementById("LA"), LB = document.getElementById("LB");
+      const diam = { x: 0, y: 0, scaleX: 1, scaleY: 1 };
+      tl.set(LA, diam, 0); tl.set(LB, diam, 0);
+      tl.set(document.getElementById("IA"), { css: { filter: "none" } }, 0);
+      tl.set(document.getElementById("IB"), { css: { filter: "none" } }, 0);
+      // keadaan awal: #LB tersembunyi lewat CSS (bukan tl.set di posisi 0)
+      // sebelum transisi: hanya A diam; f = 0..dur-1 dua lapis bergerak; f = dur: B diam penuh
+      tl.set(LB, { visibility: "visible" }, T(at));
+      for (let f = 0; f < dur; f++) { pose("out", f, at + f); pose("in", f, at + f); }
+      const akhir = T(at + dur);
+      tl.set(LB, diam, akhir);
+      tl.set(document.getElementById("IB"), { css: { filter: "none" } }, akhir);
+      if (gaya === "strip") tl.set(LA, { visibility: "hidden" }, akhir);
+      else { pose("out", dur, at + dur); pose("out", dur + 1, at + dur + 1); } // tumpang: A berhenti terlempar di bawah B (v = 0 sejak dur+1)
+
+      /* ---- event SFX: satu tween pada penanda; puncak kecepatan = puncak gerak ---- */
+      // strip: CURVE.whip simetris (tahan-sentak-tahan) -> power2.inOut, v_max di tengah; tumpang: CURVE.land -> power4.out, v_max di awal.
+      const pen = document.getElementById("penanda");
+      tl.fromTo(pen, { opacity: 0 }, { opacity: 1, duration: dur / FPS, ease: gaya === "strip" ? "power2.inOut" : "power4.out" }, at / FPS);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    })();
+    </script>
+  </body>
+</html>

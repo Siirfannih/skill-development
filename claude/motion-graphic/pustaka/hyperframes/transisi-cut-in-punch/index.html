@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "potong", "label": "Waktu cut-in ke bingkai rapat (dtk; taruh 4-6 f sebelum kata pertama frasa, D E4)", "type": "number", "min": 0.2, "max": 3, "step": 0.04, "default": 1.0},
+  {"id": "kembali", "label": "Waktu cut-out ke bingkai lebar (dtk; 0 = tidak kembali)", "type": "number", "min": 0, "max": 3.9, "step": 0.04, "default": 2.6},
+  {"id": "zoom", "label": "Skala bingkai rapat (1,15-1,8)", "type": "number", "min": 1.15, "max": 1.8, "step": 0.01, "default": 1.4},
+  {"id": "fokus_x", "label": "Titik fokus x (% lebar; wajah/benda yang dibicarakan)", "type": "number", "min": 0, "max": 100, "step": 0.5, "default": 57},
+  {"id": "fokus_y", "label": "Titik fokus y (% tinggi)", "type": "number", "min": 0, "max": 100, "step": 0.5, "default": 40},
+  {"id": "napas", "label": "Napas kamera C19 di bingkai rapat", "type": "boolean", "default": true},
+  {"id": "footage", "label": "Footage", "type": "string", "default": "assets/footage.svg"},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Cut-in punch (jump-zoom potong keras)</title>
+    <!-- Preset pustaka: transisi-cut-in-punch. Potong keras 0 frame dari bingkai lebar ke bingkai rapat pada footage yang
+         sama (dan opsional kembali), ganti skala sebagai tanda baca (buku-editor bab 4; edl 26,1 punch-in hard cut).
+         Kamera = rig adaptor/hyperframes/kamera.js (paket I2), kunci manual `lompat` dengan kelas kamera.jump_zoom
+         (alias kamera.punch di spec/sfx-kelas.json -> whoosh_pendek/thump). Napas = preset C19 (kamera.drift, tak berbunyi). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/kamera_inti.js"></script>
+    <script src="lib/mg/kamera.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      #kam { position: absolute; inset: 0; }
+      .isi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="4" data-mg-segmen="talking_head">
+        <div class="mg-kamera" id="kam">
+          <div class="mg-dunia">
+            <div class="mg-lapis" data-z="0" data-penuh><img class="isi" src="assets/footage.svg" data-var-src="footage" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const fps = +V.fps || 24, kf = (t) => Math.round(t * fps) / fps;
+    const DUR = 4, tl = gsap.timeline({ paused: true });
+    // truck x/y (kelipatan lebar/tinggi frame, kamera.js _satuan) supaya titik fokus ke pusat, lalu dolly = zoom
+    const dx = V.fokus_x / 100 - 0.5, dy = V.fokus_y / 100 - 0.5;
+    const tc = kf(V.potong), tb = V.kembali > V.potong ? kf(V.kembali) : 0;
+    const kam = MGKamera.rig("#kam");
+    kam.kunci([{ t: tc, zoom: +V.zoom, x: dx, y: dy, lompat: true, potong: true }], "kamera.jump_zoom");
+    if (V.napas) kam.gerak("C19", tc + 1 / fps, { durasi: Math.max(0.6, (tb || DUR) - tc - 2 / fps) });
+    if (tb) kam.kunci([{ t: tb, zoom: 1, x: 0, y: 0, lompat: true, potong: true }], "kamera.jump_zoom");
+    kam.pasang(tl, DUR);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

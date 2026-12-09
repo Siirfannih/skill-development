@@ -1,0 +1,33 @@
+{
+ "id": "aksen-directional-blur",
+ "nama": "Directional blur dari kecepatan",
+ "kategori": "aksen",
+ "fungsi": "Blur arah + geser RGB yang dihitung dari kecepatan (shutter 200 derajat); dipakai whip dan gerak cepat lain.",
+ "kapan": [
+  "gerak cepat yang butuh blur gerak nyata"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/inti/DirectionalBlur.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/inti/DirectionalBlur.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 60,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/DirectionalBlur.json"
+ },
+ "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya --page-motion-blur."
+}

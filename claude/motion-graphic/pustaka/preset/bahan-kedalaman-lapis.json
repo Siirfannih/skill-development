@@ -1,0 +1,26 @@
+{
+ "id": "bahan-kedalaman-lapis",
+ "nama": "Bahan kedalaman-lapis",
+ "kategori": "latar",
+ "fungsi": "Demo bahan/material HTML mandiri (bukan komponen); lembar pembanding di toolkit/bahan/lembar/.",
+ "kapan": [
+  "merancang arah gaya permukaan (references/visual-motion.md)"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {},
+ "sumber": [
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/bahan/kedalaman-lapis.html"
+  },
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/bahan/lembar/kedalaman-lapis.jpg"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 20,
+ "asal": "inventaris",
+ "catatan": "Bukan komposisi HyperFrames (tanpa data-composition-id); salin mekaniknya, bukan warnanya."
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "ui_media", "label": "Tangkapan layar UI (kosong = UI sintetis bawaan)", "type": "string", "default": ""},
+  {"id": "judul_ui", "label": "Judul di UI sintetis", "type": "string", "default": "rencana konten"},
+  {"id": "butir", "label": "Butir UI sintetis (dipisah |)", "type": "string", "default": "riset topik|tulis naskah|rekam suara|potong video"},
+  {"id": "tombol", "label": "Teks tombol yang diklik", "type": "string", "default": "buat video"},
+  {"id": "label", "label": "Label tempel di luar kartu (kosong = tanpa)", "type": "string", "default": "satu alur"},
+  {"id": "latar", "label": "Warna latar (netral; D d2 latar edl diwarnai ulang)", "type": "color", "default": "#E9E7EC"},
+  {"id": "permukaan", "label": "Warna kertas/kartu", "type": "color", "default": "#FFFFFF"},
+  {"id": "tinta", "label": "Warna tinta", "type": "color", "default": "#16161A"},
+  {"id": "redup", "label": "Warna tinta redup", "type": "color", "default": "#8C8A93"},
+  {"id": "aksen", "label": "Aksen 1 (D E14 kobalt)", "type": "color", "default": "#013BA2"},
+  {"id": "aksen2", "label": "Aksen 2 (D E14 kuning)", "type": "color", "default": "#E7F331"},
+  {"id": "rot_y", "label": "Kemiringan kartu Y (derajat)", "type": "number", "min": -30, "max": 30, "step": 1, "default": -14},
+  {"id": "rot_x", "label": "Kemiringan kartu X (derajat)", "type": "number", "min": -20, "max": 20, "step": 1, "default": 6},
+  {"id": "masuk", "label": "Kartu masuk (dtk)", "type": "number", "min": 0, "max": 2, "step": 0.04, "default": 0.25},
+  {"id": "masuk_frame", "label": "Lama masuk kartu (frame; D M2 3-8)", "type": "number", "min": 3, "max": 8, "step": 1, "default": 7},
+  {"id": "klik", "label": "Waktu klik tombol (dtk; 0 = tanpa kursor)", "type": "number", "min": 0, "max": 3.3, "step": 0.04, "default": 1.75},
+  {"id": "push_zoom", "label": "Push kamera C02 (1,05-1,15)", "type": "number", "min": 1.05, "max": 1.15, "step": 0.01, "default": 1.1},
+  {"id": "orbit", "label": "Orbit lambat sepanjang adegan (derajat; parallax, tak berbunyi)", "type": "number", "min": 0, "max": 10, "step": 0.5, "default": 5},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kartu UI 2,5D</title>
+    <!-- Preset pustaka: ui-kartu-25d (mekanik edl, D a5/b3 M3/M5-M7): UI ditanam di bingkai kertas miring 2,5D di dunia
+         berkamera yang tidak pernah diam; satu sistem warna (6 peran: latar, permukaan, tinta, redup, aksen, aksen2).
+         Rig = adaptor/hyperframes/kamera.js (I2; koordinat AE: data-z + = menjauh): C02 push, C01 di klik, C19 napas, orbit manual kamera.drift (tak berbunyi).
+         Event objek: kartu masuk (objek.kartu), label (objek.pop), klik (objek.ui) -> pop (spec/sfx-kelas.json, wajib di MG).
+         Elemen ber-data-mg-kelas = tepat satu tween. Anak di dalam lapis boleh di-tween; lapis/dunia tidak. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/kamera_inti.js"></script>
+    <script src="lib/mg/kamera.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; }
+      #kam { position: absolute; inset: 0; }
+      #bg { position: absolute; inset: 0; }
+      .grid { position: absolute; inset: 0; opacity: 0.55;
+              background: repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 96px),
+                          repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 96px); }
+      .vignet { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.16) 100%); }
+      .pegang { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+      #kertas-b { position: absolute; width: 900px; height: 600px; left: -560px; top: -330px; border-radius: 14px; transform: rotate(-7deg); }
+      #kartu { position: absolute; width: 1120px; height: 700px; left: -560px; top: -350px; border-radius: 22px; padding: 26px; }
+      #jendela { position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 230px 1fr; }
+      #jendela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sisi { padding: 64px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+      .sisi i { display: block; height: 14px; border-radius: 7px; }
+      .atas { position: absolute; left: 0; right: 0; top: 0; height: 44px; display: flex; gap: 10px; align-items: center; padding-left: 18px; }
+      .atas b { width: 14px; height: 14px; border-radius: 50%; display: block; }
+      .utama { padding: 70px 48px 40px; }
+      .utama h1 { font-size: 54px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 28px; }
+      .baris { display: flex; align-items: center; gap: 18px; height: 72px; border-radius: 12px; padding: 0 20px; margin-bottom: 12px; font-size: 30px; font-weight: 600; }
+      .baris s { width: 28px; height: 28px; border-radius: 8px; display: block; }
+      #tombol { position: absolute; right: 48px; bottom: 40px; padding: 20px 38px; border-radius: 14px; font-size: 30px; font-weight: 700; }
+      #cincin { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 5px solid; opacity: 0; }
+      #label { position: absolute; left: 230px; top: -420px; padding: 14px 30px 18px; border-radius: 10px; font-family: Poppins, sans-serif;
+               font-weight: 800; font-size: 78px; letter-spacing: -0.03em; transform: rotate(4deg); white-space: nowrap; }
+      #kursor { position: absolute; width: 54px; height: 54px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.6" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="3.6" data-mg-segmen="motion_graphic">
+        <div class="mg-kamera" id="kam">
+          <div class="mg-dunia">
+            <div class="mg-lapis" data-z="2600" data-penuh="1.5"><div id="bg"><div class="grid"></div><div class="vignet"></div></div></div>
+            <div class="mg-lapis" data-z="500" data-kompensasi><div class="pegang" id="p-b"><div id="kertas-b"></div></div></div>
+            <div class="mg-lapis" data-z="0">
+              <div class="pegang" id="p-kartu"><div id="kartu"><div id="jendela">
+                <div class="atas"><b></b><b></b><b></b></div>
+                <div class="sisi"><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:60%"></i></div>
+                <div class="utama"><h1 id="judul-ui"></h1><div id="daftar"></div></div>
+                <div id="tombol"></div><div id="cincin"></div>
+              </div></div></div>
+            </div>
+            <div class="mg-lapis" data-z="-300" data-kompensasi><div class="pegang"><div id="label"></div></div></div>
+            <div class="mg-lapis" data-z="-500" data-kompensasi><div class="pegang" id="p-kursor"><svg id="kursor" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const fps = +V.fps || 24, kf = (t) => Math.round(t * fps) / fps;
+    const DUR = 3.6, tl = gsap.timeline({ paused: true });
+    const $ = (id) => document.getElementById(id);
+
+    // satu sistem warna: semua elemen dari 6 peran
+    $("bg").style.background = V.latar;
+    $("kertas-b").style.background = V.permukaan; $("kertas-b").style.boxShadow = "0 30px 60px rgba(0,0,0,0.10)"; $("kertas-b").style.opacity = 0.7;
+    Object.assign($("kartu").style, { background: V.permukaan, boxShadow: "0 50px 90px rgba(0,0,0,0.20), 0 8px 18px rgba(0,0,0,0.10)" });
+    $("jendela").style.background = V.latar; $("jendela").style.color = V.tinta;
+    document.querySelectorAll(".atas b").forEach((b) => (b.style.background = V.redup));
+    document.querySelectorAll(".sisi i").forEach((b) => (b.style.background = V.redup + "55"));
+    $("judul-ui").textContent = V.judul_ui;
+    String(V.butir).split("|").filter(Boolean).slice(0, 5).forEach((t, i) => {
+      const r = document.createElement("div"); r.className = "baris"; r.style.background = V.permukaan;
+      const s = document.createElement("s"); s.style.background = i < 2 ? V.aksen : "transparent"; s.style.border = "3px solid " + V.aksen;
+      r.appendChild(s); r.appendChild(document.createTextNode(t)); $("daftar").appendChild(r);
+    });
+    Object.assign($("tombol").style, { background: V.aksen, color: V.permukaan }); $("tombol").textContent = V.tombol;
+    $("cincin").style.borderColor = V.aksen;
+    if (V.ui_media) { const im = document.createElement("img"); im.src = V.ui_media; $("jendela").innerHTML = ""; $("jendela").appendChild(im); }
+    Object.assign($("label").style, { background: V.aksen2, color: V.tinta });
+    $("label").textContent = V.label; if (!V.label) $("label").style.display = "none";
+    const kur = $("kursor"); kur.style.fill = V.tinta; kur.style.stroke = V.permukaan;
+    gsap.set("#p-kartu", { rotationY: V.rot_y, rotationX: V.rot_x });
+    gsap.set("#p-b", { rotationY: V.rot_y * 0.6, rotationX: V.rot_x, x: -120, y: 40 });
+
+    // objek masuk: satu tween per elemen ber-kelas (D M1/M2: ease-out ekspo, 3-8 f, tanpa overshoot)
+    const tm = kf(V.masuk), dm = (+V.masuk_frame || 7) / fps;
+    $("kartu").setAttribute("data-mg-kelas", "objek.kartu");
+    tl.fromTo("#kartu", { y: 90, rotationY: -16, opacity: 0 }, { y: 0, rotationY: 0, opacity: 1, duration: dm, ease: "expo.out", immediateRender: true }, tm);
+    tl.fromTo("#kertas-b", { opacity: 0 }, { opacity: 0.7, duration: dm, ease: "expo.out", immediateRender: true }, tm);
+    if (V.label) {
+      $("label").setAttribute("data-mg-kelas", "objek.pop");
+      tl.fromTo("#label", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 5 / fps, ease: "expo.out", immediateRender: true }, kf(tm + 0.33));
+    }
+    // kursor -> tombol, klik (objek.ui) + cincin
+    if (V.klik > 0) {
+      const tk = kf(V.klik), tb = $("tombol").getBoundingClientRect(), kr = $("kartu").getBoundingClientRect();
+      const bx = 1120 / 2 - 48 - tb.width * 0.35, by = 700 / 2 - 40 - tb.height * 0.4; // pusat tombol relatif pusat kartu (tanpa transform)
+      tl.fromTo("#p-kursor", { x: 520, y: 360, opacity: 0 }, { x: bx, y: by, opacity: 1, duration: Math.max(0.3, tk - tm - 0.5), ease: "power3.inOut", immediateRender: true }, kf(tm + 0.4));
+      $("tombol").setAttribute("data-mg-kelas", "objek.ui");
+      tl.fromTo("#tombol", { scale: 0.93 }, { scale: 1, duration: 6 / fps, ease: "expo.out", immediateRender: false }, tk);
+      $("cincin").style.left = ($("tombol").offsetLeft + $("tombol").offsetWidth / 2) + "px";
+      $("cincin").style.top = ($("tombol").offsetTop + $("tombol").offsetHeight / 2) + "px";
+      tl.fromTo("#cincin", { scale: 0.5, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, tk);
+    }
+    // kamera dunia: tidak pernah diam (buku-editor bab 5, D M3)
+    const kam = MGKamera.rig("#kam");
+    if (V.orbit > 0) kam.kunci([{ t: 0, rotY: 0 }, { t: DUR, rotY: +V.orbit, ease: "linear" }], "kamera.drift");
+    const tp = kf(Math.max(0, tm - 0.05)), tpe = kf(Math.min(V.klik > 0 ? V.klik - 0.1 : DUR - 0.8, tp + 2.0));
+    kam.gerak("C02", tp, { durasi: Math.min(2.0, Math.max(1.0, tpe - tp)), param: { zoom: +V.push_zoom } });
+    if (V.klik > 0) kam.gerak("C01", kf(V.klik), { durasi: 0.6, param: { zoom: 1.06 } });
+    const tn = (V.klik > 0 ? kf(V.klik) + 0.6 : tp + 2.0);
+    if (DUR - tn >= 0.6) kam.gerak("C19", tn, { durasi: DUR - tn });
+    kam.pasang(tl, DUR);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

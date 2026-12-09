@@ -1,0 +1,45 @@
+{
+ "id": "aksen-invert-flash",
+ "nama": "Invert flash (region/flicker)",
+ "kategori": "aksen",
+ "fungsi": "Inversi 2 f seluruh bingkai, area tertentu (region), atau kedip (flicker) di kata pembalikan.",
+ "kapan": [
+  "pembalikan 'bukan lagi' (23.T4)",
+  "pengungkapan logo setelah grid foto (86.T5, region)"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "transisi.flash_negatif",
+   "kapan": "frame inversi",
+   "sfx": [
+    "hit"
+   ]
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/aksen/InvertFlash.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/aksen/InvertFlash.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 50,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/InvertFlash.json"
+ },
+ "duplikat": [
+  "transisi-flash"
+ ],
+ "catatan": "Mode penuh sudah ada di transisi-flash (mode negatif). Mode region belum diport."
+}

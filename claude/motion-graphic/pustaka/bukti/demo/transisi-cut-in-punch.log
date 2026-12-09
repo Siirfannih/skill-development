@@ -1,0 +1,20 @@
+lib/mg/ terpasang di /tmp/tmp.DdoMXc5UmC/transisi-cut-in-punch (spec.gen.js, kamera_inti.js, kamera.js, events_export.js)
+== lint
+◆  Linting transisi-cut-in-punch/index.html
+
+  ⚠ [/tmp/tmp.DdoMXc5UmC/transisi-cut-in-punch/index.html:35:7] timed_element_missing_clip_class [segmen]: <div id="segmen"> has timing attributes but no class="clip". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.
+    Fix: Add class="clip" to the element so Studio and the linter can recognise it as a clip.
+  ⚠ [/tmp/tmp.DdoMXc5UmC/transisi-cut-in-punch/index.html:35:7] nested_structure_needs_subcomposition [segmen]: <div id="segmen"> is a timeline element that contains nested <div id="kam">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    Fix: Move <div id="segmen"> and its contents into a sub-composition file and mount it with data-composition-src.
+
+◇  0 error(s), 2 warning(s)
+== render fps=24
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
+stream|width=1920|height=1080|r_frame_rate=24/1|nb_frames=96
+format|duration=4.000000
+== events_export
+events: 3 · segmen: 1 · catatan: struktur tidak ditandai ([data-mg-babak]/[data-mg-engsel] atau --struktur): meteran G10 akan minta struktur
+events: [('kamera.jump_zoom', 24, True), ('kamera.drift', 25, False), ('kamera.jump_zoom', 62, True)]
+catatan: ['struktur tidak ditandai ([data-mg-babak]/[data-mg-engsel] atau --struktur): meteran G10 akan minta struktur']
+0a916cfb229173bbe3293afd0f334fee  /home/irfan/work/i5-pustaka/keluar/transisi-cut-in-punch.mp4
+SELESAI transisi-cut-in-punch -> /home/irfan/work/i5-pustaka/keluar

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "edl.schema.json",
+  "title": "EDL netral rough cut (fase 1)",
+  "description": "Daftar klip sumber berurutan dalam DETIK sumber, bukan frame. fps hanya keterangan sumber (dibaca ffprobe); adaptor membulatkan ke frame engine-nya sendiri. Ditulis oleh scripts/roughcut/roughcut.py dan dibaca lagi oleh `roughcut.py --dari-edl`.",
+  "type": "object",
+  "required": ["versi", "satuan", "sumber", "klip"],
+  "additionalProperties": true,
+  "properties": {
+    "versi": {"const": 1},
+    "satuan": {"const": "detik"},
+    "sumber": {
+      "type": "object",
+      "required": ["path", "fps", "sr", "durasi"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "fps": {"type": "string", "pattern": "^[0-9]+/[0-9]+$", "description": "r_frame_rate sumber, pecahan ffprobe (mis. 60000/1001)"},
+        "sr": {"type": "integer", "minimum": 8000},
+        "durasi": {"type": "number", "exclusiveMinimum": 0},
+        "lebar": {"type": "integer"},
+        "tinggi": {"type": "integer"}
+      }
+    },
+    "crossfade_ms": {"type": "number", "minimum": 0, "maximum": 200, "description": "crossfade audio equal-power di tiap sambungan"},
+    "dibuat_oleh": {"type": "string"},
+    "klip": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "in", "out"],
+        "properties": {
+          "id": {"type": "string"},
+          "in": {"type": "number", "minimum": 0, "description": "detik sumber, inklusif"},
+          "out": {"type": "number", "exclusiveMinimum": 0, "description": "detik sumber, eksklusif"},
+          "teks": {"type": "string"},
+          "sambung_masuk": {
+            "type": "object",
+            "description": "alasan rentang buang tepat sebelum klip ini",
+            "properties": {
+              "jenis": {"type": "array", "items": {"enum": ["filler", "jeda", "take_ganda", "salah_mulai", "manual"]}},
+              "alasan": {"type": "string"},
+              "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
+      }
+    }
+  }
+}

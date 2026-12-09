@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "mulai", "label": "Awal push-in C02 (dtk)", "type": "number", "min": 0, "max": 3, "step": 0.04, "default": 0.2},
+  {"id": "durasi", "label": "Lama push-in (dtk; C02 1,0-2,0)", "type": "number", "min": 1.0, "max": 2.0, "step": 0.05, "default": 1.6},
+  {"id": "zoom", "label": "Zoom akhir push-in (C02 1,05-1,15)", "type": "number", "min": 1.05, "max": 1.15, "step": 0.01, "default": 1.12},
+  {"id": "mikro_t", "label": "Awal zoom mikro C01 di kata kunci (dtk; 0 = tanpa)", "type": "number", "min": 0, "max": 3.4, "step": 0.04, "default": 2.2},
+  {"id": "mikro_zoom", "label": "Zoom mikro (C01 1,04-1,16)", "type": "number", "min": 1.04, "max": 1.16, "step": 0.01, "default": 1.08},
+  {"id": "mikro_durasi", "label": "Lama zoom mikro (dtk; C01 0,433-0,833)", "type": "number", "min": 0.433, "max": 0.833, "step": 0.01, "default": 0.6},
+  {"id": "napas", "label": "Napas C19 sesudah gerak (tak berbunyi)", "type": "boolean", "default": true},
+  {"id": "footage", "label": "Footage", "type": "string", "default": "assets/footage.svg"},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Kamera talking head: push halus</title>
+    <!-- Preset pustaka: kamera-th-push-halus. Talking head yang hidup tanpa potong: push-in pelan C02, zoom mikro C01 di
+         kata kunci, napas C19 saat tahan. Semua angka dari spec/kamera-preset.json (paket I2); rig adaptor/hyperframes/kamera.js
+         menolak nilai di luar rentang preset. Event: C02/C01 -> kamera.push_halus (swell), C19 -> kamera.drift (tanpa bunyi). -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/kamera_inti.js"></script>
+    <script src="lib/mg/kamera.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      #kam { position: absolute; inset: 0; }
+      .isi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="4" data-mg-segmen="talking_head">
+        <div class="mg-kamera" id="kam">
+          <div class="mg-dunia">
+            <div class="mg-lapis" data-z="0" data-penuh><img class="isi" src="assets/footage.svg" data-var-src="footage" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const fps = +V.fps || 24, kf = (t) => Math.round(t * fps) / fps;
+    const DUR = 4, tl = gsap.timeline({ paused: true });
+    const kam = MGKamera.rig("#kam");
+    const t0 = kf(V.mulai), t1 = kf(V.mulai + V.durasi);
+    kam.gerak("C02", t0, { durasi: t1 - t0, param: { zoom: +V.zoom } });
+    let akhir = t1;
+    if (V.mikro_t > 0) {
+      const tm = Math.max(kf(V.mikro_t), t1);
+      kam.gerak("C01", tm, { durasi: +V.mikro_durasi, param: { zoom: +V.mikro_zoom } });
+      akhir = tm + +V.mikro_durasi;
+    }
+    if (V.napas && DUR - akhir >= 0.6) kam.gerak("C19", akhir, { durasi: DUR - akhir });
+    kam.pasang(tl, DUR);
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

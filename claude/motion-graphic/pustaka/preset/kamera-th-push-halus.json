@@ -1,0 +1,162 @@
+{
+ "id": "kamera-th-push-halus",
+ "nama": "Kamera talking head: push halus + zoom mikro + napas",
+ "kategori": "kamera",
+ "fungsi": "Membuat shot talking head > 2 dtk tetap hidup tanpa potong: push-in pelan C02, zoom mikro C01 di kata kunci, napas C19 saat tahan.",
+ "kapan": [
+  "shot > 2 dtk yang harus hidup (buku-editor bab 5)",
+  "membangun tegangan menuju kalimat kunci",
+  "menandai kata yang diucapkan"
+ ],
+ "jangan": [
+  "zoom preset di setiap shot",
+  "dua gerak kamera bertabrakan",
+  "easing linear selain drift"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage"
+ ],
+ "parameter": {
+  "mulai": {
+   "tipe": "angka",
+   "default": 0.2,
+   "arti": "Awal push-in C02 (dtk)",
+   "rentang": [
+    0,
+    3
+   ]
+  },
+  "durasi": {
+   "tipe": "angka",
+   "default": 1.6,
+   "arti": "Lama push-in (dtk; C02 1,0-2,0)",
+   "rentang": [
+    1.0,
+    2.0
+   ],
+   "sumber_angka": "spec/kamera-preset.json#C02.durasi"
+  },
+  "zoom": {
+   "tipe": "angka",
+   "default": 1.12,
+   "arti": "Zoom akhir push-in (C02 1,05-1,15)",
+   "rentang": [
+    1.05,
+    1.15
+   ],
+   "sumber_angka": "spec/kamera-preset.json#C02.zoom"
+  },
+  "mikro_t": {
+   "tipe": "angka",
+   "default": 2.2,
+   "arti": "Awal zoom mikro C01 di kata kunci (dtk; 0 = tanpa)",
+   "rentang": [
+    0,
+    3.4
+   ]
+  },
+  "mikro_zoom": {
+   "tipe": "angka",
+   "default": 1.08,
+   "arti": "Zoom mikro (C01 1,04-1,16)",
+   "rentang": [
+    1.04,
+    1.16
+   ],
+   "sumber_angka": "spec/kamera-preset.json#C01.zoom"
+  },
+  "mikro_durasi": {
+   "tipe": "angka",
+   "default": 0.6,
+   "arti": "Lama zoom mikro (dtk; C01 0,433-0,833)",
+   "rentang": [
+    0.433,
+    0.833
+   ],
+   "sumber_angka": "spec/kamera-preset.json#C01.durasi"
+  },
+  "napas": {
+   "tipe": "boolean",
+   "default": true,
+   "arti": "Napas C19 sesudah gerak (tak berbunyi)"
+  },
+  "footage": {
+   "tipe": "media",
+   "default": "assets/footage.svg",
+   "arti": "Footage"
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render (samakan dengan --fps)",
+   "rentang": [
+    12,
+    60
+   ],
+   "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+  }
+ },
+ "keyframe": {
+  "rujuk_kamera": [
+   "C02",
+   "C01",
+   "C19"
+  ],
+  "catatan": "kunci dibaca rig dari spec/kamera-preset.json"
+ },
+ "events": [
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "awal C02 dan awal C01",
+   "sfx": [
+    "swell"
+   ],
+   "per": "per_gerak"
+  },
+  {
+   "kelas": "kamera.drift",
+   "kapan": "C19 (tak berbunyi)",
+   "per": "sekali"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/kamera-th-push-halus/index.html",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "rig adaptor/hyperframes/kamera.js (I2); footage di mg-lapis data-z=0"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "demo": {
+  "mp4": "pustaka/demo/kamera-th-push-halus.mp4",
+  "strip": "pustaka/demo/kamera-th-push-halus-strip.jpg",
+  "events": "pustaka/demo/kamera-th-push-halus.events.json",
+  "dibuat": "2026-12-10",
+  "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+  "log": "pustaka/bukti/demo/kamera-th-push-halus.log",
+  "md5_mp4": "5fb2104e323f288d9114e6cb5776608b"
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C02"
+  },
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C01"
+  },
+  {
+   "jenis": "audit",
+   "rujukan": "audit-claude-2026-12-10/KEPUTUSAN-IRFAN-2026-12-10.md #1b (c) kamera bergerak = SFX"
+  }
+ ],
+ "status": "siap",
+ "tingkat_jadi": 85,
+ "asal": "native"
+}

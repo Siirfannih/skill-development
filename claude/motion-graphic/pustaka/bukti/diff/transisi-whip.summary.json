@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "pass": true,
+ "reference": "/home/irfan/work/i5-r2h/remotion/out/WhipStrip.mp4",
+ "yours": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/hf.mp4",
+ "mode": "video",
+ "window": [ 0, 2 ],
+ "thresholds": { "mean": 0.95, "p05": 0.85, "cell": 0.75 },
+ "ssim": { "frames": 48, "mean": 0.9965, "p05": 0.9951, "min": 0.995, "cell_p05": 0.9791 },
+ "missing_content": {
+  "share": 0,
+  "spans": [],
+  "pass": true,
+  "texture": {
+   "share": 0,
+   "spans": []
+  }
+ },
+ "worst": [
+  {
+   "t": 0,
+   "frame": 0,
+   "ssim": 0.9966,
+   "cell": {
+    "roi": [ 960, 270, 480, 270 ],
+    "ssim": 0.979,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/worst-01-cell.png"
+   }
+  },
+  {
+   "t": 0.875,
+   "frame": 21,
+   "ssim": 0.9952,
+   "cell": {
+    "roi": [ 0, 270, 480, 270 ],
+    "ssim": 0.978,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/worst-02-cell.png"
+   }
+  },
+  {
+   "t": 1.417,
+   "frame": 34,
+   "ssim": 0.9967,
+   "cell": {
+    "roi": [ 960, 270, 480, 270 ],
+    "ssim": 0.979,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/worst-03-cell.png"
+   }
+  },
+  {
+   "t": 1.958,
+   "frame": 47,
+   "ssim": 0.9967,
+   "cell": {
+    "roi": [ 960, 270, 480, 270 ],
+    "ssim": 0.979,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/worst-04-cell.png"
+   }
+  }
+ ],
+ "cuts": {
+  "reference": [ 0.792 ],
+  "yours": [ 0.792 ],
+  "missing": [],
+  "extra": [],
+  "not_cuts": [],
+  "pass": true
+ },
+ "duration": { "reference": 2, "yours": 2, "pass": true },
+ "sound": { "original": false, "yours": false, "pass": true },
+ "sheet": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/worst.jpg",
+ "log": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/ssim.log",
+ "frames": "/home/irfan/work/i5-r2h/keluar/r2h-transisi-whip/strip/frames.tsv",
+ "warnings": [],
+ "_meta": { "version": "0.9.99", "latestVersion": "0.10.28", "updateAvailable": true, "checkedAt": "2026-12-09T18:00:22.070Z" }
+}

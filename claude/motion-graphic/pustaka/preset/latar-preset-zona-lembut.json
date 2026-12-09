@@ -1,0 +1,22 @@
+{
+ "id": "latar-preset-zona-lembut",
+ "nama": "Preset latar zona-lembut",
+ "kategori": "latar",
+ "fungsi": "Nilai bernama untuk toolkit/latar (warna, core, ambient) siap pakai.",
+ "kapan": [
+  "latar MG yang sudah disetujui proyek sebelumnya"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {},
+ "sumber": [
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/presets/zona-lembut.json"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 40,
+ "asal": "inventaris",
+ "catatan": "Data, bukan kode. Dipakai oleh latar-light-wave/latar-generative-zona."
+}

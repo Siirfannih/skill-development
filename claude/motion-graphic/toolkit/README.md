@@ -8,7 +8,7 @@ Mulai: `toolkit/mulai.sh <folder-proyek> [remotion|storyboard]` (menyalin kerang
 |---|---|---|
 | `gerak/curves.ts` + `curves.js` | 7 kurva bernama (land, heavy, whip, reveal, leave, wind, drift), `dur`, `exitDur`, `react`, `move`, `arc`, `drift`. `.js` = kembaran ESM, nilai sama (diuji `tests/parity.mjs`). | selalu; jangan menulis easing sendiri (`motion_lint.py` menolaknya) |
 | `gerak/timing.ts` | `stagger`, `dampTrack`, `vanWijk`, `timeline` (ekspor ulang) | jeda tidak rata, pegas, zoom van Wijk |
-| `kamera/Camera25D.tsx` + `camera25d.js` | panggung berlapis: dorong/tarik, geser, putar, orbit (rotateY ≤ ±8°), parallax menurut kedalaman, blur fokus opsional hanya di belakang bidang fokus | kedalaman 2,5D dengan kamera berkeyframe |
+| `kamera/Camera25D.tsx` + `camera25d.js` | panggung berlapis: dorong/tarik, geser, putar, orbit (rotateY ≤ ±8°), parallax menurut kedalaman, blur fokus opsional hanya di belakang bidang fokus | kedalaman 2,5D dengan kamera berkeyframe. BEKU: pekerjaan baru pakai rig kamera 3D di `adaptor/` (lihat `kamera/README.md`) |
 | `latar/LightWaveBg.tsx` + `light-wave-bg.js` | shader GLSL v3 (port patokan Irfan): AMBIENT WASH lebar + CORE di luar frame, falloff Gaussian `exp(-dot(d,d)*k)` (tanpa smoothstep/step/clamp pada cahaya), drift pelan, grain hash <= 0.02 satu-satunya acak. `colors = [dasar, ambient, core]`. `u_time = frame / fps` | REF-SPEC meminta latar cahaya/gradien hidup |
 | `latar/GenerativeBG.tsx` + `generative-bg.js` | `zona`, `mesh` (usang) berbasis CSS ringan; mode `noise` dihapus dan ditolak; aturan sama: pusat zona di luar frame | latar bergradien tanpa WebGL |
 | `latar/Grain.tsx` + `grain.js` | butiran per frame berbiji, `opacity` 0 = mati; disarankan 0.04-0.12 | REF-SPEC meminta tekstur film |

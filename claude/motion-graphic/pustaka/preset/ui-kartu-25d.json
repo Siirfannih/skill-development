@@ -1,0 +1,256 @@
+{
+ "id": "ui-kartu-25d",
+ "nama": "Kartu UI di bingkai kertas 2,5D (editlobby)",
+ "kategori": "ui",
+ "fungsi": "UI (tangkapan layar atau UI sintetis) ditanam di bingkai kertas miring 2,5D di dunia berkamera yang tidak pernah diam; kartu masuk 7 f ease-out, label tempel, kursor klik tombol; satu sistem warna 6 peran.",
+ "kapan": [
+  "menunjukkan produk/alur kerja di segmen motion graphic",
+  "subjek/UI dibingkai objek desain (D M5)",
+  "mode oner edl: kamera bergerak terus tanpa potong"
+ ],
+ "jangan": [
+  "kata narasi di dalam kolom UI (TKS-14)",
+  "warna di luar 6 peran",
+  "teks yang membesar sendiri padahal kameranya yang harus zoom (R-022)"
+ ],
+ "segmen": [
+  "motion_graphic"
+ ],
+ "parameter": {
+  "ui_media": {
+   "tipe": "media",
+   "default": "",
+   "arti": "Tangkapan layar UI (kosong = UI sintetis bawaan)"
+  },
+  "judul_ui": {
+   "tipe": "teks",
+   "default": "rencana konten",
+   "arti": "Judul di UI sintetis"
+  },
+  "butir": {
+   "tipe": "teks",
+   "default": "riset topik|tulis naskah|rekam suara|potong video",
+   "arti": "Butir UI sintetis (dipisah |)"
+  },
+  "tombol": {
+   "tipe": "teks",
+   "default": "buat video",
+   "arti": "Teks tombol yang diklik"
+  },
+  "label": {
+   "tipe": "teks",
+   "default": "satu alur",
+   "arti": "Label tempel di luar kartu (kosong = tanpa)"
+  },
+  "latar": {
+   "tipe": "warna",
+   "default": "#E9E7EC",
+   "arti": "Warna latar (netral; D d2 latar edl diwarnai ulang)",
+   "sumber_angka": "D d2: latar edl diwarnai ulang ke netral terang"
+  },
+  "permukaan": {
+   "tipe": "warna",
+   "default": "#FFFFFF",
+   "arti": "Warna kertas/kartu"
+  },
+  "tinta": {
+   "tipe": "warna",
+   "default": "#16161A",
+   "arti": "Warna tinta"
+  },
+  "redup": {
+   "tipe": "warna",
+   "default": "#8C8A93",
+   "arti": "Warna tinta redup"
+  },
+  "aksen": {
+   "tipe": "warna",
+   "default": "#013BA2",
+   "arti": "Aksen 1 (D E14 kobalt)",
+   "sumber_angka": "D E14 kobalt #013BA2"
+  },
+  "aksen2": {
+   "tipe": "warna",
+   "default": "#E7F331",
+   "arti": "Aksen 2 (D E14 kuning)",
+   "sumber_angka": "D E14/d2 kuning #E7F331"
+  },
+  "rot_y": {
+   "tipe": "angka",
+   "default": -14,
+   "arti": "Kemiringan kartu Y (derajat)",
+   "rentang": [
+    -30,
+    30
+   ]
+  },
+  "rot_x": {
+   "tipe": "angka",
+   "default": 6,
+   "arti": "Kemiringan kartu X (derajat)",
+   "rentang": [
+    -20,
+    20
+   ]
+  },
+  "masuk": {
+   "tipe": "angka",
+   "default": 0.25,
+   "arti": "Kartu masuk (dtk)",
+   "rentang": [
+    0,
+    2
+   ]
+  },
+  "masuk_frame": {
+   "tipe": "bulat",
+   "default": 7,
+   "arti": "Lama masuk kartu (frame; D M2 3-8)",
+   "rentang": [
+    3,
+    8
+   ],
+   "sumber_angka": "D M2 3-8 f"
+  },
+  "klik": {
+   "tipe": "angka",
+   "default": 1.75,
+   "arti": "Waktu klik tombol (dtk; 0 = tanpa kursor)",
+   "rentang": [
+    0,
+    3.3
+   ]
+  },
+  "push_zoom": {
+   "tipe": "angka",
+   "default": 1.1,
+   "arti": "Push kamera C02 (1,05-1,15)",
+   "rentang": [
+    1.05,
+    1.15
+   ],
+   "sumber_angka": "spec/kamera-preset.json#C02.zoom"
+  },
+  "orbit": {
+   "tipe": "angka",
+   "default": 5,
+   "arti": "Orbit lambat sepanjang adegan (derajat; parallax, tak berbunyi)",
+   "rentang": [
+    0,
+    10
+   ]
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render (samakan dengan --fps)",
+   "rentang": [
+    12,
+    60
+   ],
+   "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+  }
+ },
+ "keyframe": {
+  "rujuk_kamera": [
+   "C02",
+   "C01",
+   "C19"
+  ],
+  "satuan_t": "frame@24",
+  "lintasan": {
+   "kartu": [
+    {
+     "t": 0,
+     "y_px": 90,
+     "rotY": -16,
+     "opasitas": 0
+    },
+    {
+     "t": 7,
+     "y_px": 0,
+     "rotY": 0,
+     "opasitas": 1,
+     "ease": "expo.out"
+    }
+   ]
+  },
+  "catatan": "orbit lambat rotY linear sepanjang adegan (kamera.drift); kursor power3.inOut ke tombol"
+ },
+ "events": [
+  {
+   "kelas": "objek.kartu",
+   "kapan": "kartu masuk",
+   "sfx": [
+    "pop"
+   ],
+   "per": "per_objek"
+  },
+  {
+   "kelas": "objek.pop",
+   "kapan": "label tempel",
+   "sfx": [
+    "pop"
+   ],
+   "per": "per_objek"
+  },
+  {
+   "kelas": "objek.ui",
+   "kapan": "klik tombol",
+   "sfx": [
+    "pop"
+   ],
+   "per": "per_objek"
+  },
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "C02 dan C01 di klik",
+   "sfx": [
+    "swell"
+   ],
+   "per": "per_gerak"
+  },
+  {
+   "kelas": "kamera.drift",
+   "kapan": "orbit + C19 (tak berbunyi)",
+   "per": "per_gerak"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/ui-kartu-25d/index.html",
+   "status": "jalan",
+   "asal": "native"
+  }
+ },
+ "demo": {
+  "mp4": "pustaka/demo/ui-kartu-25d.mp4",
+  "strip": "pustaka/demo/ui-kartu-25d-strip.jpg",
+  "events": "pustaka/demo/ui-kartu-25d.events.json",
+  "dibuat": "2026-12-10",
+  "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+  "log": "pustaka/bukti/demo/ui-kartu-25d.log",
+  "md5_mp4": "58effcb5992c2a531b7f4e27f1e481e4"
+ },
+ "sumber": [
+  {
+   "jenis": "audit",
+   "rujukan": "audit-claude-2026-12-10/D-spek-referensi.md a5 edl + b3 M3/M5/M6/M7"
+  },
+  {
+   "jenis": "kartu",
+   "rujukan": "cookbook/01-motion-camera-transitions/63-virtual-camera-desktop-stage.md"
+  },
+  {
+   "jenis": "kartu",
+   "rujukan": "cookbook/01-motion-camera-transitions/65-camera-dive-into-ui.md"
+  }
+ ],
+ "status": "siap",
+ "tingkat_jadi": 65,
+ "asal": "native",
+ "duplikat": [
+  "ui-showcase-lama"
+ ],
+ "catatan": "65 %: isi UI, label, dan waktu klik harus diisi per proyek; tanpa tekstur kertas fisik dan tanpa tangan kartun edl (celah)."
+}

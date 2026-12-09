@@ -17,20 +17,20 @@ MG = "claude/motion-graphic"
 RUTE = f"""## Cara membaca (ringkas; pintunya `AGENTS.md`)
 
 - Urutan otoritas: kalimat di `AGENTS.md` (kata Irfan → NEGATIF [mutlak] → `DECISIONS.md` & `taste/<slug>/index.html` → `{MG}/references/kontrak-wajib.md`).
-- Satu skill end-to-end video: panggil `{MG}/SKILL.md` (5 fase dari Taste Lock sampai QC otonom 2-lapis).
+- Satu skill end-to-end video: panggil `{MG}/SKILL.md` (alur editor 5 fase: rough cut oleh skrip, fast edit, full edit, evaluasi, review pemilik).
 - Worker cukup memuat `taste/<slug>/index.html` + `{MG}/references/kontrak-wajib.md` + task beat-nya (`~15–20k` token).
 
 ## Rute: pekerjaan → buka ini (urut, berhenti bila cukup)
 
 | Pekerjaan | Buka | Jangan buka |
 |---|---|---|
-| Sesi produksi video (end-to-end) | `{MG}/SKILL.md` (alur 5 fase + `NEGATIF v2`) → `projects/<proyek>/DECISIONS.md` → `{MG}/references/kontrak-wajib.md` → buka modul fase seperlunya | `archive/v1-legacy/`, `PETA.md` selebihnya, `cookbook/CATALOG.md` utuh, `_vault/` |
+| Sesi produksi video (end-to-end) | `{MG}/SKILL.md` (alur editor + `NEGATIF v2`) → `projects/<proyek>/DECISIONS.md` → `{MG}/references/kontrak-wajib.md` → buka rujukan fase seperlunya | `archive/v1-legacy/`, `PETA.md` selebihnya, `cookbook/CATALOG.md` utuh, `_vault/` |
 | Awal sesi lainnya | `AGENTS.md` → `PETA.md` (file ini) | `archive/v1-legacy/` |
-| Fase 0 · Taste Lock (referensi baru / pakai ulang) | `{MG}/references/taste-workflow.md` → `taste/<slug>/index.html` → `node tools/taste/measure.mjs check` | berkas audio/engine sebelum taste siap |
-| Fase 1 · Rough-Cut & Workflow Sound Design | `{MG}/references/audio-workflow.md` → `scripts/audio/mix_check.py`, `scripts/audio/audio_phone.py --gate` (detail lanjutan bila perlu: `guide/audio/GUIDE.md`, `guide/sfx/GUIDE.md`) | tipografi, kamera |
-| Fase 2 · Beat, Makna B-Roll & Audit Pra-Render | `{MG}/references/visual-motion.md` → `taste/<slug>/index.html` → `{MG}/scripts/cookbook/pilih_kartu.py` (2–4 kartu bila butuh bentuk baru) → audit kode pra-render (kontras, B-roll, tween, transisi↔SFX, FPS `ffprobe`) | `audio-workflow.md` |
-| Fase 3 · Engine Build (HyperFrames / Remotion / FFmpeg) | `{MG}/references/build-engines.md` + `{MG}/references/kontrak-wajib.md` + `taste/<slug>/index.html` (HyperFrames: `pabrik/hyperframes/`; Remotion: `toolkit/`, `pabrik/registry.json`, `UI/tuntunly-canvas-v16/`) | merombak engine proyek yang sudah berjalan tanpa izin |
-| Fase 4 · QC Otonom 2-Lapis, Delegasi & Revisi Diff | `{MG}/references/revisi-orkestrasi.md` → `{MG}/references/kontrak-wajib.md` → Lapis 1 (`mix_check.py`, `audio_phone.py --gate`, `baseline_lock.py` di MP4) → Lapis 2 (1 Subagen Penilai steril pada 3–5 still + klip 15 dtk) | membuat rantai banyak Head bertingkat, menimpa keputusan terkunci `DECISIONS.md` |
+| Fase 1 · Rough cut (skrip dulu, model hanya memeriksa) | `{MG}/references/roughcut.md` → `{MG}/scripts/roughcut/roughcut.py` → baca `cek_model/` saja | memotong ulang dengan tangan sebelum skrip jalan |
+| Fase 2 · Fast edit: cerita, gaya, layout, teks, preset | `{MG}/references/buku-editor.md` → `{MG}/references/taste-workflow.md` → `{MG}/spec/ref-spec/<proyek>.json` → `taste/<slug>/index.html` → `{MG}/references/teks.md` → `{MG}/references/visual-motion.md` → `{MG}/references/peta-beat.md` → `{MG}/pustaka/README.md` + `{MG}/pustaka/INDEX.json` (preset siap sebelum menulis kode baru); referensi baru: `{MG}/references/bedah-referensi.md` | berkas audio/engine sebelum gaya terkunci |
+| Fase 3 · Full edit: kamera, transisi, engine, suara | `{MG}/references/kamera.md` + `{MG}/references/build-engines.md` + `{MG}/references/kontrak-wajib.md` (HyperFrames: `pabrik/hyperframes/`, `adaptor/hyperframes/`; Remotion: `toolkit/`, `pabrik/registry.json`) → `{MG}/references/audio-workflow.md` → `{MG}/references/audio-editor.md` (event → `turunkan_cue.py` → `mix_cues.py`) | merombak engine proyek yang sudah berjalan tanpa izin |
+| Fase 4 · Evaluasi: tonton, dengar, meteran, uji ulang keluhan, serah | `{MG}/references/delivery-gate.md` → `{MG}/scripts/gerbang/` (meteran) → `{MG}/scripts/gerbang/serah_gate.py` | menganggap angka meteran sebagai putusan |
+| Fase 5 · Review pemilik, revisi, panen preset, ekspor NLE | `{MG}/references/revisi-orkestrasi.md` → `{MG}/pustaka/panen.py` → `{MG}/alat/ekspor/README.md` | rantai banyak Head bertingkat, menimpa keputusan terkunci `DECISIONS.md` |
 | Sesi produksi desain statis (carousel, poster, cover) | `claude/vibedesign/DESIGN-CORE.md` → `projects/<proyek>/` (`BRIEF.md`, `RESEP.md`, `DECISIONS.md`, `TAHAP.md`) → `claude/vibedesign/cookbook/BEDAH.md` | skill video |
 | Tulisan konten (caption, hook, copy carousel) | `claude/script-workshop/SKILL.md` | skill video |
 | Proyek dengan PRD/QUEUE | `claude/autopilot-prd/SKILL.md` | — |
@@ -94,7 +94,9 @@ def table(rows, head=("File", "Isi / kapan dibuka")):
     return "\n".join(out)
 
 
-WAJIB_RUTE = {"Fase 2 · Beat": [f"`{MG}/references/visual-motion.md`", "`taste/<slug>/index.html`"],
+WAJIB_RUTE = {"Fase 1 · Rough cut": [f"`{MG}/references/roughcut.md`"],
+              "Fase 2 · Fast edit": [f"`{MG}/references/visual-motion.md`", "`taste/<slug>/index.html`"],
+              "Fase 4 · Evaluasi": [f"`{MG}/scripts/gerbang/serah_gate.py`"],
               "Sesi produksi video": [f"`{MG}/SKILL.md`", f"`{MG}/references/kontrak-wajib.md`"]}
 
 

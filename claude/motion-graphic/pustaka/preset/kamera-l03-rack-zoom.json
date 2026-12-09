@@ -1,0 +1,69 @@
+{
+ "id": "kamera-l03-rack-zoom",
+ "nama": "L03 rack zoom",
+ "kategori": "kamera",
+ "fungsi": "ganti lensa saat kamera diam: bingkai menyempit/melebar, perspektif ikut berubah (rig kamera I2).",
+ "kapan": [
+  "penekanan optik tanpa dolly; dipasangkan dengan dolly berlawanan untuk efek vertigo"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 0.8,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#L03.durasi",
+   "rentang": [
+    0.3,
+    3.0
+   ]
+  },
+  "lensa": {
+   "tipe": "angka",
+   "default": null,
+   "arti": "lensa",
+   "sumber_angka": "spec/kamera-preset.json#L03.lensa",
+   "rentang": [
+    15,
+    200
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak",
+   "sfx": [
+    "swell"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"L03\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#L03"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "L03"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: After Effects Camera Settings: Focal Length/Zoom dikeyframe. Rentang 15-200 mm = preset AE"
+}

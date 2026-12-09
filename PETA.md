@@ -5,20 +5,20 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 ## Cara membaca (ringkas; pintunya `AGENTS.md`)
 
 - Urutan otoritas: kalimat di `AGENTS.md` (kata Irfan → NEGATIF [mutlak] → `DECISIONS.md` & `taste/<slug>/index.html` → `claude/motion-graphic/references/kontrak-wajib.md`).
-- Satu skill end-to-end video: panggil `claude/motion-graphic/SKILL.md` (5 fase dari Taste Lock sampai QC otonom 2-lapis).
+- Satu skill end-to-end video: panggil `claude/motion-graphic/SKILL.md` (alur editor 5 fase: rough cut oleh skrip, fast edit, full edit, evaluasi, review pemilik).
 - Worker cukup memuat `taste/<slug>/index.html` + `claude/motion-graphic/references/kontrak-wajib.md` + task beat-nya (`~15–20k` token).
 
 ## Rute: pekerjaan → buka ini (urut, berhenti bila cukup)
 
 | Pekerjaan | Buka | Jangan buka |
 |---|---|---|
-| Sesi produksi video (end-to-end) | `claude/motion-graphic/SKILL.md` (alur 5 fase + `NEGATIF v2`) → `projects/<proyek>/DECISIONS.md` → `claude/motion-graphic/references/kontrak-wajib.md` → buka modul fase seperlunya | `archive/v1-legacy/`, `PETA.md` selebihnya, `cookbook/CATALOG.md` utuh, `_vault/` |
+| Sesi produksi video (end-to-end) | `claude/motion-graphic/SKILL.md` (alur editor + `NEGATIF v2`) → `projects/<proyek>/DECISIONS.md` → `claude/motion-graphic/references/kontrak-wajib.md` → buka rujukan fase seperlunya | `archive/v1-legacy/`, `PETA.md` selebihnya, `cookbook/CATALOG.md` utuh, `_vault/` |
 | Awal sesi lainnya | `AGENTS.md` → `PETA.md` (file ini) | `archive/v1-legacy/` |
-| Fase 0 · Taste Lock (referensi baru / pakai ulang) | `claude/motion-graphic/references/taste-workflow.md` → `taste/<slug>/index.html` → `node tools/taste/measure.mjs check` | berkas audio/engine sebelum taste siap |
-| Fase 1 · Rough-Cut & Workflow Sound Design | `claude/motion-graphic/references/audio-workflow.md` → `scripts/audio/mix_check.py`, `scripts/audio/audio_phone.py --gate` (detail lanjutan bila perlu: `guide/audio/GUIDE.md`, `guide/sfx/GUIDE.md`) | tipografi, kamera |
-| Fase 2 · Beat, Makna B-Roll & Audit Pra-Render | `claude/motion-graphic/references/visual-motion.md` → `taste/<slug>/index.html` → `claude/motion-graphic/scripts/cookbook/pilih_kartu.py` (2–4 kartu bila butuh bentuk baru) → audit kode pra-render (kontras, B-roll, tween, transisi↔SFX, FPS `ffprobe`) | `audio-workflow.md` |
-| Fase 3 · Engine Build (HyperFrames / Remotion / FFmpeg) | `claude/motion-graphic/references/build-engines.md` + `claude/motion-graphic/references/kontrak-wajib.md` + `taste/<slug>/index.html` (HyperFrames: `pabrik/hyperframes/`; Remotion: `toolkit/`, `pabrik/registry.json`, `UI/tuntunly-canvas-v16/`) | merombak engine proyek yang sudah berjalan tanpa izin |
-| Fase 4 · QC Otonom 2-Lapis, Delegasi & Revisi Diff | `claude/motion-graphic/references/revisi-orkestrasi.md` → `claude/motion-graphic/references/kontrak-wajib.md` → Lapis 1 (`mix_check.py`, `audio_phone.py --gate`, `baseline_lock.py` di MP4) → Lapis 2 (1 Subagen Penilai steril pada 3–5 still + klip 15 dtk) | membuat rantai banyak Head bertingkat, menimpa keputusan terkunci `DECISIONS.md` |
+| Fase 1 · Rough cut (skrip dulu, model hanya memeriksa) | `claude/motion-graphic/references/roughcut.md` → `claude/motion-graphic/scripts/roughcut/roughcut.py` → baca `cek_model/` saja | memotong ulang dengan tangan sebelum skrip jalan |
+| Fase 2 · Fast edit: cerita, gaya, layout, teks, preset | `claude/motion-graphic/references/buku-editor.md` → `claude/motion-graphic/references/taste-workflow.md` → `claude/motion-graphic/spec/ref-spec/<proyek>.json` → `taste/<slug>/index.html` → `claude/motion-graphic/references/teks.md` → `claude/motion-graphic/references/visual-motion.md` → `claude/motion-graphic/references/peta-beat.md` → `claude/motion-graphic/pustaka/README.md` + `claude/motion-graphic/pustaka/INDEX.json` (preset siap sebelum menulis kode baru); referensi baru: `claude/motion-graphic/references/bedah-referensi.md` | berkas audio/engine sebelum gaya terkunci |
+| Fase 3 · Full edit: kamera, transisi, engine, suara | `claude/motion-graphic/references/kamera.md` + `claude/motion-graphic/references/build-engines.md` + `claude/motion-graphic/references/kontrak-wajib.md` (HyperFrames: `pabrik/hyperframes/`, `adaptor/hyperframes/`; Remotion: `toolkit/`, `pabrik/registry.json`) → `claude/motion-graphic/references/audio-workflow.md` → `claude/motion-graphic/references/audio-editor.md` (event → `turunkan_cue.py` → `mix_cues.py`) | merombak engine proyek yang sudah berjalan tanpa izin |
+| Fase 4 · Evaluasi: tonton, dengar, meteran, uji ulang keluhan, serah | `claude/motion-graphic/references/delivery-gate.md` → `claude/motion-graphic/scripts/gerbang/` (meteran) → `claude/motion-graphic/scripts/gerbang/serah_gate.py` | menganggap angka meteran sebagai putusan |
+| Fase 5 · Review pemilik, revisi, panen preset, ekspor NLE | `claude/motion-graphic/references/revisi-orkestrasi.md` → `claude/motion-graphic/pustaka/panen.py` → `claude/motion-graphic/alat/ekspor/README.md` | rantai banyak Head bertingkat, menimpa keputusan terkunci `DECISIONS.md` |
 | Sesi produksi desain statis (carousel, poster, cover) | `claude/vibedesign/DESIGN-CORE.md` → `projects/<proyek>/` (`BRIEF.md`, `RESEP.md`, `DECISIONS.md`, `TAHAP.md`) → `claude/vibedesign/cookbook/BEDAH.md` | skill video |
 | Tulisan konten (caption, hook, copy carousel) | `claude/script-workshop/SKILL.md` | skill video |
 | Proyek dengan PRD/QUEUE | `claude/autopilot-prd/SKILL.md` | — |
@@ -32,7 +32,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/cinedance-block-library/SKILL.md` | CINEDANCE — BLOCK LIBRARY v1. Assembles a full video-generation prompt from a short brief (TRICK, FORMAT, ASSETS, MAIN, FAIL, COUNT, TASK, ACTING) plus a list of block codes (FACE, BODY, MODEST, TASK, CAM-HANDHELD, CAM-L |
 | `claude/jadisatu-canvas/SKILL.md` | Use when an AI client connects to, reads, edits, or resumes a shared Jadisatu Canvas board, including uploaded references, room resets and stale-context conflicts. |
 | `claude/jadisatu-narrator-vo/SKILL.md` | Pengaturan VO narator Inggris Jadisatu yang sudah disetujui Irfan (suara, model, cara baca, cara merakit). Pakai setiap kali membuat voiceover marketing/promo Jadisatu dalam bahasa Inggris. |
-| `claude/motion-graphic/SKILL.md` | Skill end-to-end membuat atau merevisi video/motion untuk semua merek (Tuntunly, Jadisatu, @siirfannih, klien): lock taste referensi, rough-cut & sound design, beat & audit kode pra-render, build lintas engine, hingga QC |
+| `claude/motion-graphic/SKILL.md` | Bikin atau revisi video/motion untuk merek apa pun (Tuntunly, Jadisatu, siirfannih, klien) sebagai editor profesional: pilih gaya dari referensi, rough cut, fine cut, sound design, lalu tonton dan dengar hasilnya sebelum |
 | `claude/script-workshop/SKILL.md` | Menulis konten Irfan dari ide sampai naskah siap take: script reels/video, carousel, caption, thread, ideasi, dan hook, untuk Jadisatu maupun akun pribadinya. Pakai setiap kali Irfan minta ide konten, hook, naskah, carou |
 | `claude/skill-steward/SKILL.md` | Use when changing the skill-development repo itself: adding, changing, deleting, cleaning up, translating or auditing a skill, rule, reference, guide lesson, cookbook card, preset entry, AGENTS.md or PETA route, or turni |
 | `claude/vibedesign/SKILL.md` | Mendesain konten statis (carousel Instagram, poster, slide sosial, cover) 100% lewat kode HTML/CSS/SVG lalu export PNG deterministik, dengan urutan baca yang jelas dan karakter yang beraksi. Pakai setiap kali ada permint |
@@ -42,7 +42,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 
 | File | Isi / kapan dibuka |
 |---|---|
-| `claude/motion-graphic/SKILL.md` | **Motion Graphic v2 (End-to-End · Taste-First)** — Kamu sutradara dan editor video yang mengendalikan seluruh produksi dari awal sampai hasil akhir siap tayang. |
+| `claude/motion-graphic/SKILL.md` | **Motion Graphic v3 (editor dulu, alat kedua)** — Kamu editor video profesional. |
 | `claude/motion-graphic/MIGRASI-LANTAI.md` | **MIGRASI-LANTAI: ke mana tiap butir Lantai pindah** — LANTAI.md dan MOTION-CORE.md sudah dipindah ke archive/riwayat/; pintu aktif adalah SKILL.md (gerbang render & engine kini di references/build-engines.md + references/kontrak-wajib.md). |
 | `claude/_bersama/NEGATIF.md` | **NEGATIF: batas keras anti-slop (dipakai motion-graphic dan vibedesign)** — Daftar ini kanonik. claude/motion-graphic/SKILL.md memuat salinan yang sama persis di antara penanda di bawah (dicek tools/sync_negatif.py). |
 
@@ -59,12 +59,20 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 
 | File | Isi / kapan dibuka |
 |---|---|
-| `claude/motion-graphic/references/audio-workflow.md` | **Fase 1 · Rough-Cut & Workflow Sound Design** — Audio bukan sekadar angka target di skrip — tujuannya membuat ucapan terasa alami, musik mendukung alur emosi, dan setiap aksi visual punya bobot fisik. |
-| `claude/motion-graphic/references/build-engines.md` | **Fase 3 · Engine Build (Bebas Engine · Satu Sumber Aset)** — skill-development mengendalikan Otak (taste, alur, pagar kualitas) dan Satpam (gerbang keluaran universal), sedangkan engine hanyalah Tangan yang menggambar video sesuai kebutuhan proyek. |
-| `claude/motion-graphic/references/kontrak-wajib.md` | **Kontrak Wajib Pra-Eksekusi (1 Lembar · Bebas Engine)** — Standar keras yang berlaku pada semua engine (Remotion, HyperFrames, FFmpeg) dan wajib disertakan ke setiap brief pekerja bersama taste/<slug>/index.html. |
-| `claude/motion-graphic/references/revisi-orkestrasi.md` | **Fase 4 · QC Otonom 2-Lapis, Revisi Diff & Pola Delegasi** — Tujuan fase ini: pemilik cukup meninjau hasil akhir yang sudah matang, bukan mengoreksi satu per satu kesalahan mendasar yang seharusnya tertangkap di dalam sesi produksi. |
-| `claude/motion-graphic/references/taste-workflow.md` | **Fase 0 · Taste Lock (`taste/<slug>/index.html`)** — Prinsip: contoh kode hidup yang terukur, bukan esai aturan panjang. |
-| `claude/motion-graphic/references/visual-motion.md` | **Fase 2 · Beat, Makna B-Roll & Audit Kode Pra-Render** — Sebagian besar revisi berulang lahir karena model baru sadar cacat warna, posisi, FPS, atau tumpang-tindih *setelah* render penuh. |
+| `claude/motion-graphic/references/audio-editor.md` | **Audio untuk editor: SFX, mix, dan meterannya** — Panduan ini untuk editor. |
+| `claude/motion-graphic/references/audio-workflow.md` | **Langkah 5 · Sound design dan mix (cara editor), lalu dengar** — Audio bukan angka target di skrip. |
+| `claude/motion-graphic/references/bedah-referensi.md` | **Bedah referensi: reverse engineering jadi REF-SPEC** — Dibuka di langkah 2 setiap kali user membawa referensi (video, gambar, link), sebelum storyboard. |
+| `claude/motion-graphic/references/build-engines.md` | **Langkah 4 · Engine build (satu sumber spesifikasi, tangan berganti)** — Otak (taste, alur, spesifikasi) dan meteran bersifat netral; engine hanya tangan yang menggambar. |
+| `claude/motion-graphic/references/buku-editor.md` | **Buku editor: cara memutuskan** — Buku ini mengajarkan cara berpikir seorang editor. |
+| `claude/motion-graphic/references/delivery-gate.md` | **Serah: laporan yang dikirim bersama video** — Langkah 6. Laporan dikirim bersama video, tiap baris dengan bukti (angka meteran, timestamp, nama still). |
+| `claude/motion-graphic/references/kamera.md` | **Kamera: panduan editor** — Kamera adalah mata penonton. |
+| `claude/motion-graphic/references/kontrak-wajib.md` | **Kontrak kerja (1 lembar, bebas engine)** — Pagar yang berlaku di semua engine dan disertakan ke setiap brief pekerja bersama taste/<slug>/index.html. |
+| `claude/motion-graphic/references/peta-beat.md` | **Peta beat: kapan UI dibuat, bergerak, diam, dan musik naik atau turun** — Satu peta_beat.json per video (templat templates/peta_beat.json) melayani visual dan musik. |
+| `claude/motion-graphic/references/revisi-orkestrasi.md` | **Revisi, QC dua lapis, dan pola delegasi** — Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan mendasar yang seharusnya tertangkap di sesi produksi. |
+| `claude/motion-graphic/references/roughcut.md` | **Rough cut: fase 1 dari lima fase editing** — Keputusan Irfan #14 (10 Des 2026) membagi editing menjadi lima fase: (1) rough cut, (2) fast edit (peta beat, layout, gaya, subtitle, teks), (3) full edit, (4) evaluasi, (5) review Irfan. |
+| `claude/motion-graphic/references/taste-workflow.md` | **Langkah 2 · Pilih gaya dan kunci keputusan (`taste/<slug>/index.html`)** — Prinsip: contoh kode hidup yang terukur, bukan esai aturan panjang. |
+| `claude/motion-graphic/references/teks.md` | **Teks di layar: kapan, huruf, posisi, subtitle, gerak** — Dibuka di langkah 2 (kunci huruf) dan 4 (teks per kata). |
+| `claude/motion-graphic/references/visual-motion.md` | **Langkah 3-4 · Beat, makna B-roll, dan audit kode pra-render** — Kapan dan kenapa (komposisi, ritme, kamera, transisi): buku-editor.md §3–6. |
 
 ## motion-graphic · guide (rasa per urusan)
 
@@ -117,15 +125,17 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/lihat.py` | Lihat per lapis: render frame HTML atau still Remotion lapis demi lapis, supaya "bangun, lihat, perbaiki" jadi satu perintah. |
 | `claude/motion-graphic/scripts/palette_check.py` | QC palet: hitung keluarga warna aksen di sebuah render. Mencetak CATATAN bila keluarga > 2, atau keluarga terbesar < 70 % piksel vivid; keluar 0 (informasi, selera ada di mata). Dengan --ketat (atau K |
 | `claude/motion-graphic/scripts/ref_spec.py` | ref_spec.py: bedah referensi jadi REF-SPEC terukur (KEBIJAKAN-v2 bagian 3: referensi = kebenaran selera). |
-| `claude/motion-graphic/scripts/audio/audio_phone.py` | v16 audio QA: does every SFX survive a phone speaker at 20 / 50 / 100 % volume, is the VO always clear, and is any SFX harsh (2–6 kHz)? Uses render/mix.wav + stems + render/cues.json. |
+| `claude/motion-graphic/scripts/audio/audio_phone.py` | DEPRECATED (references/audio-editor.md §5; KEPUTUSAN #10: audio tidak diuji di HP; pakai scripts/gerbang/g01_g10_audio.py). v16 audio QA: does every SFX survive a phone speaker at 20 / 50 / 100 % volu |
 | `claude/motion-graphic/scripts/audio/ears.py` | Telinga gabungan: earshot = skor pertama, lalu dicek ukuran independen (audio.md §14.0B). |
 | `claude/motion-graphic/scripts/audio/earshot_aman.py` | earshot_aman.py — pembungkus `earshot` untuk semua skrip skill-development (orkestrasi.md §7 Disk). |
 | `claude/motion-graphic/scripts/audio/el_music.py` | v15 score: one continuous ElevenLabs Music composition whose sections are timed to the VO acts (vo.json). Usage: python3 tools/el_music.py <out.mp3> [plan.json] — key read from .el_key (never printed) |
 | `claude/motion-graphic/scripts/audio/el_sfx.py` | v15: real SFX from ElevenLabs sound generation for the kinds that were code-synthesized. Warm / thock / no ear-fatigue brief baked into every prompt. Writes sfx/el/<kind>_<n>.mp3. Key from .el_key. |
 | `claude/motion-graphic/scripts/audio/env.py` |  |
 | `claude/motion-graphic/scripts/audio/filler_scan.py` | filler_scan.py: kandidat potong untuk filler yang dibuang Whisper dan diam di tengah kalimat. |
+| `claude/motion-graphic/scripts/audio/katalog_sfx.py` | katalog_sfx.py: ukur sekali tiap berkas SFX lalu tulis sfx_katalog.json (spec/schema/sfx_katalog.schema.json). |
 | `claude/motion-graphic/scripts/audio/loudness_2pass.sh` | Loudness 2-pass linear untuk MIX AKHIR (bukan stem suara). Lantai E23 / audio.md: suara asli tidak diturunkan, |
-| `claude/motion-graphic/scripts/audio/mix_check.py` | mix_check.py: gerbang audio berbasis stem. Mengukur yang tidak dilihat audio_phone.py (yang hanya mengukur kejelasan VO). |
+| `claude/motion-graphic/scripts/audio/mix_check.py` | mix_check.py (DEPRECATED, bukan penentu serah: references/audio-editor.md §5; pakai scripts/gerbang/g01_g10_audio.py G3, G6-G9): gerbang audio lama berbasis stem. |
+| `claude/motion-graphic/scripts/audio/mix_cues.py` | mix_cues.py: mixer resmi. Memutar cues.json (keluaran turunkan_cue.py) di atas VO + BGM, menulis mix dan stem. |
 | `claude/motion-graphic/scripts/audio/music_check.py` | Check a generated score against the act plan: duration, loudness per section, energy jump at boundaries. |
 | `claude/motion-graphic/scripts/audio/music_fit.py` | Seleksi musik terukur: kandidat diukur dan diberi peringkat terhadap kategori suasana + suara video. |
 | `claude/motion-graphic/scripts/audio/music_map.py` | Peta musik (spotting map) dari stem musik + stem suara. Baca-saja; keluaran JSON + ringkasan teks. |
@@ -142,6 +152,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/audio/sync_cues.py` | v18: SFX must land WITH the object — not before it appears, not after — and not pile up. For every cue in render/cues.json, look at the picture around it (cells of an 8×6 grid, so a small label counts |
 | `claude/motion-graphic/scripts/audio/tighten.py` | v14 finishing: shorten the video by tightening the VO — never by cutting speech. 1. tempo: TEMPO is locked at 1.0; the VO is never sped up. Only pauses are tightened. 2. pauses: every quiet run inside |
 | `claude/motion-graphic/scripts/audio/tighten_ig.py` | Padatkan jeda mati VO untuk retensi short-form/IG tanpa mempercepat ucapan (TEMPO=1.0). |
+| `claude/motion-graphic/scripts/audio/turunkan_cue.py` | turunkan_cue.py: events.json + sfx_katalog.json + spec/sfx-kelas.json -> cues.json. cues.json DILARANG ditulis tangan. |
 | `claude/motion-graphic/scripts/audio/visual_coverage.py` | v16 (every object, visual and text gets its own sound, no exceptions). Finds visual events in the rendered picture (frame-difference onsets: something appears, moves off, cuts, lands) and checks that  |
 | `claude/motion-graphic/scripts/audio/vo_echo.py` | Cek gema VO (audio.md §14.10): energi ekor 40-150 ms setelah akhir kata, relatif ke level kata. |
 | `claude/motion-graphic/scripts/audio/vo_gaps.py` | List every silent run in the assembled VO (from vo.json chunk starts + trim wavs). usage: vo_gaps.py vo.json vodir |
@@ -161,9 +172,16 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gate/tabrakan_cek.py` | Gerbang tabrakan: teks menimpa teks, teks menimpa objek, teks keluar zona aman, diukur dari DOM frame HTML (bukan dari mata). |
 | `claude/motion-graphic/scripts/gate/voice_fidelity.py` | Gerbang suara asli pembicara (format klip podcast/wawancara). |
 | `claude/motion-graphic/scripts/gate/voice_level.py` | Gerbang level suara asli (Lantai E23): suara asli (narasumber, rekaman sendiri, VO) tidak pernah diturunkan, di-loudness-kan, atau di-limit. Yang boleh: peredam noise, lalu gain NAIK yang bersih sampa |
+| `claude/motion-graphic/scripts/gerbang/_indera_umum.py` | Bantuan bersama alat ukur indera paket I2 (frame_statis, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py). |
+| `claude/motion-graphic/scripts/gerbang/frame_statis.py` | Alat ukur frame statis: rentang render yang bingkainya sama lebih dari N dtk tanpa alasan di peta beat. |
+| `claude/motion-graphic/scripts/gerbang/g01_g10_audio.py` | g01_g10_audio.py: meteran audio G1-G10 untuk editor (seperti loudness meter). Membaca MP4 final (+ stem WAV + events.json). |
+| `claude/motion-graphic/scripts/gerbang/g11_lapisan_duplikat.py` | PINDAH: G11 lapisan duplikat sekarang lint adaptor HyperFrames: adaptor/hyperframes/lint/g11_lapisan_duplikat.py. |
+| `claude/motion-graphic/scripts/gerbang/g12_regresi_keluhan.py` | G12 alat ukur regresi keluhan (E-sound-transisi.md §6.4 G12): setiap keluhan yang pernah disampaikan diuji ulang pada render INI, frame demi frame, dan diputus oleh editor. |
+| `claude/motion-graphic/scripts/gerbang/keterbacaan_hp.py` | Alat ukur keterbacaan di HP: seberapa besar dan seberapa kontras teks yang terlihat di MP4 bila ditonton di HP. |
+| `claude/motion-graphic/scripts/gerbang/serah_gate.py` | serah_gate: SATU-SATUNYA pemblokir sebelum render diserahkan. Editor dulu, alat kedua. |
 | `claude/motion-graphic/scripts/juri/audio_bus_check.py` | Audio di Remotion hanya lewat satu bus global. <Audio> yang ditaruh di dalam <Sequence> adegan ikut berhenti saat adegan selesai, sehingga ekor kata/SFX/musik terpotong di setiap batas adegan (penyeba |
 | `claude/motion-graphic/scripts/juri/frame_audit.py` | Audit SEMUA frame sebelum render MP4, tanpa sampling, dalam dua fase yang terpisah. |
-| `claude/motion-graphic/scripts/juri/gerbang_produksi.sh` | Gerbang produksi untuk render final: komposisi episode, ujung SFX, dan mix di speaker HP. Netral gaya: tidak ada |
+| `claude/motion-graphic/scripts/juri/gerbang_produksi.sh` | Gerbang produksi untuk render final: komposisi episode, permukaan, warna, dan ujung SFX. Netral gaya: tidak ada |
 | `claude/motion-graphic/scripts/juri/kt_ocr.py` | Cek teks kinetik sudah lengkap dan terbaca beberapa frame setelah blok masuk (LANTAI A1). |
 | `claude/motion-graphic/scripts/juri/motion_lint.py` | Gerak dirancang per gerak, bukan preset (Lantai B13a; diadaptasi dari motion-kit, MIT). |
 | `claude/motion-graphic/scripts/juri/profil_cek.py` | Cek profil merek (tahap Brief): BRAND.md dan EDITING.md terisi, nilai pasti benar bentuknya, aset yang dirujuk ada. |
@@ -213,6 +231,11 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/remotion/ae-primitives/transisi/GridFlashReveal.tsx` | GridFlashReveal.tsx — adegan baru terbuka per petak grid, tiap petak boleh menyala sesaat (kilat petak) saat |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/transisi/SceneChain.tsx` | SceneChain.tsx — rangkaian adegan dengan transisi bertumpang: adegan lama tetap tampil di bawah selama transisi |
 | `claude/motion-graphic/scripts/remotion/ae-primitives/transisi/WhipPanTransition.tsx` | WhipPanTransition.tsx — whip pan: adegan lama terlempar, adegan baru masuk, blur searah + regang + geser RGB tipis. |
+| `claude/motion-graphic/scripts/roughcut/banding_edl.py` | Bandingkan rentang buang rough cut skrip vs rough cut pembanding (mis. r7 buatan editor). Bukan gerbang. |
+| `claude/motion-graphic/scripts/roughcut/deteksi.py` | Deteksi rentang buang rough cut dari kata Whisper + energi suara (tanpa model bahasa). |
+| `claude/motion-graphic/scripts/roughcut/roughcut.py` | Fase 1 dari lima fase editing: rough cut oleh skrip, model hanya membaca kasus meragukan. |
+| `claude/motion-graphic/scripts/roughcut/sambung.py` | Render rough cut dari daftar klip sumber (detik, sudah di batas frame) + ukur setiap sambungan. |
+| `claude/motion-graphic/scripts/roughcut/transkrip.py` | Langkah 1 rough cut: ambil suara dari rekaman mentah dan transkrip per kata (faster-whisper, lokal). |
 | `claude/motion-graphic/scripts/selects/cue_sumber.py` | Pindahkan cue (SFX, aset motion, titik musik) dari timeline lama ke timeline baru lewat WAKTU SUMBER. |
 | `claude/motion-graphic/scripts/selects/rakitan_cek.py` | Cek take dobel dan kata terpotong pada rakitan klip dari rekaman talking head mentah. |
 | `claude/motion-graphic/scripts/selects/timeline.py` | Timeline untuk editor dari rekaman talking head mentah (paket selects, `references/build-engines.md`). |

@@ -1,0 +1,112 @@
+{
+ "id": "kamera-drift-lama",
+ "nama": "Camera drift (template HF lama)",
+ "kategori": "kamera",
+ "fungsi": "ContinuousCameraDrift: kamera melayang terus pelan.",
+ "kapan": [
+  "tahan panjang di MG"
+ ],
+ "parameter": {
+  "media": {
+   "tipe": "media",
+   "default": "assets/placeholder.png",
+   "arti": "Isi adegan"
+  },
+  "mode": {
+   "tipe": "pilihan",
+   "default": "pushIn",
+   "arti": "Mode",
+   "pilihan": [
+    "pushIn",
+    "parallax",
+    "keduanya"
+   ]
+  },
+  "from": {
+   "tipe": "angka",
+   "default": 1,
+   "arti": "Skala awal",
+   "rentang": [
+    0.8,
+    1.5
+   ]
+  },
+  "to": {
+   "tipe": "angka",
+   "default": 1.025,
+   "arti": "Skala akhir",
+   "rentang": [
+    0.8,
+    1.5
+   ]
+  },
+  "ampX": {
+   "tipe": "angka",
+   "default": 0.006,
+   "arti": "Amplitudo geser X (rasio lebar)",
+   "rentang": [
+    0,
+    0.05
+   ]
+  },
+  "ampY": {
+   "tipe": "angka",
+   "default": 0.0035,
+   "arti": "Amplitudo geser Y (rasio tinggi)",
+   "rentang": [
+    0,
+    0.05
+   ]
+  },
+  "period": {
+   "tipe": "angka",
+   "default": 9,
+   "arti": "Periode putaran (detik)",
+   "rentang": [
+    2,
+    30
+   ]
+  },
+  "seed": {
+   "tipe": "angka",
+   "default": 1,
+   "arti": "Biji fase",
+   "rentang": [
+    1,
+    99
+   ]
+  },
+  "reduce": {
+   "tipe": "boolean",
+   "default": false,
+   "arti": "Tanpa gerak"
+  }
+ },
+ "events": [
+  {
+   "kelas": "kamera.drift",
+   "kapan": "sepanjang adegan"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/motion-camera-drift/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/hyperframes/README.md"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 40,
+ "asal": "pabrik",
+ "duplikat": [
+  "kamera-c19-drift-napas"
+ ],
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Pakai rig I2 C19/L01."
+}

@@ -2,7 +2,7 @@
 
 Stok lokal Tier 1 untuk famili yang tipis di SFXIrfan dan Kenyset, termasuk Master Keyword Matrix pilar (`FAMILI.md` §0). Diunduh lewat akun Epidemic Sound Irfan (lisensi langganan; dipakai untuk video Irfan/Jadisatu). 47 file: 10 PAKAI, 20 PAKAI (catatan), 15 CADANGAN, 2 TOLAK.
 
-Putusan dari `scripts/audio/sfx_vet.py --famili` + `earshot rank "<deskripsi famili>"`: **PAKAI** lolos keduanya; **PAKAI (catatan)** lolos dengar, ukurannya perlu diperhatikan (awal sunyi → `align: peak`; isi 300 Hz–3 kHz rendah → cek `audio_phone.py`); **CADANGAN** tidak cocok saat didengar terhadap deskripsi famili; **TOLAK** gagal ukur (clipping terekam, ujung terpotong). File berlabel dengar "wooden" ditolak gerbang `sfx_density.py` (palet kayu). Salinan cadangan: Drive `Claude edit/sfx/Epidemic`.
+Putusan dari `scripts/audio/sfx_vet.py --famili` + `earshot rank "<deskripsi famili>"`: **PAKAI** lolos keduanya; **PAKAI (catatan)** lolos dengar, ukurannya perlu diperhatikan (awal sunyi → `align: peak`; isi 300 Hz–3 kHz rendah → cek keterdengaran G3 `scripts/gerbang/g01_g10_audio.py`); **CADANGAN** tidak cocok saat didengar terhadap deskripsi famili; **TOLAK** gagal ukur (clipping terekam, ujung terpotong). File berlabel dengar "wooden" ditolak gerbang `sfx_density.py` (palet kayu). Salinan cadangan: Drive `Claude edit/sfx/Epidemic`.
 
 | File | Famili | Judul Epidemic | Terdengar (earshot) | Putusan | Catatan |
 |---|---|---|---|---|---|

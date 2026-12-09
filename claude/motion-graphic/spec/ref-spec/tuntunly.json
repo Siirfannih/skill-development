@@ -1,0 +1,422 @@
+{
+ "versi": "2026-12-10",
+ "proyek": "tuntunly-3-bulan",
+ "resolusi": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "sumber": "audit-claude-2026-12-10/D-spek-referensi.md (b1-b3) + KEPUTUSAN-IRFAN-2026-12-10.md; angka dari 5 referensi di PC ~/work/audit-skill-20261210/ref",
+ "peran_referensi": {
+  "sii": "UTAMA: font, BGM, editing, efek, transisi",
+  "alb": "subtitle (gaya)",
+  "edl": "motion graphic (mekanik)",
+  "rel": "motion graphic (mekanik)",
+  "zee": "acuan workflow (cara membuat video dengan Claude), bukan target gaya (KEPUTUSAN #2)"
+ },
+ "perintah": {
+  "C1": "ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of compact <file>",
+  "C2": "ffmpeg -i <file> -an -vf select='gte(scene,0)',metadata=print:file=<scores.txt> -f null - ; ambang 0,2/0,3/0,4, potongan <0,25 dtk digabung",
+  "C4": "ffmpeg -i <file> -vn -af ebur128=peak=true -f null -",
+  "C5": "ffmpeg -an -vf scale=320:-2,signalstats,metadata=print:key=lavfi.signalstats.YDIF -f null - ; lalu analisis fraksi bergerak, burst, front-load",
+  "C6": "demucs htdemucs (drums+bass+other = non-vokal) lalu ebur128 pada vocals dan non-vokal",
+  "C7": "faster-whisper small int8 word_timestamps",
+  "C8": "librosa beat_track + tempogram pada stem non-vokal; potongan scene>0,3 vs beat atau awal kata, toleransi 2 frame, baseline 200 acak",
+  "C9": "onset strength stem non-vokal, skor z terhadap median bergulir 2 dtk",
+  "C10": "OpenCV mask kuning di pita subtitle; segmen berganti bila tanda teks berubah >8 %",
+  "C11": "median RGB piksel bertopeng, k-means 3 warna, HSV per detik",
+  "C12": "offset potongan ke awal kata terdekat (scenes + transkrip)",
+  "catatan": "Semua dijalankan di server render, fps dari ffprobe. Skrip asal ada di audit-claude-2026-12-10/skrip-D/; belum dijadikan meteran repo."
+ },
+ "keputusan_pemilik": [
+  "#1/#1b SFX per segmen: MG padat; footage/TH wajib pada teks muncul, transisi, kamera bergerak; tiap SFX punya event visual (mengalahkan E21 sii)",
+  "#2 zee = acuan workflow, bukan gaya",
+  "#3 warna R13 final, ikut referensi disesuaikan kontras footage; yang diperbaiki komposisinya (E14, E17, S1 jadi pembanding)",
+  "#4 subtitle y 86 % + bayangan lembut, gaya albertusaxel (kuning, bold italic, huruf kecil, 1 baris, ~3 kata)",
+  "d1 font: kinetik dan judul mengikuti sii; subtitle mengikuti alb; MG meniru mekanik edl/rel dengan font sii",
+  "d4 kecepatan potong: rata-rata seluruh video mengikuti sii 5-8 per 10 dtk",
+  "d6 imbang VO/BGM: sii menang (4-6 LU); d7 true peak maksimal -1,0 dBTP"
+ ],
+ "peran": {
+  "editing": [
+   {
+    "id": "E1",
+    "aspek": "Potongan per 10 dtk (scene>0,3)",
+    "target": "6,5",
+    "toleransi": "5,0-8,0",
+    "cara_cek": "skrip:C2",
+    "status": "target",
+    "catatan": "Rata-rata seluruh video; segmen MG boleh oner atau burst (M4) asal rata-rata total di rentang ini."
+   },
+   {
+    "id": "E2",
+    "aspek": "Median panjang shot",
+    "target": "1,17 dtk",
+    "toleransi": "0,9-1,6 dtk; shot >3 dtk maksimal 1 per 30 dtk (shot hero)",
+    "cara_cek": "skrip:C2",
+    "status": "target"
+   },
+   {
+    "id": "E3",
+    "aspek": "Shot terpendek",
+    "target": "minimal 0,21 dtk (5 fr); shot 1-3 fr hanya untuk flash transisi",
+    "toleransi": "0 pelanggaran",
+    "cara_cek": "skrip:C2",
+    "status": "target"
+   },
+   {
+    "id": "E4",
+    "aspek": "Potongan awal frasa VO",
+    "target": "mendahului kata pertama frasa 4-6 fr (0,17-0,26 dtk)",
+    "toleransi": "minimal 70 % potongan awal frasa di jendela -0,30...-0,10 dtk",
+    "cara_cek": "skrip:C12",
+    "status": "target"
+   },
+   {
+    "id": "E5",
+    "aspek": "Offset potongan ke kata terdekat",
+    "target": "median |x| 0,11 dtk",
+    "toleransi": "maksimal 0,13 dtk",
+    "cara_cek": "skrip:C12",
+    "status": "target"
+   },
+   {
+    "id": "E6",
+    "aspek": "Kepadatan gerak",
+    "target": "fraksi YDIF>3 = 0,67",
+    "toleransi": "0,55-0,75; frame diam (YDIF<1) maksimal 0,20",
+    "cara_cek": "skrip:C5",
+    "status": "target"
+   },
+   {
+    "id": "E7",
+    "aspek": "Front-load gerak setelah potongan",
+    "target": "0,44",
+    "toleransi": "minimal 0,40",
+    "cara_cek": "skrip:C5",
+    "status": "target"
+   },
+   {
+    "id": "E8",
+    "aspek": "Ragam transisi",
+    "target": "minimal 4 jenis per 35 dtk: hard cut (minimal 60 %), wipe matte siluet atau bentuk 2-3 fr, flash tipografi 1 fr, whip-pan blur 4-6 fr, smear blur, reveal jendela-teks. Dilarang crossfade dan zoom preset generik",
+    "toleransi": "0 crossfade",
+    "cara_cek": "mata",
+    "status": "target",
+    "catatan": "Strip 10 fps di tiap potongan."
+   },
+   {
+    "id": "E9",
+    "aspek": "Kinetik teks",
+    "target": "per kata, tiap kata muncul +/-2 fr dari awal kata VO",
+    "toleransi": "minimal 85 % kata kinetik",
+    "cara_cek": "mata",
+    "status": "target",
+    "catatan": "Bandingkan strip dengan transkrip kata."
+   },
+   {
+    "id": "E10",
+    "aspek": "Masuk teks",
+    "target": "geser 2-3 fr dengan motion blur, ease-out, tanpa bounce",
+    "toleransi": "0 bounce atau overshoot",
+    "cara_cek": "mata",
+    "status": "target",
+    "catatan": "Strip 24 fps."
+   },
+   {
+    "id": "E11",
+    "aspek": "Penempatan teks",
+    "target": "1-6 kata per layar, bertumpuk dan zig-zag dekat subjek; minimal 3 momen per 35 dtk teks di belakang subjek (oklusi) atau menempel permukaan 3D; tanpa lower-third di tengah",
+    "toleransi": "minimal 3 momen",
+    "cara_cek": "mata",
+    "status": "target"
+   },
+   {
+    "id": "E12",
+    "aspek": "Font kinetik",
+    "target": "Display sans geometris ExtraBold/Black huruf kecil putih; satu kata aksen per frasa dengan script atau sans berwarna aksen",
+    "toleransi": "maksimal 2 keluarga di lapisan kinetik + mikroteks mono; subtitle lapisan sendiri (matriks peran di references/teks.md)",
+    "cara_cek": "mata",
+    "status": "target",
+    "catatan": "Menyelesaikan d1 dan kontradiksi 'satu sistem huruf' vs matriks: satu keluarga per peran, peran tetap."
+   },
+   {
+    "id": "E13",
+    "aspek": "Ukuran kata kinetik",
+    "target": "5-14 % H (54-151 px)",
+    "toleransi": "kontras skala antar kata minimal 2x dalam satu tumpukan",
+    "cara_cek": "skrip:C11",
+    "status": "target"
+   },
+   {
+    "id": "E14",
+    "aspek": "Palet aksen",
+    "target": "palet R13 (final) dipertahankan; kobalt #013BA2 + kuning #EDE72A + putih hanya pembanding referensi sii",
+    "toleransi": "tidak ada warna aksen tambahan di luar palet proyek",
+    "cara_cek": "mata",
+    "status": "diganti_keputusan",
+    "catatan": "KEPUTUSAN #3: warna R13 final; yang diperbaiki komposisinya. Jangan dipaksakan ke palet sii."
+   },
+   {
+    "id": "E15",
+    "aspek": "Lapisan doodle",
+    "target": "goresan tangan bergetar (on twos, 12 fps) di sekeliling subjek: outline, kacamata, halo, coretan",
+    "toleransi": "minimal 3 momen per 35 dtk",
+    "cara_cek": "mata",
+    "status": "target"
+   },
+   {
+    "id": "E16",
+    "aspek": "Mikroteks",
+    "target": "monospace ~1,2 % H (~13 px), tengah, y ~88 %, kutipan atau definisi (opsional)",
+    "toleransi": "-",
+    "cara_cek": "mata",
+    "status": "target",
+    "catatan": "Bila dipakai, hitung sebagai peran Mikroteks."
+   },
+   {
+    "id": "E17",
+    "aspek": "Grade",
+    "target": "low-key sii: HSV V rata-rata 92/255, S 81",
+    "toleransi": "V 80-105, S 70-95",
+    "cara_cek": "skrip:C11",
+    "status": "informasi",
+    "catatan": "Warna final di R13 (KEPUTUSAN #3); angka sii hanya pembanding."
+   },
+   {
+    "id": "E18",
+    "aspek": "Master loudness",
+    "target": "-14 LUFS",
+    "toleransi": "+/-1 LU; true peak maksimal -1,0 dBTP; LRA 2-5 LU",
+    "cara_cek": "skrip:C4",
+    "status": "target"
+   },
+   {
+    "id": "E19",
+    "aspek": "Imbang VO vs BGM",
+    "target": "BGM 4,7 LU di bawah VO",
+    "toleransi": "4-6 LU; batas 6 LU bila VO tenggelam",
+    "cara_cek": "skrip:C6",
+    "status": "target"
+   },
+   {
+    "id": "E20",
+    "aspek": "Karakter BGM",
+    "target": "groove ~96 BPM, bass berat (40-130 Hz dominan)",
+    "toleransi": "90-100 BPM (atau dobelnya); satu drop atau filter-out minimal 0,5 dtk sebelum kalimat penutup",
+    "cara_cek": "mata",
+    "status": "target",
+    "catatan": "Tempogram + spektrogram + telinga Irfan (belum dikonfirmasi telinga)."
+   },
+   {
+    "id": "E21",
+    "aspek": "SFX per segmen",
+    "target": "Segmen motion graphic: tiap gerak bermakna ber-SFX menempel (padat). Segmen footage+VO dan talking head: SFX wajib saat teks atau kalimat muncul, transisi, dan kamera bergerak; di luar itu hanya aksen. Tiap SFX punya event visual; tiga kelas itu tidak boleh sunyi",
+    "toleransi": "aturan dan angka di references/audio-editor.md",
+    "cara_cek": "gerbang:scripts/gerbang (meteran SFX di audio-editor.md)",
+    "status": "diganti_keputusan",
+    "catatan": "KEPUTUSAN #1 dan #1b mengalahkan angka sii (z>10 maksimal 1 per 10 dtk, maksimal 30 % potongan ber-hit)."
+   },
+   {
+    "id": "E22",
+    "aspek": "Sinkron potongan ke beat",
+    "target": "tidak diwajibkan (sii 0,30 vs acak 0,27); ritme mengikuti VO (E4)",
+    "toleransi": "-",
+    "cara_cek": "skrip:C8",
+    "status": "informasi"
+   }
+  ],
+  "subtitle": [
+   {
+    "id": "S1",
+    "aspek": "Warna",
+    "target": "kuning subtitle proyek (palet R13); pembanding alb #E7F331",
+    "toleransi": "pembanding +/-12 per kanal",
+    "cara_cek": "skrip:C10",
+    "status": "informasi",
+    "catatan": "KEPUTUSAN #3 (warna R13 final) dan #4 (gaya kuning)."
+   },
+   {
+    "id": "S2",
+    "aspek": "Font",
+    "target": "grotesk bold italic, huruf kecil semua, tanpa tanda baca",
+    "toleransi": "-",
+    "cara_cek": "mata",
+    "status": "target"
+   },
+   {
+    "id": "S3",
+    "aspek": "Baris",
+    "target": "selalu 1 baris",
+    "toleransi": "0 potongan 2 baris",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S4",
+    "aspek": "Kata per potongan",
+    "target": "median 3",
+    "toleransi": "median 2-4; p90 maksimal 7",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S5",
+    "aspek": "Durasi per potongan",
+    "target": "median 1,27 dtk",
+    "toleransi": "median 1,0-1,6; p10 minimal 0,35; p90 maksimal 2,6",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S6",
+    "aspek": "Highlight kata aktif",
+    "target": "tidak ada, satu warna",
+    "toleransi": "0 piksel warna kedua",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S7",
+    "aspek": "Animasi",
+    "target": "hard cut masuk dan keluar, tanpa fade, pop, bounce",
+    "toleransi": "rasio piksel frame-1/frame-3 minimal 0,95",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S8",
+    "aspek": "Ukuran",
+    "target": "tinggi kotak dengan descender ~3,8 % tinggi gambar, ~40 px @1080 (font-size 34-38 px)",
+    "toleransi": "+/-15 %",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S9",
+    "aspek": "Lebar",
+    "target": "median ~41 % W",
+    "toleransi": "maksimal 90 % W",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S10",
+    "aspek": "Posisi",
+    "target": "pusat y = 86 % H (~929 px), 16:9 tanpa letterbox",
+    "toleransi": "+/-2 %",
+    "cara_cek": "skrip:C10",
+    "status": "target",
+    "catatan": "KEPUTUSAN #4."
+   },
+   {
+    "id": "S11",
+    "aspek": "Keterbacaan di atas gambar",
+    "target": "bayangan lembut gelap (blur ~6 px, opasitas ~60 %) atau stroke gelap 2 px; tanpa kotak latar",
+    "toleransi": "kontras minimal 4,5:1 terhadap latar lokal",
+    "cara_cek": "gerbang:scripts/gerbang/keterbacaan_hp.py",
+    "status": "target",
+    "catatan": "KEPUTUSAN #4."
+   },
+   {
+    "id": "S12",
+    "aspek": "Sinkron",
+    "target": "awal potongan +/-2 fr dari kata pertama",
+    "toleransi": "minimal 90 %",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   },
+   {
+    "id": "S13",
+    "aspek": "Cakupan",
+    "target": "tampil di semua bagian ber-VO",
+    "toleransi": "minimal 80 % durasi ber-VO",
+    "cara_cek": "skrip:C10",
+    "status": "target"
+   }
+  ],
+  "motion": [
+   {
+    "id": "M1",
+    "aspek": "Easing",
+    "target": "ease-out ekspo atau snappy, minimal 40 % energi gerak di 4 fr pertama, tanpa bounce",
+    "toleransi": "front-load minimal 0,40",
+    "cara_cek": "skrip:C5",
+    "status": "target"
+   },
+   {
+    "id": "M2",
+    "aspek": "Durasi masuk elemen atau teks",
+    "target": "3-8 fr (0,12-0,33 dtk)",
+    "toleransi": "p75 maksimal 0,55 dtk",
+    "cara_cek": "skrip:C5",
+    "status": "target"
+   },
+   {
+    "id": "M3",
+    "aspek": "Gerak kamera atau lingkungan",
+    "target": "dolly/parallax terus 0,3-0,6 dtk per perpindahan (edl) atau slam skala 4 fr (rel)",
+    "toleransi": "-",
+    "cara_cek": "mata",
+    "status": "target",
+    "catatan": "Preset: spec/kamera-preset.json."
+   },
+   {
+    "id": "M4",
+    "aspek": "Mode ritme segmen MG",
+    "target": "pilih satu per segmen: oner (maksimal 1,1 potongan/10 dtk, fraksi bergerak minimal 0,30) atau burst (minimal 10 potongan/10 dtk, burst maksimal 2 dtk, 2 fr per kata)",
+    "toleransi": "-",
+    "cara_cek": "skrip:C2",
+    "status": "target"
+   },
+   {
+    "id": "M5",
+    "aspek": "Subjek dibingkai objek desain",
+    "target": "footage atau wajah masuk bingkai kertas, panel, lingkaran orbit, tangan, mockup UI; keluar ke footage penuh lewat punch-in hard cut",
+    "toleransi": "minimal 1 per segmen MG",
+    "cara_cek": "mata",
+    "status": "target"
+   },
+   {
+    "id": "M6",
+    "aspek": "Latar",
+    "target": "solid atau gradien lembut dengan vignette, tekstur halus; 2-3 warna dominan per kartu",
+    "toleransi": "k-means 3 warna: minimal 85 % piksel di 2 warna teratas",
+    "cara_cek": "skrip:C11",
+    "status": "target"
+   },
+   {
+    "id": "M7",
+    "aspek": "Elemen",
+    "target": "tepi kertas, garis tangan, mockup UI dengan kursor klik, echo outline, type-swap 1 fr; glow hanya untuk 1 aksen",
+    "toleransi": "-",
+    "cara_cek": "mata",
+    "status": "target"
+   },
+   {
+    "id": "M8",
+    "aspek": "Sinkron potongan MG ke beat",
+    "target": "minimal 50 % potongan di beat +/-2 fr (rel 0,58 vs acak 0,26)",
+    "toleransi": "minimal 2x peluang acak",
+    "cara_cek": "skrip:C8",
+    "status": "target"
+   },
+   {
+    "id": "M9",
+    "aspek": "SFX elemen MG",
+    "target": "pop, klik, kertas kecil pada onset elemen +/-2 fr",
+    "toleransi": "minimal 1,3x peluang acak",
+    "cara_cek": "skrip:C9",
+    "status": "target"
+   },
+   {
+    "id": "M10",
+    "aspek": "Font di MG",
+    "target": "ikuti E12; condensed caps hanya untuk flash maksimal 3 fr per kata",
+    "toleransi": "-",
+    "cara_cek": "mata",
+    "status": "target"
+   }
+  ]
+ }
+}

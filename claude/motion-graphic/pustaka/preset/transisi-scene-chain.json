@@ -1,0 +1,41 @@
+{
+ "id": "transisi-scene-chain",
+ "nama": "Scene chain (perakit transisi)",
+ "kategori": "transisi",
+ "fungsi": "Merangkai adegan dengan transisi cut|whip|grid|flash tanpa frame hitam di sambungan.",
+ "kapan": [
+  "merangkai banyak adegan pendek dengan ragam transisi (E8 >= 4 jenis / 35 dtk)"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "transisi.cut_keras",
+   "kapan": "tiap sambungan (kelas menurut jenis)",
+   "sfx": [
+    "hit"
+   ]
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/transisi/SceneChain.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/transisi/SceneChain.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 40,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/SceneChain.json"
+ },
+ "catatan": "Di HyperFrames peran perakit dipegang timeline komposisi; port hanya bila dibutuhkan."
+}

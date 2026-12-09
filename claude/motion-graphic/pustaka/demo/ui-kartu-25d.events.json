@@ -1,0 +1,117 @@
+{
+ "fps": 24,
+ "durasi": 3.6,
+ "sumber_ekspor": "adaptor/hyperframes/events_export.js",
+ "segmen": [
+  {
+   "t0": 0,
+   "t1": 3.6,
+   "jenis": "motion_graphic",
+   "catatan": "#segmen"
+  }
+ ],
+ "events": [
+  {
+   "frame": 0,
+   "t": 0,
+   "kelas": "kamera.drift",
+   "lapis": "kamera",
+   "v_max_frame": 49,
+   "durasi_gerak": 3.6,
+   "skala": [
+    1,
+    1.1893
+   ],
+   "sumber": "#kam kamera manual @0.000",
+   "id": "ev-001",
+   "wajib_bunyi": false
+  },
+  {
+   "frame": 5,
+   "t": 0.20833333333333334,
+   "kelas": "kamera.push_halus",
+   "lapis": "kamera",
+   "v_max_frame": 21,
+   "durasi_gerak": 1.4583,
+   "skala": [
+    1,
+    1.1
+   ],
+   "sumber": "#kam kamera C02 @0.208",
+   "id": "ev-002",
+   "wajib_bunyi": true
+  },
+  {
+   "frame": 6,
+   "t": 0.25,
+   "kelas": "objek.kartu",
+   "lapis": "objek",
+   "v_max_frame": 6,
+   "durasi_gerak": 0.2917,
+   "ease": "expo.out",
+   "teks": "rencana kontenriset topiktulis naskahrekam suarapotong video\n                bua",
+   "sumber": "main:tween#1 #kartu",
+   "id": "ev-003",
+   "wajib_bunyi": true
+  },
+  {
+   "frame": 14,
+   "t": 0.5833333333333334,
+   "kelas": "objek.pop",
+   "lapis": "objek",
+   "v_max_frame": 14,
+   "durasi_gerak": 0.2083,
+   "ease": "expo.out",
+   "teks": "satu alur",
+   "sumber": "main:tween#3 #label",
+   "id": "ev-004",
+   "wajib_bunyi": true
+  },
+  {
+   "frame": 42,
+   "t": 1.75,
+   "kelas": "kamera.push_halus",
+   "lapis": "kamera",
+   "v_max_frame": 42,
+   "durasi_gerak": 0.6,
+   "skala": [
+    1.1,
+    1.166
+   ],
+   "sumber": "#kam kamera C01 @1.750",
+   "id": "ev-005",
+   "wajib_bunyi": true
+  },
+  {
+   "frame": 42,
+   "t": 1.75,
+   "kelas": "objek.ui",
+   "lapis": "objek",
+   "v_max_frame": 42,
+   "durasi_gerak": 0.25,
+   "ease": "expo.out",
+   "teks": "buat video",
+   "sumber": "main:tween#5 #tombol",
+   "id": "ev-006",
+   "wajib_bunyi": true
+  },
+  {
+   "frame": 56,
+   "t": 2.3333333333333335,
+   "kelas": "kamera.drift",
+   "lapis": "kamera",
+   "v_max_frame": 71,
+   "durasi_gerak": 1.25,
+   "skala": [
+    1.166,
+    1.1893
+   ],
+   "sumber": "#kam kamera C19 @2.350",
+   "id": "ev-007",
+   "wajib_bunyi": false
+  }
+ ],
+ "catatan_ekspor": [
+  "struktur tidak ditandai ([data-mg-babak]/[data-mg-engsel] atau --struktur): meteran G10 akan minta struktur"
+ ]
+}

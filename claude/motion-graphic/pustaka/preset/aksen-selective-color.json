@@ -1,0 +1,34 @@
+{
+ "id": "aksen-selective-color",
+ "nama": "Selective color spotlight",
+ "kategori": "aksen",
+ "fungsi": "Desaturasi seluruh bingkai kecuali satu area/warna (19.T1, 39.T1).",
+ "kapan": [
+  "makna 'kelabu' dengan satu titik warna",
+  "menyorot satu objek"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/tekstur/SelectiveColorSpotlight.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/tekstur/SelectiveColorSpotlight.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 45,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/SelectiveColorSpotlight.json"
+ },
+ "catatan": "Tanpa event kecuali dipicu potong. Filter CSS pada footage dilarang kontrak HyperFrames: butuh pendekatan lain saat port."
+}

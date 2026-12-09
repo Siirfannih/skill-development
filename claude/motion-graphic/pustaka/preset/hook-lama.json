@@ -1,0 +1,103 @@
+{
+ "id": "hook-lama",
+ "nama": "Hook (template HF lama dari ScaleLadder)",
+ "kategori": "teks",
+ "fungsi": "Template Canvas hook: kata kunci raksasa + kata kecil, port lama ScaleLadder.",
+ "kapan": [
+  "hook pembuka (pakai teks-scale-ladder)"
+ ],
+ "parameter": {
+  "keyword": {
+   "tipe": "teks",
+   "default": "Mulai",
+   "arti": "Kata kunci"
+  },
+  "small1": {
+   "tipe": "teks",
+   "default": "satu",
+   "arti": "Kata kecil 1"
+  },
+  "small2": {
+   "tipe": "teks",
+   "default": "langkah",
+   "arti": "Kata kecil 2"
+  },
+  "small3": {
+   "tipe": "teks",
+   "default": "saja",
+   "arti": "Kata kecil 3"
+  },
+  "background": {
+   "tipe": "teks",
+   "default": "assets/blank.png",
+   "arti": "Latar (opsional)"
+  },
+  "scrim": {
+   "tipe": "angka",
+   "default": 0.35,
+   "arti": "Peredam gelap di atas latar",
+   "rentang": [
+    0,
+    0.8
+   ]
+  },
+  "fontFamily": {
+   "tipe": "pilihan",
+   "default": "Inter",
+   "arti": "Huruf",
+   "pilihan": [
+    "Inter",
+    "Poppins",
+    "Montserrat",
+    "Outfit",
+    "Playfair Display",
+    "EB Garamond"
+   ]
+  },
+  "surface": {
+   "tipe": "warna",
+   "default": "#F3F3F3",
+   "arti": "Permukaan"
+  },
+  "ink": {
+   "tipe": "warna",
+   "default": "#111111",
+   "arti": "Warna teks"
+  },
+  "accent": {
+   "tipe": "warna",
+   "default": "#8A8A8A",
+   "arti": "Warna aksen"
+  }
+ },
+ "events": [
+  {
+   "kelas": "teks.blok_muncul",
+   "kapan": "kata raksasa",
+   "sfx": [
+    "pluck"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/hook/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/hyperframes/README.md"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 40,
+ "asal": "pabrik",
+ "duplikat": [
+  "teks-scale-ladder"
+ ],
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Digantikan teks-scale-ladder (port terverifikasi diff)."
+}

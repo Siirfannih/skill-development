@@ -1,0 +1,63 @@
+{
+ "fps": 24,
+ "durasi": 4,
+ "sumber_ekspor": "adaptor/hyperframes/events_export.js",
+ "segmen": [
+  {
+   "t0": 0,
+   "t1": 4,
+   "jenis": "talking_head",
+   "catatan": "#segmen"
+  }
+ ],
+ "events": [
+  {
+   "frame": 24,
+   "t": 1,
+   "kelas": "kamera.jump_zoom",
+   "lapis": "kamera",
+   "v_max_frame": 24,
+   "durasi_gerak": 0,
+   "skala": [
+    1.4,
+    1.4
+   ],
+   "sumber": "#kam kamera manual @1.000",
+   "id": "ev-001",
+   "wajib_bunyi": true
+  },
+  {
+   "frame": 25,
+   "t": 1.0416666666666667,
+   "kelas": "kamera.drift",
+   "lapis": "kamera",
+   "v_max_frame": 43,
+   "durasi_gerak": 1.5,
+   "skala": [
+    1.4,
+    1.428
+   ],
+   "sumber": "#kam kamera C19 @1.042",
+   "id": "ev-002",
+   "wajib_bunyi": false
+  },
+  {
+   "frame": 62,
+   "t": 2.5833333333333335,
+   "kelas": "kamera.jump_zoom",
+   "lapis": "kamera",
+   "v_max_frame": 62,
+   "durasi_gerak": 0,
+   "skala": [
+    1,
+    1
+   ],
+   "sumber": "#kam kamera manual @2.583",
+   "id": "ev-003",
+   "wajib_bunyi": true
+  }
+ ],
+ "catatan_ekspor": [
+  "struktur tidak ditandai ([data-mg-babak]/[data-mg-engsel] atau --struktur): meteran G10 akan minta struktur"
+ ]
+}

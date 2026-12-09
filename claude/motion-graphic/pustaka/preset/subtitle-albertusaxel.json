@@ -1,0 +1,207 @@
+{
+ "id": "subtitle-albertusaxel",
+ "nama": "Subtitle gaya albertusaxel",
+ "kategori": "subtitle",
+ "fungsi": "Lapisan subtitle tetap: kuning #E7F331, grotesk bold italic, huruf kecil tanpa tanda baca, 1 baris, ~3 kata per potongan, hard cut, pusat y 86 % dengan bayangan lembut. Memotong sendiri dari kata whisper.",
+ "kapan": [
+  "setiap bagian ber-VO (cakupan >= 80 % durasi VO, D S13)",
+  "video 16:9 tanpa letterbox (KEPUTUSAN #4)"
+ ],
+ "jangan": [
+  "menambah highlight kata aktif atau warna kedua (D S6)",
+  "fade/pop masuk (D S7: hard cut)",
+  "kotak latar di belakang subtitle",
+  "memindah subtitle saat bertabrakan: yang dipindah elemen lain (buku-editor bab 3)"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage",
+  "motion_graphic"
+ ],
+ "parameter": {
+  "kata": {
+   "tipe": "json",
+   "default": "[{\"w\": \"Jujur,\", \"t0\": 0.3, \"t1\": 0.64}, {\"w\": \"aku\", \"t0\": 0.98, \"t1\": 1.24}, {\"w\": \"dulu\", \"t0\": 1.28, \"t1\": 1.58}, {\"w\": \"ngerasa\", \"t0\": 1.62, \"t1\": 2.03}, {\"w\": \"video\", \"t0\": 2.06, \"t1\": 2.4}, {\"w\": \"kayak\", \"t0\": 2.44, \"t1\": 2.77}, {\"w\": \"gini\", \"t0\": 2.81, \"t1\": 3.12}, {\"w\": \"butuh\", \"t0\": 3.15, \"t1\": 3.49}, {\"w\": \"tim\", \"t0\": 3.53, \"t1\": 3.79}, {\"w\": \"besar.\", \"t0\": 3.83, \"t1\": 4.17}, {\"w\": \"Ternyata\", \"t0\": 4.51, \"t1\": 4.95}, {\"w\": \"cukup\", \"t0\": 4.99, \"t1\": 5.33}, {\"w\": \"satu\", \"t0\": 5.37, \"t1\": 5.67}, {\"w\": \"orang\", \"t0\": 5.71, \"t1\": 6.04}, {\"w\": \"dan\", \"t0\": 6.08, \"t1\": 6.34}, {\"w\": \"satu\", \"t0\": 6.38, \"t1\": 6.68}, {\"w\": \"alur\", \"t0\": 6.72, \"t1\": 7.02}, {\"w\": \"yang\", \"t0\": 7.06, \"t1\": 7.36}, {\"w\": \"rapi.\", \"t0\": 7.4, \"t1\": 7.7}]",
+   "arti": "Kata VO + waktu (JSON [{w,t0,t1}] dari whisper, detik komposisi)"
+  },
+  "maks_kata": {
+   "tipe": "angka",
+   "default": 3,
+   "arti": "Maks kata per potongan (D S4: median 3)",
+   "rentang": [
+    1,
+    5
+   ],
+   "sumber_angka": "D S4 median 3 (p90 <= 7)"
+  },
+  "jeda_putus": {
+   "tipe": "angka",
+   "default": 0.3,
+   "arti": "Jeda VO yang memutus potongan (dtk)",
+   "rentang": [
+    0.15,
+    0.8
+   ],
+   "sumber_angka": "asumsi implementer: potong di jeda VO; D S5 median 1,27 dtk"
+  },
+  "ekor": {
+   "tipe": "angka",
+   "default": 0.15,
+   "arti": "Tahan setelah kata terakhir bila ada jeda (dtk)",
+   "rentang": [
+    0,
+    0.5
+   ]
+  },
+  "maks_lebar": {
+   "tipe": "angka",
+   "default": 88,
+   "arti": "Lebar maks (% lebar frame; D S9 maks 90)",
+   "rentang": [
+    40,
+    90
+   ],
+   "sumber_angka": "D S9 maks <= 90 % W"
+  },
+  "offset_frame": {
+   "tipe": "bulat",
+   "default": 0,
+   "arti": "Geser awal potongan (frame; D S12 +-2)",
+   "rentang": [
+    -2,
+    2
+   ],
+   "sumber_angka": "D S12 +-2 f"
+  },
+  "warna": {
+   "tipe": "warna",
+   "default": "#E7F331",
+   "arti": "Warna (D S1 #E7F331)",
+   "sumber_angka": "D S1 #E7F331 (+-12/kanal)"
+  },
+  "huruf": {
+   "tipe": "teks",
+   "default": "Inter",
+   "arti": "Keluarga huruf (grotesk)"
+  },
+  "tebal": {
+   "tipe": "angka",
+   "default": 700,
+   "arti": "Ketebalan",
+   "rentang": [
+    600,
+    900
+   ]
+  },
+  "miring": {
+   "tipe": "boolean",
+   "default": true,
+   "arti": "Italic"
+  },
+  "huruf_kecil": {
+   "tipe": "boolean",
+   "default": true,
+   "arti": "Huruf kecil semua"
+  },
+  "buang_tanda_baca": {
+   "tipe": "boolean",
+   "default": true,
+   "arti": "Buang tanda baca"
+  },
+  "ukuran": {
+   "tipe": "angka",
+   "default": 36,
+   "arti": "Ukuran huruf px @1080 (D S8 34-38)",
+   "rentang": [
+    30,
+    44
+   ],
+   "sumber_angka": "D S8 ~40 px kotak = huruf 34-38 px @1080"
+  },
+  "y": {
+   "tipe": "angka",
+   "default": 86,
+   "arti": "Pusat y (% tinggi; KEPUTUSAN #4: 86)",
+   "rentang": [
+    84,
+    88
+   ],
+   "sumber_angka": "KEPUTUSAN-IRFAN #4 + D S10 86 +-2 %"
+  },
+  "bayangan_blur": {
+   "tipe": "angka",
+   "default": 6,
+   "arti": "Blur bayangan px (D S11 ~6)",
+   "rentang": [
+    0,
+    12
+   ],
+   "sumber_angka": "D S11 blur ~6 px"
+  },
+  "bayangan_opasitas": {
+   "tipe": "angka",
+   "default": 0.6,
+   "arti": "Opasitas bayangan (D S11 ~0,6)",
+   "rentang": [
+    0,
+    0.9
+   ],
+   "sumber_angka": "D S11 ~60 %"
+  },
+  "footage": {
+   "tipe": "media",
+   "default": "assets/footage.svg",
+   "arti": "Footage di bawah subtitle (demo; kosongkan saat ditumpuk)"
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render (samakan dengan --fps)",
+   "rentang": [
+    12,
+    60
+   ],
+   "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+  }
+ },
+ "keyframe": {
+  "satuan_t": "dtk",
+  "catatan": "tanpa interpolasi: visibility diset di frame awal/akhir potongan (hard cut, D S7)"
+ },
+ "events": [],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/subtitle-albertusaxel/index.html",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "isi variabel kata dengan kata whisper [{w,t0,t1}] dalam detik komposisi; kosongkan footage bila ditumpuk di atas adegan"
+  }
+ },
+ "demo": {
+  "mp4": "pustaka/demo/subtitle-albertusaxel.mp4",
+  "strip": "pustaka/demo/subtitle-albertusaxel-strip.jpg",
+  "events": "pustaka/demo/subtitle-albertusaxel.events.json",
+  "dibuat": "2026-12-10",
+  "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+  "log": "pustaka/bukti/demo/subtitle-albertusaxel.log",
+  "md5_mp4": "68e1997f40f8704f1e9ac8ada3669847"
+ },
+ "sumber": [
+  {
+   "jenis": "audit",
+   "rujukan": "audit-claude-2026-12-10/D-spek-referensi.md a4 + b2 (S1-S13)"
+  },
+  {
+   "jenis": "audit",
+   "rujukan": "audit-claude-2026-12-10/KEPUTUSAN-IRFAN-2026-12-10.md #4"
+  },
+  {
+   "jenis": "referensi",
+   "rujukan": "albertusaxel (alb): 82 potongan / 141,3 dtk"
+  }
+ ],
+ "status": "siap",
+ "tingkat_jadi": 85,
+ "asal": "native",
+ "catatan": "Tidak mengeluarkan event SFX: subtitle menyalin VO dan tampil 84 % durasi; tick per potongan akan melanggar 'SFX hanya dengan mekanisme visual yang jelas' dan kepadatan TH (4 cue/2 dtk). KEPUTUSAN #1b (a) dipenuhi oleh teks display (teks-kinetik-*), bukan subtitle. PERLU KEPUTUSAN Irfan bila subtitle juga harus berbunyi. Ganti huruf: font selain yang dibundel HyperFrames butuh @font-face di assets/fonts."
+}

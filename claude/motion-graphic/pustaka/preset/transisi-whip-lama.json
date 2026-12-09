@@ -1,0 +1,91 @@
+{
+ "id": "transisi-whip-lama",
+ "nama": "Whip pan (template HF lama)",
+ "kategori": "transisi",
+ "fungsi": "Port lama WhipPanTransition (gaya strip saja).",
+ "kapan": [
+  "(pakai transisi-whip)"
+ ],
+ "parameter": {
+  "fromMedia": {
+   "tipe": "media",
+   "default": "assets/blank.png",
+   "arti": "Adegan lama (opsional)"
+  },
+  "toMedia": {
+   "tipe": "media",
+   "default": "assets/blank-b.png",
+   "arti": "Adegan baru (opsional)"
+  },
+  "fromColor": {
+   "tipe": "warna",
+   "default": "#E6E6E6",
+   "arti": "Warna adegan lama"
+  },
+  "toColor": {
+   "tipe": "warna",
+   "default": "#2B2B2B",
+   "arti": "Warna adegan baru"
+  },
+  "direction": {
+   "tipe": "pilihan",
+   "default": "left",
+   "arti": "Arah",
+   "pilihan": [
+    "left",
+    "right",
+    "up",
+    "down"
+   ]
+  },
+  "intensity": {
+   "tipe": "pilihan",
+   "default": "normal",
+   "arti": "Kekuatan",
+   "pilihan": [
+    "lembut",
+    "normal",
+    "keras"
+   ]
+  },
+  "frames": {
+   "tipe": "bulat",
+   "default": 8,
+   "arti": "Panjang (frame @30)",
+   "rentang": [
+    4,
+    12
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "transisi.whip",
+   "kapan": "awal whip",
+   "sfx": [
+    "whoosh"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/transition-whip/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/hyperframes/README.md"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 30,
+ "asal": "pabrik",
+ "duplikat": [
+  "transisi-whip"
+ ],
+ "catatan": "DIGANTIKAN transisi-whip: port ini punya 4 cacat (TRANSLATION_NOTES transisi-whip). Jangan dipakai."
+}

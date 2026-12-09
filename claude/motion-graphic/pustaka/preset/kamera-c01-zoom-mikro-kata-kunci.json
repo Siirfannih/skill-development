@@ -1,0 +1,69 @@
+{
+ "id": "kamera-c01-zoom-mikro-kata-kunci",
+ "nama": "C01 zoom mikro kata kunci",
+ "kategori": "kamera",
+ "fungsi": "micro zoom pada kata kunci, mulai di kata itu (rig kamera I2).",
+ "kapan": [
+  "hampir tiap shot; menandai kata yang diucapkan"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 0.6,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#C01.durasi",
+   "rentang": [
+    0.433,
+    0.833
+   ]
+  },
+  "zoom": {
+   "tipe": "angka",
+   "default": 1.08,
+   "arti": "zoom",
+   "sumber_angka": "spec/kamera-preset.json#C01.zoom",
+   "rentang": [
+    1.04,
+    1.16
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak",
+   "sfx": [
+    "swell"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C01\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C01"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "C01"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C01: 1.04-1.16x selama 13-25 f"
+}

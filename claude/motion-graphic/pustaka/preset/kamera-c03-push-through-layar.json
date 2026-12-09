@@ -1,0 +1,70 @@
+{
+ "id": "kamera-c03-push-through-layar",
+ "nama": "C03 push through layar",
+ "kategori": "transisi",
+ "fungsi": "dorong menembus layar/jendela, potong di kecepatan puncak (rig kamera I2).",
+ "kapan": [
+  "masuk ke UI atau layar di dalam adegan"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 0.433,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#C03.durasi",
+   "rentang": [
+    0.4,
+    0.467
+   ]
+  },
+  "zoom": {
+   "tipe": "angka",
+   "default": 3.0,
+   "arti": "zoom",
+   "sumber_angka": "spec/kamera-preset.json#C03.zoom",
+   "rentang": [
+    2.5,
+    3.5
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "transisi.zoom_through",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak",
+   "sfx": [
+    "riser",
+    "hit"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C03\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C03"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "C03"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C03: +-3x selama +-12-14 f, ease-in kuat, potong di kecepatan puncak"
+}

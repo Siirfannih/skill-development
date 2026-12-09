@@ -1,0 +1,250 @@
+{
+  "id": "teks-scale-ladder",
+  "nama": "Scale ladder: satu kata raksasa + kata kecil tersebar",
+  "kategori": "teks",
+  "fungsi": "Satu kata kunci melompat ke skala raksasa di atas footage dengan kata kecil tersebar di sekitarnya, tanpa ukuran perantara.",
+  "kapan": [
+    "hook pembuka",
+    "kata kunci tunggal yang harus menempel di ingatan"
+  ],
+  "jangan": [
+    "kalimat panjang",
+    "dipakai berturut-turut dengan teks-kinetik-raksasa di shot yang sama"
+  ],
+  "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+  ],
+  "parameter": {
+    "fps": {
+      "tipe": "bulat",
+      "default": 24,
+      "arti": "FPS render (samakan dengan --fps; awal gerak dibulatkan ke grid frame ini)",
+      "rentang": [
+        12,
+        60
+      ],
+      "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    },
+    "kata": {
+      "tipe": "teks",
+      "default": "Lompat",
+      "arti": "Kata raksasa (satu kata kunci)"
+    },
+    "kecil": {
+      "tipe": "teks",
+      "default": "hanya|dua|ukuran|tak ada|tanpa|perantara",
+      "arti": "Kata kecil, dipisah | (maks 6, slot tetap)"
+    },
+    "huruf": {
+      "tipe": "teks",
+      "default": "Inter",
+      "arti": "Keluarga huruf"
+    },
+    "berat_besar": {
+      "tipe": "angka",
+      "default": 800,
+      "arti": "Berat kata raksasa",
+      "rentang": [
+        600,
+        900
+      ]
+    },
+    "berat_kecil": {
+      "tipe": "angka",
+      "default": 300,
+      "arti": "Berat kata kecil",
+      "rentang": [
+        200,
+        500
+      ]
+    },
+    "lebar_rel": {
+      "tipe": "angka",
+      "default": 0.84,
+      "arti": "Lebar kata raksasa (fraksi lebar frame)",
+      "rentang": [
+        0.47,
+        0.98
+      ]
+    },
+    "pusat_y": {
+      "tipe": "angka",
+      "default": 0.58,
+      "arti": "Pusat x-height (fraksi tinggi)",
+      "rentang": [
+        0.5,
+        0.62
+      ]
+    },
+    "lebar_huruf_em": {
+      "tipe": "angka",
+      "default": 0.74,
+      "arti": "Perkiraan lebar huruf rata-rata (em)",
+      "rentang": [
+        0.45,
+        0.85
+      ]
+    },
+    "tracking": {
+      "tipe": "angka",
+      "default": -0.04,
+      "arti": "Tracking (em)",
+      "rentang": [
+        -0.08,
+        0.02
+      ]
+    },
+    "kecil_rel": {
+      "tipe": "angka",
+      "default": 0.07,
+      "arti": "Ukuran kata kecil (fraksi tinggi)",
+      "rentang": [
+        0.04,
+        0.12
+      ]
+    },
+    "jeda_huruf": {
+      "tipe": "angka",
+      "default": 2,
+      "arti": "Jeda antar huruf (frame @30)",
+      "rentang": [
+        1,
+        4
+      ]
+    },
+    "geser": {
+      "tipe": "angka",
+      "default": 0.08,
+      "arti": "Geser masuk (fraksi lebar elemen)",
+      "rentang": [
+        0,
+        0.2
+      ]
+    },
+    "mulai": {
+      "tipe": "angka",
+      "default": 6,
+      "arti": "Huruf pertama (frame @30)",
+      "rentang": [
+        0,
+        30
+      ]
+    },
+    "mulai_kecil": {
+      "tipe": "angka",
+      "default": 26,
+      "arti": "Kata kecil pertama (frame @30)",
+      "rentang": [
+        0,
+        60
+      ]
+    },
+    "dur_masuk": {
+      "tipe": "angka",
+      "default": 12,
+      "arti": "Panjang gerak masuk (frame @30)",
+      "rentang": [
+        6,
+        20
+      ]
+    },
+    "tinta": {
+      "tipe": "warna",
+      "default": "#0E1426",
+      "arti": "Warna teks"
+    },
+    "latar": {
+      "tipe": "warna",
+      "default": "#F6F5FC",
+      "arti": "Footage demo: latar"
+    },
+    "permukaan": {
+      "tipe": "warna",
+      "default": "#F1F1FA",
+      "arti": "Footage demo: permukaan"
+    },
+    "aksen": {
+      "tipe": "warna",
+      "default": "#6F86FF",
+      "arti": "Footage demo: aksen"
+    },
+    "aksen2": {
+      "tipe": "warna",
+      "default": "#1B2748",
+      "arti": "Footage demo: aksen 2"
+    },
+    "media": {
+      "tipe": "media",
+      "default": "",
+      "arti": "Footage (opsional, path gambar dalam proyek; kosong = footage demo sintetis)"
+    }
+  },
+  "keyframe": {
+    "satuan_t": "relatif",
+    "catatan": "skala lompat (tanpa ukuran perantara), dari pabrik/spec/46-T1.json"
+  },
+  "events": [
+    {
+      "kelas": "teks.blok_muncul",
+      "kapan": "huruf pertama kata raksasa (kata kunci)",
+      "sfx": [
+        "pluck"
+      ],
+      "per": "sekali"
+    }
+  ],
+  "adaptor": {
+    "hyperframes": {
+      "path": "pustaka/hyperframes/teks-scale-ladder/index.html",
+      "status": "jalan",
+      "asal": "port-r2h",
+      "catatan_terjemah": "pustaka/hyperframes/teks-scale-ladder/TRANSLATION_NOTES.md"
+    },
+    "remotion": {
+      "path": "pabrik/kandidat/ScaleLadder/ScaleLadder.tsx",
+      "status": "jalan",
+      "asal": "pabrik"
+    }
+  },
+  "demo": {
+    "mp4": "pustaka/demo/teks-scale-ladder.mp4",
+    "strip": "pustaka/demo/teks-scale-ladder-strip.jpg",
+    "events": "pustaka/demo/teks-scale-ladder.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/teks-scale-ladder.log",
+    "md5_mp4": "26a5daa84e9951c8124407b92c9df5fa"
+  },
+  "sumber": [
+    {
+      "jenis": "pabrik",
+      "rujukan": "pabrik/spec/46-T1.json"
+    },
+    {
+      "jenis": "pabrik",
+      "rujukan": "pabrik/registry.json (ScaleLadder: teruji-sebagian)"
+    }
+  ],
+  "status": "siap",
+  "tingkat_jadi": 70,
+  "asal": "port-r2h",
+  "r2h_lint": {
+    "blocker": 1,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/ScaleLadder.json"
+  },
+  "diff": {
+    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2",
+    "asli": "PC ~/work/i5-r2h (Remotion Demo.tsx pabrik)",
+    "ssim_mean": 0.9904,
+    "ssim_p05": 0.9876,
+    "lulus": true,
+    "log": "pustaka/bukti/diff/teks-scale-ladder.summary.json"
+  },
+  "catatan": "Blocker r2h berasal dari entry.tsx harness pabrik (useLayoutEffect), bukan komponen (komponen 0). Diff memakai Arimo di sisi HF supaya sama dengan render Remotion; bawaan preset Inter. Spec pabrik dari keyframe statis: kurva perkiraan.",
+  "duplikat": [
+    "hook-lama"
+  ]
+}

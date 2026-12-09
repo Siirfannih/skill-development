@@ -48,10 +48,11 @@ class SkillRamping(unittest.TestCase):
             self.assertNotIn(kata, d)
 
     def test_bagian_inti_berurutan(self):
-        urut = ["## Alur 5 Fase (Satu Kali Panggil)", "## Aturan Otoritas & Anti-Slop", "<!-- NEGATIF:mulai -->"]
+        urut = ["## Alur editor", "## Menonton dan mendengar adalah kerja editor", "<!-- NEGATIF:mulai -->"]
         pos = [self.t.find(x) for x in urut]
         self.assertNotIn(-1, pos); self.assertEqual(pos, sorted(pos))
-        for fase in ("0 · Taste Lock", "1 · Rough-Cut & Sound Design", "2 · Beat, B-Roll & Audit Pra-Render", "3 · Engine Build", "4 · QC Otonom 2-Lapis & Revisi Diff"):
+        # lima fase (KEPUTUSAN #14, 10 Des 2026): rough cut skrip -> fast edit -> full edit -> evaluasi -> review pemilik
+        for fase in ("1. **Rough cut", "2. **Fast edit", "3. **Full edit", "4. **Evaluasi", "5. **Review pemilik"):
             self.assertIn(fase, self.t)
 
     def test_negatif_sepuluh_butir_dan_sinkron(self):
@@ -66,7 +67,7 @@ class SkillRamping(unittest.TestCase):
         self.assertIn("_bersama/NEGATIF.md", (ROOT / "claude/vibedesign/SKILL.md").read_text(encoding="utf-8"))
 
     def test_rujukan_di_skill_ada(self):
-        for rel in re.findall(r"`((?:references|scripts|templates|cookbook)/[\w./-]+\.(?:md|py|sh))`", self.t):
+        for rel in re.findall(r"`((?:references|scripts|templates|cookbook|pustaka|alat|spec)/[\w./-]+\.(?:md|py|sh|json))`", self.t):
             self.assertTrue((MG / rel).exists(), rel)
 
     def test_arsip_v1_terpisah_dan_modul_v2_ada(self):

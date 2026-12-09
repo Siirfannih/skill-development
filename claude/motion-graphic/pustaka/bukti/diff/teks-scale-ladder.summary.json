@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "pass": true,
+ "reference": "/home/irfan/work/i5-r2h/remotion/out/ScaleLadderA.mp4",
+ "yours": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/hf.mp4",
+ "mode": "video",
+ "window": [ 0, 3.2 ],
+ "thresholds": { "mean": 0.95, "p05": 0.85, "cell": 0.75 },
+ "ssim": { "frames": 96, "mean": 0.9904, "p05": 0.9876, "min": 0.9872, "cell_p05": 0.9655 },
+ "missing_content": {
+  "share": 0,
+  "spans": [],
+  "pass": true,
+  "texture": {
+   "share": 0,
+   "spans": []
+  }
+ },
+ "worst": [
+  {
+   "t": 0.733,
+   "frame": 22,
+   "ssim": 0.9897,
+   "cell": {
+    "roi": [ 640, 360, 320, 180 ],
+    "ssim": 0.965,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/worst-01-cell.png"
+   }
+  },
+  {
+   "t": 1.267,
+   "frame": 38,
+   "ssim": 0.9888,
+   "cell": {
+    "roi": [ 640, 360, 320, 180 ],
+    "ssim": 0.966,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/worst-02-cell.png"
+   }
+  },
+  {
+   "t": 2,
+   "frame": 60,
+   "ssim": 0.9902,
+   "cell": {
+    "roi": [ 640, 360, 320, 180 ],
+    "ssim": 0.965,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/worst-03-cell.png"
+   }
+  },
+  {
+   "t": 2.8,
+   "frame": 84,
+   "ssim": 0.9902,
+   "cell": {
+    "roi": [ 640, 360, 320, 180 ],
+    "ssim": 0.965,
+    "picture": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/worst-04-cell.png"
+   }
+  }
+ ],
+ "cuts": {
+  "reference": [ 1.933 ],
+  "yours": [ 1.933 ],
+  "missing": [],
+  "extra": [],
+  "not_cuts": [],
+  "pass": true
+ },
+ "duration": { "reference": 3.2, "yours": 3.2, "pass": true },
+ "sound": { "original": false, "yours": false, "pass": true },
+ "sheet": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/worst.jpg",
+ "log": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/ssim.log",
+ "frames": "/home/irfan/work/i5-r2h/keluar/r2h-teks-scale-ladder/demoA/frames.tsv",
+ "warnings": [],
+ "_meta": { "version": "0.9.99", "latestVersion": "0.10.28", "updateAvailable": true, "checkedAt": "2026-12-09T18:00:22.070Z" }
+}

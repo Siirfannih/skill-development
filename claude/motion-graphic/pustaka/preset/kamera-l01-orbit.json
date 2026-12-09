@@ -1,0 +1,66 @@
+{
+ "id": "kamera-l01-orbit",
+ "nama": "L01 orbit",
+ "kategori": "kamera",
+ "fungsi": "kamera mengitari POI; subjek tetap di tengah, latar dan depan bergeser berlawanan (rig kamera I2).",
+ "kapan": [
+  "memperkenalkan objek/UI sebagai benda di ruang; tahan panjang yang butuh hidup tanpa memotong"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 5.0,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#L01.durasi",
+   "rentang": [
+    2.0,
+    8.0
+   ]
+  },
+  "sudut": {
+   "tipe": "angka",
+   "default": 15,
+   "arti": "sudut",
+   "sumber_angka": "spec/kamera-preset.json#L01.sudut",
+   "rentang": [
+    -40,
+    40
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "kamera.drift",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"L01\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#L01"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "L01"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: After Effects Orbit Camera tool (two-node camera mengitari Point of Interest). Rentang = asumsi I2"
+}

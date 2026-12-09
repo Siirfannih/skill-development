@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[]'>
+<head>
+<meta charset="utf-8">
+<!-- Dipanen oleh pustaka/panen.py dari /home/irfan/work/tuntunly-3-bulan-hf/r7/hf/index.html #q-tanya (md5 index.html 2675d822bf1d5ab9172d344099e2aacd). Kandidat: belum diparameterkan. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+<style>
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+@font-face { font-family: 'TeX Gyre Heros'; src: url('assets/fonts/tex-gyre-heros/texgyreheros-bolditalic.otf') format('opentype'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'Arimo'; src: url('assets/fonts/arimo/Arimo-BoldItalic-static.ttf') format('truetype'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter/Inter.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Caveat'; src: url('assets/fonts/caveat/Caveat-Regular-static.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0E1418; }
+.hw-block { position: absolute; pointer-events: none; }
+.hw-fx, .hw-tilt { position: relative; width: 100%; height: 100%; }
+.hw-tilt { transform-origin: 0% 50%; }
+.hw-ink { position: relative; font-family: 'Caveat', cursive; font-weight: 400; font-synthesis: none; white-space: nowrap; }
+.hw-line { position: relative; padding-right: 0.1em; }
+.hw-word { display: inline-block; clip-path: inset(-45% 102% -45% -30%); transform-origin: 40% 85%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.05" data-width="1920" data-height="1080">
+<div id="q-tanya" class="clip hw-block" data-start="0" data-duration="3.05" data-track-index="5" data-layout-allow-overlap data-layout-allow-occlusion style="left:64px;top:130px;width:502px;height:309px"><div id="q-tanya-fx" class="hw-fx"><div class="hw-tilt" style="transform: rotate(-2.0deg)"><div class="hw-ink" style="font-size:92px;line-height:1.02;color:#E8F420;-webkit-text-stroke: 4px #161616; paint-order: stroke fill; text-shadow: none;"><div id="q-tanya-l0" class="hw-line" style="text-align:left"><span id="q-tanya-w0" class="hw-word">bagaimana</span></div><div id="q-tanya-l1" class="hw-line" style="text-align:left"><span id="q-tanya-w1" class="hw-word">sebuah</span> <span id="q-tanya-w2" class="hw-word">video</span></div><div id="q-tanya-l2" class="hw-line" style="text-align:left"><span id="q-tanya-w3" class="hw-word">diedit?</span></div></div></div></div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const src = gsap.timeline();
+  src.fromTo("#q-tanya-w0", { clipPath: "inset(-45% 102% -45% -30%)" }, { clipPath: "inset(-45% -30% -45% -30%)", duration: 0.3, ease: "steps(4)", immediateRender: false }, 2.9);
+  src.fromTo("#q-tanya-w0", { y: 15, scale: 0.84, rotation: -3 }, { y: 0, scale: 1, rotation: 0, duration: 0.24, ease: "back.out(2.4)", immediateRender: false }, 2.9);
+  src.fromTo("#q-tanya-w1", { clipPath: "inset(-45% 102% -45% -30%)" }, { clipPath: "inset(-45% -30% -45% -30%)", duration: 0.25, ease: "steps(3)", immediateRender: false }, 3.44);
+  src.fromTo("#q-tanya-w1", { y: 15, scale: 0.84, rotation: 2.5 }, { y: 0, scale: 1, rotation: 0, duration: 0.24, ease: "back.out(2.4)", immediateRender: false }, 3.44);
+  src.fromTo("#q-tanya-w2", { clipPath: "inset(-45% 102% -45% -30%)" }, { clipPath: "inset(-45% -30% -45% -30%)", duration: 0.22, ease: "steps(3)", immediateRender: false }, 3.8);
+  src.fromTo("#q-tanya-w2", { y: 15, scale: 0.84, rotation: -1.5 }, { y: 0, scale: 1, rotation: 0, duration: 0.24, ease: "back.out(2.4)", immediateRender: false }, 3.8);
+  src.fromTo("#q-tanya-w3", { clipPath: "inset(-45% 102% -45% -30%)" }, { clipPath: "inset(-45% -30% -45% -30%)", duration: 0.28, ease: "steps(3)", immediateRender: false }, 5.38);
+  src.fromTo("#q-tanya-w3", { y: 15, scale: 0.84, rotation: 3 }, { y: 0, scale: 1, rotation: 0, duration: 0.24, ease: "back.out(2.4)", immediateRender: false }, 5.38);
+  src.fromTo("#q-tanya-fx", { opacity: 0.0 }, { opacity: 1, duration: 0.06, ease: "none" }, 2.9);
+  src.to("#q-tanya-fx", { y: -14, opacity: 0, duration: 0.18, ease: "power2.in" }, 5.76);
+  src.shiftChildren(-2.9);  // waktu proyek -> t=0 adaptor
+  tl.add(src, 0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

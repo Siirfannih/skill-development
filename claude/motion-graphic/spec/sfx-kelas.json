@@ -1,0 +1,234 @@
+{
+  "versi": 1,
+  "_tentang": "Tabel kelas SFX netral-engine. Dibaca oleh scripts/audio/turunkan_cue.py (penempatan) dan scripts/gerbang/g01_g10_audio.py (meteran). Angka bersumber dari audit E (E-sound-transisi.md §6.3/§6.4) dan KEPUTUSAN-IRFAN-2026-12-10 #1/#1b; setiap blok mencantumkan sumbernya. Ubah angka hanya bersama sumbernya.",
+  "_pita_ukur": "Level SFX vs VO/BGM diukur di pita tengah 300-2500 Hz (pita yang di-carve 14 dB di R13, E §3.3). Audit E mengukur dengan model 320 Hz-11 kHz; rentang dB di bawah diambil apa adanya dari E §6.3, pita ukurnya disesuaikan dengan koreksi Irfan (audio dianggap sama di semua perangkat).",
+
+  "segmen_jenis": ["talking_head", "footage", "motion_graphic"],
+
+  "sfx_kelas": {
+    "hit": "satu file: body + transien (cut keras/flash/pendaratan)",
+    "klik": "klik cut/shutter pendek",
+    "whoosh": "whoosh untuk gerak transisi (whip/slide/push/swing/iris/wipe)",
+    "whoosh_pendek": "whoosh <= 0,35 dtk untuk punch/jump-zoom",
+    "thump": "pukulan mid 300 Hz-2 kHz, bukan sub murni (E §6.3, audio.md:292)",
+    "riser": "riser yang berakhir di frame potong",
+    "swell": "swell udara untuk push/zoom kamera halus",
+    "tick": "tick/goresan pendek untuk teks muncul",
+    "pluck": "warna bunyi berbeda untuk kata kunci (pluck/ping)",
+    "pop": "pop objek/kartu/UI"
+  },
+
+  "kepadatan": {
+    "maks_bunyi_per_100ms": 2,
+    "maks_cue_per_2dtk": {"talking_head": 4, "footage": 4, "motion_graphic": 8},
+    "berkas_sama_jeda_min_dtk": 1.0,
+    "whoosh_maks_per_dtk": 1,
+    "kelas_whoosh": ["whoosh", "whoosh_pendek", "swell", "riser"],
+    "sumber": "E §6.3 'Batas kepadatan'"
+  },
+
+  "kelas_event": {
+    "transisi.cut_keras": {
+      "alias": ["transisi.cut", "transisi.flash", "transisi.flash_negatif", "transisi.negatif"],
+      "lapis": "transisi",
+      "berbunyi": true,
+      "segmen_wajib": ["talking_head", "footage", "motion_graphic"],
+      "sfx": ["hit", "klik"],
+      "acuan": "puncak", "titik": "frame", "offset_f": [0, 1],
+      "level_db_vs_vo": [-4, 0],
+      "durasi_dtk": [0.2, 0.6], "ekor_maks_dtk": 0.9,
+      "varian_min": 3, "pitch": [0.96, 1.04], "aturan_varian": "tidak sama berturut-turut",
+      "saran": "1 hit (body+transien satu file) atau klik cut; bukan whoosh",
+      "sumber": "E §6.3 baris 'transisi.cut keras / flash / negatif'; ref: non-vokal di cut +1,7 dB vs vokal"
+    },
+    "transisi.gerak": {
+      "alias": ["transisi.whip", "transisi.slide", "transisi.push", "transisi.swing", "transisi.iris", "transisi.wipe"],
+      "lapis": "transisi",
+      "berbunyi": true,
+      "segmen_wajib": ["talking_head", "footage", "motion_graphic"],
+      "sfx": ["whoosh"],
+      "acuan": "puncak", "titik": "v_max", "offset_ms": [-60, 60],
+      "level_db_vs_vo": [-8, -4],
+      "durasi": "durasi_gerak+0.1",
+      "varian_min": 3, "pitch": [1.0, 1.0], "aturan_varian": "1 keluarga whoosh (varian_grup) per video; 3 panjang dipilih menurut durasi_gerak",
+      "saran": "1 whoosh yang puncaknya di kecepatan maksimum gerak (ease-out: awal, ease-in: akhir, inOut: tengah)",
+      "sumber": "E §6.3 baris 'transisi.whip/slide/push/swing/iris'; G2 ±60 ms dari E §6.4"
+    },
+    "transisi.zoom_through": {
+      "alias": [],
+      "lapis": "transisi",
+      "berbunyi": true,
+      "segmen_wajib": ["talking_head", "footage", "motion_graphic"],
+      "sfx": ["hit"],
+      "bagian_izin": {"riser": {"sfx": ["riser"], "rata": "akhir", "level_db_vs_vo": [-12, -8]}},
+      "acuan": "puncak", "titik": "frame", "offset_f": [0, 1],
+      "level_db_vs_vo": [-4, 0],
+      "durasi_dtk": [0.2, 0.6],
+      "varian_min": 2, "pitch": [1.0, 1.0], "aturan_varian": "2 varian bergilir",
+      "saran": "riser yang ujungnya tepat di frame potong + hit pendaratan (dihitung satu bunyi)",
+      "sumber": "E §6.3 baris 'transisi.zoom-through'"
+    },
+    "kamera.punch": {
+      "alias": ["kamera.jump_zoom", "kamera.jump-zoom"],
+      "lapis": "kamera",
+      "berbunyi": true,
+      "segmen_wajib": ["talking_head", "footage", "motion_graphic"],
+      "sfx": ["whoosh_pendek", "thump"],
+      "acuan": "puncak", "titik": "v_max", "offset_ms": [-60, 60],
+      "level_db_vs_vo": [-10, -6],
+      "durasi_dtk": [0.15, 0.35],
+      "varian_min": 3, "pitch": [0.96, 1.04], "pitch_menurut": "skala",
+      "aturan_varian": ">= 3 varian bergilir; skala punch lebih besar = pitch lebih rendah",
+      "saran": "whoosh pendek atau thump mid di frame lompat",
+      "sumber": "E §6.3 baris 'kamera.punch / jump-zoom' (TH wajib; MG wajib); KEPUTUSAN #1b (c). Rentang pitch ±4 % dipinjam dari baris cut keras E §6.3 (E tidak memberi angka pitch punch)"
+    },
+    "kamera.push_halus": {
+      "alias": ["kamera.zoom_halus", "kamera.push"],
+      "lapis": "kamera",
+      "berbunyi": true,
+      "segmen_wajib": ["talking_head", "footage", "motion_graphic"],
+      "sfx": ["swell"],
+      "acuan": "puncak", "titik": "v_max", "offset_ms": [-60, 60],
+      "level_db_vs_vo": [-14, -10],
+      "durasi": "durasi_gerak",
+      "varian_min": 2, "pitch": [1.0, 1.0], "aturan_varian": "2 varian bergilir",
+      "saran": "swell udara yang puncaknya di kecepatan maksimum push",
+      "sumber": "E §6.3 baris 'kamera.push/zoom halus (>= 0,4 dtk)' (TH wajib); MG wajib menurut KEPUTUSAN #1 (setiap gerak di MG berbunyi)"
+    },
+    "teks.subtitle": {
+      "alias": ["teks.caption"],
+      "lapis": "teks",
+      "berbunyi": false,
+      "segmen_wajib": [],
+      "status": "default, menunggu konfirmasi Irfan (KEPUTUSAN #16)",
+      "alasan": "subtitle tampil ±84 % durasi dan berganti tiap ~3 kata; satu bunyi per potongan = spam (melampaui batas kepadatan talking head 4 cue/2 dtk). Bunyi teks di talking head tetap wajib untuk teks blok/kalimat yang muncul sebagai aksen (teks.blok_muncul, KEPUTUSAN #1b a), bukan lapisan subtitle.",
+      "saran": "lapisan subtitle tidak berbunyi; jangan tandai potongan subtitle sebagai teks.blok_muncul",
+      "sumber": "KEPUTUSAN-IRFAN-2026-12-10 #16 (default, belum dikonfirmasi); angka 84 % dari G-I5 (preset subtitle-albertusaxel); batas kepadatan E §6.3"
+    },
+    "kamera.drift": {
+      "alias": [],
+      "lapis": "kamera",
+      "berbunyi": false,
+      "segmen_wajib": [],
+      "saran": "drift lambat (> 0,6 dtk, sine) tidak berbunyi",
+      "sumber": "E §6.3 baris 'kamera.drift'"
+    },
+    "teks.blok_muncul": {
+      "alias": ["teks.kalimat_muncul", "teks.blok"],
+      "lapis": "teks",
+      "berbunyi": true,
+      "segmen_wajib": ["talking_head", "footage", "motion_graphic"],
+      "sfx": ["tick"], "sfx_kata_kunci": ["pluck"],
+      "acuan": "onset", "titik": "frame", "offset_f": [1, 2],
+      "level_db_vs_vo": [-14, -10],
+      "durasi_dtk": [0.03, 0.25],
+      "varian_min": 4, "pitch": [0.95, 1.05], "aturan_varian": "4 varian + pitch 0,95-1,05; kata kunci memakai warna bunyi lain (pluck/ping)",
+      "saran": "1 tick/goresan per blok atau kata kunci, bukan per kata",
+      "sumber": "E §6.3 baris 'teks.blok/kalimat muncul' (TH wajib); KEPUTUSAN #1b (a); MG wajib menurut KEPUTUSAN #1"
+    },
+    "teks.kata_kinetik": {
+      "alias": ["teks.kata"],
+      "lapis": "teks",
+      "berbunyi": true,
+      "segmen_wajib": [],
+      "wajib_bila": "kt_tick == 'per-word'",
+      "sfx": ["tick"],
+      "acuan": "onset", "titik": "frame", "offset_f": [1, 1],
+      "level_db_vs_vo": [-16, -12],
+      "durasi_dtk": [0.02, 0.12],
+      "varian_min": 4, "pitch": [0.95, 1.05], "jeda_min_dtk": 0.25,
+      "aturan_varian": "4 varian; maks 1 per 0,25 dtk",
+      "saran": "tick per kata hanya bila event menandai kt_tick: per-word",
+      "sumber": "E §6.3 baris 'teks.kata kinetik penuh layar' (MG)"
+    },
+    "objek.muncul": {
+      "alias": ["objek.pop", "objek.kartu", "objek.ui"],
+      "lapis": "objek",
+      "berbunyi": true,
+      "segmen_wajib": ["motion_graphic"],
+      "sfx": ["pop"],
+      "acuan": "onset", "titik": "frame", "offset_f": [1, 2],
+      "level_db_vs_vo": [-14, -8],
+      "durasi_dtk": [0.03, 0.3],
+      "varian_min": 3, "pitch": [0.95, 1.12], "pitch_menurut": "urutan_grid",
+      "aturan_varian": "1 pop per objek yang terpisah > 2 f; grid = 1 rangkaian bernada naik",
+      "saran": "pop per objek; grid jadi satu rangkaian bernada naik",
+      "sumber": "E §6.3 baris 'objek (kartu/pop/UI)' (MG); rentang pitch grid 0,95-1,12 adalah keputusan implementer I1 (E hanya menulis 'stagger bernada')"
+    }
+  },
+
+  "mix": {
+    "carve_sfx_300_2500": "dilarang: ruang VO dibuat dengan level dan durasi, bukan membuang pita 300-2500 Hz",
+    "duck_musik": "selubung kata, release <= 250 ms, hanya di pita VO",
+    "bass": "potong 80-200 Hz hanya saat kata aktif; pulih penuh di jeda >= 300 ms, transisi, montase",
+    "stereo": "stem musik dan SFX dipan/dilebarkan, side >= -14 dB",
+    "sumber": "E §6.3 'Mix'"
+  },
+
+  "ukur": {
+    "_tentang": "Target meteran G1-G10. Meteran keluar 1 bila angka di luar target. Tidak ada berkas lain (peta_beat.json dsb.) yang boleh melonggarkan angka ini (E §6.4).",
+    "deteksi": {
+      "selubung_hop_dtk": 0.005, "selubung_win_dtk": 0.010,
+      "prominensi_db": 6.0, "jarak_min_dtk": 0.06, "lantai_dbfs": -60.0, "onset_turun_db": 12.0,
+      "jendela_puncak_dtk": [-0.3, 0.8],
+      "sumber": "metode E §2.1 + audit-e/analisa2.py (env_db hop 5 ms/win 10 ms, onset = titik -12 dB dari puncak, kenaikan >= 6 dB, jarak >= 60 ms, jendela puncak -0,3..+0,8 dtk, '<-60 = praktis tidak ada SFX')"
+    },
+    "g1_cakupan": {
+      "target": {"transisi": 1.0, "kamera": 1.0, "teks": 0.95, "objek": 0.95},
+      "visual_terlihat": {"rasio_min": 2.0, "beda_min_abu": 1.0, "jendela_f": 1, "target": 1.0,
+        "sumber": "kalibrasi implementer I1 (E §6.4 hanya menulis 'dicocokkan ke selisih frame render ±1 f' tanpa ambang). PERLU KEPUTUSAN."},
+      "sumber": "E §6.4 G1: transisi & kamera 100 %, teks TH >= 95 %. Objek MG memakai angka teks (E tidak memberi angka objek)."
+    },
+    "g2_offset": {
+      "target_lolos": 1.0,
+      "resolusi_ms": 5,
+      "sumber": "E §6.4 G2: hit/klik -0/+42 ms (= 0..+1 f di 24 fps); whoosh ±60 ms dari v_max; per kelas di kelas_event.*.offset_*. Resolusi = hop selubung 5 ms."
+    },
+    "g3_terdengar": {
+      "pita_hz": [300, 2500],
+      "sfx_minus_bgm_min_db": -6.0, "sfx_minus_vo_min_db": -15.0,
+      "jendela_dtk": 0.08,
+      "target": {"transisi": 0.95, "kamera": 0.95, "teks": 0.90, "objek": 0.90},
+      "sumber": "E §6.4 G3 (>= 95 % transisi/kamera, >= 90 % teks); kriteria selisih dari audio_phone.py:55 (SFX-BGM >= -6, SFX-VO >= -15); jendela ±80 ms di puncak SFX (E §2.1). Pita 300-2500 Hz = pita carve R13 (E §3.3), koreksi Irfan."
+    },
+    "g4_menonjol": {
+      "jendela_dtk": 0.045, "median_dtk": 2.0, "persentil_acak": 70, "n_acak": 3000, "seed": 3,
+      "selisih_min_poin": 20,
+      "kelas": ["transisi.cut_keras"],
+      "sumber": "E §2.1 'Menonjol' + E §6.4 G4 (>= acak + 20 poin di cut keras; peluang acak = 30 %)"
+    },
+    "g5_yatim": {
+      "toleransi_ms": 60, "toleransi_f": 2,
+      "yatim_maks": 0.05,
+      "sumber": "E §6.4 G5 (yatim <= 5 %, ±60 ms; kepadatan §6.3). Toleransi diperlebar ke 2 f karena onset teks/objek +1..+2 f (E §6.3)."
+    },
+    "g6_ducking": {
+      "selubung_kata_dtk": 0.020, "release_dtk": 0.250, "kata_aktif_db_di_bawah_rms_vo": 12.0,
+      "duck_db": 3.0, "duck_lebih_poin_maks": 10.0,
+      "jeda_min_dtk": 0.300, "pulih_db_min": 4.0, "pulih_dalam_dtk": 0.400, "level_musik_win_dtk": 0.100,
+      "pita_hz": [300, 2500],
+      "pulih_cara": "median level musik di pita_hz 200-400 ms setelah awal jeda dikurangi median 300 ms sebelum jeda; target berlaku untuk SETIAP jeda",
+      "pita_alasan": "Level musik diukur di pita tempat ducking diatur (mix.duck_musik: 'hanya di pita VO' = pita ukur 300-2500 Hz). Diukur pita lebar, aturan mix E §6.3 tidak pernah bisa memenuhi G6 E §6.4 (rantai sintetis: pulih median +0,5 dB, 1/9 jeda). Satu sumber: aturan mix dan meteran memakai pita yang sama. Default implementer fixer A 10 Des, menunggu konfirmasi Irfan (pilihan lain: duck pita lebar di aturan mix, atau target relatif ref).",
+      "sumber": "E §6.4 G6 (duck <= kata aktif + 10 poin; pulih >= 4 dB dalam 400 ms di jeda >= 300 ms; selubung 20 ms, release 250 ms). Ambang kata aktif = RMS VO - 12 dB dari audio_phone.py:80. 'Setiap jeda' = pembacaan implementer atas batas per jeda di E (E tidak memberi agregat)."
+    },
+    "g7_bass": {
+      "pita_sub_hz": [20, 60], "pita_badan_hz": [60, 150],
+      "jeda_min_vs_ref_db": -3.0, "kata_maks_vs_ref_db": 2.0, "total_min_vs_ref_db": -3.0,
+      "sumber": "E §6.4 G7 (jeda/montase >= ref - 3 dB; saat kata <= ref + 2 dB). Batas total >= ref - 3 dB: E §6.4 kolom 'Menangkap R13' membandingkan angka total (-18,2 vs -8,9); di R13 kata aktif ~97 % waktu sehingga batas jeda saja tidak mengukurnya (pembacaan implementer). Angka ref diberikan lewat --ref-angka (E §3.4: ref sub -8,9, 60-150 Hz -5,8)."
+    },
+    "g8_stereo": {
+      "mix_min_db": -16.0, "nonvokal_min_db": -12.0,
+      "sumber": "E §6.4 G8 (side-mid mix >= -16 dB; non-vokal >= -12 dB)"
+    },
+    "g9_imbang": {
+      "toleransi_db": 4.0,
+      "sumber": "E §6.4 G9 (non-vokal - vokal saat bicara dalam ±4 dB dari referensi; E §3.4 ref -2,4 dB)"
+    },
+    "g10_busur": {
+      "sr": 22050, "frame_dtk": 0.1, "bar_dtk": 2.5, "hop_dtk": 0.5, "makro_dtk": 8.0, "nov_sisi_dtk": 4.0, "nov_mel": 40,
+      "lantai_db_di_bawah_maks": 60.0,
+      "target": "tidak di sini: target G10 = nilai terendah di antara ref utama dan ref segenre, dihitung g01_g10_audio.py g10-ref dan disimpan di blok bgm_busur --ref-angka (KEPUTUSAN #11: relatif ref). Blok itu menyimpan parameter di atas; meteran menolak blok yang parameternya berbeda.",
+      "sumber": "paket I8 (menggantikan G10 versi I1: build >= 6 dB antar-bar + novelty kroma > p80, yang menyatakan R13 dalam target). bar 2,5 dtk = 1 bar 4/4 pada 95-97 BPM (tempo ref Dgq7 dan R13, audit-e/out/bgm.json); level bar = median RMS 0,1 dtk dalam satu bar (metode audit-e/analisa4.py); kontur makro = rata-rata bergerak 8 dtk (~3 bar); novelty spektral +-4 dtk (~1,5 bar) pada log-mel 40 pita yang dinormalkan per frame (kebal level); lantai = maks - 60 dB (lantai deteksi E §2.1)"
+    }
+  }
+}

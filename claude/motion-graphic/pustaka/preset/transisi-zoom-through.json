@@ -1,0 +1,159 @@
+{
+ "id": "transisi-zoom-through",
+ "nama": "Zoom-through objek (C05)",
+ "kategori": "transisi",
+ "fungsi": "Dolly menembus objek di pusat bingkai dengan ease-in ekspo, potong di puncak; adegan berikut berlatar warna objek dan isinya mendarat 0,3 dtk.",
+ "kapan": [
+  "masuk ke huruf, ikon, kartu, angka",
+  "benda berima antar adegan",
+  "footage -> segmen motion graphic"
+ ],
+ "jangan": [
+  "zoom preset generik tanpa objek tujuan",
+  "objek di pinggir bingkai (rig berporos di pusat; pindahkan objek ke pusat dulu)"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage",
+  "motion_graphic"
+ ],
+ "parameter": {
+  "mulai": {
+   "tipe": "angka",
+   "default": 1.0,
+   "arti": "Awal zoom (dtk komposisi)",
+   "rentang": [
+    0,
+    2.5
+   ]
+  },
+  "durasi": {
+   "tipe": "angka",
+   "default": 0.45,
+   "arti": "Lama zoom sampai potong (dtk; C05 0,3-0,6)",
+   "rentang": [
+    0.3,
+    0.6
+   ],
+   "sumber_angka": "spec/kamera-preset.json#C05.durasi"
+  },
+  "zoom": {
+   "tipe": "angka",
+   "default": 9,
+   "arti": "Zoom di frame potong (C05 2-15)",
+   "rentang": [
+    2,
+    15
+   ],
+   "sumber_angka": "spec/kamera-preset.json#C05.zoom"
+  },
+  "footage": {
+   "tipe": "media",
+   "default": "assets/footage.svg",
+   "arti": "Adegan A (footage)"
+  },
+  "objek_teks": {
+   "tipe": "teks",
+   "default": "1",
+   "arti": "Isi objek yang ditembus (kata/angka/ikon teks)"
+  },
+  "objek_ukuran": {
+   "tipe": "angka",
+   "default": 22,
+   "arti": "Diameter objek (% tinggi)",
+   "rentang": [
+    8,
+    50
+   ]
+  },
+  "warna_objek": {
+   "tipe": "warna",
+   "default": "#E7F331",
+   "arti": "Warna objek = warna latar adegan B (C05)",
+   "sumber_angka": "spec/kamera-preset.json C05: warna latar berikutnya = warna objek"
+  },
+  "tinta": {
+   "tipe": "warna",
+   "default": "#111111",
+   "arti": "Warna tinta di atas objek/latar B"
+  },
+  "judul_b": {
+   "tipe": "teks",
+   "default": "satu alur",
+   "arti": "Teks adegan B"
+  },
+  "huruf": {
+   "tipe": "teks",
+   "default": "Poppins",
+   "arti": "Huruf"
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render (samakan dengan --fps)",
+   "rentang": [
+    12,
+    60
+   ],
+   "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+  }
+ },
+ "keyframe": {
+  "rujuk_kamera": [
+   "C05"
+  ],
+  "satuan_t": "relatif",
+  "catatan": "kunci kamera dibaca dari spec/kamera-preset.json C05 oleh rig; tidak disalin"
+ },
+ "events": [
+  {
+   "kelas": "transisi.zoom_through",
+   "kapan": "frame potong (dari rig)",
+   "sfx": [
+    "riser",
+    "hit"
+   ],
+   "per": "sekali",
+   "catatan": "riser rata-akhir ke frame potong + hit pendaratan (sfx-kelas bagian_izin)"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/transisi-zoom-through/index.html",
+   "status": "jalan",
+   "asal": "native"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native",
+   "pemakaian": "rig Remotion paket I2 dengan C05; adegan B dirakit proyek"
+  }
+ },
+ "demo": {
+  "mp4": "pustaka/demo/transisi-zoom-through.mp4",
+  "strip": "pustaka/demo/transisi-zoom-through-strip.jpg",
+  "events": "pustaka/demo/transisi-zoom-through.events.json",
+  "dibuat": "2026-12-10",
+  "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+  "log": "pustaka/bukti/demo/transisi-zoom-through.log",
+  "md5_mp4": "58902a312f3a9be9e3e3c36017e4c2fe"
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C05"
+  },
+  {
+   "jenis": "vault",
+   "rujukan": "cookbook/_vault/01-camera-and-transitions"
+  },
+  {
+   "jenis": "referensi",
+   "rujukan": "rel zoom-through (D a5)"
+  }
+ ],
+ "status": "siap",
+ "tingkat_jadi": 75,
+ "asal": "native"
+}

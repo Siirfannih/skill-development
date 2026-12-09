@@ -1,0 +1,9 @@
+{
+  "versi": 1,
+  "_sumber": "Keluhan Irfan atas R12/R13 sebagaimana dicatat di audit-claude-2026-12-10: E-sound-transisi.md §3.5 (flash 36,2 dtk) dan C-hasil-video.md §7 (frame diam 1:34-1:46, teks kecil 1:24-1:32). Fixture uji G12; bukan data proyek.",
+  "keluhan": [
+    {"id": "K01", "t": 36.2, "teks": "flash putih tiba-tiba, terasa seperti glitch", "dari": "Irfan", "rentang_dtk": 0.5},
+    {"id": "K02", "t": 95.0, "teks": "frame diam lama tanpa gerak kamera (1:34-1:46)", "dari": "Irfan", "rentang_dtk": 0.5},
+    {"id": "K03", "t": 88.0, "teks": "teks/UI kecil di pojok tidak terbaca di HP (1:24-1:32)", "dari": "Irfan", "rentang_dtk": 0.5}
+  ]
+}

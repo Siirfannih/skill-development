@@ -1,0 +1,535 @@
+{
+  "$schema": "schema/kamera.schema.json",
+  "versi": 1,
+  "_tentang": "Gerak kamera C01-C10 dari V1 references/kamera-gerak.md §Camera moves, sebagai keyframe netral. Dikompilasi oleh adaptor/inti/kamera_inti.js ke timeline GSAP (adaptor/hyperframes/kamera.js) atau dibaca per frame (adaptor/remotion/Kamera.tsx). Angka V1 ditulis pada 30 fps; di sini dikonversi ke detik (f/30) supaya bebas fps. Model kamera = kamera dua simpul After Effects (posisi + Point of Interest, lensa mm, depth of field); lihat blok `rig` dan references/kamera.md.",
+  "_satuan": {
+    "t": "posisi kunci 0..1 terhadap durasi gerak (bebas fps)",
+    "x": "TRUCK: POI dan kamera bergeser bersama, kelipatan lebar frame (+ = ke kanan); ditambahkan ke keadaan saat gerak mulai",
+    "y": "PEDESTAL: POI dan kamera bergeser bersama, kelipatan tinggi frame (+ = turun); ditambahkan",
+    "zoom": "DOLLY: jarak kamera ke POI dibagi nilai ini (zoom 1,15 = POI tampil 15 % lebih besar; lapis dekat membesar lebih cepat = parallax); dikalikan, interpolasi log",
+    "rotX": "ORBIT naik-turun mengitari POI, derajat (+ = kamera naik, melihat dari atas); ditambahkan",
+    "rotY": "ORBIT kiri-kanan mengitari POI, derajat (+ = kamera bergerak ke kanan); ditambahkan",
+    "roll": "putar bidang layar, derajat (+ = isi berputar searah jarum jam); ditambahkan",
+    "ease": "nama kurva di spec/kurva.json untuk segmen yang BERAKHIR di kunci ini (konvensi toolkit/kamera/camera25d.js)",
+    "lompat": "true: nilai kunci dipasang seketika (tanpa interpolasi) = potong",
+    "potong": "true: frame ini adalah titik potong adegan (event transisi)",
+    "nilai string": "'$nama', '-$nama', '$nama*0.5' = parameter preset (lihat 'parameter')",
+    "z": "rig maju/mundur sepanjang sumbu dunia, px koordinat AE (+ = menjauh dari penonton); ditambahkan",
+    "pan": "PAN: kamera diam, arah pandang berputar ke kanan (+), derajat; ditambahkan",
+    "tilt": "TILT: kamera diam, arah pandang berputar ke atas (+), derajat; ditambahkan",
+    "lensa": "panjang fokus lensa, mm, NILAI MUTLAK (rack zoom = ganti lensa saat kamera diam); interpolasi log",
+    "fokus": "jarak fokus dari kamera, px, NILAI MUTLAK (rack focus); bawaan = jarak ke POI",
+    "bukaan": "Aperture AE dalam px, NILAI MUTLAK; 0 = depth of field mati",
+    "blur": "Blur Level AE, %, NILAI MUTLAK (bawaan 100)"
+  },
+  "preset": {
+    "C01": {
+      "nama": "zoom_mikro_kata_kunci",
+      "gerak": "micro zoom pada kata kunci, mulai di kata itu",
+      "kapan": "hampir tiap shot; menandai kata yang diucapkan",
+      "durasi_dtk": {
+        "min": 0.433,
+        "maks": 0.833,
+        "bawaan": 0.6
+      },
+      "parameter": {
+        "zoom": {
+          "min": 1.04,
+          "maks": 1.16,
+          "bawaan": 1.08
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1,
+          "zoom": "$zoom",
+          "ease": "land"
+        }
+      ],
+      "kelas_event": "kamera.push_halus",
+      "sumber": "V1 C01: 1.04-1.16x selama 13-25 f"
+    },
+    "C02": {
+      "nama": "push_in",
+      "gerak": "dorong masuk pelan",
+      "kapan": "membangun tegangan; shot > 2 dtk yang butuh hidup",
+      "durasi_dtk": {
+        "min": 1.0,
+        "maks": 2.0,
+        "bawaan": 1.5
+      },
+      "parameter": {
+        "zoom": {
+          "min": 1.05,
+          "maks": 1.15,
+          "bawaan": 1.15
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1,
+          "zoom": "$zoom",
+          "ease": "heavy"
+        }
+      ],
+      "kelas_event": "kamera.push_halus",
+      "sumber": "V1 C02: 100->115 % selama 1-2 dtk. Batas bawah 1.05 = asumsi (V1 hanya memberi 115 %)"
+    },
+    "C03": {
+      "nama": "push_through_layar",
+      "gerak": "dorong menembus layar/jendela, potong di kecepatan puncak",
+      "kapan": "masuk ke UI atau layar di dalam adegan",
+      "durasi_dtk": {
+        "min": 0.4,
+        "maks": 0.467,
+        "bawaan": 0.433
+      },
+      "parameter": {
+        "zoom": {
+          "min": 2.5,
+          "maks": 3.5,
+          "bawaan": 3.0
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1,
+          "zoom": "$zoom",
+          "ease": "keluar",
+          "potong": true
+        }
+      ],
+      "blur": {
+        "f30_terakhir": [
+          2,
+          3
+        ],
+        "catatan": "blur hanya 2-3 frame terakhir; di HyperFrames lewat motion blur halaman (render --page-motion-blur), bukan filter CSS pada footage"
+      },
+      "kelas_event": "transisi.zoom_through",
+      "sumber": "V1 C03: +-3x selama +-12-14 f, ease-in kuat, potong di kecepatan puncak"
+    },
+    "C04": {
+      "nama": "jahitan_kecepatan_puncak",
+      "gerak": "keluar ease-in, ganti adegan di frame tercepat, mendarat expo-out tanpa overshoot",
+      "kapan": "menyambung dua adegan 2D",
+      "durasi_dtk": {
+        "min": 1.0,
+        "maks": 1.267,
+        "bawaan": 1.133
+      },
+      "parameter": {
+        "jarak": {
+          "min": 0.5,
+          "maks": 1.2,
+          "bawaan": 1.0
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "x": 0
+        },
+        {
+          "t": 0.412,
+          "x": "$jarak",
+          "ease": "keluar",
+          "potong": true
+        },
+        {
+          "t": 0.412,
+          "x": "-$jarak",
+          "lompat": true
+        },
+        {
+          "t": 1,
+          "x": 0,
+          "ease": "masuk"
+        }
+      ],
+      "kelas_event": "transisi.gerak",
+      "sumber": "V1 C04: keluar 12-16 f -> potong -> mendarat 18-22 f (t potong = 14/34). Jarak tidak diberi V1: 0.5-1.2 lebar frame = asumsi, batas atas dari C07"
+    },
+    "C05": {
+      "nama": "zoom_through_objek",
+      "gerak": "zoom menembus objek; warna latar berikutnya = warna objek",
+      "kapan": "masuk ke huruf, ikon, kartu",
+      "durasi_dtk": {
+        "min": 0.3,
+        "maks": 0.6,
+        "bawaan": 0.45
+      },
+      "parameter": {
+        "zoom": {
+          "min": 2.0,
+          "maks": 15.0,
+          "bawaan": 2.0
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1,
+          "zoom": "$zoom",
+          "ease": "keluar",
+          "potong": true
+        }
+      ],
+      "kelas_event": "transisi.zoom_through",
+      "sumber": "V1 C05: +-2x (atau 100->1500 %) selama 9-18 f, expo ease-in"
+    },
+    "C06": {
+      "nama": "reveal_out",
+      "gerak": "mundur dari detail ke konteks, lalu tahan",
+      "kapan": "detail -> konteks",
+      "durasi_dtk": {
+        "min": 1.8,
+        "maks": 2.2,
+        "bawaan": 2.0
+      },
+      "tahan_setelah_dtk": 4.0,
+      "parameter": {
+        "zoom": {
+          "min": 3.0,
+          "maks": 4.0,
+          "bawaan": 3.5
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "zoom": "$zoom",
+          "lompat": true
+        },
+        {
+          "t": 1,
+          "zoom": 1,
+          "ease": "reveal_out"
+        }
+      ],
+      "kelas_event": "kamera.push_halus",
+      "sumber": "V1 C06: 3-4x selama +-60 f (9 f percepat, 50 f perlambat), tahan >= 4 dtk. Rentang durasi +-0,2 dtk = asumsi dari tanda +-"
+    },
+    "C07": {
+      "nama": "whip_pan",
+      "gerak": "sentak menyamping, potong di dalam blur, mendarat keras dengan roll yang mengendap",
+      "kapan": "energi naik, ganti topik",
+      "durasi_dtk": {
+        "min": 0.1,
+        "maks": 0.333,
+        "bawaan": 0.25
+      },
+      "parameter": {
+        "jarak": {
+          "min": 1.2,
+          "maks": 1.2,
+          "bawaan": 1.2
+        },
+        "roll": {
+          "min": 5,
+          "maks": 8,
+          "bawaan": 6
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "x": 0,
+          "roll": 0
+        },
+        {
+          "t": 0.5,
+          "x": "$jarak*0.5",
+          "ease": "keluar",
+          "potong": true
+        },
+        {
+          "t": 0.5,
+          "x": "-$jarak*0.5",
+          "roll": "$roll",
+          "lompat": true
+        },
+        {
+          "t": 1,
+          "x": 0,
+          "roll": 0,
+          "ease": "masuk"
+        }
+      ],
+      "blur": {
+        "f30_sekitar_potong": [
+          2,
+          4
+        ],
+        "catatan": "blur searah memuncak 2-4 f di sekitar potong"
+      },
+      "kelas_event": "transisi.gerak",
+      "sumber": "V1 C07: +-1.2x lebar frame selama 3-10 f, roll mengendap 5-8 derajat, pendaratan keras"
+    },
+    "C08": {
+      "nama": "truk_lateral_daftar",
+      "gerak": "geser menyamping kecepatan tetap, satu butir per kata VO",
+      "kapan": "daftar >= 4 butir",
+      "durasi_dtk": {
+        "min": null,
+        "maks": null,
+        "bawaan": null,
+        "catatan": "durasi = rentang kata VO butir pertama..terakhir; wajib diberi pemanggil"
+      },
+      "parameter": {
+        "jarak": {
+          "min": null,
+          "maks": null,
+          "bawaan": null,
+          "catatan": "jarak = lebar baris daftar (lebar frame), wajib diberi pemanggil"
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "x": 0
+        },
+        {
+          "t": 1,
+          "x": "$jarak",
+          "ease": "linear"
+        }
+      ],
+      "kelas_event": "kamera.drift",
+      "sumber": "V1 C08: kecepatan tetap, satu butir per kata VO"
+    },
+    "C09": {
+      "nama": "snap_punch_kamu",
+      "gerak": "punch-in cepat lalu kembali",
+      "kapan": "menyapa penonton ('kamu')",
+      "durasi_dtk": {
+        "min": 0.267,
+        "maks": 0.267,
+        "bawaan": 0.267
+      },
+      "parameter": {
+        "zoom": {
+          "min": 1.8,
+          "maks": 1.8,
+          "bawaan": 1.8
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 0.5,
+          "zoom": "$zoom",
+          "ease": "masuk"
+        },
+        {
+          "t": 1,
+          "zoom": 1,
+          "ease": "whip"
+        }
+      ],
+      "kelas_event": "kamera.punch",
+      "sumber": "V1 C09: 1.8x selama 4 f, kembali 4 f"
+    },
+    "C10": {
+      "nama": "jatuh_mengendap",
+      "gerak": "adegan baru jatuh vertikal dan mengendap, roll ikut meluruh",
+      "kapan": "adegan baru jatuh ke tempatnya",
+      "durasi_dtk": {
+        "min": 1.333,
+        "maks": 1.333,
+        "bawaan": 1.333
+      },
+      "parameter": {
+        "jatuh": {
+          "min": 0.1,
+          "maks": 0.3,
+          "bawaan": 0.15
+        },
+        "roll": {
+          "min": 0,
+          "maks": 6,
+          "bawaan": 4
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "y": "$jatuh",
+          "roll": "$roll",
+          "lompat": true
+        },
+        {
+          "t": 1,
+          "y": 0,
+          "roll": 0,
+          "ease": "pegas_default"
+        }
+      ],
+      "kelas_event": "transisi.gerak",
+      "sumber": "V1 C10: masuk vertikal meluruh selama 40 f + roll <= 6 derajat meluruh. Jarak jatuh 0.1-0.3 tinggi frame = asumsi (V1 tidak memberi angka)"
+    },
+    "C19": {
+      "nama": "drift_napas",
+      "gerak": "napas kamera saat tahan: skala 1-3 % pelan",
+      "kapan": "tahan > 1 dtk yang alasannya ada di peta beat (elemen yang dibaca tetap diam; kamera yang bernapas)",
+      "durasi_dtk": {
+        "min": 0.6,
+        "maks": null,
+        "bawaan": null,
+        "catatan": "durasi = panjang tahan; wajib diberi pemanggil"
+      },
+      "parameter": {
+        "zoom": {
+          "min": 1.01,
+          "maks": 1.03,
+          "bawaan": 1.02
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "zoom": 1
+        },
+        {
+          "t": 1,
+          "zoom": "$zoom",
+          "ease": "drift"
+        }
+      ],
+      "kelas_event": "kamera.drift",
+      "sumber": "V1 C19: 1-3 % skala atau rotasi/orbit pelan saat tahan; E §6.3 kamera.drift > 0,6 dtk tidak berbunyi"
+    },
+    "L01": {
+      "nama": "orbit",
+      "gerak": "kamera mengitari POI; subjek tetap di tengah, latar dan depan bergeser berlawanan",
+      "kapan": "memperkenalkan objek/UI sebagai benda di ruang; tahan panjang yang butuh hidup tanpa memotong",
+      "durasi_dtk": {
+        "min": 2.0,
+        "maks": 8.0,
+        "bawaan": 5.0
+      },
+      "parameter": {
+        "sudut": {
+          "min": -40,
+          "maks": 40,
+          "bawaan": 15,
+          "catatan": "asumsi: di atas ~40 derajat sisi lapis datar mulai terlihat"
+        }
+      },
+      "kunci": [
+        {
+          "t": 0,
+          "rotY": 0
+        },
+        {
+          "t": 1,
+          "rotY": "$sudut",
+          "ease": "wind"
+        }
+      ],
+      "kelas_event": "kamera.drift",
+      "sumber": "After Effects Orbit Camera tool (two-node camera mengitari Point of Interest). Rentang = asumsi I2"
+    },
+    "L02": {
+      "nama": "rack_fokus",
+      "gerak": "bidang fokus pindah dari satu kedalaman ke kedalaman lain",
+      "kapan": "memindahkan perhatian antar lapis tanpa memotong (teks depan -> subjek -> latar)",
+      "durasi_dtk": {
+        "min": 0.4,
+        "maks": 2.0,
+        "bawaan": 1.0
+      },
+      "parameter": {
+        "fokus": {
+          "min": null,
+          "maks": null,
+          "bawaan": null,
+          "catatan": "px jarak dari kamera ke bidang yang ingin tajam (kedalaman D lapis, infoLapis)"
+        }
+      },
+      "kunci": [
+        {
+          "t": 0
+        },
+        {
+          "t": 1,
+          "fokus": "$fokus",
+          "ease": "wind"
+        }
+      ],
+      "kelas_event": "kamera.drift",
+      "sumber": "After Effects Depth of Field: Focus Distance dikeyframe (rack focus). Rentang durasi = asumsi I2"
+    },
+    "L03": {
+      "nama": "rack_zoom",
+      "gerak": "ganti lensa saat kamera diam: bingkai menyempit/melebar, perspektif ikut berubah",
+      "kapan": "penekanan optik tanpa dolly; dipasangkan dengan dolly berlawanan untuk efek vertigo",
+      "durasi_dtk": {
+        "min": 0.3,
+        "maks": 3.0,
+        "bawaan": 0.8
+      },
+      "parameter": {
+        "lensa": {
+          "min": 15,
+          "maks": 200,
+          "bawaan": null,
+          "catatan": "mm tujuan"
+        }
+      },
+      "kunci": [
+        {
+          "t": 0
+        },
+        {
+          "t": 1,
+          "lensa": "$lensa",
+          "ease": "heavy"
+        }
+      ],
+      "kelas_event": "kamera.push_halus",
+      "sumber": "After Effects Camera Settings: Focal Length/Zoom dikeyframe. Rentang 15-200 mm = preset AE"
+    }
+  },
+  "rig": {
+    "_tentang": "Parameter kamera netral, setara panel Camera Settings After Effects. Dibaca adaptor/inti/kamera_inti.js (rigDari).",
+    "film_mm": 36,
+    "film_sumber": "After Effects Camera Settings: Film Size bawaan 36 mm, diukur horizontal",
+    "lensa_mm_bawaan": 50,
+    "lensa_preset_mm": [
+      15,
+      20,
+      24,
+      35,
+      50,
+      80,
+      135
+    ],
+    "lensa_sumber": "preset kamera After Effects (15, 20, 24, 35, 50, 80, 135 mm); AoV = 2 atan(film/2/lensa), zoom px = (lebar/2)/tan(AoV/2)",
+    "dof": {
+      "blur_maks_px": 20,
+      "blur_min_px": 0.15,
+      "status": "asumsi: batas blur layar supaya render Chrome tidak berat dan hasil tetap terbaca; di bawah blur_min_px dianggap tajam. Rumus blur = Blur Level/100 * Aperture * |D - fokus| / D (pendekatan lingkaran kabur lensa tipis yang dipakai AE)"
+    },
+    "dekat_min": 0.05,
+    "dekat_status": "asumsi: lapis dengan kedalaman < 0,05 x zoom_px disembunyikan (di belakang/menempel lensa, mencegah lapis terbalik)"
+  }
+}

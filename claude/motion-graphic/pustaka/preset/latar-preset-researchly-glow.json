@@ -1,0 +1,22 @@
+{
+ "id": "latar-preset-researchly-glow",
+ "nama": "Preset latar researchly-glow",
+ "kategori": "latar",
+ "fungsi": "Nilai bernama untuk toolkit/latar (warna, core, ambient) siap pakai.",
+ "kapan": [
+  "latar MG yang sudah disetujui proyek sebelumnya"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {},
+ "sumber": [
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/presets/researchly-glow.json"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 40,
+ "asal": "inventaris",
+ "catatan": "Data, bukan kode. Dipakai oleh latar-light-wave/latar-generative-zona."
+}

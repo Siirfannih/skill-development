@@ -17,4 +17,4 @@ vault: [../_vault/05-sfx-and-audio-mapping/94-vacuum-before-hit-logo-sting.md, .
 - **Anti-Pattern:** Menghantam logo/pivot tanpa menyisakan ruang vakum sebelumnya, menumpuk 5 impact sama keras dalam 15 dtk, atau memutus ekor musik/SFX dengan crossfade di dalam `<Sequence>` terpisah.
 - **Invariant:** Tarik napas vakum (`0,35–0,45 dtk` pengosongan musik/bed) + riser/suction menjelang pivot, lalu jatuhkan 1 peak tier-1 (`impact` + chime) tepat di frame 1 reveal; pasang semua `<Audio>` di satu bus global luar `<Sequence>` adegan.
 - **Primitives/Ref:** `SmoothAudioClip.tsx`, `scripts/juri/audio_bus_check.py`, `scripts/audio/sfx_potong.py`. · Vault: `../_vault/05-sfx-and-audio-mapping/94-vacuum-before-hit-logo-sting.md` · `../_vault/05-sfx-and-audio-mapping/23-sonic-event-hierarchy.md`
-- **Gate:** `audio_bus_check.py` + `sfx_potong.py --laporan` + `audio_phone.py --gate` PASS.
+- **Gate:** `audio_bus_check.py` + `sfx_potong.py --laporan` PASS; meteran `scripts/gerbang/g01_g10_audio.py` G3/G4 (hit terdengar dan menonjol) dibaca.

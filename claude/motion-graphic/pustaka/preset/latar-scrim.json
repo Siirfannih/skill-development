@@ -1,0 +1,33 @@
+{
+ "id": "latar-scrim",
+ "nama": "Scrim (peredam gambar)",
+ "kategori": "latar",
+ "fungsi": "Lapisan peredam gradien di atas footage supaya teks terbaca.",
+ "kapan": [
+  "tekstur ramai di belakang teks (buku-editor bab 3, TKS-17)"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/tekstur/Scrim.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/tekstur/Scrim.tsx"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 50,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/Scrim.json"
+ },
+ "catatan": "Tanpa event (tidak bergerak)."
+}

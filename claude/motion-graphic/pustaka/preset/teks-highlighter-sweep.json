@@ -1,0 +1,95 @@
+{
+ "id": "teks-highlighter-sweep",
+ "nama": "Highlighter sweep",
+ "kategori": "aksen",
+ "fungsi": "Sapuan stabilo di belakang frasa (HighlighterSweep).",
+ "kapan": [
+  "menandai frasa di blok teks (kartu 48, 92)"
+ ],
+ "parameter": {
+  "text": {
+   "tipe": "teks",
+   "default": "Edit video jadi lebih cepat",
+   "arti": "Teks"
+  },
+  "size": {
+   "tipe": "angka",
+   "default": 11,
+   "arti": "Ukuran teks (% sisi pendek)",
+   "rentang": [
+    3,
+    30
+   ]
+  },
+  "fontFamily": {
+   "tipe": "pilihan",
+   "default": "Inter",
+   "arti": "Huruf",
+   "pilihan": [
+    "Inter",
+    "Poppins",
+    "Montserrat",
+    "Outfit",
+    "Playfair Display",
+    "EB Garamond"
+   ]
+  },
+  "ink": {
+   "tipe": "warna",
+   "default": "#111111",
+   "arti": "Warna teks"
+  },
+  "highlight": {
+   "tipe": "teks",
+   "default": "lebih cepat",
+   "arti": "Frasa yang disorot"
+  },
+  "accent": {
+   "tipe": "warna",
+   "default": "#D4D4D4",
+   "arti": "Warna sorot"
+  },
+  "background": {
+   "tipe": "warna",
+   "default": "#00000000",
+   "arti": "Latar"
+  }
+ },
+ "events": [
+  {
+   "kelas": "teks.blok_muncul",
+   "kapan": "sapuan mulai",
+   "sfx": [
+    "tick"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pabrik/hyperframes/text-highlighter/index.html",
+   "status": "belum-diuji",
+   "asal": "pabrik",
+   "pemakaian": "template Canvas lama: belum memasang data-mg-kelas/data-mg-segmen dan FPS 30 terkunci; port ke kontrak pustaka sebelum dipakai"
+  },
+  "remotion": {
+   "path": "scripts/remotion/ae-primitives/teks/HighlighterSweep.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "ae-primitives",
+   "rujukan": "scripts/remotion/ae-primitives/teks/HighlighterSweep.tsx"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 50,
+ "asal": "inventaris",
+ "r2h_lint": {
+  "blocker": 0,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/HighlighterSweep.json"
+ },
+ "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Port lama, belum diverifikasi diff."
+}

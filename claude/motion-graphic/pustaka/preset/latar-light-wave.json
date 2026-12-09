@@ -1,0 +1,32 @@
+{
+ "id": "latar-light-wave",
+ "nama": "Light wave background",
+ "kategori": "latar",
+ "fungsi": "Shader GLSL: ambient wash + core di luar frame, falloff Gaussian, grain <= 0,02.",
+ "kapan": [
+  "latar MG bila REF-SPEC/brief memintanya (toolkit/README.md aturan 2: bawaan mati)"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {
+  "remotion": {
+   "path": "toolkit/latar/LightWaveBg.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/LightWaveBg.tsx"
+  },
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/light-wave-bg.js"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 50,
+ "asal": "inventaris",
+ "catatan": "Kembaran JS (toolkit/latar/light-wave-bg.js) deterministik berparameter frame: bisa masuk HyperFrames level Hosted (skill r2h). Tanpa event."
+}

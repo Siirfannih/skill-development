@@ -1,0 +1,69 @@
+{
+ "id": "kamera-c06-reveal-out",
+ "nama": "C06 reveal out",
+ "kategori": "kamera",
+ "fungsi": "mundur dari detail ke konteks, lalu tahan (rig kamera I2).",
+ "kapan": [
+  "detail -> konteks"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 2.0,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#C06.durasi",
+   "rentang": [
+    1.8,
+    2.2
+   ]
+  },
+  "zoom": {
+   "tipe": "angka",
+   "default": 3.5,
+   "arti": "zoom",
+   "sumber_angka": "spec/kamera-preset.json#C06.zoom",
+   "rentang": [
+    3.0,
+    4.0
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "kamera.push_halus",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak",
+   "sfx": [
+    "swell"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C06\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C06"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "C06"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C06: 3-4x selama +-60 f (9 f percepat, 50 f perlambat), tahan >= 4 dtk. Rentang durasi +-0,2 dtk = asumsi dari tanda +-"
+}

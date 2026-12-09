@@ -258,28 +258,60 @@ class RenderShDibunuhKeras(Dasar):
         self.assertTrue(tunggu(lambda: not list((self.p / "qc/.tmp").iterdir()), 15), "temp job tidak dihapus")
 
 
-class GerbangFinalInformasi(Dasar):
+class GerbangFinalUkur(Dasar):
+    """Paket I2 (10 Des 2026): gerbang render = alat ukur. Butir di luar target dicetak "UKUR DI LUAR TARGET" dan dicatat di
+    qc/ukur_render.jsonl (bukan "informasi" yang hilang); satu-satunya pemblokir penyerahan = mode `serah` (serah_gate.py)."""
     def final(self, ketat):
         (self.p / "audio").mkdir(); (self.p / "audio/ORDER.json").write_text("{}")
         env = {"PYTHON": os.sys.executable, "FINAL_MAKS_DTK": "30", **({"KETAT": "1"} if ketat else {})}
         return self.render("final", "Komp", str(self.p / "out.mp4"), env=env, timeout=120)
 
-    def test_audio_order_gagal_hanya_informasi_tanpa_ketat(self):
+    def test_audio_order_di_luar_target_dicatat_dan_belum_diserahkan(self):
         if subprocess.run(["flock", "-n", GLOBAL_LOCK, "true"]).returncode != 0:
             self.skipTest("kunci render global sedang dipegang proses lain")
         r = self.final(False); out = r.stdout + r.stderr
-        self.assertIn("GAGAL gerbang audio", out); self.assertIn("informasi, bukan putusan", out)
-        self.assertIn("final ", out)
-        # gerbang final setelah render = informasi untuk penilai LLM (6 Des 2026): temuan dicetak, keluar 0 tanpa KETAT
-        self.assertIn("GERBANG FINAL: GAGAL", out); self.assertIn("nyatakan di REF-SPEC", out); self.assertEqual(r.returncode, 0, out)
+        self.assertIn("UKUR DI LUAR TARGET: gerbang audio", out); self.assertNotIn("informasi", out)
+        self.assertIn("final ", out); self.assertIn("UKUR gerbang final: DI LUAR TARGET", out)
+        self.assertIn("BELUM DISERAHKAN", out); self.assertIn("serah", out); self.assertEqual(r.returncode, 0, out)
+        ukur = [json.loads(x) for x in (self.p / "qc/ukur_render.jsonl").read_text().splitlines()]
+        self.assertTrue(ukur and all(u["dalam_target"] is False for u in ukur), ukur)
+        self.assertTrue(any("gerbang audio" in u["butir"] for u in ukur))
+
+    def test_ringkasan_ukur_putaran_ini_dilampirkan_serah_gate(self):
+        # F003 audit agy 10 Des: serah_gate --buat dulu hanya mencari ukur_*.json, sedangkan render.sh hanya menulis
+        # ukur_render.jsonl -> temuan hilang dari manifest; melampirkan .jsonl membuat serah_gate crash (Extra data).
+        if subprocess.run(["flock", "-n", GLOBAL_LOCK, "true"]).returncode != 0:
+            self.skipTest("kunci render global sedang dipegang proses lain")
+        (self.p / "qc").mkdir(exist_ok=True)
+        (self.p / "qc/ukur_render.jsonl").write_text(json.dumps({"putaran": "lama", "butir": "putaran lama", "dalam_target": False}) + "\n")
+        (self.p / "out.mp4").write_bytes(b"render-palsu" * 64); time.sleep(1.1)
+        r = self.final(False); out = r.stdout + r.stderr
+        self.assertEqual(r.returncode, 0, out)
+        ring = json.loads((self.p / "qc/ukur_render.json").read_text())
+        self.assertEqual(ring["alat"], "render"); self.assertIs(ring["dalam_target"], False)
+        self.assertTrue(any("gerbang audio" in b for b in ring["butir"]), ring)
+        self.assertNotIn("putaran lama", ring["butir"])  # hanya butir putaran ini
+        sg = str(REPO / "claude/motion-graphic/scripts/gerbang/serah_gate.py")
+        r = subprocess.run(["python3", sg, str(self.p / "out.mp4"), "--buat", "--proyek", str(self.p)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        man = json.loads((self.p / "qc/bukti-indera.json").read_text())
+        self.assertIn("render", [u["alat"] for u in man["ukur"]])
+        r = subprocess.run(["python3", sg, str(self.p / "out.mp4")], capture_output=True, text=True); out = r.stdout + r.stderr
+        self.assertNotIn("Traceback", out); self.assertIn("ukur render: DI LUAR TARGET", out)
+        self.assertIn("SERAH: DITOLAK", out)  # bukti tonton/dengar belum ada: angka ukur saja tidak cukup untuk serah
 
     def test_ketat_menolak(self):
         r = self.final(True); out = r.stdout + r.stderr
-        self.assertEqual(r.returncode, 1, out); self.assertIn("Render penuh ditolak (KETAT=1)", out)
+        self.assertEqual(r.returncode, 1, out); self.assertIn("Render penuh ditolak (KETAT=1, pilihan editor)", out)
 
     def test_folder_audio_tidak_ada_tetap_keluar_keras(self):
         r = self.render("final", "Komp", str(self.p / "out.mp4"), env={"PYTHON": os.sys.executable})
         self.assertEqual(r.returncode, 1); self.assertIn("gerbang audio", r.stdout + r.stderr)
+
+    def test_serah_tanpa_manifest_ditolak(self):
+        (self.p / "out.mp4").write_bytes(b"x" * 64)
+        r = self.render("serah", str(self.p / "out.mp4")); out = r.stdout + r.stderr
+        self.assertNotEqual(r.returncode, 0, out); self.assertIn("serah", (self.p / "qc/render.log").read_text())
 
 
 class Perkakas(unittest.TestCase):

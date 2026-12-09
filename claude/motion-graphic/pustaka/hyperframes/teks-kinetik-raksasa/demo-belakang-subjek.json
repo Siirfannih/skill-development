@@ -1,0 +1,11 @@
+{
+  "lapis": "belakang-subjek",
+  "kata": "[{\"w\": \"ini\", \"t\": 0.35}, {\"w\": \"bukan\", \"t\": 0.62, \"aksen\": true}, {\"w\": \"soal\", \"t\": 0.98}, {\"w\": \"alat\", \"t\": 1.22}]",
+  "pola_baris": "1,1,2",
+  "x": 38,
+  "y": 11,
+  "ukuran": 9,
+  "skala_aksen": 1.55,
+  "rata": "kiri",
+  "keluar": 3.2
+}

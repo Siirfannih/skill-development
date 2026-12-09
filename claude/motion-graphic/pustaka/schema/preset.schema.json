@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "motion-graphic/pustaka/schema/preset.schema.json",
+  "title": "Pustaka preset motion-graphic (netral engine)",
+  "description": "Satu skema untuk pustaka/preset/<id>.json (satu preset) dan pustaka/INDEX.json (gabungan, dibangun oleh pustaka/indeks.py). Semua path relatif terhadap claude/motion-graphic/. Kelas event dan kelas SFX dicek silang terhadap spec/sfx-kelas.json (paket I1) dan id kamera terhadap spec/kamera-preset.json (paket I2) oleh indeks.py cek dan scripts/tests/test_pustaka.py; skema ini hanya memeriksa bentuk.",
+  "oneOf": [
+    {"$ref": "#/$defs/indeks"},
+    {"$ref": "#/$defs/preset"}
+  ],
+  "$defs": {
+    "path": {"type": "string", "minLength": 1, "pattern": "^[^/~][^\\s]*$", "description": "relatif terhadap claude/motion-graphic/; tanpa spasi"},
+    "indeks": {
+      "type": "object",
+      "required": ["versi", "dibangun_oleh", "jumlah", "preset"],
+      "additionalProperties": false,
+      "properties": {
+        "versi": {"const": 1},
+        "_tentang": {"type": "string"},
+        "dibangun_oleh": {"type": "string"},
+        "jumlah": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "preset": {"type": "array", "items": {"$ref": "#/$defs/preset"}}
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "required": ["tipe", "default", "arti"],
+      "additionalProperties": false,
+      "properties": {
+        "tipe": {"enum": ["angka", "bulat", "teks", "warna", "pilihan", "boolean", "media", "json", "dtk", "frame"]},
+        "default": {},
+        "rentang": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "[min, maks] untuk angka/bulat/dtk/frame"},
+        "pilihan": {"type": "array", "items": {"type": ["string", "number", "boolean"]}, "minItems": 2},
+        "satuan": {"type": "string"},
+        "arti": {"type": "string", "minLength": 3, "description": "apa yang berubah di layar bila nilai ini diubah"},
+        "sumber_angka": {"type": "string", "description": "dari mana default/rentang (D/E/kartu); wajib bila angka diambil dari referensi"},
+        "variabel_hf": {"type": "string", "description": "id data-composition-variables di adaptor HyperFrames bila berbeda dari nama parameter"}
+      }
+    },
+    "kunci": {
+      "type": "object",
+      "required": ["t"],
+      "properties": {
+        "t": {"type": "number", "minimum": 0, "description": "waktu relatif 0..1 terhadap durasi preset (lihat keyframe.satuan_t)"},
+        "ease": {"type": "string", "description": "nama kurva di spec/kurva.json atau 'lompat' (potong 0 frame)"}
+      },
+      "additionalProperties": {"type": ["number", "string", "boolean"]}
+    },
+    "keyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "satuan_t": {"enum": ["relatif", "dtk", "frame@24"]},
+        "rujuk_kamera": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][0-9]{2}$"}, "description": "id di spec/kamera-preset.json; keyframe kamera tidak disalin, dibaca dari sana"},
+        "lintasan": {"type": "object", "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/kunci"}}, "description": "nama elemen -> daftar kunci netral"},
+        "catatan": {"type": "string"}
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["kelas", "kapan"],
+      "additionalProperties": false,
+      "properties": {
+        "kelas": {"type": "string", "pattern": "^(transisi|kamera|teks|objek)\\.[a-z_\\-]+$", "description": "kelas atau alias di spec/sfx-kelas.json kelas_event"},
+        "kapan": {"type": "string", "description": "titik waktu event di dalam preset, mis. 'frame potong', 'onset tiap blok'"},
+        "sfx": {"type": "array", "items": {"type": "string"}, "description": "kelas SFX bawaan; harus anggota sfx/sfx_kata_kunci/bagian_izin kelas itu di spec/sfx-kelas.json"},
+        "per": {"enum": ["sekali", "per_blok", "per_kata", "per_objek", "per_gerak"]},
+        "catatan": {"type": "string"}
+      }
+    },
+    "adaptor": {
+      "type": "object",
+      "required": ["path", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "status": {"enum": ["jalan", "belum-diuji", "rusak", "perlu-port"]},
+        "asal": {"enum": ["native", "port-r2h", "pabrik", "toolkit", "panen"]},
+        "pemakaian": {"type": "string"},
+        "catatan_terjemah": {"$ref": "#/$defs/path", "description": "TRANSLATION_NOTES.md untuk hasil port"}
+      }
+    },
+    "diff": {
+      "type": "object",
+      "required": ["alat", "log"],
+      "additionalProperties": false,
+      "properties": {
+        "alat": {"type": "string"},
+        "asli": {"type": "string", "description": "render asli (Remotion) yang dibandingkan; boleh path di PC"},
+        "ssim_mean": {"type": ["number", "null"]},
+        "ssim_p05": {"type": ["number", "null"]},
+        "lulus": {"type": ["boolean", "null"]},
+        "log": {"type": "string", "description": "summary.json diff di repo, relatif terhadap claude/motion-graphic: pustaka/bukti/diff/<id>.summary.json (pabrik/ke_pustaka.py daftar --diff menyalinnya ke sana)"}
+      }
+    },
+    "demo": {
+      "type": "object",
+      "required": ["mp4", "strip"],
+      "additionalProperties": false,
+      "properties": {
+        "mp4": {"$ref": "#/$defs/path"},
+        "strip": {"$ref": "#/$defs/path"},
+        "events": {"$ref": "#/$defs/path"},
+        "md5_mp4": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "dibuat": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "media_uji": {"type": "string", "description": "isi slot media saat demo (sintetis/footage)"},
+        "log": {"type": "string", "description": "log render demo di repo, relatif terhadap claude/motion-graphic: pustaka/bukti/demo/<id>.log (.bukti/ tidak ikut git; indeks.py cek menolaknya)"}
+      }
+    },
+    "sumber": {
+      "type": "object",
+      "required": ["jenis", "rujukan"],
+      "additionalProperties": false,
+      "properties": {
+        "jenis": {"enum": ["kartu", "vault", "referensi", "proyek", "pabrik", "toolkit", "ae-primitives", "registry-hf", "spec", "audit"]},
+        "rujukan": {"type": "string"},
+        "catatan": {"type": "string"}
+      }
+    },
+    "preset": {
+      "type": "object",
+      "required": ["id", "nama", "kategori", "fungsi", "kapan", "parameter", "events", "adaptor", "sumber", "status", "tingkat_jadi", "asal"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        "nama": {"type": "string", "minLength": 2},
+        "kategori": {"enum": ["transisi", "kamera", "teks", "subtitle", "ui", "latar", "aksen", "sfx-rangkaian"]},
+        "fungsi": {"type": "string", "minLength": 10},
+        "kapan": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "kebutuhan beat yang dijawab preset ini; dipakai indeks.py cari"},
+        "jangan": {"type": "array", "items": {"type": "string"}},
+        "segmen": {"type": "array", "items": {"enum": ["talking_head", "footage", "motion_graphic"]}},
+        "parameter": {"type": "object", "additionalProperties": {"$ref": "#/$defs/parameter"}},
+        "keyframe": {"$ref": "#/$defs/keyframe"},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/event"}, "description": "kosong = preset tidak mengeluarkan event visual berbunyi (wajib dijelaskan di catatan)"},
+        "adaptor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hyperframes": {"$ref": "#/$defs/adaptor"},
+            "remotion": {"$ref": "#/$defs/adaptor"}
+          }
+        },
+        "demo": {"$ref": "#/$defs/demo"},
+        "sumber": {"type": "array", "items": {"$ref": "#/$defs/sumber"}, "minItems": 1},
+        "status": {"enum": ["siap", "kandidat", "perlu-adaptor"], "description": "siap = adaptor HF jalan + demo MP4 + strip + events tervalidasi; kandidat = ada kode tetapi belum lolos semua itu; perlu-adaptor = hanya spec/sumber, atau adaptor hanya Remotion"},
+        "tingkat_jadi": {"type": "integer", "minimum": 0, "maximum": 100, "description": "perkiraan % yang sudah jadi; sisanya = penyesuaian per proyek (isi media, teks, waktu)"},
+        "asal": {"enum": ["native", "port-r2h", "pabrik", "toolkit", "i2-spec", "panen", "inventaris"]},
+        "duplikat": {"type": "array", "items": {"type": "string"}, "description": "id preset lain yang mekaniknya sama; yang dipakai = yang berstatus lebih tinggi"},
+        "pakai_bersama": {"type": "array", "items": {"type": "string"}, "description": "id preset yang biasanya dipasang bersamaan"},
+        "r2h_lint": {"type": "object", "additionalProperties": false, "required": ["blocker", "peringatan", "log"], "properties": {"blocker": {"type": "integer"}, "peringatan": {"type": "integer"}, "log": {"type": "string", "description": "hasil lint r2h di repo, relatif terhadap claude/motion-graphic: pustaka/hyperframes/<id>/r2h-lint.json atau pustaka/bukti/r2h-lint/<Nama>.json (bukan .bukti/)"}}},
+        "diff": {"$ref": "#/$defs/diff"},
+        "catatan": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "siap"}}},
+         "then": {"required": ["demo"], "properties": {"adaptor": {"required": ["hyperframes"]}}}}
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "motion-graphic/spec/schema/events.schema.json",
+  "title": "events.json: daftar event visual (satu-satunya sumber waktu SFX)",
+  "description": "Format netral E §6.2. Diekspor dari timeline engine (resmi: adaptor/<engine>/events_export.*, paket I2), diverifikasi pada render oleh meteran G1. Waktu dalam detik; frame dihitung dengan fps render.",
+  "type": "object",
+  "required": ["fps", "durasi", "segmen", "events"],
+  "additionalProperties": true,
+  "properties": {
+    "fps": {"type": "number", "exclusiveMinimum": 0, "description": "fps timeline; meteran tetap membaca fps dari ffprobe dan menolak bila beda"},
+    "durasi": {"type": "number", "exclusiveMinimum": 0},
+    "sumber_ekspor": {"type": "string", "description": "alat yang menghasilkan berkas ini, mis. adaptor/hyperframes/events_export.js"},
+    "segmen": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["t0", "t1", "jenis"],
+        "properties": {
+          "t0": {"type": "number", "minimum": 0},
+          "t1": {"type": "number", "minimum": 0},
+          "jenis": {"enum": ["talking_head", "footage", "motion_graphic"]},
+          "catatan": {"type": "string"}
+        }
+      }
+    },
+    "struktur": {
+      "type": "object",
+      "description": "Untuk meteran G10 (busur BGM).",
+      "properties": {
+        "babak_batas": {"type": "array", "items": {"type": "number", "minimum": 0}},
+        "engsel": {"type": "array", "items": {"type": "number", "minimum": 0}},
+        "sumber": {"type": "string"}
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "frame", "t", "kelas", "lapis", "wajib_bunyi", "sumber"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "frame": {"type": "integer", "minimum": 0, "description": "frame pertama yang berubah"},
+          "t": {"type": "number", "minimum": 0, "description": "= frame / fps"},
+          "kelas": {"type": "string", "pattern": "^(transisi|kamera|teks|objek)\\.[a-z_\\-]+$", "description": "nama kelas atau alias di spec/sfx-kelas.json"},
+          "lapis": {"enum": ["transisi", "kamera", "teks", "objek"]},
+          "v_max_frame": {"type": "integer", "minimum": 0, "description": "frame kecepatan gerak maksimum (ease-out: awal, ease-in: akhir, inOut: tengah)"},
+          "durasi_gerak": {"type": "number", "minimum": 0},
+          "ease": {"type": "string"},
+          "skala": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "teks": {"type": "string"},
+          "kata_kunci": {"type": "boolean"},
+          "kt_tick": {"enum": ["per-word", "per-blok", "tidak"]},
+          "urutan_grid": {"type": "integer", "minimum": 0},
+          "wajib_bunyi": {"type": "boolean"},
+          "bunyi": {"type": "boolean", "description": "opsional: minta SFX walau tidak wajib (aksen)"},
+          "sumber": {"type": "string", "description": "asal event di timeline, mis. index.html:572"}
+        }
+      }
+    }
+  }
+}

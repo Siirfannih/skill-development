@@ -1,0 +1,79 @@
+{
+ "id": "kamera-c07-whip-pan",
+ "nama": "C07 whip pan",
+ "kategori": "transisi",
+ "fungsi": "sentak menyamping, potong di dalam blur, mendarat keras dengan roll yang mengendap (rig kamera I2).",
+ "kapan": [
+  "energi naik, ganti topik"
+ ],
+ "parameter": {
+  "durasi": {
+   "tipe": "dtk",
+   "default": 0.25,
+   "arti": "lama gerak",
+   "sumber_angka": "spec/kamera-preset.json#C07.durasi",
+   "rentang": [
+    0.1,
+    0.333
+   ]
+  },
+  "jarak": {
+   "tipe": "angka",
+   "default": 1.2,
+   "arti": "jarak",
+   "sumber_angka": "spec/kamera-preset.json#C07.jarak",
+   "rentang": [
+    1.2,
+    1.2
+   ]
+  },
+  "roll": {
+   "tipe": "angka",
+   "default": 6,
+   "arti": "roll",
+   "sumber_angka": "spec/kamera-preset.json#C07.roll",
+   "rentang": [
+    5,
+    8
+   ]
+  }
+ },
+ "events": [
+  {
+   "kelas": "transisi.gerak",
+   "kapan": "frame potong (transisi) atau awal gerak (kamera)",
+   "per": "per_gerak",
+   "sfx": [
+    "whoosh"
+   ]
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "adaptor/hyperframes/kamera.js",
+   "status": "jalan",
+   "asal": "native",
+   "pemakaian": "MGKamera.rig(\"#kam\").gerak(\"C07\", mulai, {durasi, param})"
+  },
+  "remotion": {
+   "path": "adaptor/remotion/Kamera.tsx",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/kamera-preset.json#C07"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 55,
+ "asal": "i2-spec",
+ "keyframe": {
+  "rujuk_kamera": [
+   "C07"
+  ]
+ },
+ "catatan": "Primitif gerak milik paket I2; preset siap yang memakainya: kamera-th-*, transisi-zoom-through, transisi-cut-in-punch, ui-kartu-25d. Sumber: V1 C07: +-1.2x lebar frame selama 3-10 f, roll mengendap 5-8 derajat, pendaratan keras"
+}

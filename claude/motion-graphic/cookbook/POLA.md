@@ -55,7 +55,7 @@ Satu baris per pola di dalam Domain Packs. Buka kartunya untuk detail Invariant,
 
 | ID | Nama pola | Trigger | Kartu |
 |---|---|---|---|
-| A01 | Pilar Suara & Standar Mix Relatif | merancang seluruh lapisan audio dari nol dan menyeimbangkan level SFX, musik, dan VO agar lolos speaker HP | 05-audio-sfx-pacing/A01-five-pillars-and-natural-level.md |
+| A01 | Pilar Suara & Standar Mix Relatif | merancang seluruh lapisan audio dari nol dan menyeimbangkan level SFX, musik, dan VO relatif terhadap referensi | 05-audio-sfx-pacing/A01-five-pillars-and-natural-level.md |
 | A02 | VO Tightening & Music Pacing | memadatkan jeda VO untuk retensi tanpa mempercepat bicara, membersihkan noise, dan memilih musik per babak | 05-audio-sfx-pacing/A02-vo-tightening-and-music-pacing.md |
 | M21 | Change-Marked SFX & Pop Mapping | setiap perubahan visual/gestur/KT memicu bunyi sesuai bentuk gerak; kepadatan SFX invers terhadap bicara | 05-audio-sfx-pacing/M21-change-marked-sfx-and-pop-mapping.md |
 | M22 | Vacuum-Before-Hit Sting & Sonic Bed | pembuka/penutup merek atau pivot gelap→terang butuh hantaman tunggal mahal sesudah jeda vakum | 05-audio-sfx-pacing/M22-vacuum-hit-sting-and-sonic-bed.md |
@@ -78,7 +78,7 @@ Satu baris per pola di dalam Domain Packs. Buka kartunya untuk detail Invariant,
 | Q01 | Pre-Build Gates & Brand Lock | memulai proyek video baru atau beralih dari pra-produksi ke penulisan kode Remotion | 06-qc-and-verification/Q01-prebuild-gates-and-brand-lock.md |
 | Q02 | Visual Balance & 6-Class Fail Catalog | menilai still per beat dan mencegah 6 kelas kesalahan visual yang pernah ditolak pemilik | 06-qc-and-verification/Q02-visual-balance-and-fail-catalog.md |
 | Q03 | Frame Audit 100% (No Sampling) | audit visual menyeluruh setelah adegan tersusun dan sebelum masuk fase SFX/musik maupun render final | 06-qc-and-verification/Q03-frame-audit-no-sampling.md |
-| Q04 | Audio Phone & Stem Gates | verifikasi final seluruh stem VO, SFX, dan musik setelah fase visual lulus dan sebelum MP4 final | 06-qc-and-verification/Q04-audio-phone-and-stem-gates.md |
+| Q04 | Audio Stem Meters | verifikasi final seluruh stem VO, SFX, dan musik setelah fase visual lulus dan sebelum MP4 final | 06-qc-and-verification/Q04-audio-phone-and-stem-gates.md |
 | Q05 | Surgical Revision & Baseline Lock | mengerjakan masukan atau keluhan revisi atas video yang sudah pernah dirender | 06-qc-and-verification/Q05-surgical-revision-diff.md |
 | Q06 | Static Carousel (`vibedesign`) 4-Judge Gates | produksi desain statis carousel Instagram, poster, atau cover berbasis HTML/CSS/SVG → PNG 2× | 06-qc-and-verification/Q06-static-carousel-vibedesign-gates.md |
 | Q07 | Token & Subagent Discipline | mendelegasikan adegan ke worker paralel atau melakukan audit frame/still agar biaya token terkendali | 06-qc-and-verification/Q07-token-and-subagent-discipline.md |

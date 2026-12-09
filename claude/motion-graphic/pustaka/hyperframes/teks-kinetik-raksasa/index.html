@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "kata", "label": "Kata + onset VO (JSON [{w,t,aksen?,u?}], t dtk komposisi; u = ukuran %H khusus)", "type": "string", "default": "[{\"w\": \"aku\", \"t\": 0.40}, {\"w\": \"cuma\", \"t\": 0.62}, {\"w\": \"butuh\", \"t\": 0.88}, {\"w\": \"satu\", \"t\": 1.20, \"aksen\": true}, {\"w\": \"langkah\", \"t\": 1.55}, {\"w\": \"kecil\", \"t\": 1.86}]"},
+  {"id": "pola_baris", "label": "Jumlah kata per baris, dipisah koma (mis. 2,1,1,2)", "type": "string", "default": "2,1,1,2"},
+  {"id": "lapis", "label": "Lapisan", "type": "enum", "options": [{"value": "depan", "label": "di depan footage"}, {"value": "belakang-subjek", "label": "di belakang subjek (butuh matte subjek)"}], "default": "depan"},
+  {"id": "footage", "label": "Footage", "type": "string", "default": "assets/footage.svg"},
+  {"id": "subjek", "label": "Matte subjek: potongan subjek beralpha, sejajar 1:1 dengan footage (PNG/WebM alpha)", "type": "string", "default": "assets/subjek.svg"},
+  {"id": "x", "label": "Kiri tumpukan (% lebar)", "type": "number", "min": 0, "max": 90, "step": 0.5, "default": 7},
+  {"id": "y", "label": "Atas tumpukan (% tinggi)", "type": "number", "min": 0, "max": 90, "step": 0.5, "default": 16},
+  {"id": "rata", "label": "Rata", "type": "enum", "options": [{"value": "zigzag", "label": "zig-zag (sii)"}, {"value": "kiri", "label": "kiri"}, {"value": "kanan", "label": "kanan"}], "default": "zigzag"},
+  {"id": "zigzag", "label": "Geser zig-zag (% lebar)", "type": "number", "min": 0, "max": 20, "step": 0.5, "default": 5},
+  {"id": "ukuran", "label": "Ukuran kata biasa (% tinggi; D E13 5-14)", "type": "number", "min": 5, "max": 14, "step": 0.5, "default": 8},
+  {"id": "skala_aksen", "label": "Kali ukuran kata aksen (D E13 kontras >= 2x)", "type": "number", "min": 1, "max": 3, "step": 0.05, "default": 1.75},
+  {"id": "warna", "label": "Warna kata (D E14 putih)", "type": "color", "default": "#FFFFFF"},
+  {"id": "warna_aksen", "label": "Warna kata aksen (D E14 kuning #E7F331 atau kobalt #013BA2)", "type": "color", "default": "#E7F331"},
+  {"id": "huruf", "label": "Huruf (D E12 sans geometris ExtraBold, mirip Poppins)", "type": "string", "default": "Poppins"},
+  {"id": "tebal", "label": "Ketebalan", "type": "number", "min": 700, "max": 900, "step": 100, "default": 800},
+  {"id": "huruf_kecil", "label": "Huruf kecil", "type": "boolean", "default": true},
+  {"id": "masuk_frame", "label": "Lama masuk (frame; D E10 2-3)", "type": "number", "min": 2, "max": 4, "step": 1, "default": 3},
+  {"id": "geser", "label": "Jarak geser naik (% tinggi)", "type": "number", "min": 0, "max": 6, "step": 0.5, "default": 3},
+  {"id": "blur", "label": "Blur gerak awal (px @1080)", "type": "number", "min": 0, "max": 24, "step": 1, "default": 10},
+  {"id": "offset_frame", "label": "Geser terhadap onset VO (frame; D E9 +-2)", "type": "number", "min": -2, "max": 2, "step": 1, "default": 0},
+  {"id": "keluar", "label": "Waktu keluar hard cut (dtk komposisi)", "type": "number", "min": 0.5, "max": 30, "step": 0.04, "default": 3.4},
+  {"id": "bayangan_opasitas", "label": "Bayangan jatuh lembut (0 = mati; bukan halo)", "type": "number", "min": 0, "max": 0.6, "step": 0.05, "default": 0.35},
+  {"id": "tick_per_kata", "label": "Tick SFX per kata (MG; E 6.3 kt_tick per-word)", "type": "boolean", "default": false},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Teks kinetik raksasa per kata</title>
+    <!-- Preset pustaka: teks-kinetik-raksasa dan teks-kinetik-belakang-subjek (lapis=belakang-subjek).
+         Mekanik sii (D a3, E9-E14): per kata pada onset VO +-2 f, geser naik 2-3 f dengan blur gerak, ease-out tanpa bounce,
+         keluar hard cut; tumpukan zig-zag dekat subjek; sans geometris heavy huruf kecil; 1 kata aksen berwarna, >= 2x.
+         belakang-subjek: urutan lapis footage -> teks -> matte subjek, ketiganya dalam #adegan yang SAMA (satu transform),
+         supaya tidak terjadi "dua orang" (buku-editor bab 6, matte dobel). Kalau dipadu rig kamera, taruh #adegan utuh di satu mg-lapis.
+         Event: tumpukan = 1 teks.blok_muncul (tick) di kata pertama; kata aksen = teks.blok_muncul + data-mg-kata-kunci (pluck).
+         Satu elemen ber-data-mg-kelas = tepat satu tween. Tanpa Math.random/Date.now/timer. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      #adegan, .isi { position: absolute; inset: 0; }
+      .isi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #tumpukan { position: absolute; visibility: hidden; }
+      .baris { display: block; white-space: nowrap; line-height: 0.92; }
+      .kata { font-family: Poppins, sans-serif; font-weight: 800; display: inline-block; margin-right: 0.22em; will-change: transform, filter; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="4" data-mg-segmen="talking_head">
+        <div id="adegan">
+          <div class="isi" id="l-footage"><img src="assets/footage.svg" data-var-src="footage" alt="" /></div>
+          <div class="isi" id="l-teks"><div id="tumpukan"></div></div>
+          <div class="isi" id="l-subjek"><img src="assets/subjek.svg" data-var-src="subjek" alt="" /></div>
+        </div>
+      </div>
+    </div>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const root = document.getElementById("root");
+    const W = root.clientWidth || 1920, H = root.clientHeight || 1080;
+    const fps = +V.fps || 24, tl = gsap.timeline({ paused: true });
+    const kf = (t) => Math.max(0, Math.round(t * fps + (+V.offset_frame || 0))) / fps; // grid frame
+
+    if (V.lapis !== "belakang-subjek" || !V.subjek) document.getElementById("l-subjek").style.display = "none";
+    if (!V.footage) document.getElementById("l-footage").style.display = "none";
+
+    let kata = [];
+    try { kata = JSON.parse(V.kata); } catch (e) { kata = []; }
+    const pola = String(V.pola_baris || "").split(",").map((n) => parseInt(n, 10)).filter((n) => n > 0);
+    const tump = document.getElementById("tumpukan");
+    Object.assign(tump.style, { left: (V.x / 100 * W) + "px", top: (V.y / 100 * H) + "px",
+      fontFamily: V.huruf + ", Poppins, sans-serif", fontWeight: String(V.tebal), letterSpacing: "-0.03em",
+      textAlign: V.rata === "kanan" ? "right" : "left",
+      textShadow: V.bayangan_opasitas > 0 ? `0 ${H * 0.006}px ${H * 0.02}px rgba(0,0,0,${V.bayangan_opasitas})` : "none" });
+
+    // baris menurut pola; sisa kata masuk baris terakhir
+    const baris = []; let i = 0;
+    pola.forEach((n) => { if (i < kata.length) { baris.push(kata.slice(i, i + n)); i += n; } });
+    if (i < kata.length) { if (baris.length) baris[baris.length - 1].push(...kata.slice(i)); else baris.push(kata.slice(i)); }
+
+    const elKata = [];
+    baris.forEach((bs, bi) => {
+      const b = document.createElement("div"); b.className = "baris";
+      if (V.rata === "zigzag") b.style.paddingLeft = ((bi % 2) * V.zigzag / 100 * W) + "px";
+      bs.forEach((k) => {
+        const s = document.createElement("span"); s.className = "kata";
+        s.textContent = V.huruf_kecil ? String(k.w).toLocaleLowerCase("id") : String(k.w);
+        const u = (k.u || (k.aksen ? V.ukuran * V.skala_aksen : V.ukuran)) / 100 * H;
+        s.style.fontSize = u + "px"; s.style.color = k.aksen ? V.warna_aksen : V.warna;
+        b.appendChild(s); elKata.push({ el: s, k });
+      });
+      tump.appendChild(b);
+    });
+
+    // waktu: urut onset; event blok di kata pertama (kecuali kata pertama = aksen, ia sudah membawa event sendiri)
+    elKata.sort((a, b) => a.k.t - b.k.t);
+    const d = (+V.masuk_frame || 3) / fps, g = V.geser / 100 * H, bl = V.blur * H / 1080;
+    const tAwal = elKata.length ? kf(elKata[0].k.t) : 0;
+    if (elKata.length && !elKata[0].k.aksen) tump.setAttribute("data-mg-kelas", "teks.blok_muncul");
+    tl.set(tump, { visibility: "visible" }, tAwal);
+    elKata.forEach(({ el, k }) => {
+      if (k.aksen) { el.setAttribute("data-mg-kelas", "teks.blok_muncul"); el.setAttribute("data-mg-kata-kunci", ""); }
+      else if (V.tick_per_kata) el.setAttribute("data-mg-kelas", "teks.kata_kinetik");
+      // satu tween per kata: geser naik + blur gerak -> 0, ease-out tanpa overshoot (D E10)
+      tl.fromTo(el, { y: g, opacity: 0, filter: `blur(${bl}px)` },
+        { y: 0, opacity: 1, filter: "blur(0px)", duration: d, ease: "expo.out", immediateRender: true }, kf(k.t));
+    });
+    tl.set("#l-teks", { visibility: "hidden" }, Math.max(kf(V.keluar), tAwal + 1 / fps)); // keluar hard cut
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regresi struktur dokumen v2: rujukan menunjuk file yang ada, PETA.md memuat rute 5 fase + taste, kontrak wajib dan
+"""Regresi struktur dokumen v2: rujukan menunjuk file yang ada, PETA.md memuat rute 6 langkah editor + taste, kontrak wajib dan
 cookbook/README.md valid, lima invarian ada di byte 0 AGENTS.md, LANTAI.md dan MOTION-CORE.md sudah di archive/riwayat/,
 arsip v1 ada di archive/v1-legacy/, dan tidak ada template gaya tetap (formats/).
 Bunyi kalimat aturan tidak dikunci di sini."""
@@ -64,7 +64,7 @@ class Peta(unittest.TestCase):
 
     def test_rute_memuat_taste_dan_lima_fase(self):
         for teks in (baca(ROOT / "PETA.md"), self.peta.build()):
-            for k in ("Fase 0 · Taste Lock", "Fase 1 · Rough-Cut", "Fase 2 · Beat", "Fase 3 · Engine Build", "Fase 4 · QC Otonom", "taste-workflow.md"):
+            for k in ("Fase 1 · Rough cut", "Fase 2 · Fast edit", "Fase 3 · Full edit", "Fase 4 · Evaluasi", "Fase 5 · Review pemilik", "taste-workflow.md", "roughcut.md", "pustaka/INDEX.json", "alat/ekspor/README.md"):
                 self.assertIn(k, teks)
 
     def test_regenerasi_menolak_rute_tanpa_guard(self):
@@ -125,8 +125,9 @@ class PintuProduksi(unittest.TestCase):
 
     def test_kontrak_wajib_memuat_gerbang_dan_larangan(self):
         t = baca(MG / "references/kontrak-wajib.md")
-        for x in ("mix_check.py", "audio_phone.py --gate", "baseline_lock.py", "Audit Kode Pra-Render"):
+        for x in ("scripts/gerbang/g01_g10_audio.py", "baseline_lock.py", "Audit Kode Pra-Render", "serah_gate.py"):
             self.assertIn(x, t)
+        self.assertNotIn("mix_check.py", t)  # deprecated (audio-editor.md §5); temuan B2 F002 putaran 2
 
     def test_cookbook_readme_memuat_alur_dua_langkah(self):
         t = baca(MG / "cookbook/README.md")
@@ -140,9 +141,9 @@ class PintuProduksi(unittest.TestCase):
 
     def test_skill_md_adalah_pintu_v2_dan_merutekan_alur(self):
         skill = baca(MG / "SKILL.md")
-        for x in ("references/taste-workflow.md", "references/audio-workflow.md", "references/visual-motion.md",
-                  "references/build-engines.md", "references/revisi-orkestrasi.md", "references/kontrak-wajib.md",
-                  "taste/<slug>/index.html", "Audit Kode Pra-Render", "mix_check.py", "audio_phone.py --gate"):
+        for x in ("taste-workflow.md", "audio-workflow.md", "visual-motion.md", "build-engines.md", "revisi-orkestrasi.md",
+                  "kontrak-wajib.md", "bedah-referensi.md", "teks.md", "peta-beat.md", "delivery-gate.md", "buku-editor.md",
+                  "taste/<slug>/index.html", "serah_gate.py", "spec/ref-spec"):
             self.assertIn(x, skill)
 
     def test_arsip_lantai_dan_motion_core_ditandai(self):
@@ -186,6 +187,49 @@ class CookbookDomainPacks(unittest.TestCase):
                  MG / "cookbook/README.md", MG / "scripts/remotion/Kursor.tsx", MG / "scripts/remotion/Penghitung.tsx"]
         temuan = [(f.relative_to(ROOT), p) for f in aktif for p in lama if p in baca(f)]
         self.assertEqual(temuan, [])
+
+
+class KonsistensiAuditB(unittest.TestCase):
+    """Audit B 10 Des (F008, F009): angka kepadatan SFX satu sumber (spec/sfx-kelas.json), doctor.sh memeriksa alat v3
+    yang aktif (bukan yang sudah diganti) dan tidak memuat rujukan mati / path sementara."""
+
+    def test_f008_kepadatan_buku_editor_ikut_sfx_kelas(self):
+        import json
+        k = json.loads(baca(MG / "spec/sfx-kelas.json"))["kepadatan"]
+        buku = baca(MG / "references/buku-editor.md")
+        self.assertIn(f"maks {k['maks_bunyi_per_100ms']} bunyi per 100 ms", buku)
+        self.assertNotIn("jarak antarbunyi ≥ 100 ms", buku)
+
+    def test_f009_doctor_pc_memeriksa_alat_v3_aktif(self):
+        d = baca(ROOT / "tools/doctor.sh")
+        m = re.search(r"for pair in ([^;]+); do", d)
+        self.assertIn("jsonschema:jsonschema", m.group(1).split())
+        for pair in ("cv2:opencv-python-headless", "pyloudnorm:pyloudnorm"):  # temuan B2 F005 putaran 2
+            self.assertIn(pair, m.group(1).split())
+        blok = re.search(r"# Skrip aktif v3.*?for f in (.*?); do", d, flags=re.S)
+        self.assertIsNotNone(blok, "daftar skrip --pc tidak ditemukan")
+        skrip = re.findall(r"[\w/]+\.py", blok.group(1))
+        for f in skrip:
+            self.assertTrue((MG / f).is_file(), f"doctor.sh --pc memeriksa skrip yang tidak ada: {f}")
+        for wajib in ("scripts/gerbang/g01_g10_audio.py", "scripts/audio/mix_cues.py", "scripts/roughcut/roughcut.py",
+                      "pustaka/indeks.py", "alat/ekspor/ke_otio.py"):
+            self.assertIn(wajib, skrip)
+        for lama in ("mix_check.py", "sfx_density.py"):
+            self.assertFalse(any(f.endswith(lama) for f in skrip), f"skrip yang sudah diganti masih diperiksa: {lama}")
+        self.assertIn("p.chromium.launch()", d)                       # probe Chromium dipertahankan
+
+    def test_f009_tanpa_rujukan_mati_dan_path_sementara(self):
+        self.assertNotIn("orkestrasi.md)", baca(ROOT / "tools/doctor.sh"))
+        berkas = [ROOT / "tools/doctor.sh", MG / "alat/ekspor/README.md", MG / "references/roughcut.md"] + \
+            sorted((MG / "alat/ekspor").glob("*.py"))
+        for f in berkas:
+            t = baca(f)
+            for pola in ("/tmp/capcut-ref", "final-v3-pc", ".venv-i7"):
+                self.assertNotIn(pola, t, f"{f.relative_to(ROOT)} memuat path sementara {pola}")
+        rc = baca(MG / "references/roughcut.md")
+        for rel in re.findall(r"`((?:[\w-]+/)+[\w-]+\.py)", rc):
+            self.assertTrue((MG / rel).is_file() or (MG / "scripts/roughcut" / rel).is_file(),
+                            f"references/roughcut.md merujuk path yang tidak ada: {rel}")
 
 
 if __name__ == "__main__":

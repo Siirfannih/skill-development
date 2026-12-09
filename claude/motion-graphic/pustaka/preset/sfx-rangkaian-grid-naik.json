@@ -1,0 +1,35 @@
+{
+ "id": "sfx-rangkaian-grid-naik",
+ "nama": "Rangkaian pop bernada naik (grid)",
+ "kategori": "sfx-rangkaian",
+ "fungsi": "Objek grid/stagger berbunyi satu rangkaian pop dengan pitch naik menurut urutan_grid (0,95-1,12).",
+ "kapan": [
+  "kartu/ikon muncul berurutan di MG"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "objek.muncul",
+   "kapan": "tiap objek",
+   "sfx": [
+    "pop"
+   ],
+   "per": "per_objek"
+  }
+ ],
+ "adaptor": {},
+ "sumber": [
+  {
+   "jenis": "spec",
+   "rujukan": "spec/sfx-kelas.json"
+  },
+  {
+   "jenis": "toolkit",
+   "rujukan": "guide/sfx/FAMILI.json"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 60,
+ "asal": "inventaris",
+ "catatan": "Netral engine via turunkan_cue.py; adaptor cukup memberi data-mg-kelas objek.* per objek (lihat ui-kartu-25d). urutan_grid belum diisi events_export.js (celah I2)."
+}

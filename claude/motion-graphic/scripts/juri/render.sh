@@ -9,11 +9,16 @@
 #                                                                        (scripts/lego/; jalur utama untuk video berfootage)
 #
 # <proyek> berisi RESEP.md dan folder remotion/ (src/index.ts). Bundle dibuat sekali dan dipakai ulang sampai src berubah.
-# Gerbang `final` sebelum render (temuan dicetak sebagai informasi dan render lanjut; KETAT=1 menolak bila ada yang gagal. Keluar keras hanya bila
-#   render mustahil: src, Python audio, atau folder audio tidak ada). Butir di bawah = selera dan proses, tetap fleksibel (SUMBER.md).
+#   render.sh <proyek> serah <keluaran.mp4>                              serah           -> scripts/gerbang/serah_gate.py; SATU-SATUNYA pemblokir
+#                                                                        penyerahan (bukti tonton+dengar terikat md5, keluhan diuji ulang)
+# Gerbang `final` sebelum render = alat ukur: butir di luar target dicetak "UKUR DI LUAR TARGET" dan dicatat di qc/ukur_render.jsonl
+#   (log semua putaran, satu baris JSON per butir) dan diringkas per putaran di qc/ukur_render.json (lampiran serah_gate --buat),
+#   render lanjut (KETAT=1 = pilihan editor untuk berhenti). Keluar keras hanya bila render mustahil: src, Python audio, atau folder audio
+#   tidak ada. Butir di bawah = selera dan proses, tetap fleksibel (SUMBER.md).
 # Gerbang final SETELAH render penuh (lego dan Remotion): scripts/lego/compose.py --gerbang (gerbang.py) — cek teknis
 #   (frame seragam, kartu vs wajah + kamera diam, lapisan sesuai rencana, peta beat musik/fokus, celah SFX, isi kotak) dengan parameter
-#   dari blok ```gerbang di REF-SPEC.md. Temuan = informasi untuk penilai LLM (opsional sejak 6 Des 2026); KETAT=1 menolak (SUMBER.md).
+#   dari blok ```gerbang di REF-SPEC.md. Temuan di luar target dicatat di qc/ukur_render.jsonl, diringkas di
+#   qc/ukur_render.json, dan dilampirkan ke manifest serah.
 #   Render rentang: gerbang dijalankan pada video sambungan sebelum dikirim.
 #   0. audio/ORDER.json lulus audio_order.py check; bukti potongan sumber, jeda, palet SFX, dan urutan lapisan diuji ulang
 #   1. RESEP.md lulus resep_check.py
@@ -27,7 +32,8 @@
 #      (gaya + gerak, sebelum SFX/musik) lalu pemeriksa-audio.md (SFX terdengar, BGM). Putusan kirim ada di sini, bukan di skrip.
 #  10. gerbang produksi (gerbang_produksi.sh), tiap butir berlaku bila filenya ada di proyek dan menolak render bila gagal:
 #      data episode + aset.json lulus gate/cek_komposisi.py (WAJAH, INSET, TEPI, ASET; <proyek>/qc/ketat menambah tanda);
-#      sfx_potong.json lulus audio/sfx_potong.py --laporan; stem vo/music/sfx lulus audio/audio_phone.py --gate
+#      sfx_potong.json lulus audio/sfx_potong.py --laporan. Audio diukur G1-G10 (scripts/gerbang/g01_g10_audio.py) pada
+#      MP4/WAV final; cek HP hanya visual (scripts/gerbang/keterbacaan_hp.py, KEPUTUSAN #10), tidak ada simulasi speaker HP.
 #   9. (pindah ke gerbang final compose.py --gerbang, cek 3) base_pts.py + cek_master.py
 #   7. setiap catatan Irfan berstatus Aktif di DECISIONS.md (R-NNN / D-NNN) disebut di qc/JURI.md dengan buktinya
 #
@@ -46,9 +52,41 @@
 #   still/draft/bundle memegang kunci proyek qc/.render.lock; frames/final juga (lebih dulu) selain kunci global; lego (ffmpeg saja) tanpa kunci, seperti sebelumnya. Sisa Chrome proyek ini disapu (path $R) sesudah render gagal; sisa lama diperingatkan.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-[ $# -ge 3 ] || { sed -n '2,17p' "$0"; exit 1; }
+[ $# -ge 3 ] || { sed -n '2,20p' "$0"; exit 1; }
 P="$(cd "$1" && pwd)"; MODE="$2"; COMP="$3"; shift 3
 R="$P/remotion"; QC="$P/qc"
+# serah: satu-satunya pemblokir penyerahan (scripts/gerbang/serah_gate.py): bukti tonton+dengar terikat md5 render ini dan
+# setiap keluhan di keluhan.json sudah diuji ulang dengan verdict. Tidak membutuhkan remotion/ (berlaku juga untuk lego/HyperFrames).
+if [ "$MODE" = serah ]; then
+  mkdir -p "$QC"; rc=0  # set -e: tangkap kode tolak agar render.log tetap mencatat
+  python3 "$HERE/../gerbang/serah_gate.py" "$COMP" --manifest "${MANIFEST:-$QC/bukti-indera.json}" --json "$QC/serah.json" "$@" || rc=$?
+  echo "serah $(date '+%F %T') rc=$rc $COMP" >> "$QC/render.log"; exit "$rc"
+fi
+# Butir gerbang yang di luar target dicetak jujur dan dicatat (bukan "informasi" yang hilang): satu baris JSON per butir.
+# Ringkasan putaran ini (JSON valid, bukan JSON Lines) ditulis ke qc/ukur_render.json SETELAH render oleh tulis_ukur, supaya
+# serah_gate --buat melampirkannya (F003 audit agy 10 Des: dulu hanya .jsonl yang tidak ditemukan --buat dan membuat crash).
+UKUR_LOG="$QC/ukur_render.jsonl"; UKUR_RINGKAS="$QC/ukur_render.json"; PUTARAN="$(date +%s)-$$"
+luar() { echo "UKUR DI LUAR TARGET: $1"; mkdir -p "$QC"
+  python3 -c 'import json,sys,time;print(json.dumps({"waktu":time.strftime("%F %T"),"putaran":sys.argv[3],"mode":sys.argv[1],"butir":sys.argv[2],"dalam_target":False},ensure_ascii=False))' "$MODE" "$1" "$PUTARAN" >> "$UKUR_LOG"
+  gagal=$(( ${gagal:-0} + 1 )); }
+tulis_ukur() { mkdir -p "$QC"
+  python3 - "$UKUR_LOG" "$PUTARAN" "$MODE" "$1" "$UKUR_RINGKAS" <<'PY' || echo "catatan: ringkasan $UKUR_RINGKAS tidak tertulis"
+import json, os, sys, time
+log, putaran, mode, keluaran, ringkas = sys.argv[1:6]
+butir = []
+if os.path.exists(log):
+    for l in open(log, encoding="utf-8"):
+        try:
+            x = json.loads(l)
+        except ValueError:
+            continue
+        if x.get("putaran") == putaran:
+            butir.append(x["butir"])
+json.dump({"alat": "render", "mode": mode, "putaran": putaran, "waktu": time.strftime("%F %T"), "keluaran": keluaran,
+           "dalam_target": not butir, "butir": butir, "log": os.path.basename(log)}, open(ringkas, "w", encoding="utf-8"),
+          ensure_ascii=False, indent=1)
+PY
+}
 if [ -z "${ENTRY:-}" ]; then if [ -f "$R/.entry" ]; then ENTRY="$(tr -d '[:space:]' < "$R/.entry")"; else ENTRY="src/index.ts"; fi; fi
 # Profil mesin dari tools/bench-render/bench.sh (sekali per mesin): opsi --gl dan konkurensi tercepat yang hasilnya sama.
 # Dipakai hanya bila hostname cocok; variabel GL / KONKURENSI di lingkungan tetap menang.
@@ -185,7 +223,7 @@ case "$MODE" in
     fi
     if [ -f "$QC/cakupan-revisi.json" ] && [ -f "$P/lego/lego.json" ]; then
       # Revisi atas versi yang disetujui: lapisan di luar cakupan ledger tidak boleh berubah (Lantai F27, revisi.md §21.2).
-      python3 "$HERE/revisi_cek.py" cek "$P" || { echo "GAGAL gerbang revisi: lihat daftar lapisan di atas."; gagal=1; }
+      python3 "$HERE/revisi_cek.py" cek "$P" || { luar "gerbang revisi: lihat daftar lapisan di atas."; }
     fi
     AUDIO_DIR="$P/audio"
     if [ -n "${VARIAN:-}" ]; then
@@ -199,31 +237,31 @@ case "$MODE" in
     [ -d "$AUDIO_DIR" ] || { echo "GAGAL gerbang audio: folder $AUDIO_DIR tidak ada (render tidak bisa memeriksa audio)."; exit 1; }
     echo "gerbang audio: $AUDIO_DIR"
     if ! "$PYTHON_BIN" "$HERE/../gate/audio_order.py" check --dir "$AUDIO_DIR" $WARIS; then
-      echo "GAGAL gerbang audio: urutan audio belum terkunci dengan bukti source words + cut map (lihat baris di atas)."
-      gagal=1
+      luar "gerbang audio: urutan audio belum terkunci dengan bukti source words + cut map (lihat baris di atas)."
     fi
-    python3 "$HERE/resep_check.py" "$P/RESEP.md" || gagal=1
-    if [ -f "$P/qc/merek" ]; then python3 "$HERE/profil_cek.py" "$(tr -d '[:space:]' < "$P/qc/merek")" || { echo "GAGAL gerbang: profil merek (BRAND.md/EDITING.md) belum lulus profil_cek.py."; gagal=1; }; fi
-    TEMA="$(ls -d "$R"/src/tema.ts "$R"/src/*/bersama/tema.ts 2>/dev/null | head -1 || true)"; TD="$(dirname "${TEMA:-.}")"; [ "$(basename "$TD")" = bersama ] && TD="$(dirname "$TD")"; if [ -n "$TEMA" ] && grep -q "export const MEREK" "$TEMA"; then python3 "$HERE/tema_cek.py" "$TD" || { echo "GAGAL gerbang: gaya adegan di luar tema.ts (templates/sistem-desain)."; gagal=1; }; fi
-    if [ -f "$P/lego/lego.json" ] && [ -f "$P/lego/lapisan.json" ]; then python3 "$HERE/kt_ocr.py" "$P/lego" --terima "$QC/kt_ocr_terima.json" --simpan "$QC/kt_ocr" || { echo "GAGAL gerbang: kata KT belum utuh/terbaca 4 f setelah onsetnya (kt_ocr.py; OCR salah baca → qc/kt_ocr_terima.json dengan frame yang dicek)."; gagal=1; }; fi
-    if [ -f "$P/TAHAP.md" ]; then python3 "$HERE/tahap.py" "$P" cek final || { echo "GAGAL gerbang: langkah tahap sebelum Deliver belum selesai berbukti (TAHAP.md); jalankan tahap.py untuk langkah berikutnya."; gagal=1; }; fi
-    bash "$HERE/gerbang_produksi.sh" "$P" "$AUDIO_DIR" "$PYTHON_BIN" || { echo "GAGAL gerbang produksi: komposisi episode, potong SFX, atau mix speaker HP (lihat baris di atas)."; gagal=1; }
-    python3 "$HERE/motion_lint.py" "$R/src" $([ -d "$P/storyboard" ] && echo "$P/storyboard") ${WARIS:+--hanya $CHANGED} || { echo "GAGAL gerbang: gerak preset/stagger rata/blur masuk/easing sendiri (Lantai B13a); pakai toolkit/gerak/curves."; gagal=1; }
-    python3 "$HERE/audio_bus_check.py" "$R/src" || { echo "GAGAL gerbang: audio di dalam <Sequence> adegan terpotong di batas adegan; putar mix lewat satu komponen '// audio-bus' di root."; gagal=1; }
+    python3 "$HERE/resep_check.py" "$P/RESEP.md" || luar "gerbang: RESEP.md belum lulus resep_check.py"
+    if [ -f "$P/qc/merek" ]; then python3 "$HERE/profil_cek.py" "$(tr -d '[:space:]' < "$P/qc/merek")" || { luar "gerbang: profil merek (BRAND.md/EDITING.md) belum lulus profil_cek.py."; }; fi
+    TEMA="$(ls -d "$R"/src/tema.ts "$R"/src/*/bersama/tema.ts 2>/dev/null | head -1 || true)"; TD="$(dirname "${TEMA:-.}")"; [ "$(basename "$TD")" = bersama ] && TD="$(dirname "$TD")"; if [ -n "$TEMA" ] && grep -q "export const MEREK" "$TEMA"; then python3 "$HERE/tema_cek.py" "$TD" || { luar "gerbang: gaya adegan di luar tema.ts (templates/sistem-desain)."; }; fi
+    if [ -f "$P/lego/lego.json" ] && [ -f "$P/lego/lapisan.json" ]; then python3 "$HERE/kt_ocr.py" "$P/lego" --terima "$QC/kt_ocr_terima.json" --simpan "$QC/kt_ocr" || { luar "gerbang: kata KT belum utuh/terbaca 4 f setelah onsetnya (kt_ocr.py; OCR salah baca → qc/kt_ocr_terima.json dengan frame yang dicek)."; }; fi
+    if [ -f "$P/TAHAP.md" ]; then python3 "$HERE/tahap.py" "$P" cek final || { luar "gerbang: langkah tahap sebelum Deliver belum selesai berbukti (TAHAP.md); jalankan tahap.py untuk langkah berikutnya."; }; fi
+    bash "$HERE/gerbang_produksi.sh" "$P" "$AUDIO_DIR" "$PYTHON_BIN" || { luar "gerbang produksi: komposisi episode, permukaan, warna, atau potong SFX (lihat baris di atas)."; }
+    python3 "$HERE/motion_lint.py" "$R/src" $([ -d "$P/storyboard" ] && echo "$P/storyboard") ${WARIS:+--hanya $CHANGED} || { luar "gerbang: gerak preset/stagger rata/blur masuk/easing sendiri (Lantai B13a); pakai toolkit/gerak/curves."; }
+    python3 "$HERE/audio_bus_check.py" "$R/src" || { luar "gerbang: audio di dalam <Sequence> adegan terpotong di batas adegan; putar mix lewat satu komponen '// audio-bus' di root."; }
     ns="$(printf '%.0f' "$(newest_src)")"; st="$(find "$QC/stills" -name '*.png' -printf '%T@\n' 2>/dev/null | sort -n | head -1)"; st="$(printf '%.0f' "${st:-0}")"  # still PALING LAMA: satu still basi = gagal (builder-trap-r2 r7: JB13 basi lolos)
-    [ "$st" -ge "$ns" ] && [ "$st" -gt 0 ] || { echo "GAGAL gerbang: still di qc/stills lebih lama daripada perubahan src (atau belum ada). Jalankan 'still' dulu."; gagal=1; }
-    [ "$(mtime "$QC/sanding.jpg")" -ge "$st" ] && [ -f "$QC/sanding.jpg" ] || { echo "GAGAL gerbang: qc/sanding.jpg belum dibuat dari still terbaru (sandingkan.py)."; gagal=1; }
+    [ "$st" -ge "$ns" ] && [ "$st" -gt 0 ] || { luar "gerbang: still di qc/stills lebih lama daripada perubahan src (atau belum ada). Jalankan 'still' dulu."; }
+    [ "$(mtime "$QC/sanding.jpg")" -ge "$st" ] && [ -f "$QC/sanding.jpg" ] || { luar "gerbang: qc/sanding.jpg belum dibuat dari still terbaru (sandingkan.py)."; }
     if [ -f "$QC/JURI.md" ] && [ "$(mtime "$QC/JURI.md")" -ge "$(mtime "$QC/sanding.jpg")" ]; then :; else
-      echo "GAGAL gerbang: qc/JURI.md (catatan yang dilihat di sanding terbaru) belum ditulis."; gagal=1; fi
+      luar "gerbang: qc/JURI.md (catatan yang dilihat di sanding terbaru) belum ditulis."; fi
     dr="$QC/draft${RANGE:+_$RANGE}.mp4"
-    [ -f "$dr" ] && [ "$(mtime "$dr")" -ge "$ns" ] || { echo "GAGAL gerbang: draft gerak $(basename "$dr") belum dibuat dari src terbaru (render.sh draft${RANGE:+ $COMP $RANGE}); lihat geraknya dulu."; gagal=1; }
+    [ -f "$dr" ] && [ "$(mtime "$dr")" -ge "$ns" ] || { luar "gerbang: draft gerak $(basename "$dr") belum dibuat dari src terbaru (render.sh draft${RANGE:+ $COMP $RANGE}); lihat geraknya dulu."; }
     if [ -f "$P/DECISIONS.md" ]; then
       miss=$( { grep -oE '^\| [RD]-[0-9]+ \|.*\| Aktif \|' "$P/DECISIONS.md" || true; } | { grep -oE '^\| [RD]-[0-9]+' || true; } | tr -d '| ' | while read -r id; do grep -q "$id" "$QC/JURI.md" 2>/dev/null || printf '%s ' "$id"; done)
-      [ -z "$miss" ] || { echo "GAGAL gerbang: catatan Irfan aktif belum diperiksa di qc/JURI.md: $miss"; gagal=1; }
+      [ -z "$miss" ] || { luar "gerbang: catatan Irfan aktif belum diperiksa di qc/JURI.md: $miss"; }
     fi
     if [ "$gagal" != 0 ]; then
-      if [ "${KETAT:-0}" = 1 ]; then echo "Render penuh ditolak (KETAT=1)."; exit 1; fi
-      echo "CATATAN: butir GAGAL di atas adalah informasi, bukan putusan. Lihat sendiri tiap butir, perbaiki yang memang masalah, tulis sisanya dengan alasan di qc/JURI.md. Render dilanjutkan (KETAT=1 untuk menolak)."
+      echo "UKUR pra-render: $gagal butir DI LUAR TARGET, tercatat di $UKUR_LOG. Putuskan tiap butir: perbaiki, atau tulis alasannya di qc/JURI.md."
+      if [ "${KETAT:-0}" = 1 ]; then echo "Render penuh ditolak (KETAT=1, pilihan editor)."; exit 1; fi
+      echo "Render dilanjutkan; yang memblokir penyerahan hanya serah_gate (render.sh <proyek> serah <keluaran.mp4>)."
     fi
     free_mb=$(df --output=avail -BM "$P" | tail -1 | tr -dc 0-9)
     [ "${free_mb:-0}" -ge 8000 ] || echo "PERINGATAN: disk kosong ${free_mb} MB (< 8 GB). Render penuh memakai sampai ±3,6 GB di puncaknya dan proses lain di PC bersama bisa naik-turun 2–3 GB; kehabisan ruang muncul sebagai halaman render crash (builder-trap-r2 v2 14 Nov; v3 15 Nov dua kali, disk 561 MB saat crash). Bebaskan ruang dulu."
@@ -231,7 +269,10 @@ case "$MODE" in
       # Rakit lego: lapisan sudah dirender terpisah (scripts/lego/lapisan.py, cache); di sini hanya ffmpeg sekali.
       # compose.py render penuh diakhiri gerbang final (gerbang.py); kodenya diteruskan (dulu `exit $?` memakai kode echo = selalu 0).
       rc=0; "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO" --cek && "$PYTHON_BIN" "$HERE/../lego/compose.py" "$LEGO" --refspec "$P/REF-SPEC.md" || rc=$?
-      echo "final(lego) $(date '+%F %T') rc=$rc $LEGO" >> "$QC/render.log"; exit "$rc"
+      echo "final(lego) $(date '+%F %T') rc=$rc $LEGO" >> "$QC/render.log"
+      [ "$rc" = 0 ] || luar "rakit lego / gerbang final compose.py rc=$rc ($LEGO)"
+      tulis_ukur "$LEGO"
+      echo "BELUM DISERAHKAN: tonton + dengar hasil rakitan, uji ulang keluhan, lalu: render.sh $P serah <keluaran.mp4>"; exit "$rc"
     fi
     heavy_lock
     bundle; n=$(( $(grep -c '^final' "$QC/render.log" 2>/dev/null || true) + 1 ))
@@ -241,7 +282,11 @@ case "$MODE" in
     echo "final $OUT"
     if [ -n "$RANGE" ]; then echo "GERBANG FINAL belum dijalankan (render rentang $RANGE): sambung dulu, lalu compose.py --gerbang --video <sambungan.mp4> --refspec $P/REF-SPEC.md sebelum dikirim."
     elif ! "$PYTHON_BIN" "$HERE/../lego/compose.py" --gerbang --video "$OUT" --refspec "$P/REF-SPEC.md"; then
-      [ "${KETAT:-0}" = 1 ] && { echo "Render ditolak gerbang final (KETAT=1)."; exit 1; }
-      echo "CATATAN: temuan gerbang final di atas adalah informasi untuk penilai frame/audio, bukan putusan (KETAT=1 untuk menolak)."; fi ;;
-  *) echo "mode tidak dikenal: $MODE (still | draft | frames | final | lego)"; exit 1 ;;
+      luar "gerbang final compose.py --gerbang pada $OUT (angka di atas)"
+      [ "${KETAT:-0}" = 1 ] && { echo "Render ditolak gerbang final (KETAT=1, pilihan editor)."; exit 1; }
+      echo "UKUR gerbang final: DI LUAR TARGET, tercatat di $UKUR_LOG; dilampirkan ke manifest serah, bukan pemblokir."; fi
+    tulis_ukur "$OUT"; echo "ringkasan ukur putaran ini: $UKUR_RINGKAS (dilampirkan serah_gate --buat)"
+    echo "BELUM DISERAHKAN: tonton + dengar $OUT (juga lembar skala HP: scripts/gerbang/keterbacaan_hp.py), uji ulang keluhan"
+    echo "  (scripts/gerbang/g12_regresi_keluhan.py), lalu: render.sh $P serah $OUT" ;;
+  *) echo "mode tidak dikenal: $MODE (still | draft | frames | final | lego | serah)"; exit 1 ;;
 esac

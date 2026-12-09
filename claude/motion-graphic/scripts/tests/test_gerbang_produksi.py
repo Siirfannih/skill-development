@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gerbang fail-closed: cek_komposisi (WAJAH/INSET/TEPI/ASET memblokir), audio_phone --gate, sfx_comfort --min-comfort,
+"""Gerbang fail-closed: cek_komposisi (WAJAH/INSET/TEPI/ASET memblokir), audio_phone --gate (alat lama, di luar jalur render), sfx_comfort --min-comfort,
 sfx_potong --laporan, dan sambungannya di render.sh lewat gerbang_produksi.sh."""
 import json, os, stat, subprocess, sys, tempfile, unittest
 from pathlib import Path
@@ -161,27 +161,26 @@ class AudioPhoneGate(unittest.TestCase):
             self.assertNotEqual(run(sys.executable, PHONE, "--root", d, "--gate").returncode, 0)
 
 
-class GerbangProduksiIzinBed(unittest.TestCase):
-    """Bed atas permintaan pemilik harus bisa lolos lewat gerbang resmi (IZINKAN_BED=1 atau qc/izinkan_bed); tanpa izin gagal."""
+class GerbangProduksiTanpaSpeakerHP(unittest.TestCase):
+    """KEPUTUSAN Irfan #10 (10 Des 2026) + F005 audit agy: tidak ada langkah "dengar di HP"; cek HP hanya visual
+    (scripts/gerbang/keterbacaan_hp.py). audio_phone.py --gate (simulasi speaker HP + mix_check) deprecated
+    (references/audio-editor.md §5, diganti G1-G10 pada MP4/WAV final), jadi gerbang_produksi.sh tidak memanggilnya lagi.
+    Dulu: stem + bed tanpa izin -> gerbang_produksi keluar 1 "GAGAL gerbang audio ... mix speaker HP"."""
     def siap(self, d):
-        os.makedirs(f"{d}/proyek/audio"); AudioPhoneGate().tulis(f"{d}/proyek/audio")
+        os.makedirs(f"{d}/proyek/audio"); AudioPhoneGate().tulis(f"{d}/proyek/audio", harsh=True)
         sf.write(f"{d}/proyek/audio/stem_bed_ruang.wav", np.zeros(SR), SR)
         return f"{d}/proyek"
 
-    def test_bed_tanpa_izin_gagal_dengan_pesan_mix_check(self):
+    def test_stem_audio_tidak_memicu_simulasi_speaker_hp(self):
         with tempfile.TemporaryDirectory() as d:
             r = run("bash", PRODUKSI, self.siap(d), "", sys.executable)
-            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-            self.assertIn("bed/ambien tanpa izin", r.stdout); self.assertIn("mix_check", r.stdout)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertNotIn("GAGAL gerbang audio", r.stdout); self.assertNotIn("audio_phone", r.stdout + r.stderr)
 
-    def test_bed_dengan_izin_env_atau_berkas_lulus(self):
-        with tempfile.TemporaryDirectory() as d:
-            p = self.siap(d)
-            r = run("bash", PRODUKSI, p, "", sys.executable, env={**os.environ, "IZINKAN_BED": "1"})
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            os.makedirs(f"{p}/qc"); open(f"{p}/qc/izinkan_bed", "w").close()
-            r = run("bash", PRODUKSI, p, "", sys.executable)
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    def test_jalur_render_tidak_menyebut_audio_phone_atau_speaker_hp(self):
+        for f in (PRODUKSI, RENDER):
+            kode = [b for b in f.read_text().splitlines() if not b.lstrip().startswith("#")]
+            self.assertFalse([b for b in kode if "audio_phone" in b or "speaker HP" in b or "izinkan-bed" in b], f)
 
 
 class AudioOrderTerusBed(unittest.TestCase):
@@ -225,12 +224,13 @@ class AudioOrderCliBed(unittest.TestCase):
 
 
 class GerbangProduksiBash32(unittest.TestCase):
-    def test_array_bed_aman_untuk_set_u_bash32(self):
+    def test_array_opsional_aman_untuk_set_u_bash32(self):
         src = PRODUKSI.read_text()
         import re
-        # bash 3.2 (macOS): array kosong di bawah set -u = unbound variable; ekspansi telanjang dilarang
-        self.assertIsNone(re.search(r'(?<!\+)"\$\{BED\[@\]\}"', src))
-        self.assertIn('${BED[@]+"${BED[@]}"}', src)
+        # bash 3.2 (macOS): array kosong di bawah set -u = unbound variable; ekspansi telanjang dilarang.
+        # (Array BED ikut hilang bersama audio_phone.py --gate, K#10 / F005; KETAT tetap array opsional.)
+        self.assertIsNone(re.search(r'(?<!\+)"\$\{(BED|KETAT)\[@\]\}"', src))
+        self.assertIn('${KETAT[@]+"${KETAT[@]}"}', src)
 
 
 class SfxComfortGate(unittest.TestCase):
@@ -354,10 +354,11 @@ class GerbangProduksi(unittest.TestCase):
         r = self.jalan(); self.assertEqual(r.returncode, 1); self.assertIn("GAGAL gerbang potong SFX", r.stdout)
         (self.p / "audio/sfx_potong.json").write_text(json.dumps([BAIK])); self.assertEqual(self.jalan().returncode, 0)
 
-    def test_stem_tanpa_mix_memblokir(self):
+    def test_stem_tanpa_mix_bukan_urusan_gerbang_produksi(self):
+        # K#10 / F005: stem audio diukur G1-G10 (g01_g10_audio.py), bukan audio_phone.py --gate di gerbang produksi
         for n in ("stem_vo", "stem_music", "stem_sfx"):
             sf.write(str(self.p / f"qc/{n}.wav"), np.zeros(SR), SR)
-        r = self.jalan(); self.assertEqual(r.returncode, 1); self.assertIn("GAGAL gerbang audio", r.stdout)
+        r = self.jalan(); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertNotIn("GAGAL gerbang audio", r.stdout)
 
     @unittest.skipUnless(FONT, "tidak ada font TTF sistem")
     def test_komposisi_gagal_memblokir(self):
@@ -374,9 +375,9 @@ class GerbangProduksi(unittest.TestCase):
     def test_render_sh_memanggil_gerbang_dan_menolak_hanya_bila_ketat(self):
         s = RENDER.read_text()
         baris = next(b for b in s.splitlines() if "gerbang_produksi.sh" in b and not b.lstrip().startswith("#"))
-        self.assertIn('"$P" "$AUDIO_DIR" "$PYTHON_BIN"', baris); self.assertIn("gagal=1", baris)
+        self.assertIn('"$P" "$AUDIO_DIR" "$PYTHON_BIN"', baris); self.assertIn("luar ", baris)  # I2: luar() mencetak UKUR + menambah gagal
         self.assertLess(s.index(baris), s.index('if [ "$gagal" != 0 ]; then'))
-        self.assertIn('if [ "${KETAT:-0}" = 1 ]; then echo "Render penuh ditolak (KETAT=1)."; exit 1; fi', s)
+        self.assertIn('if [ "${KETAT:-0}" = 1 ]; then echo "Render penuh ditolak (KETAT=1, pilihan editor)."; exit 1; fi', s)
 
 
 if __name__ == "__main__":

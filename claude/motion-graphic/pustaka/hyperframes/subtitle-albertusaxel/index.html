@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "kata", "label": "Kata VO + waktu (JSON [{w,t0,t1}] dari whisper, detik komposisi)", "type": "string", "default": "[{\"w\": \"Jujur,\", \"t0\": 0.3, \"t1\": 0.64}, {\"w\": \"aku\", \"t0\": 0.98, \"t1\": 1.24}, {\"w\": \"dulu\", \"t0\": 1.28, \"t1\": 1.58}, {\"w\": \"ngerasa\", \"t0\": 1.62, \"t1\": 2.03}, {\"w\": \"video\", \"t0\": 2.06, \"t1\": 2.4}, {\"w\": \"kayak\", \"t0\": 2.44, \"t1\": 2.77}, {\"w\": \"gini\", \"t0\": 2.81, \"t1\": 3.12}, {\"w\": \"butuh\", \"t0\": 3.15, \"t1\": 3.49}, {\"w\": \"tim\", \"t0\": 3.53, \"t1\": 3.79}, {\"w\": \"besar.\", \"t0\": 3.83, \"t1\": 4.17}, {\"w\": \"Ternyata\", \"t0\": 4.51, \"t1\": 4.95}, {\"w\": \"cukup\", \"t0\": 4.99, \"t1\": 5.33}, {\"w\": \"satu\", \"t0\": 5.37, \"t1\": 5.67}, {\"w\": \"orang\", \"t0\": 5.71, \"t1\": 6.04}, {\"w\": \"dan\", \"t0\": 6.08, \"t1\": 6.34}, {\"w\": \"satu\", \"t0\": 6.38, \"t1\": 6.68}, {\"w\": \"alur\", \"t0\": 6.72, \"t1\": 7.02}, {\"w\": \"yang\", \"t0\": 7.06, \"t1\": 7.36}, {\"w\": \"rapi.\", \"t0\": 7.4, \"t1\": 7.7}]"},
+  {"id": "maks_kata", "label": "Maks kata per potongan (D S4: median 3)", "type": "number", "min": 1, "max": 5, "step": 1, "default": 3},
+  {"id": "jeda_putus", "label": "Jeda VO yang memutus potongan (dtk)", "type": "number", "min": 0.15, "max": 0.8, "step": 0.05, "default": 0.3},
+  {"id": "ekor", "label": "Tahan setelah kata terakhir bila ada jeda (dtk)", "type": "number", "min": 0, "max": 0.5, "step": 0.05, "default": 0.15},
+  {"id": "maks_lebar", "label": "Lebar maks (% lebar frame; D S9 maks 90)", "type": "number", "min": 40, "max": 90, "step": 1, "default": 88},
+  {"id": "offset_frame", "label": "Geser awal potongan (frame; D S12 +-2)", "type": "number", "min": -2, "max": 2, "step": 1, "default": 0},
+  {"id": "warna", "label": "Warna (D S1 #E7F331)", "type": "color", "default": "#E7F331"},
+  {"id": "huruf", "label": "Keluarga huruf (grotesk)", "type": "string", "default": "Inter"},
+  {"id": "tebal", "label": "Ketebalan", "type": "number", "min": 600, "max": 900, "step": 100, "default": 700},
+  {"id": "miring", "label": "Italic", "type": "boolean", "default": true},
+  {"id": "huruf_kecil", "label": "Huruf kecil semua", "type": "boolean", "default": true},
+  {"id": "buang_tanda_baca", "label": "Buang tanda baca", "type": "boolean", "default": true},
+  {"id": "ukuran", "label": "Ukuran huruf px @1080 (D S8 34-38)", "type": "number", "min": 30, "max": 44, "step": 1, "default": 36},
+  {"id": "y", "label": "Pusat y (% tinggi; KEPUTUSAN #4: 86)", "type": "number", "min": 84, "max": 88, "step": 0.5, "default": 86},
+  {"id": "bayangan_blur", "label": "Blur bayangan px (D S11 ~6)", "type": "number", "min": 0, "max": 12, "step": 1, "default": 6},
+  {"id": "bayangan_opasitas", "label": "Opasitas bayangan (D S11 ~0,6)", "type": "number", "min": 0, "max": 0.9, "step": 0.05, "default": 0.6},
+  {"id": "footage", "label": "Footage di bawah subtitle (demo; kosongkan saat ditumpuk)", "type": "string", "default": "assets/footage.svg"},
+  {"id": "fps", "label": "FPS render (samakan dengan --fps)", "type": "number", "min": 12, "max": 60, "step": 1, "default": 24}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Subtitle gaya albertusaxel</title>
+    <!-- Preset pustaka: subtitle-albertusaxel (spec: pustaka/preset/subtitle-albertusaxel.json).
+         Gaya alb (D a4/b2): kuning #E7F331, grotesk bold italic, huruf kecil, tanpa tanda baca, 1 baris, ~3 kata,
+         HARD CUT masuk/keluar (tanpa fade/pop), tanpa highlight kata aktif. Zona: y 86 % + bayangan lembut (KEPUTUSAN #4).
+         Subtitle = lapisan tetap: tidak mengeluarkan event SFX (lihat catatan preset). Murni fungsi waktu; aman di-seek. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      #footage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sub { position: absolute; left: 50%; white-space: nowrap; visibility: hidden; transform: translate(-50%, -50%);
+             line-height: 1.1; letter-spacing: -0.005em;
+             font-family: Inter, sans-serif; font-weight: 700; font-style: italic; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="8" data-mg-segmen="talking_head">
+        <img id="footage" src="assets/footage.svg" data-var-src="footage" alt="" />
+        <div id="lapis-sub"></div>
+      </div>
+    </div>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const root = document.getElementById("root");
+    const W = root.clientWidth || 1920, H = root.clientHeight || 1080, S = H / 1080;
+    const fps = +V.fps || 24, tl = gsap.timeline({ paused: true });
+    if (!V.footage) document.getElementById("footage").style.display = "none";
+
+    const bersih = (w) => {
+      let s = String(w);
+      if (V.buang_tanda_baca) s = s.replace(/[.,!?;:"“”‘’()\[\]…—–]/g, "");
+      return V.huruf_kecil ? s.toLocaleLowerCase("id") : s;
+    };
+    const akhirKalimat = (w) => /[.!?…]["”’)]*$/.test(String(w));
+    let kata = [];
+    try { kata = JSON.parse(V.kata).filter((k) => bersih(k.w).trim()); } catch (e) { kata = []; }
+
+    // 1) potong: maks_kata, jeda VO, akhir kalimat (D S3-S5)
+    const pot = []; let cur = [];
+    kata.forEach((k, i) => {
+      const prev = kata[i - 1];
+      if (cur.length && (cur.length >= V.maks_kata || k.t0 - prev.t1 > V.jeda_putus || akhirKalimat(prev.w))) { pot.push(cur); cur = []; }
+      cur.push(k);
+    });
+    if (cur.length) pot.push(cur);
+
+    // 2) elemen + jaga 1 baris: potongan yang lebih lebar dari maks_lebar dibelah dua
+    const lapis = document.getElementById("lapis-sub");
+    const buat = (ks) => {
+      const el = document.createElement("div"); el.className = "sub";
+      el.textContent = ks.map((k) => bersih(k.w)).join(" ");
+      Object.assign(el.style, {
+        top: (V.y / 100 * H) + "px", color: V.warna, fontFamily: V.huruf + ", Inter, sans-serif",
+        fontWeight: String(V.tebal), fontStyle: V.miring ? "italic" : "normal", fontSize: (V.ukuran * S) + "px",
+        textShadow: V.bayangan_opasitas > 0 ? `0 ${2 * S}px ${V.bayangan_blur * S}px rgba(0,0,0,${V.bayangan_opasitas})` : "none",
+      });
+      lapis.appendChild(el); return el;
+    };
+    const akhir = [];
+    pot.forEach((ks) => {
+      const antre = [ks];
+      while (antre.length) {
+        const p = antre.shift(), el = buat(p);
+        if (el.offsetWidth > V.maks_lebar / 100 * W && p.length > 1) {
+          el.remove(); const m = Math.ceil(p.length / 2); antre.unshift(p.slice(0, m), p.slice(m));
+        } else akhir.push({ el, ks: p });
+      }
+    });
+
+    // 3) waktu: hard cut di grid frame; keluar = awal potongan berikut (rapat) atau kata terakhir + ekor
+    const kf = (t) => Math.max(0, Math.round(t * fps + V.offset_frame)) / fps;
+    akhir.forEach((p, i) => {
+      const t0 = kf(p.ks[0].t0), nx = akhir[i + 1];
+      let t1 = kf(p.ks[p.ks.length - 1].t1 + V.ekor);
+      if (nx && kf(nx.ks[0].t0) - t1 < V.jeda_putus) t1 = kf(nx.ks[0].t0);
+      p.el.dataset.t0 = t0.toFixed(3); p.el.dataset.t1 = t1.toFixed(3);
+      tl.set(p.el, { visibility: "visible" }, t0);
+      tl.set(p.el, { visibility: "hidden" }, Math.max(t0 + 1 / fps, t1));
+    });
+    window.__mgSubtitle = akhir.map((p) => ({ teks: p.el.textContent, t0: +p.el.dataset.t0, t1: +p.el.dataset.t1 }));
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

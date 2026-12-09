@@ -1,0 +1,45 @@
+{
+ "id": "teks-word-beat",
+ "nama": "WordBeat",
+ "kategori": "teks",
+ "fungsi": "Kalimat pendek satu kata per ketukan pada skala raksasa dengan blur gerak dan bentuk kecil sebagai tanda baca.",
+ "kapan": [
+  "montase kata burst rel"
+ ],
+ "parameter": {},
+ "events": [
+  {
+   "kelas": "teks.kata_kinetik",
+   "kapan": "tiap kata",
+   "sfx": [
+    "tick"
+   ]
+  }
+ ],
+ "adaptor": {
+  "remotion": {
+   "path": "pabrik/kandidat/WordBeat/WordBeat.tsx",
+   "status": "rusak",
+   "asal": "pabrik"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/kandidat/WordBeat/LAPORAN.md"
+  },
+  {
+   "jenis": "pabrik",
+   "rujukan": "pabrik/registry.json"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 30,
+ "asal": "pabrik",
+ "r2h_lint": {
+  "blocker": 3,
+  "peringatan": 0,
+  "log": "pustaka/bukti/r2h-lint/WordBeat.json"
+ },
+ "catatan": "pabrik: ditolak (dosa c); r2h: useState di WordBeat.tsx:150-151 = blocker nyata. Blocker r2h folder berasal dari entry.tsx harness pabrik kecuali WordBeat."
+}

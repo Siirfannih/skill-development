@@ -1,0 +1,32 @@
+{
+ "id": "latar-generative-zona",
+ "nama": "Generative background (zona)",
+ "kategori": "latar",
+ "fungsi": "Latar bergradien CSS ringan, pusat zona di luar frame.",
+ "kapan": [
+  "latar MG bila REF-SPEC/brief memintanya (toolkit/README.md aturan 2: bawaan mati)"
+ ],
+ "parameter": {},
+ "events": [],
+ "adaptor": {
+  "remotion": {
+   "path": "toolkit/latar/GenerativeBG.tsx",
+   "status": "jalan",
+   "asal": "toolkit"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/GenerativeBG.tsx"
+  },
+  {
+   "jenis": "toolkit",
+   "rujukan": "toolkit/latar/generative-bg.js"
+  }
+ ],
+ "status": "perlu-adaptor",
+ "tingkat_jadi": 50,
+ "asal": "inventaris",
+ "catatan": "Kembaran JS (toolkit/latar/generative-bg.js) deterministik berparameter frame: bisa masuk HyperFrames level Hosted (skill r2h). Tanpa event."
+}

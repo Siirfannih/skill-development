@@ -1,0 +1,243 @@
+{
+  "id": "transisi-flash",
+  "nama": "Flash cut termotivasi (kilat/exposure/overexpose/negatif)",
+  "kategori": "transisi",
+  "fungsi": "Kilat 1-4 f di titik potong atau di dalam adegan, dengan mode solid, overexpose, atau negatif; wajib membawa motivasi (kata/beat pemicu). Opsional kata raksasa 1 frame gaya sii.",
+  "kapan": [
+    "puncak cerita / kata vonis (sii 19,1 'THE LEAP')",
+    "pembalikan masalah -> solusi ('bukan lagi')",
+    "maksimal 1-2x kilat putih penuh per video (X12)"
+  ],
+  "jangan": [
+    "kalimat biasa (R13 36,2 dtk: flash tanpa motivasi dan tanpa bunyi)",
+    "ditabur di setiap cut",
+    "audiens sensitif kilat"
+  ],
+  "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+  ],
+  "parameter": {
+    "motivasi": {
+      "tipe": "teks",
+      "default": "vonis: bukan lagi",
+      "arti": "Motivasi (kata/ketukan pemicu; WAJIB, kosong = kilat tidak dipasang)",
+      "sumber_angka": "buku-editor bab 6 + E §2.3: flash hanya di momen bermakna"
+    },
+    "fps": {
+      "tipe": "bulat",
+      "default": 24,
+      "arti": "FPS render (samakan dengan --fps)",
+      "rentang": [
+        12,
+        60
+      ],
+      "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+    },
+    "mulai": {
+      "tipe": "angka",
+      "default": 0.75,
+      "arti": "Frame pertama kilat (dtk)",
+      "rentang": [
+        0,
+        1.8
+      ]
+    },
+    "mode": {
+      "tipe": "pilihan",
+      "default": "kilat",
+      "arti": "Mode",
+      "pilihan": [
+        "kilat",
+        "overexpose",
+        "negatif"
+      ]
+    },
+    "tahan": {
+      "tipe": "angka",
+      "default": 2,
+      "arti": "Tahan intensitas penuh (frame @30, diskalakan ke fps)",
+      "rentang": [
+        1,
+        4
+      ]
+    },
+    "luruh": {
+      "tipe": "angka",
+      "default": 0,
+      "arti": "Luruh sesudah tahan (frame @30; 0 = padam seketika; kilat/overexpose)",
+      "rentang": [
+        0,
+        6
+      ]
+    },
+    "warna": {
+      "tipe": "warna",
+      "default": "#FFFFFF",
+      "arti": "Warna bidang kilat"
+    },
+    "kecerahan": {
+      "tipe": "angka",
+      "default": 2.2,
+      "arti": "Kecerahan puncak (overexpose)",
+      "rentang": [
+        1.2,
+        4
+      ]
+    },
+    "kedip": {
+      "tipe": "angka",
+      "default": 0,
+      "arti": "Negatif berkedip tiap N frame @30 (0 = penuh)",
+      "rentang": [
+        0,
+        4
+      ]
+    },
+    "abu": {
+      "tipe": "angka",
+      "default": 0,
+      "arti": "Desaturasi saat negatif (0..1)",
+      "rentang": [
+        0,
+        1
+      ]
+    },
+    "potong": {
+      "tipe": "boolean",
+      "default": true,
+      "arti": "Kilat menutup potongan A ke B"
+    },
+    "kata_flash": {
+      "tipe": "json",
+      "default": "",
+      "arti": "Kata raksasa 1 frame (opsional)"
+    },
+    "kata_warna": {
+      "tipe": "pilihan",
+      "default": "#013BA2",
+      "arti": "Warna kata raksasa",
+      "pilihan": [
+        "#013BA2",
+        "#E7F331"
+      ]
+    },
+    "teks_a": {
+      "tipe": "teks",
+      "default": "ADEGAN A",
+      "arti": "Teks adegan lama"
+    },
+    "teks_b": {
+      "tipe": "teks",
+      "default": "ADEGAN B",
+      "arti": "Teks adegan baru"
+    },
+    "latar_a": {
+      "tipe": "warna",
+      "default": "#EDE8DD",
+      "arti": "Latar adegan lama"
+    },
+    "latar_b": {
+      "tipe": "warna",
+      "default": "#15171C",
+      "arti": "Latar adegan baru"
+    },
+    "media_a": {
+      "tipe": "json",
+      "default": "",
+      "arti": "Gambar adegan lama (opsional, path dalam proyek)"
+    },
+    "media_b": {
+      "tipe": "json",
+      "default": "",
+      "arti": "Gambar adegan baru (opsional, path dalam proyek)"
+    }
+  },
+  "keyframe": {
+    "satuan_t": "frame@24",
+    "lintasan": {
+      "kilat": [
+        {
+          "t": 0,
+          "intensitas": 1,
+          "ease": "lompat"
+        },
+        {
+          "t": 2,
+          "intensitas": 1
+        },
+        {
+          "t": 2,
+          "intensitas": 0,
+          "ease": "lompat"
+        }
+      ]
+    },
+    "catatan": "tahan N frame intensitas penuh tanpa naik/turun (GRK-01); luruh opsional"
+  },
+  "events": [
+    {
+      "kelas": "transisi.flash",
+      "kapan": "frame kilat pertama",
+      "sfx": [
+        "hit"
+      ],
+      "per": "sekali",
+      "catatan": "mode negatif mengeluarkan transisi.flash_negatif (alias kelas yang sama); motivasi kosong = tanpa kilat dan tanpa event"
+    }
+  ],
+  "adaptor": {
+    "hyperframes": {
+      "path": "pustaka/hyperframes/transisi-flash/index.html",
+      "status": "jalan",
+      "asal": "port-r2h",
+      "catatan_terjemah": "pustaka/hyperframes/transisi-flash/TRANSLATION_NOTES.md"
+    },
+    "remotion": {
+      "path": "scripts/remotion/ae-primitives/aksen/FlashCut.tsx",
+      "status": "jalan",
+      "asal": "toolkit"
+    }
+  },
+  "demo": {
+    "mp4": "pustaka/demo/transisi-flash.mp4",
+    "strip": "pustaka/demo/transisi-flash-strip.jpg",
+    "events": "pustaka/demo/transisi-flash.events.json",
+    "dibuat": "2026-12-10",
+    "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+    "log": "pustaka/bukti/demo/transisi-flash.log",
+    "md5_mp4": "9fee7f83af61dceb04eae4acde11442d"
+  },
+  "sumber": [
+    {
+      "jenis": "ae-primitives",
+      "rujukan": "scripts/remotion/ae-primitives/aksen/FlashCut.tsx"
+    },
+    {
+      "jenis": "ae-primitives",
+      "rujukan": "scripts/remotion/ae-primitives/aksen/InvertFlash.tsx"
+    },
+    {
+      "jenis": "audit",
+      "rujukan": "audit-claude-2026-12-10/E-sound-transisi.md §2.3 (flash ref selalu ber-hit)"
+    }
+  ],
+  "status": "siap",
+  "tingkat_jadi": 80,
+  "asal": "port-r2h",
+  "r2h_lint": {
+    "blocker": 0,
+    "peringatan": 0,
+    "log": "pustaka/bukti/r2h-lint/FlashCut.json"
+  },
+  "diff": {
+    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2",
+    "asli": "PC ~/work/i5-r2h (Remotion FlashCut/InvertFlash)",
+    "ssim_mean": 0.9968,
+    "ssim_p05": 0.9965,
+    "lulus": true,
+    "log": "pustaka/bukti/diff/transisi-flash.summary.json"
+  },
+  "catatan": "Mode region InvertFlash dan bentuk difference-overlay belum diport (TRANSLATION_NOTES)."
+}

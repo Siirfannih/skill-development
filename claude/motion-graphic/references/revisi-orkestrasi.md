@@ -1,32 +1,22 @@
-# Fase 4 · QC Otonom 2-Lapis, Revisi Diff & Pola Delegasi
+# Revisi, QC dua lapis, dan pola delegasi
 
-Tujuan fase ini: **pemilik cukup meninjau hasil akhir yang sudah matang**, bukan mengoreksi satu per satu kesalahan mendasar yang seharusnya tertangkap di dalam sesi produksi.
+Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan mendasar yang seharusnya tertangkap di sesi produksi.
 
-## 1. Pola 1 Head Agent (Anti-Distorsi & Anti-Kompaksi)
-- **1 Head Agent utama:** sesi yang dibuka user memegang kendali penuh atas taste, urutan cerita, dan keputusan `DECISIONS.md`, lalu men-spawn subagen lebih murah per tugas (rough-cut/transkrip, visual beat, sound design, penilai steril).
-- **Dilarang rantai beberapa Head bertingkat** (Head Mac → Head PC → Subagen) karena merusak konteks asli dan membakar kuota.
-- **Anti-penurunan kecerdasan (batas konteks):** jangan biarkan satu sesi kerja menumpuk kompaksi berulang hingga detail visual pudar. Setelah satu putaran besar atau revisi selesai, segarkan sesi baru dengan hanya membawa `DECISIONS.md`, `taste/<slug>/index.html`, `kontrak-wajib.md`, dan berkas kode/audio terakhir.
+## 1. Pola 1 Head Agent
+- Sesi yang dibuka user memegang taste, urutan cerita, dan `DECISIONS.md`, lalu men-spawn subagen murah per tugas (rough cut, visual beat, sound design, penonton steril). Maksimal 3 subagen berjalan bersamaan di Mac.
+- Tidak ada rantai Head bertingkat (Head Mac, Head PC, subagen).
+- Setelah satu putaran besar, segarkan sesi dengan hanya `DECISIONS.md`, `taste/<slug>/index.html`, `kontrak-wajib.md`, dan berkas kode/audio terakhir.
+- Beban berat (render, Blender, demucs, whisper) dijalankan di server render, bukan di Mac.
 
-## 2. QC Otonom 2-Lapis Sebelum Mengirim ke Pemilik
-Sebelum merender video penuh atau mengirim ke pemilik, wajib lulus dua lapis pemeriksaan berikut:
+## 2. Dua lapis sebelum serah
+**Lapis 1 · meteran** (0 token, membaca MP4/WAV/JSON final): meteran di `scripts/gerbang/` dan `scripts/audio/`, `scripts/baseline_lock.py check` pada MP4 (wajib di semua engine). fps dibaca dari media (Tuntunly 24); `frame_audit.py` diberi `--fps` hasil ffprobe karena bawaannya 30. Meteran memberi angka, bukan putusan selera.
 
-### Lapis 1 · Satpam Skrip Deterministik (0 Token · Bebas Engine)
-Jalankan pada artefak universal (`WAV`, `MP4`, `JSON`):
-- **Audio:** `mix_check.py` dan `audio_phone.py --gate` (pastikan nol gagal musik tenggelam, nol lantai bising `> -55 dBFS`, nol cue tanpa waktu).
-- **Kunci Adegan Revisi:** `scripts/baseline_lock.py check` langsung pada MP4 hasil render (wajib di HyperFrames, Remotion, maupun FFmpeg; tidak boleh dilewati meski di luar folder standar).
+**Lapis 2 · penonton steril**: render 3-5 still kunci + klip 15 dtk (revisi: rentang yang berubah + lembar sebelum/sesudah). Satu subagen terpisah, **tanpa catatan build**, menerima gambar/klip, transkrip kalimat itu, `kontrak-wajib.md`, `taste/<slug>/index.html`, dan `DECISIONS.md`. Ia mengembalikan temuan bila ada: teks hero terpotong saat kamera bergerak, teks tertumpuk wajah atau subtitle, blank atau ghosting transisi, kontras tak terbaca, teks terlalu kecil di skala HP, kartu kloning atau B-roll tempelan, isi B-roll tidak nyambung dengan ucapan, keputusan terkunci hilang. Maksimal 2-3 putaran internal.
 
-### Lapis 2 · Subagen Penilai Steril (Model Lebih Murah)
-Head merender cepat **3–5 still kunci + klip sampel 15 dtk** (dan untuk revisi: potongan rentang yang berubah + lembar before/after), lalu menyerahkannya ke **1 Subagen Penilai terpisah** yang **tidak membaca catatan build atau alasan pembangun** — ia hanya membawa:
-1. Gambar/klip sampel + transkrip kalimat pada detik tersebut.
-2. `references/kontrak-wajib.md` + `taste/<slug>/index.html` + `DECISIONS.md`.
+**Siapa yang menang**: penonton steril dan meteran hanya masukan. Bila keduanya lulus tetapi pemilik menolak, pemilik menang; selera diputus user dan dicatat di `DECISIONS.md`.
 
-Penilai wajib menolak dan mengembalikan ke pembangun (maks 2–3 putaran internal) bila menemukan:
-- *Edge clipping* teks hero **saat kamera bergerak**, teks tertumpuk wajah/subtitle, atau blank putih/*ghosting* transisi.
-- Kontras warna tidak terbaca, coretan mekanis tipis di atas tulisan tangan, atau skala UI terlalu kecil untuk HP.
-- Kloning kartu identik di grid/wall, B-roll kartu melayang tempelan, atau isi B-roll/UI tidak nyambung dengan ucapan.
-- Hilangnya keputusan gaya yang sudah dikunci sebelumnya di `DECISIONS.md`.
-
-## 3. Aturan Revisi = Diff Terarah (`toward the middle`)
-- **Kelola revisi sebagai diff:** catat kata user verbatim + cakupan di `DECISIONS.md`. Bagian yang tidak disebut tetap utuh (`baseline_lock.py approve` pada adegan yang sudah disetujui).
-- **Dilarang over-koreksi global & melompat ke kutub ekstrem:** memperbaiki keluhan fokus pada satu adegan tidak boleh menyuntikkan elemen/gimmick baru ke semua frame, dan memperbaiki warna/volume tidak boleh melompat ke ekstrem sebaliknya; jaga pilihan gaya terkunci di `DECISIONS.md` tetap hidup setelah relayout.
-- **"Selesai" diukur oleh bukti:** tulis *"siap ditinjau"* beserta ringkasan hasil Lapis 1 & Lapis 2 hanya setelah semua gerbang lulus.
+## 3. Revisi = diff terarah (toward the middle)
+- Catat kata user verbatim + cakupan di `DECISIONS.md`. Bagian yang tidak disebut tetap utuh (`baseline_lock.py approve` untuk adegan yang sudah disetujui).
+- Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di langkah 6 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali.
+- Dilarang over-koreksi global atau melompat ke kutub sebaliknya.
+- "Selesai" diukur bukti: tulis "siap ditinjau" hanya setelah serah selesai lewat `serah_gate.py`.

@@ -1,0 +1,304 @@
+{
+ "id": "teks-kinetik-raksasa",
+ "nama": "Teks kinetik raksasa per kata (sii)",
+ "kategori": "teks",
+ "fungsi": "Tumpukan kata raksasa dekat subjek; tiap kata muncul pada onset VO-nya dengan geser naik 2-3 f + blur gerak, ease-out tanpa bounce, keluar hard cut; satu kata aksen berwarna dua kali lebih besar.",
+ "kapan": [
+  "kalimat emosional yang perlu dibaca per kata (keluhan 'perkata bukan perkalimat')",
+  "footage pengisi atau ruang kosong di samping subjek",
+  "menandai kata kunci/vonis dengan aksen"
+ ],
+ "jangan": [
+  "lebih dari 6 kata per layar (D E11)",
+  "lower-third di tengah bawah",
+  "dua lapis teks mengucapkan hal berbeda",
+  "bounce/overshoot"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage",
+  "motion_graphic"
+ ],
+ "parameter": {
+  "kata": {
+   "tipe": "json",
+   "default": "[{\"w\": \"aku\", \"t\": 0.40}, {\"w\": \"cuma\", \"t\": 0.62}, {\"w\": \"butuh\", \"t\": 0.88}, {\"w\": \"satu\", \"t\": 1.20, \"aksen\": true}, {\"w\": \"langkah\", \"t\": 1.55}, {\"w\": \"kecil\", \"t\": 1.86}]",
+   "arti": "Kata + onset VO (JSON [{w,t,aksen?,u?}], t dtk komposisi; u = ukuran %H khusus)"
+  },
+  "pola_baris": {
+   "tipe": "teks",
+   "default": "2,1,1,2",
+   "arti": "Jumlah kata per baris, dipisah koma (mis. 2,1,1,2)"
+  },
+  "lapis": {
+   "tipe": "pilihan",
+   "default": "depan",
+   "arti": "Lapisan",
+   "pilihan": [
+    "depan",
+    "belakang-subjek"
+   ]
+  },
+  "footage": {
+   "tipe": "media",
+   "default": "assets/footage.svg",
+   "arti": "Footage"
+  },
+  "subjek": {
+   "tipe": "media",
+   "default": "assets/subjek.svg",
+   "arti": "Matte subjek: potongan subjek beralpha, sejajar 1:1 dengan footage (PNG/WebM alpha)"
+  },
+  "x": {
+   "tipe": "angka",
+   "default": 7,
+   "arti": "Kiri tumpukan (% lebar)",
+   "rentang": [
+    0,
+    90
+   ]
+  },
+  "y": {
+   "tipe": "angka",
+   "default": 16,
+   "arti": "Atas tumpukan (% tinggi)",
+   "rentang": [
+    0,
+    90
+   ]
+  },
+  "rata": {
+   "tipe": "pilihan",
+   "default": "zigzag",
+   "arti": "Rata",
+   "pilihan": [
+    "zigzag",
+    "kiri",
+    "kanan"
+   ]
+  },
+  "zigzag": {
+   "tipe": "angka",
+   "default": 5,
+   "arti": "Geser zig-zag (% lebar)",
+   "rentang": [
+    0,
+    20
+   ]
+  },
+  "ukuran": {
+   "tipe": "angka",
+   "default": 8,
+   "arti": "Ukuran kata biasa (% tinggi; D E13 5-14)",
+   "rentang": [
+    5,
+    14
+   ],
+   "sumber_angka": "D E13 5-14 % H"
+  },
+  "skala_aksen": {
+   "tipe": "angka",
+   "default": 1.75,
+   "arti": "Kali ukuran kata aksen (D E13 kontras >= 2x)",
+   "rentang": [
+    1,
+    3
+   ],
+   "sumber_angka": "D E13 kontras skala >= 2x (bawaan 1,75 x 8 = 14 % H, batas atas E13)"
+  },
+  "warna": {
+   "tipe": "warna",
+   "default": "#FFFFFF",
+   "arti": "Warna kata (D E14 putih)",
+   "sumber_angka": "D E14 putih"
+  },
+  "warna_aksen": {
+   "tipe": "warna",
+   "default": "#E7F331",
+   "arti": "Warna kata aksen (D E14 kuning #E7F331 atau kobalt #013BA2)",
+   "sumber_angka": "D E14 kuning #E7F331 (d2: satu kuning) atau kobalt #013BA2"
+  },
+  "huruf": {
+   "tipe": "teks",
+   "default": "Poppins",
+   "arti": "Huruf (D E12 sans geometris ExtraBold, mirip Poppins)",
+   "sumber_angka": "D E12 sans geometris ExtraBold (mirip Poppins)"
+  },
+  "tebal": {
+   "tipe": "angka",
+   "default": 800,
+   "arti": "Ketebalan",
+   "rentang": [
+    700,
+    900
+   ]
+  },
+  "huruf_kecil": {
+   "tipe": "boolean",
+   "default": true,
+   "arti": "Huruf kecil"
+  },
+  "masuk_frame": {
+   "tipe": "bulat",
+   "default": 3,
+   "arti": "Lama masuk (frame; D E10 2-3)",
+   "rentang": [
+    2,
+    4
+   ],
+   "sumber_angka": "D E10 geser 2-3 f"
+  },
+  "geser": {
+   "tipe": "angka",
+   "default": 3,
+   "arti": "Jarak geser naik (% tinggi)",
+   "rentang": [
+    0,
+    6
+   ],
+   "sumber_angka": "asumsi implementer (D: 'geser naik pendek')"
+  },
+  "blur": {
+   "tipe": "angka",
+   "default": 10,
+   "arti": "Blur gerak awal (px @1080)",
+   "rentang": [
+    0,
+    24
+   ],
+   "sumber_angka": "asumsi implementer (D E10: dengan motion blur)"
+  },
+  "offset_frame": {
+   "tipe": "bulat",
+   "default": 0,
+   "arti": "Geser terhadap onset VO (frame; D E9 +-2)",
+   "rentang": [
+    -2,
+    2
+   ],
+   "sumber_angka": "D E9 +-2 f dari onset VO"
+  },
+  "keluar": {
+   "tipe": "angka",
+   "default": 3.4,
+   "arti": "Waktu keluar hard cut (dtk komposisi)",
+   "rentang": [
+    0.5,
+    30
+   ]
+  },
+  "bayangan_opasitas": {
+   "tipe": "angka",
+   "default": 0.35,
+   "arti": "Bayangan jatuh lembut (0 = mati; bukan halo)",
+   "rentang": [
+    0,
+    0.6
+   ]
+  },
+  "tick_per_kata": {
+   "tipe": "boolean",
+   "default": false,
+   "arti": "Tick SFX per kata (MG; E 6.3 kt_tick per-word)"
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render (samakan dengan --fps)",
+   "rentang": [
+    12,
+    60
+   ],
+   "sumber_angka": "D-spek-referensi.md (b) REF-SPEC Tuntunly 24 fps; samakan dengan --fps render"
+  }
+ },
+ "keyframe": {
+  "satuan_t": "frame@24",
+  "lintasan": {
+   "kata": [
+    {
+     "t": 0,
+     "y_persen_h": 3,
+     "opasitas": 0,
+     "blur_px": 10
+    },
+    {
+     "t": 3,
+     "y_persen_h": 0,
+     "opasitas": 1,
+     "blur_px": 0,
+     "ease": "expo.out (GSAP; setara 'reveal' spec/kurva.json)"
+    }
+   ],
+   "tumpukan": [
+    {
+     "t": 0,
+     "terlihat": true
+    },
+    {
+     "t": 82,
+     "terlihat": false,
+     "ease": "lompat"
+    }
+   ]
+  },
+  "catatan": "t dihitung dari onset VO tiap kata (+offset_frame); keluar = hard cut pada variabel keluar"
+ },
+ "events": [
+  {
+   "kelas": "teks.blok_muncul",
+   "kapan": "kata pertama tumpukan",
+   "sfx": [
+    "tick"
+   ],
+   "per": "per_blok"
+  },
+  {
+   "kelas": "teks.blok_muncul",
+   "kapan": "kata aksen (data-mg-kata-kunci -> warna bunyi beda)",
+   "sfx": [
+    "pluck"
+   ],
+   "per": "per_kata",
+   "catatan": "tick_per_kata=true menambah teks.kata_kinetik per kata (MG, E 6.3)"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/teks-kinetik-raksasa/index.html",
+   "status": "jalan",
+   "asal": "native"
+  }
+ },
+ "demo": {
+  "mp4": "pustaka/demo/teks-kinetik-raksasa.mp4",
+  "strip": "pustaka/demo/teks-kinetik-raksasa-strip.jpg",
+  "events": "pustaka/demo/teks-kinetik-raksasa.events.json",
+  "dibuat": "2026-12-10",
+  "media_uji": "sintetis: pustaka/hyperframes/_aset (footage.svg/subjek.svg orang-orangan vektor, tanpa footage orang nyata)",
+  "log": "pustaka/bukti/demo/teks-kinetik-raksasa.log",
+  "md5_mp4": "bf8cccfab643b199cba0f206900c2639"
+ },
+ "sumber": [
+  {
+   "jenis": "audit",
+   "rujukan": "audit-claude-2026-12-10/D-spek-referensi.md a3 + b1 E9-E14"
+  },
+  {
+   "jenis": "referensi",
+   "rujukan": "siirfannih (sii) t=13,2 'freedom explore', t=24,8 'met'"
+  },
+  {
+   "jenis": "vault",
+   "rujukan": "cookbook/_vault/02-typography-and-captions"
+  }
+ ],
+ "status": "siap",
+ "tingkat_jadi": 80,
+ "asal": "native",
+ "pakai_bersama": [
+  "subtitle-albertusaxel",
+  "kamera-th-push-halus"
+ ],
+ "catatan": "Waktu kata wajib dari whisper (onset VO), bukan ditebak. Posisi x/y dipilih dari ruang kosong di samping subjek (buku-editor bab 3)."
+}
