@@ -4439,7 +4439,7 @@
     "peringatan": 0,
     "log": "pustaka/bukti/r2h-lint/MotionBlurWrapper.json"
    },
-   "catatan": "Tanpa event. Di HyperFrames pakai render --page-motion-blur (lihat spec/kamera-preset.json C03 blur)."
+   "catatan": "Tanpa event. Di HyperFrames pakai atribut data-motion-blur=\"on\" di root komposisi (opsional data-motion-blur-shutter, bawaan 240; -samples, bawaan min 32; -tier auto|filter|capture); render --page-motion-blur hanya menerima off untuk mematikannya (diperiksa di hyperframes@0.10.31). Lihat spec/kamera-preset.json C03 blur."
   },
   {
    "id": "kamera-spatial-anchor",
@@ -5337,7 +5337,7 @@
     "peringatan": 0,
     "log": "pustaka/bukti/r2h-lint/DirectionalBlur.json"
    },
-   "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya --page-motion-blur."
+   "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya motion blur halaman lewat atribut data-motion-blur=\"on\" di root komposisi (render --page-motion-blur off hanya mematikannya)."
   },
   {
    "id": "aksen-invert-flash",

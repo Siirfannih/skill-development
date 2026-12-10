@@ -29,5 +29,5 @@
   "peringatan": 0,
   "log": "pustaka/bukti/r2h-lint/DirectionalBlur.json"
  },
- "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya --page-motion-blur."
+ "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya motion blur halaman lewat atribut data-motion-blur=\"on\" di root komposisi (render --page-motion-blur off hanya mematikannya)."
 }
