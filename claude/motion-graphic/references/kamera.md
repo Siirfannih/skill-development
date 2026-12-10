@@ -28,6 +28,14 @@ Aturan praktis:
   sama di waktu yang sama.
 - **Yang dibaca diam, kamera yang bergerak.** Teks dan UI yang sedang dibaca tetap di tempat dalam dunianya. Hidupnya
   datang dari kamera (parallax), bukan dari teks yang ikut melayang.
+- **Yang bergerak adalah kamera, bukan permukaannya.** Saat kamera bergeser, turun, lalu zoom ke satu bagian UI (mis. dari
+  UI utuh turun fokus ke timeline), bidang UI tetap datar dengan perspektif yang sama seperti di awal: gerakkan kamera
+  dengan truck/pedestal (`x`, `y`) dan dolly/zoom saja. Begitu bidangnya dimiringkan (rotasi X/Y lapis) atau lapisannya
+  diangkat ke `z` berbeda, penonton membaca layarnya yang berputar, bukan kameranya yang berjalan. Kemiringan dan
+  perspektif kuat dipakai hanya bila cerita memang butuh kamera berputar (L01 orbit, sudut rendah yang disengaja dan
+  dipertahankan), dan keadaannya sama dengan sebelum dan sesudahnya: bidang yang miring sejak awal tetap miring dengan
+  sudut yang sama, tidak berubah sudut di tengah gerak "turun". Contoh gagal: pembuka R15 Tuntunly 3,84-5,6 dtk,
+  timeline CapCut dimiringkan dengan trek terangkat; yang diminta cukup kamera geser + zoom, UI tetap datar.
 - **Tahan perlu alasan.** Frame yang sama lebih dari 2 dtk tanpa alasan di `tahan` peta beat
   (`references/peta-beat.md`) adalah titik bosan. `scripts/gerbang/frame_statis.py` mengukurnya dari MP4 dan memberi
   saran gerak per rentang.

@@ -1,0 +1,198 @@
+{
+ "id": "teks-huruf-melayang",
+ "nama": "Teks melayang per huruf",
+ "kategori": "teks",
+ "fungsi": "Kata atau frasa pendek muncul per huruf: tiap huruf naik sedikit dari bawah sambil menjadi terlihat (opacity, blur tipis opsional), berurutan dengan stagger kecil, ease power2/3.out, tanpa scale-pop.",
+ "kapan": [
+  "narasi berjalan yang harus terasa hidup tanpa dipaksa (peran R1, teks.md T33)",
+  "kata kunci yang dibaca pelan",
+  "pengganti word-pop/scale-pop pada teks"
+ ],
+ "jangan": [
+  "scale-pop atau rotasi pada huruf (itu pop, bukan melayang)",
+  "stagger > 0,05 dtk per huruf pada kalimat panjang (terlalu lambat dibaca)",
+  "bunyi goresan pensil (teks ini tidak ditulis)"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage",
+  "motion_graphic"
+ ],
+ "parameter": {
+  "teks": {
+   "tipe": "teks",
+   "default": "langkah kecil",
+   "arti": "Kata/frasa yang muncul"
+  },
+  "mulai": {
+   "tipe": "dtk",
+   "default": 0.4,
+   "arti": "Waktu huruf pertama mulai bergerak (dtk komposisi)",
+   "rentang": [
+    0,
+    30
+   ]
+  },
+  "stagger": {
+   "tipe": "dtk",
+   "default": 0.028,
+   "arti": "Jeda antarhuruf",
+   "rentang": [
+    0.02,
+    0.035
+   ],
+   "sumber_angka": "arahan Irfan 10 Des: 0,02-0,035 dtk"
+  },
+  "durasi_huruf": {
+   "tipe": "dtk",
+   "default": 0.36,
+   "arti": "Lama tiap huruf naik",
+   "rentang": [
+    0.2,
+    0.6
+   ]
+  },
+  "naik": {
+   "tipe": "angka",
+   "default": 2.0,
+   "arti": "Jarak naik tiap huruf (% tinggi)",
+   "rentang": [
+    0.5,
+    4
+   ],
+   "satuan": "%H",
+   "sumber_angka": "arahan Irfan: y kecil"
+  },
+  "blur": {
+   "tipe": "angka",
+   "default": 3,
+   "arti": "Blur awal tiap huruf (px @1080; 0 = mati)",
+   "rentang": [
+    0,
+    6
+   ]
+  },
+  "ease": {
+   "tipe": "pilihan",
+   "default": "power3.out",
+   "arti": "Kurva tiap huruf",
+   "pilihan": [
+    "power2.out",
+    "power3.out"
+   ]
+  },
+  "ukuran": {
+   "tipe": "angka",
+   "default": 8,
+   "arti": "Ukuran huruf (% tinggi)",
+   "rentang": [
+    3,
+    14
+   ]
+  },
+  "x": {
+   "tipe": "angka",
+   "default": 50,
+   "arti": "Pusat horizontal (% lebar)",
+   "rentang": [
+    0,
+    100
+   ]
+  },
+  "y": {
+   "tipe": "angka",
+   "default": 40,
+   "arti": "Pusat vertikal (% tinggi)",
+   "rentang": [
+    0,
+    100
+   ]
+  },
+  "warna": {
+   "tipe": "warna",
+   "default": "#FFFFFF",
+   "arti": "Warna huruf"
+  },
+  "huruf": {
+   "tipe": "teks",
+   "default": "Poppins",
+   "arti": "Keluarga huruf (peran Display, teks.md)"
+  },
+  "tebal": {
+   "tipe": "bulat",
+   "default": 700,
+   "arti": "Ketebalan",
+   "rentang": [
+    400,
+    900
+   ]
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render",
+   "rentang": [
+    12,
+    60
+   ]
+  }
+ },
+ "keyframe": {
+  "satuan_t": "dtk",
+  "lintasan": {
+   "huruf_ke_i": [
+    {
+     "t": 0,
+     "y_persen_h": 2,
+     "opasitas": 0,
+     "blur_px": 3
+    },
+    {
+     "t": 0.36,
+     "y_persen_h": 0,
+     "opasitas": 1,
+     "blur_px": 0,
+     "ease": "power3.out"
+    }
+   ]
+  },
+  "catatan": "huruf ke-i mulai di mulai + i*stagger; tanpa scale, tanpa rotasi"
+ },
+ "events": [
+  {
+   "kelas": "teks.huruf_melayang",
+   "kapan": "huruf pertama mulai naik; durasi = seluruh stagger",
+   "sfx": [
+    "swell",
+    "whoosh_pendek"
+   ],
+   "per": "per_blok",
+   "catatan": "satu bunyi udara halus untuk seluruh kata, bukan per huruf dan bukan goresan"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/teks-huruf-melayang/index.html",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "proyek",
+   "rujukan": "review R14 Tuntunly 10 Des (keluhan Irfan: teks per blok di-pop + goresan pensil terasa dipaksa)"
+  },
+  {
+   "jenis": "spec",
+   "rujukan": "spec/sfx-kelas.json"
+  },
+  {
+   "jenis": "referensi",
+   "rujukan": "siirfannih Dgq7: kata muncul bertahap tanpa pop (D a3)"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 70,
+ "asal": "native",
+ "catatan": "Kandidat: demo belum dirender (PC sedang render R15). Satu tween berstagger untuk semua huruf; data-mg-kelas hanya di huruf pertama sehingga events_export.js mengeluarkan satu event berdurasi seluruh stagger, dengan props [filter, opacity, y] (tanpa scale)."
+}

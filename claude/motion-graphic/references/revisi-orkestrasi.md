@@ -18,5 +18,5 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 ## 3. Revisi = diff terarah (toward the middle)
 - Catat kata user verbatim + cakupan di `DECISIONS.md`. Bagian yang tidak disebut tetap utuh (`baseline_lock.py approve` untuk adegan yang sudah disetujui).
 - Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di langkah 6 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali. Keluhan dibaca sebagai kelas lalu diperiksa di seluruh video dengan meterannya: flash/glitch → `scripts/gerbang/kedip.py`, frame diam → `frame_statis.py`, teks kecil → `keterbacaan_hp.py`. (R14 Tuntunly: K01 dibereskan di 36,2 dtk, dua flash sekelas di 13,1 dan 69,5 dtk tertinggal karena G12 hanya menguji timestamp.)
-- Dilarang over-koreksi global atau melompat ke kutub sebaliknya.
+- Dilarang over-koreksi global atau melompat ke kutub sebaliknya. Contoh R14: keluhan "SFX spam" dijawab dengan mengurangi gerak demi angka kepadatan, hasilnya kartu workflow bisu. Perbaiki mekanismenya (sambungan bunyi, `audio-editor.md` §2b), dan pastikan gerak yang tersisa tetap berbunyi (`gerak_sfx.py`).
 - "Selesai" diukur bukti: tulis "siap ditinjau" hanya setelah serah selesai lewat `serah_gate.py`.

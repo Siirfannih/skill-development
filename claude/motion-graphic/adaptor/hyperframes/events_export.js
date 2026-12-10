@@ -21,6 +21,11 @@
  *     posisi awal), bukan gerak yang berbunyi. Kontrak: satu elemen data-mg-kelas = satu tween berdurasi > 0 = satu event.
  *     Elemen ber-kelas yang hanya punya set: pakai data-start (jalur clip di bawah) atau catatan_ekspor menyebutnya;
  *   - clip [data-mg-kelas] tanpa tween berdurasi > 0: t = data-start.
+ *   - gerak DI DALAM klip pra-render (<video> yang animasinya sudah ada di MP4) TIDAK terlihat di sini: jalankan sesudahnya
+ *     adaptor/hyperframes/events_klip.py (onset gerak dari beda frame klip sumber -> event "klip-NNN"). R14: kartu di
+ *     produksi/workflow/dinding.mp4 nol event, nol cue. Meteran scripts/gerbang/gerak_sfx.py membandingkan gerak render
+ *     dengan cue.
+ * Tiap event tween membawa `props` (properti yang dianimasikan) sebagai indera jenis gerak (tulis vs pop).
  * Segmen: elemen [data-mg-segmen="talking_head|footage|motion_graphic"] dengan data-start/data-duration.
  * Struktur (busur BGM, meteran G10): elemen [data-mg-babak] = awal babak baru (data-start, babak pertama di 0 tidak dihitung
  *   sebagai batas); elemen [data-mg-engsel] = engsel cerita (data-start). CLI --struktur <json {babak_batas, engsel}>
@@ -53,6 +58,18 @@
     var best = -1, pb = 0, prev = f(0);
     for (var i = 1; i <= 200; i++) { var v = f(i / 200), d = Math.abs(v - prev); if (d > best + 1e-12) { best = d; pb = (i - 0.5) / 200; } prev = v; }
     return pb;
+  }
+
+  // properti yang dianimasikan tween (mis. ["clipPath","scale","rotation"]): turunkan_cue.py --periksa memakainya sebagai
+  // indera "bunyi mengikuti jenis gerak" (teks.tulis yang di-scale = pop, bukan menulis). Bukan penolak.
+  var BUKAN_PROPS = ["duration", "ease", "delay", "immediateRender", "onComplete", "onStart", "onUpdate", "overwrite", "stagger", "parent", "defaults",
+    "id", "paused", "repeat", "yoyo", "repeatDelay", "startAt", "runBackwards", "data", "callbackScope", "lazy", "inherit"];
+  function propsTween(tw) {
+    var v = tw.vars || {}, out = [];
+    [v, v.startAt || {}].forEach(function (o) {
+      Object.keys(o).forEach(function (k) { if (BUKAN_PROPS.indexOf(k) < 0 && out.indexOf(k) < 0) out.push(k); });
+    });
+    return out.length ? out.sort() : undefined;
   }
 
   function tabelKelas() {
@@ -120,6 +137,7 @@
             v_max_frame: Math.round(tv * fps), durasi_gerak: +d.toFixed(4), ease: String(tw.vars.ease || "power1.out"),
             teks: el.getAttribute("data-mg-teks") || (el.textContent || "").trim().slice(0, 80) || undefined,
             kata_kunci: el.hasAttribute("data-mg-kata-kunci") || undefined,
+            props: propsTween(tw),
             sumber: nama + ":tween#" + i + " #" + (el.id || el.className) });
         });
       });

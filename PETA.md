@@ -177,8 +177,10 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gerbang/g01_g10_audio.py` | g01_g10_audio.py: meteran audio G1-G10 untuk editor (seperti loudness meter). Membaca MP4 final (+ stem WAV + events.json). |
 | `claude/motion-graphic/scripts/gerbang/g11_lapisan_duplikat.py` | PINDAH: G11 lapisan duplikat sekarang lint adaptor HyperFrames: adaptor/hyperframes/lint/g11_lapisan_duplikat.py. |
 | `claude/motion-graphic/scripts/gerbang/g12_regresi_keluhan.py` | G12 alat ukur regresi keluhan (E-sound-transisi.md §6.4 G12): setiap keluhan yang pernah disampaikan diuji ulang pada render INI, frame demi frame, dan diputus oleh editor. |
+| `claude/motion-graphic/scripts/gerbang/gerak_sfx.py` | Alat ukur gerak tanpa SFX: detik render yang bergeraknya terlihat tetapi tidak ada satu pun cue SFX. |
 | `claude/motion-graphic/scripts/gerbang/kedip.py` | Alat ukur kedip: flash atau dip kecerahan 1-2 frame di SELURUH render (bukan hanya di timestamp keluhan). |
 | `claude/motion-graphic/scripts/gerbang/keterbacaan_hp.py` | Alat ukur keterbacaan di HP: seberapa besar dan seberapa kontras teks yang terlihat di MP4 bila ditonton di HP. |
+| `claude/motion-graphic/scripts/gerbang/sambung_sfx.py` | Alat ukur sambungan SFX: di mana bunyi bertumpuk, dan apakah tumpukan itu tersambung atau bertabrakan. |
 | `claude/motion-graphic/scripts/gerbang/serah_gate.py` | serah_gate: SATU-SATUNYA pemblokir sebelum render diserahkan. Editor dulu, alat kedua. |
 | `claude/motion-graphic/scripts/juri/audio_bus_check.py` | Audio di Remotion hanya lewat satu bus global. <Audio> yang ditaruh di dalam <Sequence> adegan ikut berhenti saat adegan selesai, sehingga ekor kata/SFX/musik terpotong di setiap batas adegan (penyeba |
 | `claude/motion-graphic/scripts/juri/frame_audit.py` | Audit SEMUA frame sebelum render MP4, tanpa sampling, dalam dua fase yang terpisah. |

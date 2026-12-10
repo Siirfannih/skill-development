@@ -88,6 +88,7 @@ Satu sikap berlaku untuk seluruh buku: **jangan main aman**. Video yang rapi tet
    - Footage informasi (wajah pembicara, arsip, bukti): teks duduk di ruang kosong yang menempel subjek, tanpa menutup wajah.
    - Tekstur ramai: teks display 88–130 px di tengah, latar diredam, atau kilat invert pada 1–2 kata (TKS-17).
 2. **Ruang dipilih dari fungsi objek (TKS-04).** Tandai fungsi tiap objek: wajah untuk ekspresi, tangan atau karya sebagai bukti, bidang polos sebagai ruang teks. Teks duduk 4–8 % lebar frame dari subjek, lebih dekat ke subjek daripada ke tepi, dengan rata teks menghadap subjek. Posisi teks berpindah karena **objek pembicaraan** berpindah, bukan demi variasi (RETRO 17 Okt).
+   - **Aksen hanya bila ada tempat.** Tulisan tangan atau teks aksen adalah bonus; subtitle bawah adalah lapisan wajib. Bila aksen hanya muat dengan menimpa wajah/bibir, UI yang sedang diperagakan, kursor, thumbnail, teks lain, atau gelombang, pindahkan ke ruang kosong yang masih bermakna atau buang (beserta bunyinya). R15 pembuka 4-5,8 dtk: hook tulisan tangan menimpa timeline CapCut, terbaca sebagai tabrakan. Rinci di `teks.md` Posisi.
 3. **Skala.** Kata hero berbanding kata pengantar ±5–7:1 di pedro (`guide/referensi/pedro-andradeok.md`). Di sii, kata kinetik 5–14 % H dan tumpukannya sampai ±40 % H (D a3). Kata pengantar kecil menempel di sudut kata hero dengan celah ≤ 0,5 tinggi hero (TKS-16). Teks kecil (2–3 % H) sah bila latarnya polos dan tempo bacanya tenang (referensi 04). Besar atau kecil diputuskan dari latar dan peran, bukan dari kebiasaan.
 4. **Lapisan.** Pilihannya:
    - di belakang kepala dengan oklusi (`M03`);
@@ -175,6 +176,7 @@ Untuk sii (D b1), shot > 3 dtk paling banyak satu per 30 dtk. Segmen MG memilih 
 - **Ada hal baru yang harus dilihat?** Push-in atau punch ke situ. Close-up mengikuti titik yang dibicarakan, lalu patah ke wide di momen pembalikan (RETRO 26 Okt v9). Pada satu UI, kameranya yang zoom, bukan text bar yang membesar (RETRO 15 Nov R-022).
 - **Ada kata vonis?** Punch-in atau slam singkat. Di rel, slam selesai dalam 4 f.
 - **Kamera mengikuti satu objek** sampai geraknya selesai (RETRO 9 Nov malam, v10). Teks yang terkunci di dunia ikut transform bidangnya dan tidak digeser sendiri (GRK-02).
+- **Kamera yang berjalan, bukan permukaannya yang berputar.** Saat menyusuri UI (dari utuh turun ke timeline, lalu zoom), bidang UI tetap datar dengan perspektif seperti di awal; geraknya geser + zoom kamera. Memiringkan bidang (rotasi X/Y, trek diangkat ke z berbeda) membuat penonton merasa layarnya yang berputar. Miring hanya bila cerita butuh kamera berputar (orbit, sudut rendah yang disengaja) dan konsisten dengan sebelum dan sesudahnya (R15 pembuka 3,84-5,6 dtk: timeline CapCut dimiringkan, padahal cukup geser + zoom). Rinci di `kamera.md` §1.
 - **Video terasa datar?** Bandingkan still awal, tengah, dan akhir. Kalau framing-nya sama, tambahkan push-in pelan per shot, punch-in di kata kunci, kamera di dalam ilustrasi, atau cutout subjek (`guide/gerak/GUIDE.md`; RETRO 9 Nov v4).
 - **Diam juga pilihan.** Di 04, 8 dari 41 shot diam (`guide/referensi/ukuran/04-cognition-story-ukuran.md`). Jefferson memakai kartu tetap. Diam sah bila disengaja dan ditebus oleh perubahan lain (teks, potongan, atau objek) sebelum batas keluhan pemilik 3 dtk (C §2).
 - **Segmen UI dan produk** (*filming-software*, ibelick/skills, MIT):
@@ -279,7 +281,9 @@ Flash ini jatuh di puncak cerita dan disertai hit (E §2.3). Sebaliknya, R13 di 
   - punch kamera: whoosh pendek atau thump mid;
   - push atau zoom halus: swell udara (wajib di talking head, K#1b);
   - drift: hanya drift lambat yang benar-benar halus (> 0,6 dtk, kurva sine) boleh tanpa SFX, karena `spec/sfx-kelas.json` (`kamera.drift`) menyatakannya. Begitu gerak kamera terasa sebagai event (push, punch, whip), ia berbunyi;
-  - teks blok: tick paling halus, per blok atau kata kunci; tick per kata hanya bila event ditandai `kt_tick: per-word` (`teks.blok_muncul`, `teks.kata_kinetik`);
+  - teks blok yang di-pop/geser/mask: tick/klik halus, per blok atau kata kunci; tick per kata hanya bila event ditandai `kt_tick: per-word` (`teks.blok_muncul`, `teks.kata_kinetik`);
+  - teks yang benar-benar ditulis kiri→kanan: goresan sepanjang tulisan muncul (`teks.tulis`); goresan di atas teks yang di-pop terdengar seperti tempelan (R14);
+  - teks melayang per huruf: satu swell/udara halus untuk seluruh kata (`teks.huruf_melayang`);
   - objek MG: pop (grid = rangkaian bernada naik);
   - batas babak: dentum.
 - **Pakai fungsi yang sudah Irfan tetapkan** (`guide/sfx/SFXIRFAN.md`):
@@ -297,12 +301,8 @@ Flash ini jatuh di puncak cerita dan disertai hit (E §2.3). Sebaliknya, R13 di 
   - SFX dibiarkan di volume alaminya dan hanya diturunkan bila menutup VO.
   - Level ditulis relatif terhadap VO dan dibandingkan dengan referensi (K#11). Rentang awal per kelas ada di `spec/sfx-kelas.json` (`level_db_vs_vo`); `cookbook/00-core-invariants.md` 6 memberi patokan kasar (whoosh di bawah puncak VO, tick paling pelan). Keluar dari rentang sah bila alasannya ditulis.
   - Keterdengaran diukur per cue terhadap VO dan musik di frame event, bukan dari puncak file.
-- **Meteran kepadatan** (meteran kerja, bukan pemblokir, K#9; `spec/sfx-kelas.json` `kepadatan`, `guide/sfx/GUIDE.md`):
-  - maks 2 bunyi per 100 ms;
-  - berkas yang sama tidak diulang dalam 1 dtk;
-  - whoosh paling banyak sekali per detik;
-  - cue per 2 dtk: talking head dan footage ±4, motion graphic ±8.
-  Sebagai acuan, kiblat 55 memakai ±0,65 SFX/dtk.
+- **Kepadatan adalah informasi, bukan batas** (K#9; usulan KEPUTUSAN #23 "one frame, one shot"; `spec/sfx-kelas.json` `kepadatan`). Angka yang dicetak sebagai PERINGATAN supaya kamu mendengar bagian itu: maks 2 bunyi per 100 ms; berkas yang sama berjarak ±1 dtk; whoosh ±1 per detik; cue per 2 dtk talking head dan footage ±4, motion graphic ±8. Sebagai acuan, kiblat 55 memakai ±0,65 SFX/dtk, sedangkan editlobby dan siirfannih Dgq7 menaruh 7–8 transien dalam satu detik gerak dan tetap rapi. Satu-satunya batas fisik: berkas yang sama dua kali di frame yang sama.
+- **Kenapa bunyi terasa spam** (cara editor, rinci di `audio-editor.md` §2b "Memahami bunyi"): bukan jumlahnya, tetapi posisi sama, volume sama, dan tanpa masuk/keluar. Editor mendengar ekor bunyi saat bunyi berikut masuk: pita sama → ekor diturunkan cepat; pita beda → ekor boleh menumpuk lebih lama; hit/klik masuk utuh. Satu bunyi memimpin (aksen), yang lain mengiringi, dan bunyi mengikuti jenis gerak (goresan hanya untuk teks yang ditulis). Jangan pernah mengurangi gerak demi angka (R14: kartu workflow menjadi sunyi).
 
 **Contoh SFX.** sii: cut keras membawa satu hit (56 % menonjol), whoosh dipakai hanya untuk whip, dan teks kinetik nyaris tak berbunyi (E §2.4). K#1b sengaja melampaui sii di talking head, karena itu tick-nya paling halus.
 
@@ -312,7 +312,7 @@ R13 (E §1):
 - SFX −14 dB di bawah VO di frame potong;
 - 15/53 transisi bisu, hanya 20/53 terdengar.
 
-Jadi spam dan sunyi terjadi bersamaan. Riwayat proyek lain menunjukkan pola serupa: 0,15/dtk dinilai "minim" (RETRO 8 Nov), 3,41/dtk dinilai "sangat berisik" (RETRO 13 Nov). Jawabannya keterikatan ke event, bukan angka kepadatan.
+Jadi spam dan sunyi terjadi bersamaan. Riwayat proyek lain menunjukkan pola serupa: 0,15/dtk dinilai "minim" (RETRO 8 Nov), 3,41/dtk dinilai "sangat berisik" (RETRO 13 Nov). Jawabannya keterikatan ke event dan sambungan antarbunyi, bukan angka kepadatan.
 
 **Cara memutuskan BGM** (`guide/audio/GUIDE.md`, `audio-workflow.md`):
 - **Petakan niat per beat**, lalu tentukan hit point di engsel dan puncak dari bab 1. Musik berganti di twist atau babak (`builder-trap-r2` R-015). Pilih bagian lagu yang naik dan turun **di engsel itu**. Otomasi volume saja tidak cukup.

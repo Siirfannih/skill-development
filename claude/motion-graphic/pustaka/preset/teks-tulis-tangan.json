@@ -1,0 +1,163 @@
+{
+ "id": "teks-tulis-tangan",
+ "nama": "Tulisan tangan ditulis (write-on per huruf)",
+ "kategori": "teks",
+ "fungsi": "Kata aksen tulisan tangan ditulis kiri ke kanan: tiap huruf terbuka oleh mask dari kiri dengan kecepatan tangan (±0,04-0,07 dtk/huruf), berurutan tanpa jeda, tanpa scale/rotasi; bunyi goresan pensil/pena sepanjang tulisan muncul.",
+ "kapan": [
+  "kata aksen tulisan tangan (peran Aksen, Caveat) yang memang dimaksudkan ditulis",
+  "anotasi/coretan di atas kartu MG"
+ ],
+ "jangan": [
+  "scale-pop atau rotasi (itu pop: pakai kelas teks.blok_muncul + tick)",
+  "lebih dari ±12 huruf (menulis terlalu lama)",
+  "goresan tanpa tulisan yang terlihat ditulis"
+ ],
+ "segmen": [
+  "talking_head",
+  "footage",
+  "motion_graphic"
+ ],
+ "parameter": {
+  "teks": {
+   "tipe": "teks",
+   "default": "mudah",
+   "arti": "Kata yang ditulis"
+  },
+  "mulai": {
+   "tipe": "dtk",
+   "default": 0.4,
+   "arti": "Waktu goresan pertama (dtk komposisi)",
+   "rentang": [
+    0,
+    30
+   ]
+  },
+  "per_huruf": {
+   "tipe": "dtk",
+   "default": 0.055,
+   "arti": "Lama menulis tiap huruf",
+   "rentang": [
+    0.04,
+    0.07
+   ],
+   "sumber_angka": "arahan Irfan 10 Des: ±0,04-0,07 dtk/huruf"
+  },
+  "ukuran": {
+   "tipe": "angka",
+   "default": 12,
+   "arti": "Ukuran huruf (% tinggi)",
+   "rentang": [
+    4,
+    20
+   ]
+  },
+  "x": {
+   "tipe": "angka",
+   "default": 50,
+   "arti": "Pusat horizontal (% lebar)",
+   "rentang": [
+    0,
+    100
+   ]
+  },
+  "y": {
+   "tipe": "angka",
+   "default": 45,
+   "arti": "Pusat vertikal (% tinggi)",
+   "rentang": [
+    0,
+    100
+   ]
+  },
+  "miring": {
+   "tipe": "angka",
+   "default": -4,
+   "arti": "Kemiringan baris (derajat, tetap; bukan animasi)",
+   "rentang": [
+    -10,
+    10
+   ]
+  },
+  "warna": {
+   "tipe": "warna",
+   "default": "#E7F331",
+   "arti": "Warna tinta"
+  },
+  "huruf": {
+   "tipe": "teks",
+   "default": "Caveat",
+   "arti": "Keluarga tulisan tangan (peran Aksen, teks.md)"
+  },
+  "tebal": {
+   "tipe": "bulat",
+   "default": 700,
+   "arti": "Ketebalan",
+   "rentang": [
+    400,
+    700
+   ]
+  },
+  "fps": {
+   "tipe": "bulat",
+   "default": 24,
+   "arti": "FPS render",
+   "rentang": [
+    12,
+    60
+   ]
+  }
+ },
+ "keyframe": {
+  "satuan_t": "dtk",
+  "lintasan": {
+   "huruf_ke_i": [
+    {
+     "t": 0,
+     "mask_kanan_persen": 100
+    },
+    {
+     "t": 0.055,
+     "mask_kanan_persen": 0,
+     "ease": "none"
+    }
+   ]
+  },
+  "catatan": "huruf ke-i mulai di mulai + i*per_huruf (bersambung seperti tangan menulis); tanpa scale, tanpa rotasi animasi"
+ },
+ "events": [
+  {
+   "kelas": "teks.tulis",
+   "kapan": "goresan huruf pertama; durasi = seluruh tulisan",
+   "sfx": [
+    "gores"
+   ],
+   "per": "per_blok",
+   "catatan": "goresan pensil/pena selama tulisan ditulis (turunkan_cue: durasi = durasi_gerak)"
+  }
+ ],
+ "adaptor": {
+  "hyperframes": {
+   "path": "pustaka/hyperframes/teks-tulis-tangan/index.html",
+   "status": "belum-diuji",
+   "asal": "native"
+  }
+ },
+ "sumber": [
+  {
+   "jenis": "proyek",
+   "rujukan": "review R14 Tuntunly 10 Des (keluhan Irfan: teks per blok di-pop + goresan pensil terasa dipaksa)"
+  },
+  {
+   "jenis": "spec",
+   "rujukan": "spec/sfx-kelas.json"
+  },
+  {
+   "jenis": "proyek",
+   "rujukan": "R14 Tuntunly: Caveat di-scale 0,84->1 + rotasi 0,17 dtk diberi d_pensil/h_pen (contoh kegagalan)"
+  }
+ ],
+ "status": "kandidat",
+ "tingkat_jadi": 70,
+ "asal": "native",
+ "catatan": "Kandidat: demo belum dirender (PC sedang render R15). Mask per huruf (clip-path inset) dari kiri; data-mg-kelas teks.tulis hanya di huruf pertama sehingga satu event berdurasi seluruh tulisan, props [clipPath]. Pengganti kandidat panen teks-tulisan-tangan-blok yang memakai pop + tick."
+}

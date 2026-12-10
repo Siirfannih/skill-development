@@ -204,7 +204,8 @@ if [ "$pc" = 1 ]; then
     for f in scripts/juri/frame_audit.py scripts/audio/earshot_aman.py scripts/gerbang/g01_g10_audio.py scripts/gerbang/serah_gate.py \
              scripts/gerbang/frame_statis.py scripts/gerbang/keterbacaan_hp.py scripts/audio/turunkan_cue.py scripts/audio/mix_cues.py \
              scripts/audio/katalog_sfx.py scripts/roughcut/roughcut.py pustaka/indeks.py alat/ekspor/ke_otio.py alat/ekspor/ke_capcut.py \
-             alat/ekspor/ke_ae_jsx.py alat/ekspor/cek_pratinjau.py; do
+             alat/ekspor/ke_ae_jsx.py alat/ekspor/cek_pratinjau.py scripts/gerbang/gerak_sfx.py scripts/gerbang/sambung_sfx.py \
+             adaptor/hyperframes/events_klip.py; do
       if pcsh "test -f $PC_REPO/claude/motion-graphic/$f"; then ok "server: $f"; catat "$f di server" "siap" "\`$(pcjalan $f)\`"
       else bad "server: $f tidak ada. PASANG DULU: ssh $PC_HOST 'cd $PC_REPO && git pull' (atau pcrun --sync <worktree>/claude/motion-graphic)"; catat "$f di server" "KURANG" "git pull di $PC_REPO atau pcrun --sync"; fi
     done

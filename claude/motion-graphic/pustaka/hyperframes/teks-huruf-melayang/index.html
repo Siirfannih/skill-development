@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id" data-composition-variables='[
+  {"id": "teks", "label": "Kata/frasa yang muncul", "type": "string", "default": "langkah kecil"},
+  {"id": "mulai", "label": "Waktu huruf pertama mulai bergerak (dtk komposisi)", "type": "number", "default": 0.4, "min": 0, "max": 30, "step": 0.001},
+  {"id": "stagger", "label": "Jeda antarhuruf", "type": "number", "default": 0.028, "min": 0.02, "max": 0.035, "step": 0.001},
+  {"id": "durasi_huruf", "label": "Lama tiap huruf naik", "type": "number", "default": 0.36, "min": 0.2, "max": 0.6, "step": 0.001},
+  {"id": "naik", "label": "Jarak naik tiap huruf (% tinggi)", "type": "number", "default": 2.0, "min": 0.5, "max": 4, "step": 0.5},
+  {"id": "blur", "label": "Blur awal tiap huruf (px @1080; 0 = mati)", "type": "number", "default": 3, "min": 0, "max": 6, "step": 0.5},
+  {"id": "ease", "label": "Kurva tiap huruf", "type": "enum", "default": "power3.out", "options": [{"value": "power2.out", "label": "power2.out"}, {"value": "power3.out", "label": "power3.out"}]},
+  {"id": "ukuran", "label": "Ukuran huruf (% tinggi)", "type": "number", "default": 8, "min": 3, "max": 14, "step": 0.5},
+  {"id": "x", "label": "Pusat horizontal (% lebar)", "type": "number", "default": 50, "min": 0, "max": 100, "step": 0.5},
+  {"id": "y", "label": "Pusat vertikal (% tinggi)", "type": "number", "default": 40, "min": 0, "max": 100, "step": 0.5},
+  {"id": "warna", "label": "Warna huruf", "type": "color", "default": "#FFFFFF"},
+  {"id": "huruf", "label": "Keluarga huruf (peran Display, teks.md)", "type": "string", "default": "Poppins"},
+  {"id": "tebal", "label": "Ketebalan", "type": "number", "default": 700, "min": 400, "max": 900, "step": 1},
+  {"id": "fps", "label": "FPS render", "type": "number", "default": 24, "min": 12, "max": 60, "step": 1}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Teks melayang per huruf</title>
+    <!-- Preset pustaka teks-huruf-melayang (T33, teks.md 8b): per huruf, stagger 0,02-0,035 dtk, y kecil + opacity (+ blur tipis), power2/3.out, tanpa scale-pop. Event teks.huruf_melayang: satu swell/udara untuk seluruh kata. Tanpa Math.random/Date.now/timer. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      #baris { position: absolute; white-space: nowrap; transform: translate(-50%, -50%); }
+      .huruf { display: inline-block; will-change: transform, opacity, filter, clip-path; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+      <div id="segmen" data-start="0" data-duration="3" data-mg-segmen="motion_graphic"><div id="baris"></div></div>
+    </div>
+    <script src="lib/mg/spec.gen.js"></script>
+    <script src="lib/mg/events_export.js"></script>
+    <script>
+    window.__timelines = window.__timelines || {};
+    let V = {};
+    try { V = JSON.parse(document.documentElement.getAttribute("data-composition-variables")).reduce((o, d) => (o[d.id] = d.default, o), {}); } catch (e) {}
+    try { if (window.__hyperframes && window.__hyperframes.getVariables) Object.assign(V, window.__hyperframes.getVariables()); } catch (e) {}
+    const root = document.getElementById("root");
+    const W = root.clientWidth || 1920, H = root.clientHeight || 1080;
+    const fps = +V.fps || 24, tl = gsap.timeline({ paused: true });
+    const kf = (t) => Math.max(0, Math.round(t * fps)) / fps; // grid frame
+    const baris = document.getElementById("baris");
+    Object.assign(baris.style, { left: (V.x / 100 * W) + "px", top: (V.y / 100 * H) + "px", fontFamily: V.huruf + ", sans-serif",
+      fontWeight: String(V.tebal), fontSize: (V.ukuran / 100 * H) + "px", color: V.warna });
+    // satu span per huruf; spasi tetap ada tetapi tidak dianimasikan
+    const huruf = [];
+    Array.from(String(V.teks || "")).forEach((c) => {
+      const s = document.createElement("span"); s.className = "huruf"; s.textContent = c === " " ? "\u00a0" : c;
+      baris.appendChild(s); if (c !== " ") huruf.push(s);
+    });
+    if (huruf.length) huruf[0].setAttribute("data-mg-teks", String(V.teks));
+    // satu tween berstagger untuk semua huruf (data-mg-kelas hanya huruf pertama = satu event berdurasi seluruh stagger);
+    // geser naik kecil + opacity (+ blur tipis), power2/3.out, TANPA scale/rotasi (teks.md 8b)
+    if (huruf.length) {
+      huruf[0].setAttribute("data-mg-kelas", "teks.huruf_melayang");
+      const bl = (+V.blur || 0) * H / 1080, g = V.naik / 100 * H;
+      tl.fromTo(huruf, { y: g, opacity: 0, filter: bl > 0 ? `blur(${bl}px)` : "none" },
+        { y: 0, opacity: 1, filter: bl > 0 ? "blur(0px)" : "none", duration: +V.durasi_huruf, ease: V.ease,
+          stagger: +V.stagger, immediateRender: true }, kf(+V.mulai));
+    }
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+    </script>
+  </body>
+</html>

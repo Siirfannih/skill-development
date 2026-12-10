@@ -3,11 +3,11 @@
  "_tentang": "DIBANGUN oleh pustaka/indeks.py dari pustaka/preset/*.json; jangan disunting tangan. Skema: pustaka/schema/preset.schema.json. Panduan: pustaka/README.md.",
  "dibangun_oleh": "pustaka/indeks.py bangun",
  "jumlah": {
-  "total": 69,
+  "total": 71,
   "status:siap": 11,
   "kategori:subtitle": 1,
-  "kategori:teks": 9,
-  "status:kandidat": 29,
+  "kategori:teks": 11,
+  "status:kandidat": 31,
   "status:perlu-adaptor": 29,
   "kategori:transisi": 13,
   "kategori:kamera": 18,
@@ -1255,6 +1255,367 @@
     "log": "pustaka/bukti/r2h-lint/AnchoredCaption.json"
    },
    "catatan": "Template HyperFrames lama (pabrik/hyperframes/README.md): lint 0 error 8 Des 2026, belum diuji visual/media nyata, belum dilihat Irfan. Remotion: pabrik 'teruji' (3 putaran). Blocker r2h = entry.tsx harness, komponen 0."
+  },
+  {
+   "id": "teks-huruf-melayang",
+   "nama": "Teks melayang per huruf",
+   "kategori": "teks",
+   "fungsi": "Kata atau frasa pendek muncul per huruf: tiap huruf naik sedikit dari bawah sambil menjadi terlihat (opacity, blur tipis opsional), berurutan dengan stagger kecil, ease power2/3.out, tanpa scale-pop.",
+   "kapan": [
+    "narasi berjalan yang harus terasa hidup tanpa dipaksa (peran R1, teks.md T33)",
+    "kata kunci yang dibaca pelan",
+    "pengganti word-pop/scale-pop pada teks"
+   ],
+   "jangan": [
+    "scale-pop atau rotasi pada huruf (itu pop, bukan melayang)",
+    "stagger > 0,05 dtk per huruf pada kalimat panjang (terlalu lambat dibaca)",
+    "bunyi goresan pensil (teks ini tidak ditulis)"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "teks": {
+     "tipe": "teks",
+     "default": "langkah kecil",
+     "arti": "Kata/frasa yang muncul"
+    },
+    "mulai": {
+     "tipe": "dtk",
+     "default": 0.4,
+     "arti": "Waktu huruf pertama mulai bergerak (dtk komposisi)",
+     "rentang": [
+      0,
+      30
+     ]
+    },
+    "stagger": {
+     "tipe": "dtk",
+     "default": 0.028,
+     "arti": "Jeda antarhuruf",
+     "rentang": [
+      0.02,
+      0.035
+     ],
+     "sumber_angka": "arahan Irfan 10 Des: 0,02-0,035 dtk"
+    },
+    "durasi_huruf": {
+     "tipe": "dtk",
+     "default": 0.36,
+     "arti": "Lama tiap huruf naik",
+     "rentang": [
+      0.2,
+      0.6
+     ]
+    },
+    "naik": {
+     "tipe": "angka",
+     "default": 2.0,
+     "arti": "Jarak naik tiap huruf (% tinggi)",
+     "rentang": [
+      0.5,
+      4
+     ],
+     "satuan": "%H",
+     "sumber_angka": "arahan Irfan: y kecil"
+    },
+    "blur": {
+     "tipe": "angka",
+     "default": 3,
+     "arti": "Blur awal tiap huruf (px @1080; 0 = mati)",
+     "rentang": [
+      0,
+      6
+     ]
+    },
+    "ease": {
+     "tipe": "pilihan",
+     "default": "power3.out",
+     "arti": "Kurva tiap huruf",
+     "pilihan": [
+      "power2.out",
+      "power3.out"
+     ]
+    },
+    "ukuran": {
+     "tipe": "angka",
+     "default": 8,
+     "arti": "Ukuran huruf (% tinggi)",
+     "rentang": [
+      3,
+      14
+     ]
+    },
+    "x": {
+     "tipe": "angka",
+     "default": 50,
+     "arti": "Pusat horizontal (% lebar)",
+     "rentang": [
+      0,
+      100
+     ]
+    },
+    "y": {
+     "tipe": "angka",
+     "default": 40,
+     "arti": "Pusat vertikal (% tinggi)",
+     "rentang": [
+      0,
+      100
+     ]
+    },
+    "warna": {
+     "tipe": "warna",
+     "default": "#FFFFFF",
+     "arti": "Warna huruf"
+    },
+    "huruf": {
+     "tipe": "teks",
+     "default": "Poppins",
+     "arti": "Keluarga huruf (peran Display, teks.md)"
+    },
+    "tebal": {
+     "tipe": "bulat",
+     "default": 700,
+     "arti": "Ketebalan",
+     "rentang": [
+      400,
+      900
+     ]
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render",
+     "rentang": [
+      12,
+      60
+     ]
+    }
+   },
+   "keyframe": {
+    "satuan_t": "dtk",
+    "lintasan": {
+     "huruf_ke_i": [
+      {
+       "t": 0,
+       "y_persen_h": 2,
+       "opasitas": 0,
+       "blur_px": 3
+      },
+      {
+       "t": 0.36,
+       "y_persen_h": 0,
+       "opasitas": 1,
+       "blur_px": 0,
+       "ease": "power3.out"
+      }
+     ]
+    },
+    "catatan": "huruf ke-i mulai di mulai + i*stagger; tanpa scale, tanpa rotasi"
+   },
+   "events": [
+    {
+     "kelas": "teks.huruf_melayang",
+     "kapan": "huruf pertama mulai naik; durasi = seluruh stagger",
+     "sfx": [
+      "swell",
+      "whoosh_pendek"
+     ],
+     "per": "per_blok",
+     "catatan": "satu bunyi udara halus untuk seluruh kata, bukan per huruf dan bukan goresan"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/teks-huruf-melayang/index.html",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "proyek",
+     "rujukan": "review R14 Tuntunly 10 Des (keluhan Irfan: teks per blok di-pop + goresan pensil terasa dipaksa)"
+    },
+    {
+     "jenis": "spec",
+     "rujukan": "spec/sfx-kelas.json"
+    },
+    {
+     "jenis": "referensi",
+     "rujukan": "siirfannih Dgq7: kata muncul bertahap tanpa pop (D a3)"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 70,
+   "asal": "native",
+   "catatan": "Kandidat: demo belum dirender (PC sedang render R15). Satu tween berstagger untuk semua huruf; data-mg-kelas hanya di huruf pertama sehingga events_export.js mengeluarkan satu event berdurasi seluruh stagger, dengan props [filter, opacity, y] (tanpa scale)."
+  },
+  {
+   "id": "teks-tulis-tangan",
+   "nama": "Tulisan tangan ditulis (write-on per huruf)",
+   "kategori": "teks",
+   "fungsi": "Kata aksen tulisan tangan ditulis kiri ke kanan: tiap huruf terbuka oleh mask dari kiri dengan kecepatan tangan (±0,04-0,07 dtk/huruf), berurutan tanpa jeda, tanpa scale/rotasi; bunyi goresan pensil/pena sepanjang tulisan muncul.",
+   "kapan": [
+    "kata aksen tulisan tangan (peran Aksen, Caveat) yang memang dimaksudkan ditulis",
+    "anotasi/coretan di atas kartu MG"
+   ],
+   "jangan": [
+    "scale-pop atau rotasi (itu pop: pakai kelas teks.blok_muncul + tick)",
+    "lebih dari ±12 huruf (menulis terlalu lama)",
+    "goresan tanpa tulisan yang terlihat ditulis"
+   ],
+   "segmen": [
+    "talking_head",
+    "footage",
+    "motion_graphic"
+   ],
+   "parameter": {
+    "teks": {
+     "tipe": "teks",
+     "default": "mudah",
+     "arti": "Kata yang ditulis"
+    },
+    "mulai": {
+     "tipe": "dtk",
+     "default": 0.4,
+     "arti": "Waktu goresan pertama (dtk komposisi)",
+     "rentang": [
+      0,
+      30
+     ]
+    },
+    "per_huruf": {
+     "tipe": "dtk",
+     "default": 0.055,
+     "arti": "Lama menulis tiap huruf",
+     "rentang": [
+      0.04,
+      0.07
+     ],
+     "sumber_angka": "arahan Irfan 10 Des: ±0,04-0,07 dtk/huruf"
+    },
+    "ukuran": {
+     "tipe": "angka",
+     "default": 12,
+     "arti": "Ukuran huruf (% tinggi)",
+     "rentang": [
+      4,
+      20
+     ]
+    },
+    "x": {
+     "tipe": "angka",
+     "default": 50,
+     "arti": "Pusat horizontal (% lebar)",
+     "rentang": [
+      0,
+      100
+     ]
+    },
+    "y": {
+     "tipe": "angka",
+     "default": 45,
+     "arti": "Pusat vertikal (% tinggi)",
+     "rentang": [
+      0,
+      100
+     ]
+    },
+    "miring": {
+     "tipe": "angka",
+     "default": -4,
+     "arti": "Kemiringan baris (derajat, tetap; bukan animasi)",
+     "rentang": [
+      -10,
+      10
+     ]
+    },
+    "warna": {
+     "tipe": "warna",
+     "default": "#E7F331",
+     "arti": "Warna tinta"
+    },
+    "huruf": {
+     "tipe": "teks",
+     "default": "Caveat",
+     "arti": "Keluarga tulisan tangan (peran Aksen, teks.md)"
+    },
+    "tebal": {
+     "tipe": "bulat",
+     "default": 700,
+     "arti": "Ketebalan",
+     "rentang": [
+      400,
+      700
+     ]
+    },
+    "fps": {
+     "tipe": "bulat",
+     "default": 24,
+     "arti": "FPS render",
+     "rentang": [
+      12,
+      60
+     ]
+    }
+   },
+   "keyframe": {
+    "satuan_t": "dtk",
+    "lintasan": {
+     "huruf_ke_i": [
+      {
+       "t": 0,
+       "mask_kanan_persen": 100
+      },
+      {
+       "t": 0.055,
+       "mask_kanan_persen": 0,
+       "ease": "none"
+      }
+     ]
+    },
+    "catatan": "huruf ke-i mulai di mulai + i*per_huruf (bersambung seperti tangan menulis); tanpa scale, tanpa rotasi animasi"
+   },
+   "events": [
+    {
+     "kelas": "teks.tulis",
+     "kapan": "goresan huruf pertama; durasi = seluruh tulisan",
+     "sfx": [
+      "gores"
+     ],
+     "per": "per_blok",
+     "catatan": "goresan pensil/pena selama tulisan ditulis (turunkan_cue: durasi = durasi_gerak)"
+    }
+   ],
+   "adaptor": {
+    "hyperframes": {
+     "path": "pustaka/hyperframes/teks-tulis-tangan/index.html",
+     "status": "belum-diuji",
+     "asal": "native"
+    }
+   },
+   "sumber": [
+    {
+     "jenis": "proyek",
+     "rujukan": "review R14 Tuntunly 10 Des (keluhan Irfan: teks per blok di-pop + goresan pensil terasa dipaksa)"
+    },
+    {
+     "jenis": "spec",
+     "rujukan": "spec/sfx-kelas.json"
+    },
+    {
+     "jenis": "proyek",
+     "rujukan": "R14 Tuntunly: Caveat di-scale 0,84->1 + rotasi 0,17 dtk diberi d_pensil/h_pen (contoh kegagalan)"
+    }
+   ],
+   "status": "kandidat",
+   "tingkat_jadi": 70,
+   "asal": "native",
+   "catatan": "Kandidat: demo belum dirender (PC sedang render R15). Mask per huruf (clip-path inset) dari kiri; data-mg-kelas teks.tulis hanya di huruf pertama sehingga satu event berdurasi seluruh tulisan, props [clipPath]. Pengganti kandidat panen teks-tulisan-tangan-blok yang memakai pop + tick."
   },
   {
    "id": "teks-tulisan-tangan-blok",
@@ -4416,7 +4777,7 @@
    "duplikat": [
     "ui-showcase-lama"
    ],
-   "catatan": "65 %: isi UI, label, dan waktu klik harus diisi per proyek; tanpa tekstur kertas fisik dan tanpa tangan kartun edl (celah)."
+   "catatan": "65 %: isi UI, label, dan waktu klik harus diisi per proyek; tanpa tekstur kertas fisik dan tanpa tangan kartun edl (celah). Catatan kamera (prinsip 'yang bergerak adalah kamera, bukan permukaannya', references/kamera.md §1): kemiringan rot_x/rot_y adalah komposisi bingkai yang ditetapkan sejak awal dan dipertahankan; saat kamera turun/menyusuri UI ke satu bagian (mis. timeline), gerakkan kamera (geser + zoom), jangan mengubah sudut bidang atau mengangkat lapis ke z berbeda di tengah gerak. Untuk penyusuran UI yang harus terbaca datar, set rot_x = rot_y = 0. Masuk kartu (rotationY -16 -> 0) adalah gerak masuk objek, bukan gerak kamera."
   },
   {
    "id": "ui-cta",

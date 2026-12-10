@@ -17,17 +17,25 @@
         "properties": {
           "path": {"type": "string"},
           "md5": {"type": "string"},
-          "kelas": {"enum": ["hit", "klik", "whoosh", "whoosh_pendek", "thump", "riser", "swell", "tick", "pluck", "pop"]},
+          "kelas": {"enum": ["hit", "klik", "whoosh", "whoosh_pendek", "thump", "riser", "swell", "tick", "gores", "pluck", "pop"]},
           "varian_grup": {"type": "string"},
           "puncak_ms": {"type": "number", "minimum": 0, "description": "puncak selubung (hop 5 ms, win 10 ms) dari awal berkas"},
           "onset_ms": {"type": "number", "minimum": 0, "description": "titik pertama selubung >= puncak - 12 dB"},
           "durasi": {"type": "number", "exclusiveMinimum": 0},
           "lufs_s": {"type": "number", "description": "loudness terintegrasi (ITU-R BS.1770, pyloudnorm)"},
           "isi_tengah_db": {"type": "number", "description": "energi pita 300-2500 Hz relatif pita lebar (dB)"},
+          "ekor_ms": {"type": "number", "minimum": 0, "description": "akhir ekor terdengar (selubung >= puncak - 40 dB), dari awal berkas"},
+          "kepala": {"$ref": "#/$defs/spektrum", "description": "onset .. onset + 60 ms"},
+          "ekor": {"$ref": "#/$defs/spektrum", "description": "100 ms terakhir sebelum ekor_ms"},
           "sr": {"type": "integer"},
           "kanal": {"type": "integer"}
         }
       }
     }
+  },
+  "$defs": {
+    "spektrum": {"type": "object", "properties": {
+      "pusat_hz": {"type": "number"}, "pita": {"enum": ["rendah", "tengah", "tinggi", "sunyi"]},
+      "pita_db": {"type": "object", "additionalProperties": {"type": "number"}}}}
   }
 }

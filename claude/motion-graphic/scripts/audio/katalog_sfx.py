@@ -7,12 +7,18 @@ Yang diukur per berkas (metode audit E, audit-e/analisa2.py):
   durasi       detik
   lufs_s       loudness terintegrasi ITU-R BS.1770 (pyloudnorm; berkas < 0,4 dtk diukur dengan blok = durasi)
   isi_tengah_db  energi pita 300-2500 Hz relatif pita lebar (pita yang di-carve di R13, E §3.3)
+  ekor_ms      akhir ekor yang terdengar: titik terakhir selubung >= puncak - 40 dB (dari awal berkas)
+  kepala, ekor pusat spektrum (Hz) + energi pita rendah < 400 / tengah 400-3000 / tinggi > 3000 Hz (dB relatif total) dan
+               pita dominan, untuk KEPALA (onset .. onset + 60 ms) dan EKOR (100 ms terakhir sebelum ekor_ms).
+               Dipakai mix_cues.py untuk memilih bentuk sambungan dua SFX yang bertumpuk (ekor tinggi vs kepala tinggi =
+               pita sama = tabrakan bila tidak di-fade). Ini data indera, bukan aturan: editor yang memutuskan sambungan
+               (references/audio-editor.md "Memahami bunyi").
 Kenapa: cue harus ditempatkan dengan t_mulai = t_puncak - puncak_ms. Tanpa angka ini whoosh jatuh 0,2-1,0 dtk
 terlambat (R13: median +168 ms, E §3.2).
 
 Pemakaian:
   python katalog_sfx.py --keluar sfx_katalog.json DIR_ATAU_BERKAS:kelas[:varian_grup] [...]
-  kelas salah satu dari spec/sfx-kelas.json "sfx_kelas" (hit, klik, whoosh, whoosh_pendek, thump, riser, swell, tick, pluck, pop).
+  kelas salah satu dari spec/sfx-kelas.json "sfx_kelas" (hit, klik, whoosh, whoosh_pendek, thump, riser, swell, tick, gores, pluck, pop).
   varian_grup bawaan = nama folder. Berkas audio: .wav .flac .mp3 .ogg .m4a .aif .aiff (dibaca lewat ffmpeg).
   --sr 48000 (sample rate ukur; bukan sample rate mixer)
 Keluar 0 bila semua berkas terukur; 1 bila ada berkas gagal/kosong/kelas tak dikenal; 2 bila alat belum terpasang.
@@ -22,6 +28,8 @@ import argparse, hashlib, json, os, shutil, subprocess, sys
 AKAR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 KELAS_JSON = os.path.join(AKAR, "spec", "sfx-kelas.json")
 ISI_TENGAH_MIN_DB = -12.0  # sama dengan mix_cues.ISI_TENGAH_MIN_DB
+PITA_HZ = {"rendah": (20.0, 400.0), "tengah": (400.0, 3000.0), "tinggi": (3000.0, 20000.0)}
+KEPALA_DTK, EKOR_DTK, EKOR_TURUN_DB = 0.060, 0.100, 40.0
 KELAS_ISI_TENGAH = ("hit", "whoosh", "whoosh_pendek")
 EKST = (".wav", ".flac", ".mp3", ".ogg", ".m4a", ".aif", ".aiff")
 
@@ -59,6 +67,30 @@ def env_db(x, sr, hop=0.005, win=0.010):
     return 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(w) / w, "same")[::h] + 1e-14))
 
 
+def spektrum(seg, sr):
+    """pusat spektrum + energi per pita (dB relatif total) + pita dominan dari satu potongan mono."""
+    import numpy as np
+    if len(seg) < 16 or np.max(np.abs(seg)) < 1e-7:
+        return {"pusat_hz": 0.0, "pita": "sunyi", "pita_db": {k: -120.0 for k in PITA_HZ}}
+    X = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))) ** 2; f = np.fft.rfftfreq(len(seg), 1 / sr)
+    tot = float(X.sum()) + 1e-20
+    pdb = {k: round(float(10 * np.log10(X[(f >= a) & (f < b)].sum() / tot + 1e-12)), 1) for k, (a, b) in PITA_HZ.items()}
+    return {"pusat_hz": round(float((f * X).sum() / tot), 1), "pita": max(pdb, key=pdb.get), "pita_db": pdb}
+
+
+def kepala_ekor(x, sr, onset_ms=None):
+    """-> (ekor_ms, kepala, ekor). Dipakai katalog dan mix_cues (katalog lama tanpa kolom ini)."""
+    import numpy as np
+    e = env_db(x, sr); pk = int(np.argmax(e))
+    on = int(np.argmax(e >= e[pk] - 12.0)) if onset_ms is None else int(onset_ms / 5)
+    di_atas = np.nonzero(e[pk:] >= e[pk] - EKOR_TURUN_DB)[0]
+    ujung = min(len(x), int(round(((pk + int(di_atas[-1]) if len(di_atas) else pk) + 1) * 0.005 * sr)))
+    i0 = int(on * 0.005 * sr)
+    kep = spektrum(x[i0:i0 + int(KEPALA_DTK * sr)], sr)
+    ek = spektrum(x[max(0, ujung - int(EKOR_DTK * sr)):ujung], sr)
+    return int(round(ujung / sr * 1000)), kep, ek
+
+
 def ukur(x, sr):
     """-> dict ukuran satu sinyal mono (dipakai juga oleh tes)."""
     import numpy as np, scipy.signal as ss, pyloudnorm as pyln
@@ -77,8 +109,9 @@ def ukur(x, sr):
         lufs = float(10 * np.log10(np.mean(x ** 2) + 1e-14) - 0.691)
     bp = ss.butter(4, [300, 2500], "band", fs=sr, output="sos")
     tengah = float(10 * np.log10((np.mean(ss.sosfilt(bp, x) ** 2) + 1e-14) / (np.mean(x ** 2) + 1e-14)))
+    ekor_ms, kep, ek = kepala_ekor(x, sr, on * 5)
     return {"puncak_ms": pk * 5, "onset_ms": on * 5, "durasi": round(dur, 4),
-            "lufs_s": round(lufs, 1), "isi_tengah_db": round(tengah, 1)}
+            "lufs_s": round(lufs, 1), "isi_tengah_db": round(tengah, 1), "ekor_ms": ekor_ms, "kepala": kep, "ekor": ek}
 
 
 def md5(path):
@@ -99,7 +132,8 @@ def main(argv=None):
     butuh()
     kelas_sah = set(json.load(open(a.kelas_json))["sfx_kelas"])
     kat = {"versi": 1, "sr_ukur": a.sr,
-           "metode": "selubung RMS hop 5 ms/win 10 ms; onset = puncak-12 dB; LUFS BS.1770; isi_tengah = 300-2500 Hz vs pita lebar",
+           "metode": "selubung RMS hop 5 ms/win 10 ms; onset = puncak-12 dB; LUFS BS.1770; isi_tengah = 300-2500 Hz vs pita lebar; "
+                     "ekor = puncak-40 dB; kepala 60 ms dari onset / ekor 100 ms terakhir: pusat spektrum + pita <400/400-3000/>3000 Hz",
            "berkas": {}}
     gagal = 0
     for s in a.sumber:
@@ -125,7 +159,9 @@ def main(argv=None):
             g = grup or os.path.basename(os.path.dirname(os.path.abspath(f)))
             kat["berkas"][nama] = {"path": os.path.abspath(f), "md5": md5(f), "kelas": kls, "varian_grup": g, **m}
             print(f"{nama:48s} {kls:13s} puncak {m['puncak_ms']:5d} ms  onset {m['onset_ms']:5d} ms  "
-                  f"durasi {m['durasi']:.3f}  {m['lufs_s']:6.1f} LUFS  tengah {m['isi_tengah_db']:+.1f} dB")
+                  f"durasi {m['durasi']:.3f}  {m['lufs_s']:6.1f} LUFS  tengah {m['isi_tengah_db']:+.1f} dB  "
+                  f"ekor {m['ekor_ms']} ms  kepala {m['kepala']['pita']} {m['kepala']['pusat_hz']:.0f} Hz / ekor {m['ekor']['pita']} "
+                  f"{m['ekor']['pusat_hz']:.0f} Hz")
             if kls in KELAS_ISI_TENGAH and m["isi_tengah_db"] < ISI_TENGAH_MIN_DB:
                 print(f"  PERINGATAN {nama}: isi tengah {m['isi_tengah_db']:+.1f} dB < {ISI_TENGAH_MIN_DB:+.0f} dB untuk kelas {kls} "
                       "(dominan bass/sub): tidak terbaca di pita VO 300-2500 Hz; mix_cues.py tidak mendongkraknya lebih dari berkas "

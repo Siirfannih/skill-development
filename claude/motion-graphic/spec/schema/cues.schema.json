@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "motion-graphic/spec/schema/cues.schema.json",
   "title": "cues.json: SFX yang DITURUNKAN dari events.json (dilarang ditulis tangan)",
-  "description": "Format netral E §6.2. Keluaran scripts/audio/turunkan_cue.py. Mixer apa pun memutar `berkas` mulai detik `t_mulai` (dari `mulai_dalam_berkas`), tanpa fade-in tambahan, sehingga puncak berkas jatuh di `t_puncak`.",
+  "description": "Format netral E §6.2. Keluaran scripts/audio/turunkan_cue.py. Mixer apa pun memutar `berkas` mulai detik `t_mulai` (dari `mulai_dalam_berkas`), tanpa fade-in tambahan kecuali sambungan dengan cue sebelumnya (fade-in kepala <= 20 ms, references/audio-editor.md 'Memahami bunyi'), sehingga puncak berkas jatuh di `t_puncak`.",
   "type": "object",
   "required": ["versi", "sumber", "cues"],
   "properties": {
@@ -40,7 +40,12 @@
           "level_target_db_vs_vo": {"type": "number", "description": "level SFX di pita 300-2500 Hz relatif VO di jendela event"},
           "level_rentang_db": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
           "durasi": {"type": "number", "exclusiveMinimum": 0},
-          "pitch": {"type": "number", "exclusiveMinimum": 0},
+          "pitch": {"type": "number", "exclusiveMinimum": 0, "description": "bawaan 1,0 (suara asli); != 1 hanya bila editor memilih --variasi-pitch"},
+          "peran": {"type": "string", "description": "aksen | pengiring (spec hierarki); titik awal level, bisa ditimpa"},
+          "gain_db": {"type": "number", "description": "keputusan editor: gain tetap, menimpa level hitungan mixer"},
+          "pan": {"type": "number", "minimum": -1, "maximum": 1},
+          "sambung": {"type": "object", "description": "keputusan editor untuk sambungan dengan cue SEBELUMNYA (mix_cues.py): fade_out_ms (ekor cue sebelumnya, sesudah onset cue ini), fade_in_ms (kepala cue ini), dalam_db (seberapa dalam ekor diturunkan; null = sampai sunyi)",
+            "properties": {"fade_out_ms": {"type": "number", "minimum": 0}, "fade_in_ms": {"type": "number", "minimum": 0}, "dalam_db": {"type": ["number", "null"]}, "mati": {"type": "boolean"}}},
           "alasan": {"type": "string"}
         }
       }

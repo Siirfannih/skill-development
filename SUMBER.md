@@ -133,3 +133,16 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 ## `claude/motion-graphic/MOTION-CORE.md` §1 · `SKILL.md` alur butir 1
 
 - Rujukan wajib ke `motion-theme-director` (Phase 0 bila ada referensi, tema, 4 uji biner) dari pintu `motion-graphic`: Irfan 26 Nov 2026 (opsi A), setelah sesi uji v5 memanggil motion-graphic saja sehingga Phase 0 tidak terpicu.
+
+## `claude/motion-graphic/references/audio-editor.md` §2/§2b · `buku-editor.md` · `teks.md` §8b · `audio-workflow.md` · `spec/sfx-kelas.json` · `scripts/audio/mix_cues.py` · `scripts/gerbang/gerak_sfx.py`, `sambung_sfx.py` · `adaptor/hyperframes/events_klip.py`
+
+- Review R14 Tuntunly, Irfan 10 Des 2026 (keluhan + arahan 12:20 dan 12:26): gerak di klip pra-render 39–41, 47–52, 70–77 dtk tanpa SFX; kepadatan dijadikan informasi, bukan batas ("one frame, one shot"); SFX bersambung (ekor ease-out ±10–30 ms sesudah onset berikutnya, kepala ease-in ±5–20 ms, ≤ 5 ms untuk hit/klik; pita sama lebih cepat); hierarki aksen ≤ VO / pengiring −3…−8 dB, level berselang; SFX suara asli (tanpa pitch/EQ), BGM tanpa carve per kata; VO denoise ringan, boom 120–300 Hz terukur, kompresi ringan; goresan hanya untuk teks yang ditulis; teks melayang per huruf (stagger 0,02–0,035 dtk), tulis tangan ±0,04–0,07 dtk/huruf; ditulis sebagai prinsip editor, bukan aturan tetap (KEPUTUSAN #9). Usulan KEPUTUSAN #23–#27 menunggu supervisor.
+- Angka referensi (editlobby, siirfannih Dgq7, demucs htdemucs) diukur pada review R14 10 Des 2026; bentuk fade = asumsi.
+
+## `claude/motion-graphic/references/kamera.md` §1 · `buku-editor.md` §5 · `pustaka/preset/ui-kartu-25d.json` catatan
+
+- "Yang bergerak adalah kamera, bukan permukaannya": Irfan 10 Des 2026 13:22, dari pembuka R15 Tuntunly 3,84–5,6 dtk (timeline CapCut dimiringkan dengan trek terangkat; diminta cukup geser + zoom, UI datar). Ditulis sebagai prinsip, bukan penolak.
+
+## `claude/motion-graphic/references/teks.md` Posisi · `buku-editor.md` §3
+
+- "Tulisan tangan/teks aksen hanya dipakai bila ada tempat" (`teks.md` Posisi, `buku-editor.md` §3 butir 2): Irfan 10 Des 2026 13:28, dari hook pembuka R15 Tuntunly 4–5,8 dtk yang menimpa UI/timeline CapCut. Prinsip, tanpa alat baru (tween_tabrakan.py lama dibuang karena lolos palsu).
