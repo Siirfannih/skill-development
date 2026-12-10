@@ -4,7 +4,8 @@
  "kategori": "transisi",
  "fungsi": "Merangkai adegan dengan transisi cut|whip|grid|flash tanpa frame hitam di sambungan.",
  "kapan": [
-  "merangkai banyak adegan pendek dengan ragam transisi (E8 >= 4 jenis / 35 dtk)"
+  "merangkai banyak adegan pendek dengan ragam transisi (E8 >= 4 jenis / 35 dtk)",
+  "jenis tiap sambungan diambil dari tabel transisi per kalimat (visual-motion.md §1b), bukan satu jenis berulang"
  ],
  "parameter": {},
  "events": [

@@ -65,7 +65,7 @@ SF Pro Display/Inter semibold–bold, SF Pro Regular di dalam UI. Kata tunggal 8
   - Lapisan: gradien gelap → bar chat → teks → dropdown → pita seleksi.
   - Gerak: ketik 1 f/karakter, kursor `step`; pita `translateY` per baris 6 f `CURVE.reveal`; pan grup `translateX` −23 % 60 f `CURVE.drift`.
   - Ruang: datar. Blur & blend: ketik → chat lewat pixelate (`filter: blur` + mosaik) 8 f.
-- **SFX:** famili `mekanik`, `ui` · `Keyboardtyping.mp3` dipotong sesuai teks (−12…−16 dB), `Enter.mp3` di kirim; `Notif.mp3` gelembung; `ResponAI:AIpopup.mp3` chat AI.
+- **SFX:** famili `mekanik`, `ui` · `Keyboardtyping.mp3` dipotong sesuai teks (−12…−16 dB), `Enter.mp3` di kirim; `Notif.mp3` gelembung; `ResponAI_AIpopup.mp3` chat AI.
 - **Pakai bila:** daftar 2–4 opsi diucapkan berurutan. · **Jangan pakai bila:** teks UI harus terbaca penuh di ukuran kecil.
 - **Remix (anti-jiplak):**
   1. Talking head → bar chat di bawah footage sebagai lapis UI, pita menandai tiga poin.

@@ -12,7 +12,7 @@ Ini daftar pindai, bukan larangan teknik. Satu tanda dengan alasan tertulis bole
 | Kurang smooth / patah | perhatian putus | cut tidak di ketukan | cut di kata/beat/puncak gerak |
 | Musik melawan suasana | merusak mood | `pace_read.py` vs musik | kategori dari tempo video (`../audio/`) |
 | Suara sumber yang bersih jadi mendem | kualitas turun | `voice_fidelity.py` | sumber bersih cukup gain linear (§14.6) |
-| Objek, teks, atau gerak tanpa bunyi | layar terasa mati | `gate/sfx_density.py` | Objek atau gerak penting tanpa bunyi → beri bunyi dari pilarnya (`../sfx/`) |
+| Objek, teks, atau gerak tanpa bunyi | layar terasa mati | `gerbang/gerak_sfx.py` + G1 (`gerbang/g01_g10_audio.py`) | Objek atau gerak penting tanpa bunyi → beri bunyi dari pilarnya (`../sfx/`) |
 | Grafik vivid melayang di footage blur | tempelan | still | menyatu atau dunia sendiri |
 
 Daftar lengkap pagar wajib & anti-slop: `../../references/kontrak-wajib.md`.

@@ -6,7 +6,8 @@
  "kapan": [
   "masuk ke huruf, ikon, kartu, angka",
   "benda berima antar adegan",
-  "footage -> segmen motion graphic"
+  "footage -> segmen motion graphic",
+  "kembali ke pembicara: kartu UI mengecil/terbuka ke a-roll (match zoom), bukan geser kamera lagi"
  ],
  "jangan": [
   "zoom preset generik tanpa objek tujuan",

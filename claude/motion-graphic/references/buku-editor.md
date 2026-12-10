@@ -19,6 +19,45 @@ Satu sikap berlaku untuk seluruh buku: **jangan main aman**. Video yang rapi tet
 
 ---
 
+## 0. Taste dulu, baru kode: cara mengamati dan menurunkan
+
+**Prinsip.** Editorial lahir dari taste, dan taste hanya didapat dengan menonton. Sebelum fase editing dan sebelum satu baris kode, editor (atau orkestrator yang memegang referensi) menonton referensi bila ada, juga bahan sendiri, sampai bisa menjawab *kenapa* tiap pilihan dibuat: kenapa transisi di sini dibawa benda itu, kenapa fisheye muncul hanya di sapuan ini, kenapa satu kata raksasa sementara kata sambungnya kecil, kenapa tulisan tangan bergeser ke kiri saat kamera ke kanan. Angka (jumlah cut, detik, dB, ukuran) bukan isi penilaian; angka adalah bahan pekerja dan pemeriksa.
+
+**Struktur pengamatan.** Strukturnya tetap; mekanismenya berbeda per video (permintaan user, konteks video, kondisi frame). Setiap momen kunci, transisi, efek, perlakuan teks, atau bunyi penonjol ditulis dalam empat langkah:
+
+| Langkah | Pertanyaan | Contoh: fisheye di kiblat editorial |
+|---|---|---|
+| 1. Apa yang terjadi | benda, arah, urutan, siapa menutupi siapa, kapan kata jatuh, bunyinya | kamera menyapu UI kalender dengan cepat; tepi melengkung, pusat tajam, teks di tepi kabur searah gerak; kamera berhenti, garis lurus lagi |
+| 2. Fungsi (kenapa bekerja) | apa yang dirasakan penonton; apa yang dibawa dari adegan sebelumnya | UI datar terasa ruang fisik yang dilihat lewat lensa; rasa cepat dan waktu berlalu; mata ditarik ke kartu tujuan |
+| 3. Kenapa cocok di video ini | kondisi footage, cerita, permintaan user, ruang di frame | footage aslinya lensa lebar (meja makan, bajaj): lensa digital menyatukan dunia UI dengan dunia nyata |
+| 4. Mekanisme | lapisan, arah, kurva, pemicu, objek pembawa, bunyi; cukup rinci untuk dikodekan tanpa menonton | UI tetap datar; distorsi di keluaran kamera, kekuatan ikut kecepatan sapuan, blur arah gerak; nol saat kamera berhenti (`kamera.md` §2b) |
+
+Efek yang tidak bisa mengisi langkah 2 dan 3 tidak dipakai. Langkah 3 yang menjaga pengamatan tidak berubah menjadi resep: fisheye yang cocok untuk footage action-cam belum tentu cocok untuk talking head studio.
+
+Struktur yang sama dipakai di REF-SPEC §5a (`bedah-referensi.md`), tabel transisi dan tabel efek (`visual-motion.md` §1b, §1d), brief orkestrator (`revisi-orkestrasi.md` §4), kartu cookbook (`cookbook/KARTU-TEMPLATE.md`), dan catatan tonton (§8).
+
+**Empat cara pandang yang lahir dari menonton** (rinciannya di bab dan dokumen terkait):
+- **Transisi selalu bermotif.** Motifnya datang dari objek pembawa, makna kalimat yang menjadi tempat, atau jembatan netral. Kamera bergerak searah aksi isinya dan bukan pengganti transisi (§6; tabel di `visual-motion.md` §1b).
+- **Setiap efek punya pemicu dan alasan**: fungsi → kenapa cocok → mekanisme (tabel di atas; `visual-motion.md` §1d).
+- **Teks besar–kecil–variatif.** Ukuran ikut tekanan bicara, jenis huruf ikut nada, teks besar di belakang subjek, teks mengambil bentuk ruang (§3; `teks.md`).
+- **Tulisan menempel pada dunia, bukan pada layar.** Tulisan ikut gerak kamera dengan sedikit parallax, coretan mengikuti subjek, dan satu motif penjahit dipakai dari awal sampai akhir (`teks.md` Posisi; §5 "Nyawa, kedalaman, dan motif penjahit").
+
+**Orkestrator dan pekerja.** Orkestrator (head) menonton lalu menurunkan pengamatannya; pekerja membangun dan mengukur. Pekerja tidak menerima video referensi, jadi brief membawa apa yang terjadi → kenapa → kenapa cocok → mekanisme, bukan hanya berapa. Pekerja boleh fokus ke angka; orkestrator tidak menilai dengan angka.
+
+**Kenapa video menjadi monoton.** Penyebabnya biasanya keputusan orkestrator, bukan pekerja:
+- **Brief tambal-keluhan.** Keluhan diperbaiki satu per satu, tetapi ragam transisi, nyawa, dan kedalaman tidak pernah diminta.
+- **Satu panggung, satu lapisan kode.** Semua adegan di satu panggung kamera virtual mewarisi "kamera pindah panel" sebagai transisi bawaan. Semua elemen di satu lapisan tidak punya kedalaman.
+- **Bias angka saat menilai referensi.** Menilai lewat skrip, atau percaya penuh pada keluaran angka (−12 dB, kecepatan transisi X, jumlah cut), membuat editing mengejar angka dan membuat pekerja melewatkan realitas video yang sedang dibuat.
+
+Periksa ketiganya sebelum menulis brief (`revisi-orkestrasi.md` §4).
+
+**Kesalahan umum.**
+- Bedah referensi berupa tabel angka tanpa satu kalimat "kenapa".
+- "Kenapa cocok" diisi dari referensi saja, tanpa dibandingkan dengan footage proyek.
+- Mekanisme ditulis sebagai nama teknik ("fisheye", "whip") tanpa lapisan, arah, dan pemicu.
+
+---
+
 ## 1. Membaca materi
 
 **Prinsip.** Editor membaca naskah sebagai peta rasa, bukan sebagai daftar kata. Unit kerjanya adalah frasa dan beat. Pertanyaan pertamanya: apa yang harus penonton rasakan, dan di detik ke berapa?
@@ -88,17 +127,19 @@ Satu sikap berlaku untuk seluruh buku: **jangan main aman**. Video yang rapi tet
    - Footage informasi (wajah pembicara, arsip, bukti): teks duduk di ruang kosong yang menempel subjek, tanpa menutup wajah.
    - Tekstur ramai: teks display 88–130 px di tengah, latar diredam, atau kilat invert pada 1–2 kata (TKS-17).
 2. **Ruang dipilih dari fungsi objek (TKS-04).** Tandai fungsi tiap objek: wajah untuk ekspresi, tangan atau karya sebagai bukti, bidang polos sebagai ruang teks. Teks duduk 4–8 % lebar frame dari subjek, lebih dekat ke subjek daripada ke tepi, dengan rata teks menghadap subjek. Posisi teks berpindah karena **objek pembicaraan** berpindah, bukan demi variasi (RETRO 17 Okt).
-3. **Skala.** Kata hero berbanding kata pengantar ±5–7:1 di pedro (`guide/referensi/pedro-andradeok.md`). Di sii, kata kinetik 5–14 % H dan tumpukannya sampai ±40 % H (D a3). Kata pengantar kecil menempel di sudut kata hero dengan celah ≤ 0,5 tinggi hero (TKS-16). Teks kecil (2–3 % H) sah bila latarnya polos dan tempo bacanya tenang (referensi 04). Besar atau kecil diputuskan dari latar dan peran, bukan dari kebiasaan.
+   - **Aksen hanya bila ada tempat.** Tulisan tangan atau teks aksen adalah bonus; subtitle bawah adalah lapisan wajib. Bila aksen hanya muat dengan menimpa wajah/bibir, UI yang sedang diperagakan, kursor, thumbnail, teks lain, atau gelombang, pindahkan ke ruang kosong yang masih bermakna atau buang (beserta bunyinya). R15 pembuka 4-5,8 dtk: hook tulisan tangan menimpa timeline CapCut, terbaca sebagai tabrakan. Rinci di `teks.md` Posisi.
+3. **Skala ikut tekanan bicara, huruf ikut nada.** Seperti dinamika musik: kata sambung yang diucapkan ringan kecil, kata inti yang ditekan raksasa; jenis huruf dipilih dari nada kalimat (emosional, pernyataan, catatan pribadi, suara batin), bukan diacak per kata (`teks.md` Ukuran). Kata hero berbanding kata pengantar ±5–7:1 di pedro (`guide/referensi/pedro-andradeok.md`). Di sii, kata kinetik 5–14 % H dan tumpukannya sampai ±40 % H (D a3). Kata pengantar kecil menempel di sudut kata hero dengan celah ≤ 0,5 tinggi hero (TKS-16). Teks kecil (2–3 % H) sah bila latarnya polos dan tempo bacanya tenang (referensi 04). Besar atau kecil diputuskan dari latar dan peran, bukan dari kebiasaan.
 4. **Lapisan.** Pilihannya:
    - di belakang kepala dengan oklusi (`M03`);
    - mengapit subjek (`M04`);
    - slab penuh layar saat vonis (`M05`);
-   - menempel permukaan dalam perspektif;
-   - di dalam bidang video yang tampil di layar (TKS-07).
+   - menempel permukaan dalam perspektif, atau mengambil bentuk ruang (melingkar mengikuti meja, masuk ke jendela, menumpuk mengikuti tubuh);
+   - di dalam bidang video yang tampil di layar (TKS-07);
+   - menempel dunia saat kamera bergerak: ikut transform kamera dengan sedikit parallax, bukan diam di lapisan layar (`teks.md` Posisi).
    Di adegan 3D, teks harus punya bidang (TKS-15). Kata narasi tidak ditaruh di dalam kolom UI (TKS-14).
 5. **Urutan baca (TKS-01).** Frasa yang sedang diucapkan punya value tertinggi. Frasa yang sudah lewat turun value atau blur. Hanya satu blok narasi tampil di satu waktu (TKS-11). Bentuk blok seimbang: baris terpendek ≥ 85 % baris terpanjang, dan tidak ada kotak di belakang narasi, karena kotak membuatnya terbaca sebagai lower-third berita (`guide/teks/GUIDE.md`).
 6. **Per kata atau per blok.**
-   - Per kata bila VO membawa emosi (keluhan pemilik "perkata bukan perkalimat", C §2). Kata tidak telat lebih dari 0,25 dtk dan tampil ≥ 0,2 dtk (TKS-10). Di sii, ±2 f (E9).
+   - Bertahap mengikuti ucapan bila VO membawa emosi: kata muncul saat diucapkan, dan di dalam kata hurufnya melayang berurutan (T33, `teks.md` §8b). Keluhan pemilik "perkata bukan perkalimat" (C §2) berarti gerak per huruf di dalam kata, bukan satu blok yang di-pop; tafsir "per kata" sebagai satuan gerak keliru (K#25). Kata tidak telat lebih dari 0,25 dtk dan tampil ≥ 0,2 dtk (TKS-10). Di sii, ±2 f (E9).
    - Per blok untuk daftar dan kutipan, dengan waktu baca ≥ max(0,8; 0,30 + 0,06 × jumlah huruf).
    - Mode tampil berganti; mode dan posisi yang sama paling banyak 2× berturut.
 7. **Keterbacaan.**
@@ -127,6 +168,16 @@ Satu sikap berlaku untuk seluruh buku: **jangan main aman**. Video yang rapi tet
 ## 4. Ritme editing
 
 **Prinsip.** Ritme mengikuti ucapan, bukan grid beat (D c3). Potongan berfungsi seperti tanda baca. Prinsip lintas referensi: **cepat di gambar, tenang di teks** (koreksi 04, `guide/referensi/README.md`).
+
+**Tempo: gerak mengikuti cara bicara (KEPUTUSAN #38).**
+- Durasi sebuah aksi = durasi topik yang sedang diucapkan. Aksi selesai bersamaan dengan kalimat atau gagasannya, dan transisi keluar jatuh saat topik berganti. Dengan begitu "selesai"-nya tidak terlihat.
+- Kecepatan ikut intonasi: kata yang ditekan mendapat gerak tegas, penjelasan yang mengalir mendapat gerak mengalir. Bukan "dibuat cepat" atau "dibuat pelan".
+- Dua kegagalan yang akarnya sama:
+  1. Visual cepat selesai lalu diam menunggu, sementara pembicara masih di topik itu. Contoh Tuntunly R17: Claude selesai mengedit timeline di ±3 dtk, padahal VO baru selesai bertanya di ±5,3 dtk.
+  2. Kamera atau visual tiba-tiba diam.
+  Akarnya: gerak dibuat di lapisannya sendiri dan durasinya tidak dihitung dari VO.
+- Mekanisme: setiap blok gerak dijangkarkan ke awal dan akhir frasa VO (`kata.json` t0/t1 + transkrip). Kalau aksinya habis duluan, tambah langkah aksi yang bermakna. Contoh dari R18: pita CapCut terus diedit sementara Google diketik. Jangan memperlambat easing sampai merayap, dan jangan menahan kamera diam.
+- Brief orkestrator menyebut jangkar frasa VO per blok.
 
 **Titik awal angka (berbeda per genre; `guide/referensi/README.md`, `guide/referensi/ukuran/`):**
 
@@ -175,6 +226,7 @@ Untuk sii (D b1), shot > 3 dtk paling banyak satu per 30 dtk. Segmen MG memilih 
 - **Ada hal baru yang harus dilihat?** Push-in atau punch ke situ. Close-up mengikuti titik yang dibicarakan, lalu patah ke wide di momen pembalikan (RETRO 26 Okt v9). Pada satu UI, kameranya yang zoom, bukan text bar yang membesar (RETRO 15 Nov R-022).
 - **Ada kata vonis?** Punch-in atau slam singkat. Di rel, slam selesai dalam 4 f.
 - **Kamera mengikuti satu objek** sampai geraknya selesai (RETRO 9 Nov malam, v10). Teks yang terkunci di dunia ikut transform bidangnya dan tidak digeser sendiri (GRK-02).
+- **Kamera yang berjalan, bukan permukaannya yang berputar.** Saat menyusuri UI (dari utuh turun ke timeline, lalu zoom), bidang UI tetap datar dengan perspektif seperti di awal; geraknya geser + zoom kamera. Memiringkan bidang (rotasi X/Y, trek diangkat ke z berbeda) membuat penonton merasa layarnya yang berputar. Miring hanya bila cerita butuh kamera berputar (orbit, sudut rendah yang disengaja) dan konsisten dengan sebelum dan sesudahnya (R15 pembuka 3,84-5,6 dtk: timeline CapCut dimiringkan, padahal cukup geser + zoom). Rinci di `kamera.md` §1.
 - **Video terasa datar?** Bandingkan still awal, tengah, dan akhir. Kalau framing-nya sama, tambahkan push-in pelan per shot, punch-in di kata kunci, kamera di dalam ilustrasi, atau cutout subjek (`guide/gerak/GUIDE.md`; RETRO 9 Nov v4).
 - **Diam juga pilihan.** Di 04, 8 dari 41 shot diam (`guide/referensi/ukuran/04-cognition-story-ukuran.md`). Jefferson memakai kartu tetap. Diam sah bila disengaja dan ditebus oleh perubahan lain (teks, potongan, atau objek) sebelum batas keluhan pemilik 3 dtk (C §2).
 - **Segmen UI dan produk** (*filming-software*, ibelick/skills, MIT):
@@ -217,6 +269,22 @@ Cara teknis (rig 2,5D, preset, kurva) ada di `kamera.md`, `spec/kamera-preset.js
 - Dua tween bertabrakan.
 - Stagger seragam.
 
+**Nyawa, kedalaman, dan motif penjahit.**
+- **Selalu ada aksi di dalam bingkai.** Footage selalu bergerak (drift/genggam), dan di atasnya selalu ada yang sedang
+  ditulis, masuk, atau berubah: kursor bekerja, klip ditarik, teks dibangun. Kamera yang menggeser bidang yang sudah
+  jadi bukan aksi: penonton melihat gambar diam yang berpindah (R16 4-6 dtk: timeline selesai dibangun di 4 dtk, lalu
+  kamera hanya menggesernya). Bangun bertahap mengikuti VO; diam hanya disengaja (jeda baca, punchline, dip) dan
+  ditulis di `tahan` peta beat.
+- **Kedalaman tiga lapis** bila adegannya memungkinkan: latar (paling lambat), subjek/UI, lapisan depan (teks,
+  coretan, elemen kabur) paling cepat, sehingga gerak kamera menghasilkan parallax (`kamera.md` §2 lapis 3D). Di
+  a-roll: teks besar di belakang subjek bila ada matte, di sampingnya bila tidak; tidak menutup wajah.
+- **Motif penjahit.** Pilih satu motif dan pakai dari awal sampai akhir: warna coretan (mis. biru + kuning), campuran
+  huruf yang tetap perannya, gaya kartu, dan satu bentuk transisi khas yang muncul lagi di titik penting. Motif inilah
+  yang membuat adegan berbeda terasa satu dunia. Bila sebagian video sudah dinilai paling hidup oleh pemilik, ambil
+  motifnya dari bagian itu.
+- **Lensa sebagai identitas.** Sapuan cepat di atas UI memakai lensa fisheye yang sama setiap kali (`kamera.md` §2b);
+  lensa digital yang sama dengan lensa footage membuat dunia UI dan dunia nyata terasa satu.
+
 ---
 
 ## 6. Transisi
@@ -236,6 +304,22 @@ Cara teknis (rig 2,5D, preset, kurva) ada di `kamera.md`, `spec/kamera-preset.js
 | Masuk dunia lain | reveal dalam huruf atau jendela, portal | sii 9,2 dan 10,3 |
 | B-roll berenergi | tile grid 5–7 f | vault 14 |
 | Makna "kelabu" atau babak gelap | desaturasi 9–11 f di kata pemicunya, pivot gelap→terang | `cookbook/_vault/04-tactile-textures-and-grading/76-meaning-triggered-desaturation.md`, `cookbook/_vault/04-tactile-textures-and-grading/58-single-hue-act-lighting.md` |
+
+**Dari mana motifnya.** Di kiblat editorial (siirfannih Dgq7) tidak ada transisi bawaan; tiap sambungan punya motif
+dari salah satu dari tiga sumber:
+- **Objek pembawa.** Benda terakhir di adegan A bergerak searah dan menutup bingkai; adegan B muncul dari balik benda
+  yang sama atau serupa (match on action): tangan meraih lalu menjadi tangan di pegangan kereta; orang lewat menutup
+  lensa menjadi wipe ke kota berikut. Di UI produk, pembawanya kartu adegan, klip di timeline, playhead, kursor,
+  panel, tombol, jendela app (M01; vault 20).
+- **Makna kalimat menjadi tempat.** "Di awal tahun ini" → kartu adegan mengecil masuk ke UI kalender, kamera menyapu
+  hari (waktu berlalu), berhenti di kartu berikut lalu masuk. Kata vonis sendiri bisa menjadi transisi: kata raksasa +
+  kilat menyapu layar ("THE LEAP", `transisi-flash`). Di Tuntunly: "3 bulan" → kalender/timeline waktu; "produksi
+  massal" → grid flash/mosaic; "bekerja proper" → cut-in punch; kembali ke pembicara → kartu UI mengecil/terbuka ke
+  a-roll (match zoom), bukan geser kamera lagi.
+- **Jembatan netral.** Tilt ke langit lalu turun ke tempat baru (`transisi-whip`, kartu 25), dip hitam saat suasana
+  berubah, sapuan kuas berwarna motif. Dipakai saat tidak ada benda atau makna yang bisa membawa.
+Cara memilihnya per kalimat dan tabelnya: `visual-motion.md` §1b. Kamera boleh bergerak, searah aksi isinya, tetapi
+tidak menggantikan pilihan ini (`kamera.md` §1).
 
 Lalu periksa empat hal:
 1. Dari mana transisi lahir: gerak tangan, arah kamera, atau kata?
@@ -258,6 +342,9 @@ Flash ini jatuh di puncak cerita dan disertai hit (E §2.3). Sebaliknya, R13 di 
 - Kilatan putih 4 f karena kartu opak sejak frame 0 (`steward/inbox`, 6 Des; satu kasus, contoh, bukan aturan).
 - Cahaya bertepi kotak kasar (`FEEDBACK-2NOV-0605` #1).
 - Zoom, glitch, atau light leak generik.
+- Kamera virtual sebagai transisi bawaan. Adegan yang dibangun di satu panggung kamera (kartu 63) mewarisi "kamera
+  pindah panel" di setiap sambungan; tiap sambungan tampak rapi, deretnya monoton (R16 Tuntunly: 23 geser kamera + 12
+  cut dari 38 transisi). Bacalah tabel transisi sebagai satu kalimat sebelum membangun.
 
 ---
 
@@ -279,7 +366,9 @@ Flash ini jatuh di puncak cerita dan disertai hit (E §2.3). Sebaliknya, R13 di 
   - punch kamera: whoosh pendek atau thump mid;
   - push atau zoom halus: swell udara (wajib di talking head, K#1b);
   - drift: hanya drift lambat yang benar-benar halus (> 0,6 dtk, kurva sine) boleh tanpa SFX, karena `spec/sfx-kelas.json` (`kamera.drift`) menyatakannya. Begitu gerak kamera terasa sebagai event (push, punch, whip), ia berbunyi;
-  - teks blok: tick paling halus, per blok atau kata kunci; tick per kata hanya bila event ditandai `kt_tick: per-word` (`teks.blok_muncul`, `teks.kata_kinetik`);
+  - teks blok yang di-pop/geser/mask: tick/klik halus, per blok atau kata kunci; tick per kata hanya bila event ditandai `kt_tick: per-word` (`teks.blok_muncul`, `teks.kata_kinetik`);
+  - teks yang benar-benar ditulis kiri→kanan: goresan sepanjang tulisan muncul (`teks.tulis`); goresan di atas teks yang di-pop terdengar seperti tempelan (R14);
+  - teks melayang per huruf: satu swell/udara halus untuk seluruh kata (`teks.huruf_melayang`);
   - objek MG: pop (grid = rangkaian bernada naik);
   - batas babak: dentum.
 - **Pakai fungsi yang sudah Irfan tetapkan** (`guide/sfx/SFXIRFAN.md`):
@@ -295,14 +384,11 @@ Flash ini jatuh di puncak cerita dan disertai hit (E §2.3). Sebaliknya, R13 di 
   - Ekor dipotong di peluruhan alami dengan fade 150–400 ms.
 - **Level.**
   - SFX dibiarkan di volume alaminya dan hanya diturunkan bila menutup VO.
+  - Peran menentukan level. Bunyi penonjol (transisi, kata hero) boleh setara VO, dan sesaat sedikit di atasnya, karena perannya jelas; bunyi gerak kecil menjadi lapisan bawah yang pelan sebagai tekstur (K#34). Riser atau whoosh panjang hanya bila ada bangunan visual dan pukulan di ujungnya (`audio-editor.md` §2b).
   - Level ditulis relatif terhadap VO dan dibandingkan dengan referensi (K#11). Rentang awal per kelas ada di `spec/sfx-kelas.json` (`level_db_vs_vo`); `cookbook/00-core-invariants.md` 6 memberi patokan kasar (whoosh di bawah puncak VO, tick paling pelan). Keluar dari rentang sah bila alasannya ditulis.
   - Keterdengaran diukur per cue terhadap VO dan musik di frame event, bukan dari puncak file.
-- **Meteran kepadatan** (meteran kerja, bukan pemblokir, K#9; `spec/sfx-kelas.json` `kepadatan`, `guide/sfx/GUIDE.md`):
-  - maks 2 bunyi per 100 ms;
-  - berkas yang sama tidak diulang dalam 1 dtk;
-  - whoosh paling banyak sekali per detik;
-  - cue per 2 dtk: talking head dan footage ±4, motion graphic ±8.
-  Sebagai acuan, kiblat 55 memakai ±0,65 SFX/dtk.
+- **Kepadatan adalah informasi, bukan batas** (K#9, K#23 "one frame, one shot", K#27, K#28; `spec/sfx-kelas.json` `kepadatan`). Angka yang dicetak sebagai PERINGATAN supaya kamu mendengar bagian itu: maks 2 bunyi per 100 ms; berkas yang sama berjarak ±1 dtk; whoosh ±1 per detik; cue per 2 dtk talking head dan footage ±4, motion graphic ±8. Sebagai acuan, kiblat 55 memakai ±0,65 SFX/dtk, sedangkan editlobby dan siirfannih Dgq7 menaruh 7–8 transien dalam satu detik gerak dan tetap rapi. Satu-satunya batas fisik: berkas yang sama dua kali di frame yang sama.
+- **Kenapa bunyi terasa spam** (cara editor, rinci di `audio-editor.md` §2b "Memahami bunyi"): bukan jumlahnya, tetapi posisi sama, volume sama, dan tanpa masuk/keluar. Editor mendengar ekor bunyi saat bunyi berikut masuk: pita sama → ekor diturunkan cepat; pita beda → ekor boleh menumpuk lebih lama; hit/klik masuk utuh. Satu bunyi memimpin (aksen), yang lain mengiringi, dan bunyi mengikuti jenis gerak (goresan hanya untuk teks yang ditulis). Jangan pernah mengurangi gerak demi angka (R14: kartu workflow menjadi sunyi).
 
 **Contoh SFX.** sii: cut keras membawa satu hit (56 % menonjol), whoosh dipakai hanya untuk whip, dan teks kinetik nyaris tak berbunyi (E §2.4). K#1b sengaja melampaui sii di talking head, karena itu tick-nya paling halus.
 
@@ -312,7 +398,7 @@ R13 (E §1):
 - SFX −14 dB di bawah VO di frame potong;
 - 15/53 transisi bisu, hanya 20/53 terdengar.
 
-Jadi spam dan sunyi terjadi bersamaan. Riwayat proyek lain menunjukkan pola serupa: 0,15/dtk dinilai "minim" (RETRO 8 Nov), 3,41/dtk dinilai "sangat berisik" (RETRO 13 Nov). Jawabannya keterikatan ke event, bukan angka kepadatan.
+Jadi spam dan sunyi terjadi bersamaan. Riwayat proyek lain menunjukkan pola serupa: 0,15/dtk dinilai "minim" (RETRO 8 Nov), 3,41/dtk dinilai "sangat berisik" (RETRO 13 Nov). Jawabannya keterikatan ke event dan sambungan antarbunyi, bukan angka kepadatan.
 
 **Cara memutuskan BGM** (`guide/audio/GUIDE.md`, `audio-workflow.md`):
 - **Petakan niat per beat**, lalu tentukan hit point di engsel dan puncak dari bab 1. Musik berganti di twist atau babak (`builder-trap-r2` R-015). Pilih bagian lagu yang naik dan turun **di engsel itu**. Otomasi volume saja tidak cukup.
@@ -320,6 +406,7 @@ Jadi spam dan sunyi terjadi bersamaan. Riwayat proyek lain menunjukkan pola seru
 - **Hening dipakai hemat.** Satu kantong senyap ±0,2 dtk atau vakum 0,3–0,45 dtk sebelum punchline, lalu hit (pedro, markbrazil; vault 94; `M22`). Stop-down tidak pernah hening total (RETRO 26 Okt v11).
 - **Level relatif terhadap referensi (K#11).** Imbang VO/BGM diukur A/B terhadap referensi proyek. Untuk Tuntunly, sii memberi BGM ±4,7 LU di bawah VO, toleransi 4–6 LU (`spec/ref-spec/tuntunly.json` E19). Angka absolut lain di dokumen lama (mis. "8–10 dB di bawah bicara") memakai satuan dan alat berbeda; jangan dicampur dan jangan dijadikan hukum. Yang tetap dijaga adalah lantai relatif AUD-01: setelah semua tahap gain, musik tidak boleh tenggelam sampai terdengar hilang. Editor memutuskan; keluar dari toleransi sah dengan alasan tertulis (mis. VO tenggelam). Ducking dilakukan per kata, bukan global, dan low end serta stereo dipulihkan di jeda.
 - **Tempo searah video.** Video cepat memakai musik cepat (100–140 bpm di referensi). Backsound yang terdengar melankolis tanpa diminta brief harus diganti.
+- **BGM berani, instrumental.** BGM tanpa vokal atau chop vokal di seluruh video, karena vokal di midrange bersaing dengan VO. BGM boleh sedikit lebih keras; ruang VO dibuat dengan EQ dip lebar −2…−3 dB di 1–3 kHz dan duck halus per frasa, bukan carve per kata atau bass yang dipotong (K#26, K#32; `audio-editor.md` §2).
 - Teknis mix: `audio-editor.md`.
 
 **Contoh BGM.** sii:
@@ -345,7 +432,17 @@ R13: satu lagu rata −20 ±1 dB sampai 35 dtk. Ducking aktif 99 % waktu dan mix
 
 **Indera yang tepat untuk tiap bahan (K#11).**
 - **Visual dinilai dengan mata.** Model melihat frame langsung: still, strip frame rapat, contact sheet di skala HP. Putusannya ditulis dari apa yang terlihat.
-- **Audio dinilai dengan perbandingan A/B terukur terhadap referensi.** Model mendengar lewat alat, jadi telinganya adalah alat. Bandingkan potongan setara dari render dan referensi: level relatif VO/BGM/SFX, waktu puncak bunyi terhadap frame event, keterdengaran per cue, dan busur BGM per babak. Selisih terhadap referensi menjadi bukti; skor tunggal dari alat dengar bukan putusan. earshot pernah menilai R13 "launch-grade 94 %", padahal video itu ditolak (C §3.8).
+- **Audio dinilai dari telinga owner, lalu dilihat lewat spektrogram (KEPUTUSAN #36, `audio-editor.md` §3b).** Model tidak bisa mendengar.
+  - Keluhan pendengar adalah kebenaran.
+  - Orkestrator membaca gambar spektrogram per stem dan mix, dibandingkan dengan referensi: instrumen di mana, ada groove atau tidak, tabrakan dengan VO di mana.
+  - Angka A/B (level, waktu puncak, keterdengaran per cue) dipakai pekerja untuk mengeksekusi dan memverifikasi. Angka bukan putusan.
+  - earshot pernah menilai R13 "launch-grade 94 %", padahal video itu ditolak (C §3.8).
+- **Efek dinilai dari frame render, bukan dari kode.** Kode filter yang ada tidak membuktikan efeknya terlihat.
+  - Untuk setiap efek, lihat frame penuh efek-mati vs efek-hidup berdampingan.
+  - Untuk lensa/fisheye: garis lurus (bilah, tepi tombol, baseline) harus tampak melengkung.
+  - Jangan menilai efek halus dari thumbnail kecil.
+  - Contoh Tuntunly R18: fisheye panel Google ada di kode (scale −48) tetapi bilah cari tetap lurus di render. Agen dan supervisor sama-sama meloloskannya karena memeriksa kode dan strip kecil.
+- **Mekanisme referensi yang menjadi isi tidak boleh hilang di brief.** Pada R18, halaman Google putih yang berganti ke hasil gelap ("tidak ada hasil") tercatat sebagai pengamatan, tetapi tidak masuk ke mekanisme brief, sehingga tidak dibuat. Setiap langkah yang membawa makna di referensi masuk ke mekanisme, atau dicoret dengan alasan.
 - Selera akhir tetap milik Irfan.
 
 **Rough cut: cerita dan ritme.**
@@ -363,14 +460,21 @@ R13: satu lagu rata −20 ±1 dB sampai 35 dtk. Ducking aktif 99 % waktu dan mix
 - Lihat frame rapat (setiap 1–2 f) di setiap pergantian kata dan setiap potongan. Efek 1–5 f lolos dari contact sheet per detik (RETRO 3 Nov; `Q03`).
 - Periksa tepi cutout di still 100 %.
 
+**Rasa keseluruhan (setiap putaran, sebelum menambal keluhan).** Tonton utuh dan jawab tiga pertanyaan dengan kata,
+bukan angka: **ragam** (apakah deret transisinya berbicara, atau satu jenis berulang?), **nyawa** (apakah selalu ada
+sesuatu yang terjadi di dalam bingkai, atau kamera hanya menggeser gambar yang sudah jadi?), **kedalaman** (latar,
+subjek, depan; apakah ada motif yang menjahit adegan?). Bandingkan dengan bagian video yang pemilik nilai paling hidup.
+Keluhan yang ditambal satu per satu tanpa pertanyaan ini menghasilkan video yang tiap titiknya lolos tetapi rasanya
+tetap sama.
+
 **Final.**
 - Tonton MP4 final penuh dari md5 render yang diserahkan.
 - Bandingkan A/B 10 dtk terpadat dengan potongan referensi yang setara: adakah lapisan klik yang terus-menerus, bunyi yang terlambat dari frame-nya, atau musik yang hilang?
 - Setiap event wajib punya bunyi, setiap bunyi punya event (meteran G1–G10).
 - Satu audit frame dan satu putaran mata luar oleh penilai segar yang terpisah dari implementer (K#8). Tidak ada loop kritik yang mengejar skor.
 
-**Menulis catatan tonton.** Gunakan format `mm:ss.f | yang terlihat/terdengar | kenapa itu masalah bagi rasa/pesan | mekanisme | putusan`.
-- Baik: `00:36.2 | 1 f negatif, kalimat biasa, sunyi | efek kuat tanpa makna, terbaca bug | flash di kalimat non-vonis | hapus; flash hanya di puncak`.
+**Menulis catatan tonton.** Gunakan struktur §0 per baris: `mm:ss.f | apa yang terjadi (terlihat/terdengar) | fungsinya bagi rasa/pesan (atau kenapa gagal) | kenapa (tidak) cocok di video ini | mekanisme | putusan`.
+- Baik: `00:36.2 | 1 f negatif, kalimat biasa, sunyi | efek kuat tanpa makna, terbaca bug | bukan kata vonis, tidak ada puncak cerita | flash di kalimat non-vonis | hapus; flash hanya di puncak`.
 - Buruk: "transisi kurang smooth".
 - Tulis apa yang terlihat, bukan apa yang dimaksud kode. Output diukur dari render, bukan dari rencana (`steward/inbox`, 6 Des).
 

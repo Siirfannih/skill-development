@@ -9,6 +9,9 @@
     "versi": {"const": 1},
     "sr_ukur": {"type": "integer", "exclusiveMinimum": 0},
     "metode": {"type": "string"},
+    "pustaka": {"type": "object", "description": "akar pustaka kurasi untuk melacak asal (scripts/audio/pustaka_sfx.py; env MG_SFX_PUSTAKA)",
+      "properties": {"sumber": {"type": "string"}, "akar": {"type": "array", "items": {"type": "string"}}, "berkas": {"type": "integer"}}},
+    "asal_ringkas": {"type": "object", "description": "jumlah berkas per asal (pustaka/turunan/proyek), olahan, dilarang, dan per gaya"},
     "berkas": {
       "type": "object",
       "additionalProperties": {
@@ -17,17 +20,36 @@
         "properties": {
           "path": {"type": "string"},
           "md5": {"type": "string"},
-          "kelas": {"enum": ["hit", "klik", "whoosh", "whoosh_pendek", "thump", "riser", "swell", "tick", "pluck", "pop"]},
+          "kelas": {"enum": ["hit", "klik", "whoosh", "whoosh_pendek", "thump", "riser", "swell", "tick", "gores", "pluck", "pop"]},
           "varian_grup": {"type": "string"},
           "puncak_ms": {"type": "number", "minimum": 0, "description": "puncak selubung (hop 5 ms, win 10 ms) dari awal berkas"},
           "onset_ms": {"type": "number", "minimum": 0, "description": "titik pertama selubung >= puncak - 12 dB"},
           "durasi": {"type": "number", "exclusiveMinimum": 0},
           "lufs_s": {"type": "number", "description": "loudness terintegrasi (ITU-R BS.1770, pyloudnorm)"},
           "isi_tengah_db": {"type": "number", "description": "energi pita 300-2500 Hz relatif pita lebar (dB)"},
+          "ekor_ms": {"type": "number", "minimum": 0, "description": "akhir ekor terdengar (selubung >= puncak - 40 dB), dari awal berkas"},
+          "kepala": {"$ref": "#/$defs/spektrum", "description": "onset .. onset + 60 ms"},
+          "ekor": {"$ref": "#/$defs/spektrum", "description": "100 ms terakhir sebelum ekor_ms"},
+          "sifat": {"type": "object", "description": "karakter bagian terdengar (>= puncak-30 dB)", "properties": {
+            "pusat_hz": {"type": "number"}, "tinggi_6k": {"type": "number", "description": "porsi energi > 6 kHz (0-1)"},
+            "serangan_ms": {"type": "number", "description": "puncak-20 dB -> puncak"}, "aktif_ms": {"type": "number"}}},
+          "gaya": {"enum": ["editorial_halus", "terang_tajam", "kasar", "sinematik"], "description": "tag dari sifat + guide/sfx/FAMILI.json gaya (indera)"},
+          "asal": {"type": "object", "required": ["jenis", "dasar"], "properties": {
+            "jenis": {"enum": ["pustaka", "turunan", "proyek"]}, "pustaka": {"type": ["string", "null"]},
+            "md5_sumber": {"type": ["string", "null"]}, "dasar": {"type": "string", "description": "md5 | path | sidecar | isi | tidak terlacak"},
+            "skor": {"type": "number"}}},
+          "olahan": {"type": "object", "description": "potongan per-cue (fade/ease dipanggang untuk satu cue): turunkan_cue tidak memilihnya; dipakai cue lain = TOLAK",
+            "properties": {"alasan": {"type": "string"}, "cue": {"type": ["string", "null"]}}},
+          "dilarang": {"type": "string", "description": "berkas larangan pemilik + alasan (guide/sfx/FAMILI.json larangan)"},
           "sr": {"type": "integer"},
           "kanal": {"type": "integer"}
         }
       }
     }
+  },
+  "$defs": {
+    "spektrum": {"type": "object", "properties": {
+      "pusat_hz": {"type": "number"}, "pita": {"enum": ["rendah", "tengah", "tinggi", "sunyi"]},
+      "pita_db": {"type": "object", "additionalProperties": {"type": "number"}}}}
   }
 }

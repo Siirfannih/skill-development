@@ -140,20 +140,49 @@ class TurunkanCue(unittest.TestCase):
         err = tc.periksa({"cues": cues}, e, katalog_uji(), SPEC)
         self.assertTrue(any("bukan diturunkan" in x for x in err), err)
 
-    def test_kepadatan_talking_head(self):
-        # 5 punch dalam 2 dtk di TH (maks 4)
+    # Kepadatan: dulu menolak (E §6.3 batas kepadatan). Diubah 10 Des (review R14, KEPUTUSAN #23 usulan "one frame, one
+    # shot"): editor R14 mengurangi gerak demi batas ini. Angka kepadatan kini PERINGATAN untuk editor, cue tetap turun;
+    # satu-satunya penolak adalah batas fisik berkas sama pada frame yang sama.
+    def test_kepadatan_talking_head_jadi_peringatan(self):
+        # 5 punch dalam 2 dtk di TH (angka informasi: 4)
         e = events_uji([ev(f"p{i}", 48 + 10 * i, "kamera.punch", "kamera") for i in range(5)])
         kat = katalog_uji(**{f"wpx{i}.wav": {"path": "/x", "kelas": "whoosh_pendek", "varian_grup": "wp", "puncak_ms": 120,
                                               "onset_ms": 40, "durasi": 0.3, "lufs_s": -20, "isi_tengah_db": -4} for i in range(4)})
-        cues, err = tc.turunkan(e, kat, SPEC)
-        self.assertTrue(any("cue dalam 2 dtk" in x and "talking_head" in x for x in err), err)
-        self.assertTrue(any("whoosh" in x for x in err), err)  # whoosh_pendek > 1/dtk
+        info = []
+        cues, err = tc.turunkan(e, kat, SPEC, peringatan=info)
+        self.assertEqual(err, [])
+        self.assertEqual(len(cues), 5)
+        self.assertTrue(any("cue dalam 2 dtk" in x and "talking_head" in x for x in info), info)
+        self.assertTrue(any("whoosh" in x for x in info), info)  # whoosh_pendek > 1/dtk: informasi
 
-    def test_kepadatan_100ms(self):
+    def test_kepadatan_100ms_jadi_peringatan(self):
         e = events_uji([ev("a", 480, "objek.muncul", "objek"), ev("b", 481, "objek.muncul", "objek"),
                         ev("c", 482, "objek.muncul", "objek")], segmen=[{"t0": 0, "t1": 40, "jenis": "motion_graphic"}])
-        cues, err = tc.turunkan(e, katalog_uji(), SPEC)
-        self.assertTrue(any("dalam 100 ms" in x for x in err), err)
+        info = []
+        cues, err = tc.turunkan(e, katalog_uji(), SPEC, peringatan=info)
+        self.assertEqual(err, [])
+        self.assertEqual(len(cues), 3)
+        self.assertTrue(any("dalam 100 ms" in x for x in info), info)
+
+    def test_berkas_sama_di_frame_sama_batas_fisik(self):
+        e = events_uji([ev("a", 480, "objek.muncul", "objek"), ev("b", 480, "objek.muncul", "objek")],
+                       segmen=[{"t0": 0, "t1": 40, "jenis": "motion_graphic"}])
+        kat = katalog_uji(); cues, err = tc.turunkan(e, kat, SPEC)
+        self.assertEqual(err, [])
+        self.assertNotEqual(cues[0]["berkas"], cues[1]["berkas"])  # pemilih memakai varian lain
+        cues[1] = dict(cues[1], berkas=cues[0]["berkas"])
+        err = tc.periksa({"cues": cues}, e, kat, SPEC)
+        self.assertTrue(any(x.startswith("fisik:") for x in err), err)
+
+    def test_varian_habis_berkas_diulang_bukan_ditolak(self):
+        # 1 berkas pop, 3 objek dalam 1 dtk: dulu TOLAK (jeda berkas sama >= 1 dtk), kini diulang + peringatan varian
+        kat = katalog_uji(); kat["berkas"] = {k: v for k, v in kat["berkas"].items() if not k.startswith("pop") or k == "pop0.wav"}
+        e = events_uji([ev(f"o{i}", 480 + 6 * i, "objek.muncul", "objek") for i in range(3)],
+                       segmen=[{"t0": 0, "t1": 40, "jenis": "motion_graphic"}])
+        info = []; cues, err = tc.turunkan(e, kat, SPEC, peringatan=info)
+        self.assertEqual(err, [])
+        self.assertEqual(len(cues), 3)
+        self.assertTrue(any(x.startswith("varian: berkas pop0.wav") for x in info), info)
 
     def test_wajib_bunyi_palsu_ditolak(self):
         e = events_uji([ev("t1", 48, "teks.blok_muncul", "teks", wajib=False)])
@@ -173,19 +202,29 @@ class TurunkanCue(unittest.TestCase):
         self.assertTrue(all(x != y for x, y in zip(b, b[1:])), b)
         self.assertGreaterEqual(len(set(b)), 3)
 
-    def test_pitch_punch_menurut_skala(self):
+    def test_pitch_bawaan_satu_suara_asli(self):
+        # KEPUTUSAN #26 usulan: SFX suara asli; R14 memakai pitch 0,95-1,12 dari rentang kelas
+        e = events_uji([ev("a", 48, "kamera.punch", "kamera", skala=[1.0, 1.3]), ev("b", 96, "teks.blok_muncul", "teks"),
+                        ev("c", 528, "objek.muncul", "objek", urutan_grid=5), ev("d", 600, "transisi.cut", "transisi")])
+        cues, err = tc.turunkan(e, katalog_uji(), SPEC)
+        self.assertEqual(err, [])
+        self.assertEqual({c["pitch"] for c in cues}, {1.0})
+
+    def test_pitch_punch_menurut_skala_bila_editor_memilih_variasi(self):
         e = events_uji([ev("a", 48, "kamera.punch", "kamera", skala=[1.0, 1.02]),
                         ev("b", 96, "kamera.punch", "kamera", skala=[1.0, 1.30])])
-        cues, err = tc.turunkan(e, katalog_uji(), SPEC)
+        cues, err = tc.turunkan(e, katalog_uji(), SPEC, variasi_pitch=True)
         self.assertEqual(err, [])
         pa, pb = (next(c["pitch"] for c in cues if c["event"] == x) for x in ("a", "b"))
         self.assertGreater(pa, pb)  # punch lebih besar = pitch lebih rendah
 
-    def test_varian_kurang_ditolak(self):
+    def test_varian_kurang_jadi_peringatan(self):
+        # dulu TOLAK; 10 Des (arahan Irfan: alat = indera, bukan polisi) jadi peringatan yang tetap tercetak
         kat = katalog_uji(); kat["berkas"] = {k: v for k, v in kat["berkas"].items() if not k.startswith("hit") or k == "hit0.wav"}
         e = events_uji([ev(f"c{i}", 48 + 48 * i, "transisi.cut", "transisi") for i in range(4)])
-        _, err = tc.turunkan(e, kat, SPEC)
-        self.assertTrue(any("varian" in x for x in err), err)
+        info = []; cues, err = tc.turunkan(e, kat, SPEC, peringatan=info)
+        self.assertEqual(err, []); self.assertEqual(len(cues), 4)
+        self.assertTrue(any("varian" in x and "transisi.cut_keras" in x for x in info), info)
 
     def test_cli_menolak_dan_tidak_menulis(self):
         d = tempfile.mkdtemp()

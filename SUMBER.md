@@ -133,3 +133,35 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 ## `claude/motion-graphic/MOTION-CORE.md` §1 · `SKILL.md` alur butir 1
 
 - Rujukan wajib ke `motion-theme-director` (Phase 0 bila ada referensi, tema, 4 uji biner) dari pintu `motion-graphic`: Irfan 26 Nov 2026 (opsi A), setelah sesi uji v5 memanggil motion-graphic saja sehingga Phase 0 tidak terpicu.
+
+## `claude/motion-graphic/references/audio-editor.md` §2/§2b · `buku-editor.md` · `teks.md` §8b · `audio-workflow.md` · `spec/sfx-kelas.json` · `scripts/audio/mix_cues.py` · `scripts/gerbang/gerak_sfx.py`, `sambung_sfx.py` · `adaptor/hyperframes/events_klip.py`
+
+- Review R14 Tuntunly, Irfan 10 Des 2026 (keluhan + arahan 12:20 dan 12:26): gerak di klip pra-render 39–41, 47–52, 70–77 dtk tanpa SFX; kepadatan dijadikan informasi, bukan batas ("one frame, one shot"); SFX bersambung (ekor ease-out ±10–30 ms sesudah onset berikutnya, kepala ease-in ±5–20 ms, ≤ 5 ms untuk hit/klik; pita sama lebih cepat); hierarki aksen ≤ VO / pengiring −3…−8 dB, level berselang; SFX suara asli (tanpa pitch/EQ), BGM tanpa carve per kata; VO denoise ringan, boom 120–300 Hz terukur, kompresi ringan; goresan hanya untuk teks yang ditulis; teks melayang per huruf (stagger 0,02–0,035 dtk), tulis tangan ±0,04–0,07 dtk/huruf; ditulis sebagai prinsip editor, bukan aturan tetap (KEPUTUSAN #9). Usulan KEPUTUSAN #23–#27 menunggu supervisor.
+- Angka referensi (editlobby, siirfannih Dgq7, demucs htdemucs) diukur pada review R14 10 Des 2026; bentuk fade = asumsi.
+
+## `claude/motion-graphic/references/kamera.md` §1 · `buku-editor.md` §5 · `pustaka/preset/ui-kartu-25d.json` catatan
+
+- "Yang bergerak adalah kamera, bukan permukaannya": Irfan 10 Des 2026 13:22, dari pembuka R15 Tuntunly 3,84–5,6 dtk (timeline CapCut dimiringkan dengan trek terangkat; diminta cukup geser + zoom, UI datar). Ditulis sebagai prinsip, bukan penolak.
+
+## `claude/motion-graphic/references/teks.md` Posisi · `buku-editor.md` §3
+
+- "Tulisan tangan/teks aksen hanya dipakai bila ada tempat" (`teks.md` Posisi, `buku-editor.md` §3 butir 2): Irfan 10 Des 2026 13:28, dari hook pembuka R15 Tuntunly 4–5,8 dtk yang menimpa UI/timeline CapCut. Prinsip, tanpa alat baru (tween_tabrakan.py lama dibuang karena lolos palsu).
+
+## `katalog_sfx.py` pustaka kurasi (dulu `pustaka_sfx.py`) + asal/olahan/gaya · `turunkan_cue.py` olahan/larangan/--gaya · `guide/sfx/FAMILI.json` gaya + larangan · `guide/sfx/pustaka.md5.json` · `scripts/gerbang/gerak_sfx.py` onset per objek · `events_klip.py --beruntun` · `scripts/gerbang/frame_statis.py` bagian jeda mati (dulu `jeda_mati.py`) · `scripts/baseline_lock.py approve-berkas` · `references/audio-editor.md` §2c · `kamera.md` §1 jeda baca · `revisi-orkestrasi.md` Kunci antar-iterasi
+
+- Review R15 Tuntunly, Irfan 10 Des 2026 14:37 (dirangkum Gemini; dipakai maksudnya, bukan usulan "maks 1 bunyi"): dead hold kamera pembuka 0–2,5 dtk; whoosh kasar/nging/riser tinggi; grid produksi 38–41 dtk tanpa pop beruntun; dinding fisheye 69–76 dtk berulang; BGM bervokal dan teks 01:30 regresi antar-iterasi; pertanyaan "kenapa aset melenceng dari pustaka".
+- Akar dari LAPORAN-R15 §9 dan data qc R15 (dibaca, tidak diubah): 84/163 cue memakai potongan `c-pb-ev-*.wav`; 0/72 berkas katalog ber-md5 pustaka; pustaka SFXIrfan diunggah Irfan ke repo `Asset/musik` 10 Des 2026 14:52 (commit 5dfc9022), arahan koordinator: bawaan pustaka = repo, Kenyset/Epidemic lewat env, nama folder tetap.
+- Angka titik awal (gaya, onset rapat 30/dtk, jeda mati diam < 1 level, besar 10, gerak 3) dikalibrasi pada R15 10 Des 2026; ASUMSI satu proyek.
+
+## `references/visual-motion.md` §1b-1c · `bedah-referensi.md` "Menonton sebagai orkestrator" + REF-SPEC §5a · `teks.md` Posisi/Ukuran (world-locked + parallax, coretan menempel subjek, skala ikut tekanan) · `kamera.md` §1 kamera searah aksi + §2b lensa fisheye · `buku-editor.md` §6 motif + §8 rasa keseluruhan · `revisi-orkestrasi.md` §3 brief rasa keseluruhan + struktur warisan · `audio-editor.md` riser butuh bangunan dan pukulan · `SKILL.md` tabel transisi per kalimat · cookbook 63, M01, 25 · preset `transisi-flash`/`whip`/`zoom-through`/`scene-chain` `kapan`
+
+- Review R16 Tuntunly, Irfan 10 Des 2026 17:31–17:39 lewat supervisor: video monoton (38 transisi = 23 geser kamera + 12 cut), tanpa kedalaman lapisan, adegan diam, riser yatim 6,13→9,0; analisis editorial = menonton dan menurunkan kenapa + mekanisme, bukan angka; koreksi 17:39: tidak ada script/indera baru, perbaikan di dokumen alur dan kartu/preset yang ada.
+- Taste kiblat dari bedah tonton supervisor atas siirfannih Dgq7 (`audit-claude-2026-12-10/BEDAH-REF-Dgq7-TASTE.md`, bagian "Bedah referensi" dan "Terjemahan ke Tuntunly"): tiga sumber motif transisi, fisheye identitas lensa, skala/jenis huruf, teks world-locked, coretan, motif penjahit, aksi di bingkai.
+- Akar kesalahan (evaluasi supervisor): brief orkestrator menambal keluhan satu per satu; komposisi R13 satu panggung kamera virtual diwarisi; alur tanpa langkah memilih transisi per kalimat.
+
+## `buku-editor.md` §0 taste dulu (struktur pengamatan, orkestrator vs pekerja, penyebab monoton) · `visual-motion.md` §1b kolom motif/fungsi/mekanisme + §1d logika efek · `revisi-orkestrasi.md` §4 format brief · `bedah-referensi.md` REF-SPEC §5a blok per momen · `kamera.md` §2b · `teks.md` · `audio-editor.md` §2 (#32, #34) · `SKILL.md` · konsolidasi `frame_statis.py` + `katalog_sfx.py`
+
+- Prinsip editor Irfan 10 Des 2026 17:50 (`audit-claude-2026-12-10/PRINSIP-EDITOR-IRFAN-1750.md`): transisi selalu bermotif, kamera searah aksi; logika efek fungsi → kenapa cocok → mekanisme; teks besar-kecil ikut tekanan dan nada, di belakang subjek, mengambil bentuk ruang; tulisan menempel dunia + parallax, coretan mengikuti subjek, motif penjahit; penyebab monoton (brief tambal-keluhan, satu panggung/lapisan, bias angka); taste dulu baru kode, orkestrator menonton dan menurunkan ke pekerja.
+- Masuk sebagai cara pandang dan struktur output, bukan ambang (KEPUTUSAN #28). Struktur empat langkah (apa yang terjadi → fungsi → kenapa cocok di video ini → mekanisme) diturunkan dari contoh fisheye Dgq7 di prinsip itu dan dari format TRANSISI.md R17 (PC, dibaca saja).
+- Audit konsistensi finishing 10 Des 2026: label "usulan" KEPUTUSAN #23-#26 diganti status berlaku; "SFX tidak melampaui VO" diselaraskan dengan #34 (penonjol boleh setara/sesaat di atas VO); EQ dip BGM 1-3 kHz #32 dicatat di audio-editor; teks "per kata" di SKILL fase 3 diselaraskan dengan #25 (per huruf); `sfx_density.py` (catatan informasi, keluar 0) tidak lagi ditulis sebagai gerbang PASS di kartu cookbook.
+- Konsolidasi script KEPUTUSAN #35 (rekomendasi agen sebelumnya, tidak ditolak owner): `jeda_mati.py` dilebur ke `frame_statis.py` sebagai bagian laporan; `pustaka_sfx.py` dilebur ke `katalog_sfx.py` (`--status-pustaka`, `--asal`, `--tulis-manifest`).

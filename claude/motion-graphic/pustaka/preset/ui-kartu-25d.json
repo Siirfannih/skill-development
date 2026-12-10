@@ -252,5 +252,5 @@
  "duplikat": [
   "ui-showcase-lama"
  ],
- "catatan": "65 %: isi UI, label, dan waktu klik harus diisi per proyek; tanpa tekstur kertas fisik dan tanpa tangan kartun edl (celah)."
+ "catatan": "65 %: isi UI, label, dan waktu klik harus diisi per proyek; tanpa tekstur kertas fisik dan tanpa tangan kartun edl (celah). Catatan kamera (prinsip 'yang bergerak adalah kamera, bukan permukaannya', references/kamera.md §1): kemiringan rot_x/rot_y adalah komposisi bingkai yang ditetapkan sejak awal dan dipertahankan; saat kamera turun/menyusuri UI ke satu bagian (mis. timeline), gerakkan kamera (geser + zoom), jangan mengubah sudut bidang atau mengangkat lapis ke z berbeda di tengah gerak. Untuk penyusuran UI yang harus terbaca datar, set rot_x = rot_y = 0. Masuk kartu (rotationY -16 -> 0) adalah gerak masuk objek, bukan gerak kamera."
 }

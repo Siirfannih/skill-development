@@ -65,7 +65,7 @@ Belum dibedah (still).
   - Lapisan: abu bertekstur → kotak warna → foto → kata (posisi relatif terhadap foto, bukan frame).
   - Gerak: foto muncul berurutan `opacity` 0→1 + `translateY` 10 px 6 f `CURVE.reveal`, kata menyusul 3 f sesuai ucapan; drift ±4 px.
   - Ruang: datar. Blur & blend: tanpa.
-- **SFX:** famili `glitch` · senyap per kata (KT); satu `Pergantianfoto:gambarpertama.mp3` bila foto pertama dibuka.
+- **SFX:** famili `glitch` · senyap per kata (KT); satu `Pergantianfoto_gambarpertama.mp3` bila foto pertama dibuka.
 - **Pakai bila:** judul 2–4 kata dengan stok foto seragam. · **Jangan pakai bila:** kalimat panjang.
 - **Remix (anti-jiplak):**
   1. Judul episode podcast → kata menempel di kiri foto tamu, bingkai bulat.

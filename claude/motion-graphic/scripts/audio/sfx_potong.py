@@ -12,7 +12,8 @@ Pakai sebagai modul:
     y2, lap = potong_akhir(y, sr, n_end, onset)      # lap = {mode, mulai_s, fade_ms, db_vs_puncak, dibuang_s}
     ok, gagal = gerbang([lap, ...])
 Pakai dari CLI (dengar/cek satu file):
-    python3 sfx_potong.py bunyi.wav --sampai 0.48 [--out terpotong.wav]
+    python3 sfx_potong.py bunyi.wav --sampai 0.48 [--out terpotong.wav]   (--out juga menulis terpotong.wav.asal.json:
+    asal potongan untuk katalog_sfx.py; tambah "olahan": true + "cue" bila potongan dibuat untuk satu cue saja)
 Gerbang atas laporan mix (dipanggil render.sh final):
     python3 sfx_potong.py --laporan audio/sfx_potong.json
     isi: daftar laporan potong_akhir, atau {"potong": [...]}, atau daftar cue yang memuat kunci "potong"; tiap laporan
@@ -92,5 +93,10 @@ if __name__ == "__main__":
     out, lap = potong_akhir(y, sr, int(a.sampai * sr))
     print(lap or "tidak perlu dipotong (file lebih pendek dari batas)")
     ok, _ = gerbang([lap]); print("gerbang potong:", "LULUS" if ok else "GAGAL (hilang saat masih keras)")
-    if a.out: sf.write(a.out, out, sr)
+    if a.out:
+        sf.write(a.out, out, sr)
+        # asal potongan untuk katalog_sfx.py (bagian pustaka kurasi): turunan pustaka, bukan olahan per-cue
+        import hashlib, os
+        json.dump({"dari": os.path.abspath(a.file), "md5_sumber": hashlib.md5(open(a.file, "rb").read()).hexdigest(),
+                   "proses": f"sfx_potong.py --sampai {a.sampai}"}, open(a.out + ".asal.json", "w"), ensure_ascii=False)
     sys.exit(0 if ok else 1)

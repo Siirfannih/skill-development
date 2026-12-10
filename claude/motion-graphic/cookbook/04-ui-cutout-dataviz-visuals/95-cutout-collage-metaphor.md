@@ -19,4 +19,4 @@ vault: [../_vault/03-spatial-and-ui-layouts/95-cutout-collage-metaphor.md]
 - **Anti-Pattern:** Menumpuk banyak stiker ramai tanpa satu fokus, merender gambar 3D AI untuk aset cutout, atau meninggalkan potongan halo kasar di tepi cutout.
 - **Invariant:** Pasang 1 subjek photo-cutout nyata/halftone berbayangan lembut (±35–55% lebar) dengan `scale` 0,88→1 `CURVE.land` + drift ±4 px saat hold, dipasangkan jangkar judul + aksi `Kursor.tsx` di ketukan kata kerja.
 - **Primitives/Ref:** `Kursor.tsx`, `MotionBlurWrapper.tsx`, `curves.ts` (`CURVE.land`/`drift`). · Vault: `../_vault/03-spatial-and-ui-layouts/95-cutout-collage-metaphor.md`
-- **Gate:** `cek_komposisi.py` + still tepi cutout 100% + `sfx_density.py` (`taktil`/`mekanik`) PASS.
+- **Gate:** `cek_komposisi.py` + still tepi cutout 100% PASS. Bunyi (`taktil`/`mekanik`) dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.

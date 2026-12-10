@@ -17,4 +17,4 @@ vault: [../_vault/01-camera-and-transitions/65-camera-dive-into-ui.md]
 - **Anti-Pattern:** Crossfade polos saat masuk ke komponen UI, menyisipkan teks di dalam kotak input saat bukan aksi ketik, atau mengunci kamera statis saat elemen berpindah.
 - **Invariant:** Gunakan ikon/tombol sebagai jangkar *push-through* kamera menuju adegan UI berikutnya dengan kurva `CURVE.whip` + `MotionBlurWrapper`; jaga kata inline sejajar baseline tanpa menabrak avatar/ikon.
 - **Primitives/Ref:** `SpatialAnchorCamera.tsx`, `WhipPanTransition.tsx`, `MotionBlurWrapper.tsx`, keyframes `65-k1..k10`. · Vault: `../_vault/01-camera-and-transitions/65-camera-dive-into-ui.md`
-- **Gate:** `motion_lint.py` PASS + `frame_audit.py` bebas patahan masuk-keluar + `sfx_density.py` PASS.
+- **Gate:** `motion_lint.py` PASS + `frame_audit.py` bebas patahan masuk-keluar PASS. Bunyi dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.

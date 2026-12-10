@@ -20,14 +20,38 @@ memakai rig. Angka gerak ada di `spec/kamera-preset.json`, bukan di sini.
 
 Aturan praktis:
 
-- **Gerak tegas atau tidak sama sekali.** Shot yang lebih dari 2 dtk butuh gerak yang disengaja: push ≥ 10 %, pan ≥ ½
-  frame, atau zoom ≥ 2x (V1 kamera-gerak B10, dikutip di `scripts/gerbang/frame_statis.py`). Gerak 2-3 % yang tidak
-  punya alasan terbaca sebagai goyang, bukan arahan.
+- **Gerak tegas atau tidak sama sekali.** Shot yang lebih dari 2 dtk butuh gerak yang disengaja. Titik awalnya push
+  ±10 %, pan ±½ frame, atau zoom ±2x (V1 kamera-gerak B10, dikutip di `scripts/gerbang/frame_statis.py`), disesuaikan
+  dengan referensi dan isi shot. Gerak 2-3 % yang tidak punya alasan terbaca sebagai goyang, bukan arahan.
 - **Satu pertanyaan, satu gerak.** Dua gerak boleh bertumpuk hanya bila menjawab hal yang sama: orbit sambil dolly
   pelan ke subjek, atau rack focus saat orbit memindahkan perhatian. Rig menolak dua gerak yang memakai saluran yang
   sama di waktu yang sama.
 - **Yang dibaca diam, kamera yang bergerak.** Teks dan UI yang sedang dibaca tetap di tempat dalam dunianya. Hidupnya
   datang dari kamera (parallax), bukan dari teks yang ikut melayang.
+- **Yang bergerak adalah kamera, bukan permukaannya.** Saat kamera bergeser, turun, lalu zoom ke satu bagian UI (mis. dari
+  UI utuh turun fokus ke timeline), bidang UI tetap datar dengan perspektif yang sama seperti di awal: gerakkan kamera
+  dengan truck/pedestal (`x`, `y`) dan dolly/zoom saja. Begitu bidangnya dimiringkan (rotasi X/Y lapis) atau lapisannya
+  diangkat ke `z` berbeda, penonton membaca layarnya yang berputar, bukan kameranya yang berjalan. Kemiringan dan
+  perspektif kuat dipakai hanya bila cerita memang butuh kamera berputar (L01 orbit, sudut rendah yang disengaja dan
+  dipertahankan), dan keadaannya sama dengan sebelum dan sesudahnya: bidang yang miring sejak awal tetap miring dengan
+  sudut yang sama, tidak berubah sudut di tengah gerak "turun". Contoh gagal: pembuka R15 Tuntunly 3,84-5,6 dtk,
+  timeline CapCut dimiringkan dengan trek terangkat; yang diminta cukup kamera geser + zoom, UI tetap datar.
+- **Jeda baca boleh, kamera tetap hidup.** Di antara dua gerak, penonton sering butuh setengah detik untuk membaca
+  panel yang baru didatangi. Jeda itu sah; yang patah adalah kamera yang MATI: gerak besar berhenti mendadak, bingkai
+  beku total (hanya kursor kecil bergerak), lalu gerak berikutnya mulai dari nol. Penonton membacanya sebagai render
+  tersendat, bukan napas. Editor menjaga jeda tetap hidup dengan dua cara: ease-out gerak pertama mendarat ke drift
+  kecil (1-3 %, C19), bukan ke nol, dan drift itu berlanjut sampai gerak berikutnya mengambil alih dengan ease-in yang
+  menyambung; atau dua gerak dijadikan satu kurva yang melambat di panel lalu jalan lagi (zoom out → pan ke panel →
+  push in ke timeline sebagai satu napas). Contoh gagal: pembuka R15 Tuntunly, kamera berhenti total 1,42-1,79 dtk
+  (beda frame < 1 level luma) di antara zoom out dan pan, lalu lagi 2,21-2,46 dtk. Bagian "jeda mati" di laporan
+  `scripts/gerbang/frame_statis.py` menunjukkan rentang seperti itu dari MP4 (indera); bila beku itu memang beat, tulis
+  di peta beat `tahan` beralasan.
+- **Kamera bergerak searah aksi, bukan pengganti transisi.** Kamera virtual di satu panggung UI membuat setiap
+  sambungan mudah menjadi "kamera pindah ke panel berikut"; hasilnya rapi per sambungan tetapi monoton sebagai deret
+  (R16 Tuntunly: 23 dari 38 transisi adalah geser kamera). Kamera mengikuti dan menegaskan aksi isi (kartu dilempar ke
+  kanan, kamera ikut ke kanan); sambungan antar-adegan tetap dipilih dari makna kalimat (`visual-motion.md` §1b,
+  `buku-editor.md` §6). Menggeser bidang yang sudah selesai dibangun juga bukan aksi: bingkai perlu sesuatu yang
+  sedang terjadi di dalamnya (`buku-editor.md` §5 "Nyawa, kedalaman, dan motif penjahit").
 - **Tahan perlu alasan.** Frame yang sama lebih dari 2 dtk tanpa alasan di `tahan` peta beat
   (`references/peta-beat.md`) adalah titik bosan. `scripts/gerbang/frame_statis.py` mengukurnya dari MP4 dan memberi
   saran gerak per rentang.
@@ -63,6 +87,33 @@ Rig ini meniru kamera 3D After Effects supaya editor yang terbiasa AE bisa langs
 - **Lapis 3D.** Setiap lapis punya `z` (koordinat AE: + = menjauh), posisi, rotasi X/Y/Z, skala, dan anchor point.
   `kompensasi` membuat lapis jauh/dekat tampil 100 % di kamera bawaan (mudah disusun, parallax tetap benar). `penuh`
   dipakai untuk latar penutup frame, ditambah overscan supaya tepi tidak terlihat saat orbit.
+
+## 2b. Lensa fisheye sebagai identitas (sapuan cepat di atas UI)
+
+Contoh lengkap logika efek (`buku-editor.md` §0: apa yang terjadi → fungsi → kenapa cocok → mekanisme):
+- **Apa yang terjadi.** Di kiblat editorial (siirfannih Dgq7) fisheye muncul hanya saat kamera menyapu UI kalender
+  dengan cepat: tepi UI melengkung (barrel), pusat tetap tajam dan besar, teks di tepi kabur searah gerak; saat kamera
+  berhenti, lengkungnya hilang.
+- **Fungsi.** Bidang UI yang datar terasa seperti ruang fisik yang dilihat lewat lensa, rasa cepat dan waktu berlalu
+  bertambah, dan mata ditarik ke kartu di tengah.
+- **Kenapa cocok.** Footage kiblat itu sendiri wide/action-cam (meja makan, bajaj), jadi lensa digital yang sama
+  menyatukan dunia UI dan dunia nyata. Di proyek lain, tanyakan lagi: footage studio berlensa normal tidak membawa alasan
+  yang sama. Bila cocok, pakai sebagai identitas: setiap sapuan cepat di UI memakai lensa yang sama, bukan efek sekali;
+  tidak dipakai di a-roll.
+- **Mekanisme** (di bawah).
+
+Mekanisme (HyperFrames):
+- UI tetap datar (§1); distorsi diterapkan pada KELUARAN kamera, yaitu pembungkus `.mg-kamera` adegan UI, bukan pada
+  lapis satu per satu. Lapis yang dilengkungkan sendiri-sendiri tidak sejajar lagi dan terbaca sebagai layar rusak.
+- Filter SVG `feDisplacementMap` dengan peta perpindahan radial (merah = x, hijau = y, 128 = diam, simpangan naik
+  dengan kuadrat jarak dari pusat; proyek Tuntunly menyimpannya sebagai `hf/assets/fisheye_map.png`), dipasang
+  `filter: url(#lensa)` di pembungkus.
+- Kekuatan (`scale` filter) mengikuti kecepatan kamera, bukan ditween sendiri: di tween proksi kamera hitung
+  kecepatan dari `kam.jalur.keadaan(t)` dan `keadaan(t - 1/fps)`, petakan ke 0 saat diam sampai maksimum di puncak
+  sapuan. Dengan begitu lengkung naik-turun bersama gerak dan hilang saat kamera mendarat. Tambahkan motion blur arah
+  gerak pada fase yang sama.
+- Footage `<video>` tidak diberi filter (kontrak §3 butir 4); karena itu lensa ini untuk adegan UI. Periksa di render
+  (strip 10 fps di sapuan), bukan di pratinjau.
 
 ## 3. Memakai rig
 
@@ -103,7 +154,8 @@ berkelas `kamera.push_halus`.
 Kamera dinilai dari video, bukan dari kode:
 
 - Tonton render-nya, lalu buat strip 10 fps untuk melihat parallax dan rack focus frame demi frame.
-- `scripts/gerbang/frame_statis.py <mp4>`: rentang frame yang sama lebih dari 2 dtk, plus saran gerak per rentang.
+- `scripts/gerbang/frame_statis.py <mp4>`: rentang frame yang sama lebih dari 2 dtk, plus saran gerak per rentang; bagian
+  "jeda mati" di laporan yang sama menunjukkan kamera yang berhenti total 0,15-1 dtk di antara dua gerak.
 - `scripts/gerbang/keterbacaan_hp.py <mp4>`: ukuran teks di skala HP. Push-in sering menjadi jawabannya.
 - Angka alat ukur dilampirkan ke penyerahan. Yang memutuskan tetap editor yang sudah menonton dan mendengar
   (`scripts/gerbang/serah_gate.py`).

@@ -9,11 +9,11 @@ Satu baris per pola di dalam Domain Packs. Buka kartunya untuk detail Invariant,
 | ID | Nama pola | Trigger | Kartu |
 |---|---|---|---|
 | 14 | Tile-Grid Cut Wipe & Flash Grid | flash grid wipe antar B-roll atau antar demo berenergi tinggi; kata isi di sekitar pembicara | 01-motion-camera-transitions/14-tile-grid-cut-wipe.md |
-| 25 | Radial Burst World Bridge | promo atau teaser digerakkan musik; pindah antar-dunia visual; pukulan akhir skala besar | 01-motion-camera-transitions/25-radial-burst-world-bridge.md |
+| 25 | Radial Burst World Bridge | promo atau teaser digerakkan musik; pindah antar-dunia visual; jembatan netral saat tidak ada objek atau makna pembawa… | 01-motion-camera-transitions/25-radial-burst-world-bridge.md |
 | 63 | Virtual Camera Desktop Stage | demo fitur produk atau AI tool tanpa pembicara; urutan klik lalu hasil muncul; prompt terbaca | 01-motion-camera-transitions/63-virtual-camera-desktop-stage.md |
 | 65 | Camera Dive Into UI | demo fitur atau konsep aplikasi dengan titik masuk kecil (ikon, tombol); kata inline benda UI | 01-motion-camera-transitions/65-camera-dive-into-ui.md |
 | 80 | Camera-Walk Word Canvas | esai ide atau opini bernarasi tanpa wajah; kontras dua sisi; transisi teks ke bukti UI | 01-motion-camera-transitions/80-camera-walk-word-canvas.md |
-| M01 | Zoom & Match-Cut Transition Chain | object-match transition; lompatan waktu antarbab; receding zoom-out; object zoom-through chain | 01-motion-camera-transitions/M01-zoom-and-match-transition-chain.md |
+| M01 | Zoom & Match-Cut Transition Chain | object-match transition; objek pembawa menutup bingkai lalu menjadi objek adegan berikut (tangan, kartu, playhead, pane… | 01-motion-camera-transitions/M01-zoom-and-match-transition-chain.md |
 | M02 | Beat Montage & Silhouette Flicker Cut | montase satu hari atau b-roll berirama di atas beat musik; pergantian shot terasa dipotret | 01-motion-camera-transitions/M02-beat-montage-and-flicker-cut.md |
 
 ## typography

@@ -9,12 +9,26 @@ Yang dikerjakan, berurutan:
   1. validasi cues.json terhadap spec/schema/cues.schema.json; tiap `berkas` harus ada di katalog dan di disk (gagal = exit 1);
      dengan --events juga dicek turunkan_cue.periksa (cue yatim, t_mulai bukan turunan, kepadatan).
   2. BGM: level diatur supaya BGM - VO saat kata aktif = ref (`nonvokal_vokal_db` di --ref-angka, atau --bed-vs-vo);
-     ducking mengikuti kata VO (kata dari --kata / events.json "kata", selain itu selubung VO) dan pulih di jeda.
-     Aturan bawaan (E §6.3 "Mix"): duck hanya di pita VO 300-2500 Hz, bass 80-200 Hz dipotong hanya saat kata,
-     attack 20 ms, release 120 ms (<= 250 ms). Pita = bin STFT (tepi tajam), definisi yang sama dengan meteran G6.
-  3. SFX: level pita 300-2500 Hz = level VO di jendela puncak + `level_target_db_vs_vo` (cue), dan tidak di bawah
-     BGM + (syarat G3 SFX-BGM + 4 dB); pan bergantian kiri/kanan (atau `pan` di cue), fade-out 10 ms (atau `fade_out_ms`).
-     Cue boleh membawa `gain_db` (menimpa level hitungan) dan `pan` (-1..1).
+     ducking mengikuti FRASA VO (kata dari --kata / events.json "kata", selain itu selubung VO; jeda antarkata < 300 ms
+     tetap ter-duck) dan pulih di jeda. Bawaan (KEPUTUSAN #26, keluhan Irfan R14 "mendem"): duck pita lebar 6 dB
+     secukupnya, TANPA carve pita VO per kata dan TANPA potong bass; attack 20 ms, release 120 ms. Carve pita VO
+     300-2500 Hz dan potong bass 80-200 Hz (aturan lama E §6.3) hanya bila editor memintanya:
+     --ducking "duck_db=6,bass_db=6,lebar_db=0,tahan_jeda_ms=0". Pita = bin STFT, definisi yang sama dengan meteran G6.
+  3. SFX = suara asli: tanpa EQ; pitch hanya bila cue membawanya (turunkan_cue.py --variasi-pitch, keputusan editor).
+     Level pita 300-2500 Hz = level VO di jendela puncak + `level_target_db_vs_vo` (peran cue: aksen -3..0, pengiring
+     -8..-3 dB, spec `hierarki`), tidak di bawah BGM + (syarat G3 SFX-BGM + 4 dB), dan TIDAK DI ATAS VO
+     (batas atas `hierarki.batas_atas_vs_vo_db` = 0 dB, --sfx-maks-vs-vo). Gerak beruntun sekelas (onset berjarak
+     < 0,5 dtk) berselang-seling level (`hierarki.selang_db`, -2 dB tiap cue kedua) supaya tidak terdengar sama.
+     Pan bergantian kiri/kanan (atau `pan` di cue), fade-out 10 ms di ujung potongan (atau `fade_out_ms`).
+     Cue boleh membawa `gain_db` (keputusan editor, menimpa level hitungan; di atas VO dicetak PERINGATAN) dan `pan`.
+  3b. SAMBUNGAN (pengganti batas kepadatan, KEPUTUSAN #23): bila ekor cue A masih terdengar (katalog ekor_ms)
+     saat onset cue B, ekor A di-fade ease-out mulai onset B dan kepala B di-fade ease-in, sehingga keduanya bertumpuk
+     tanpa tabrakan. Bentuk sambungan dari spektrum ekor A vs kepala B (katalog_sfx.py: pita rendah/tengah/tinggi):
+     pita sama -> fade-out lebih cepat dan sampai sunyi; pita beda -> fade-out lebih panjang ke -12 dB lalu ekor tetap
+     terdengar. Kepala hit/klik di-fade <= 3 ms supaya transien utuh. Angka bawaan = titik awal (lihat SAMBUNG_BAWAAN),
+     editor menimpa per pasangan lewat `sambung` di cue B atau global lewat --sambung "kunci=nilai,...". Setiap pasangan
+     dicatat (t, pita ekor/kepala, durasi fade, siapa yang memutuskan); --log-sambung menulis JSON untuk meteran
+     scripts/gerbang/sambung_sfx.py.
      Ukuran level SFX = max(level pita, level pita lebar + ISI_TENGAH_MIN_DB): berkas dengan isi tengah normal
      (>= -12 dB) diukur di pita seperti G3; berkas dominan bass/sub (R14: impact isi tengah -18 dB) tidak didongkrak lebih
      dari berkas ber-isi-tengah -12 dB, jadi pita lebarnya tidak meledak dan limiter bersama tidak menekan VO.
@@ -28,7 +42,7 @@ Pemakaian:
   python mix_cues.py cues.json --vo vo.wav --bgm bgm.wav --out mix.wav --stem-dir audio/mix \\
       --ref-angka ref.json --ref-spec ../../spec/ref-spec/<proyek>.json [--events events.json] [--kata kata.json] \\
       [--ducking "duck_db=6,bass_db=6,release_ms=120"] [--katalog sfx_katalog.json] [--lufs -14] [--bed-vs-vo -2.4] [--sr N]
-      [--gain-maks 24]
+      [--gain-maks 24] [--sambung "fade_out_sama_ms=10,..."] [--log-sambung sambung.json] [--sfx-maks-vs-vo 0]
   --ducking: JSON berkas atau "kunci=nilai,...": duck_db, pita_hz (mis. 300-2500), bass_db, bass_hz (80-200), attack_ms,
              release_ms (<= 250), lebar_db (duck pita lebar tambahan, bawaan 0).
   --sr: sample rate keluaran; bawaan = sample rate berkas --vo (dibaca dari media, tidak di-hardcode).
@@ -46,12 +60,29 @@ GAIN_MAKS_DB = 24.0       # batas |gain| hitungan per cue (R14: potongan hampir 
 ISI_TENGAH_MIN_DB = -12.0  # di bawah ini berkas dianggap dominan bass/sub untuk ukuran level (katalog: isi_tengah_db)
 KELAS_ISI_TENGAH = ("hit", "whoosh", "whoosh_pendek")  # kelas yang bunyinya harus terbaca di pita VO
 
-ATURAN_BAWAAN = {"duck_db": 6.0, "pita_hz": [300.0, 2500.0], "bass_db": 6.0, "bass_hz": [80.0, 200.0],
-                 "attack_ms": 20.0, "release_ms": 120.0, "lebar_db": 0.0}
-ATURAN_SUMBER = ("E §6.3 Mix: duck selubung kata, release <= 250 ms, hanya di pita VO; bass dipotong 80-200 Hz hanya saat "
-                 "kata aktif. Pita VO = pita ukur 300-2500 Hz (spec/sfx-kelas.json _pita_ukur, G3). Release 120 ms "
-                 "(<= 250 ms) agar pemulihan selesai dalam 400 ms (waktu G6). G6 mengukur pemulihan di pita yang sama "
-                 "(spec ukur.g6_ducking.pita_hz), sehingga aturan bawaan ini dalam target G6; lebar_db (duck pita lebar) opsional.")
+ATURAN_BAWAAN = {"duck_db": 0.0, "pita_hz": [300.0, 2500.0], "bass_db": 0.0, "bass_hz": [80.0, 200.0],
+                 "attack_ms": 20.0, "release_ms": 120.0, "lebar_db": 6.0, "tahan_jeda_ms": 300.0}
+ATURAN_SUMBER = ("KEPUTUSAN #26, EQ dip BGM lewat ffmpeg #32 (keluhan Irfan R14: BGM di-carve per kata + bass dipotong = 'mendem'): duck pita lebar "
+                 "6 dB per frasa (jeda antarkata < 300 ms tetap ter-duck), tanpa carve pita VO dan tanpa potong bass. 6 dB = "
+                 "titik awal secukupnya: 5 dB hanya pulih +4,1 dB di rantai uji (syarat G6 >= 4 dB di pita 300-2500 Hz, "
+                 "definisi G6 tidak diubah), 6 dB memberi ruang. "
+                 "tahan 300 ms = jeda_min G6: jeda yang diukur G6 tetap pulih. Release 120 ms (<= 250 ms, E §6.3). Aturan lama "
+                 "E §6.3 (duck_db=6 pita VO, bass_db=6, lebar_db=0, tahan_jeda_ms=0) tersedia lewat --ducking.")
+
+# Sambungan SFX bertumpuk (KEPUTUSAN #23). TITIK AWAL, bukan ambang: editor menimpa per pasangan (cue.sambung) atau
+# global (--sambung). Sumber:
+#   fade_out_sama_ms 10 / fade_out_beda_ms 30  arahan pemilik review R14 ("selesai +-10-30 ms setelah onset cue-2"; pita sama
+#                     lebih cepat). Bentuk fade tidak terukur dari mix referensi (ekor dan kepala bercampur) -> ASUMSI.
+#   dalam_beda_db -12 ASUMSI: pita beda boleh tumpang lebih lama; -12 dB = ekor tetap terasa tetapi tidak bersaing.
+#                     Referensi: ekor bunyi yang tertimpa sudah turun median 5,9 dB dari puncaknya saat bunyi berikut masuk
+#                     (siirfannih Dgq7, 16 % pasangan bertumpuk) / 6,8 dB (editlobby, 1 %); pemisahan demucs + deteksi
+#                     transien, bisa tercampur perkusi musik.
+#   fade_in_ms 10 / fade_in_transien_ms 3  arahan Irfan ("+-5-20 ms; <= 5 ms untuk hit/klik supaya transien utuh").
+#   jarak_beruntun_dtk 0,5  gerak beruntun = onset sekelas < 0,5 dtk; referensi: jarak onset SFX berdekatan median 0,155 dtk
+#                     (Dgq7, p90 0,37) dan 0,205 dtk (editlobby, p90 0,38).
+SAMBUNG_BAWAAN = {"fade_out_sama_ms": 10.0, "fade_out_beda_ms": 30.0, "dalam_sama_db": None, "dalam_beda_db": -12.0,
+                  "fade_in_ms": 10.0, "fade_in_transien_ms": 3.0, "jarak_beruntun_dtk": 0.5, "mati": 0.0}
+KELAS_TRANSIEN = ("hit", "tick", "pop", "klik")  # transien tajam: kepala di-fade <= 5 ms
 
 
 class Tolak(Exception):
@@ -180,6 +211,20 @@ def duck_stft(x2, sr, kontrol, aturan):
     return out
 
 
+def tahan_jeda(mask, n):
+    """jeda (False) lebih pendek dari n sampel yang diapit kata (True) diisi True: duck per frasa, bukan per kata."""
+    import numpy as np
+    m = np.asarray(mask, bool).copy()
+    d = np.diff(m.astype(np.int8))
+    mulai = np.flatnonzero(d == -1) + 1  # awal jeda
+    akhir = np.flatnonzero(d == 1) + 1   # awal kata berikutnya
+    for a0 in mulai:
+        k = np.searchsorted(akhir, a0)
+        if k < len(akhir) and akhir[k] - a0 < n:
+            m[a0:akhir[k]] = True
+    return m
+
+
 def selubung_gain(mask, sr, attack_ms, release_ms):
     """mask 0/1 -> kontrol 0..1 dengan attack/release satu kutub, per blok 1 ms (deterministik)."""
     import numpy as np
@@ -220,6 +265,25 @@ def true_peak_db(x, sr):
 
 
 # ---------------------------------------------------------------- masukan
+def aturan_sambung(s):
+    """--sambung "fade_out_sama_ms=10,dalam_beda_db=-12" atau berkas JSON: menimpa SAMBUNG_BAWAAN untuk semua pasangan."""
+    if not s:
+        return {}
+    d = json.load(open(s)) if os.path.exists(s) else {}
+    if not d:
+        for bagian in s.split(","):
+            if not bagian.strip():
+                continue
+            if "=" not in bagian:
+                raise Butuh(f"--sambung: '{bagian}' bukan kunci=nilai")
+            k, v = (z.strip() for z in bagian.split("=", 1))
+            d[k] = None if v.lower() in ("none", "null", "sunyi") else float(v)
+    for k in d:
+        if k not in SAMBUNG_BAWAAN:
+            raise Butuh(f"--sambung: kunci tak dikenal '{k}' (kenal: {', '.join(SAMBUNG_BAWAAN)})")
+    return d
+
+
 def aturan_ducking(s):
     a = dict(ATURAN_BAWAAN)
     if not s:
@@ -315,6 +379,8 @@ def mix(doc, kat_doc, vo_path, bgm_path, a, ev=None):
         aktif = mask_selubung(vo, sr, u6); sumber_kata = "selubung VO (RMS - 12 dB, 20 ms)"
     # --- ducking BGM: pita VO dan bass dipotong saat kata, sisanya utuh; rekonstruksi tepat bila gain 1
     dk = a.aturan
+    if dk.get("tahan_jeda_ms", 0) > 0:
+        aktif = tahan_jeda(aktif, int(dk["tahan_jeda_ms"] * sr / 1000))
     g = selubung_gain(aktif, sr, dk["attack_ms"], dk["release_ms"])
     bgm_d = duck_stft(bgm, sr, g, dk)
     # --- level BGM relatif VO saat kata (ref)
@@ -333,12 +399,25 @@ def mix(doc, kat_doc, vo_path, bgm_path, a, ev=None):
     vref = db_rms(vb[m_vo])
     kat = kat_doc["berkas"]; sfx = np.zeros((n, 2)); baris = []; peringatan = []
     gmaks = getattr(a, "gain_maks", GAIN_MAKS_DB)
+    hier = spec.get("hierarki", {}); batas = float(getattr(a, "sfx_maks_vs_vo", None) if getattr(a, "sfx_maks_vs_vo", None) is not None
+                                                  else hier.get("batas_atas_vs_vo_db", 0.0))
+    sb = dict(SAMBUNG_BAWAAN); sb.update(getattr(a, "sambung_global", {}) or {})
+    selang = float(hier.get("selang_db", 2.0))
+    import katalog_sfx as ks
+    item = []
     for ci, c in enumerate(cues):
-        x = baca(kat[c["berkas"]]["path"], sr, 1)
+        mk = kat[c["berkas"]]
+        x0 = baca(mk["path"], sr, 1)
         pit = c.get("pitch", 1.0)
         if abs(pit - 1.0) > 1e-9:
-            x = ss.resample(x, max(1, int(round(len(x) / pit))))
-        x = x[int(round(c.get("mulai_dalam_berkas", 0.0) * sr)):][:int(round(c["durasi"] * sr))].copy()
+            peringatan.append(f"catatan cue {c['id']}: pitch {pit:g} (variasi pitch pilihan editor; bawaan suara asli 1,0)")
+            x0 = ss.resample(x0, max(1, int(round(len(x0) / pit))))
+        if not all(k in mk for k in ("ekor_ms", "kepala", "ekor")):  # katalog lama: ukur di sini (data sama dengan katalog_sfx)
+            em, kep, ek = ks.kepala_ekor(x0, sr, mk.get("onset_ms", 0) / pit)
+        else:
+            em, kep, ek = mk["ekor_ms"] / pit, mk["kepala"], mk["ekor"]
+        dalam = c.get("mulai_dalam_berkas", 0.0)
+        x = x0[int(round(dalam * sr)):][:int(round(c["durasi"] * sr))].copy()
         if not len(x):
             raise Tolak(f"cue {c['id']}: berkas kosong setelah mulai_dalam_berkas/durasi")
         fo = min(len(x), int(c.get("fade_out_ms", 10) * sr / 1000))
@@ -347,44 +426,115 @@ def mix(doc, kat_doc, vo_path, bgm_path, a, ev=None):
         fi = min(len(x), int(c.get("fade_in_ms", 0) * sr / 1000))
         if fi > 0:
             x[:fi] *= np.linspace(0, 1, fi)
-        pk_dlm = c["puncak_ms"] / 1000 / pit - c.get("mulai_dalam_berkas", 0.0)  # puncak di dalam potongan
+        pk_dlm = c["puncak_ms"] / 1000 / pit - dalam  # puncak di dalam potongan
         tp = c["t_mulai"] + pk_dlm
+        t_on = c["t_mulai"] + max(0.0, c.get("onset_ms", c["puncak_ms"]) / 1000 / pit - dalam)
+        t_ekor = c["t_mulai"] + min(len(x) / sr, max(0.0, em / 1000 - dalam))
         if pk_dlm + w > len(x) / sr + 1e-6:
             peringatan.append(f"PERINGATAN cue {c['id']} ({c['berkas']}): potongan {len(x) / sr:.3f} dtk berakhir sebelum puncak + "
                               f"jendela ukur ({pk_dlm:.3f} + {w:.3f} dtk); turunkan ulang cue (turunkan_cue.py menjamin durasi)")
-        it = kat[c["berkas"]].get("isi_tengah_db")
+        it = mk.get("isi_tengah_db")
         if c.get("kelas_sfx") in KELAS_ISI_TENGAH and isinstance(it, (int, float)) and it < ISI_TENGAH_MIN_DB:
             peringatan.append(f"PERINGATAN cue {c['id']} ({c['berkas']}): isi tengah {it:+.1f} dB < {ISI_TENGAH_MIN_DB:+.0f} dB untuk kelas "
                               f"{c['kelas_sfx']} (dominan bass/sub): level diukur pita lebar - 12 dB, G3 di pita VO bisa kurang; "
                               "pilih berkas yang terbaca di 300-2500 Hz")
+        i, j = int(max(0, tp - w) * sr), int((tp + w) * sr)
+        vl = max(db_rms(vb[i:j]), vref)
+        xb = bp(x, lo, hi, sr); k0 = int(round(max(0.0, pk_dlm) * sr)); wk = int(w * sr)
+        sl_pita = 10 * np.log10(np.sum(xb[max(0, k0 - wk):k0 + wk] ** 2) / (2 * wk) + 1e-14)
+        sl_lebar = 10 * np.log10(np.sum(x[max(0, k0 - wk):k0 + wk] ** 2) / (2 * wk) + 1e-14)
+        sl = max(sl_pita, sl_lebar + ISI_TENGAH_MIN_DB)
+        item.append({"c": c, "x": x, "i0": int(round(c["t_mulai"] * sr)), "tp": tp, "t_on": t_on, "t_ekor": t_ekor,
+                     "kepala": kep, "ekor": ek, "vl": vl, "ml": db_rms(mb[i:j]), "sl": sl, "sl_pita": sl_pita, "sl_lebar": sl_lebar})
+    # hierarki: gerak beruntun sekelas berselang-seling level (bukan untuk cue yang membawa gain_db = keputusan editor)
+    urut = 0
+    for k, it_ in enumerate(item):
+        sebelum = item[k - 1] if k else None
+        if sebelum and sebelum["c"].get("kelas_event") == it_["c"].get("kelas_event") and \
+                it_["t_on"] - sebelum["t_on"] < sb["jarak_beruntun_dtk"]:
+            urut += 1
+        else:
+            urut = 0
+        it_["selang_db"] = -selang if urut % 2 else 0.0
+    for ci, it_ in enumerate(item):
+        c = it_["c"]; vl, ml, sl = it_["vl"], it_["ml"], it_["sl"]
         if "gain_db" in c:
-            gain = float(c["gain_db"]); dasar = "gain_db cue"
+            gain = float(c["gain_db"]); dasar = "gain_db cue (editor)"
             if abs(gain) > gmaks:
                 peringatan.append(f"PERINGATAN cue {c['id']}: gain_db cue {gain:+.1f} dB melewati batas +-{gmaks:g} dB (tidak dibatasi: tulisan editor)")
+            if sl + gain > vl + batas + 0.05:
+                peringatan.append(f"PERINGATAN cue {c['id']}: gain_db editor membuat SFX {sl + gain - vl:+.1f} dB di atas VO "
+                                  f"(batas atas bawaan {batas:+.0f} dB); keputusan editor dipakai apa adanya")
         else:
-            i, j = int(max(0, tp - w) * sr), int((tp + w) * sr)
-            vl = max(db_rms(vb[i:j]), vref)
-            ml = db_rms(mb[i:j])
-            tgt = max(vl + c["level_target_db_vs_vo"], ml + u3["sfx_minus_bgm_min_db"] + 4.0)
-            xb = bp(x, lo, hi, sr); k0 = int(round(max(0.0, pk_dlm) * sr)); wk = int(w * sr)
-            sl_pita = 10 * np.log10(np.sum(xb[max(0, k0 - wk):k0 + wk] ** 2) / (2 * wk) + 1e-14)
-            sl_lebar = 10 * np.log10(np.sum(x[max(0, k0 - wk):k0 + wk] ** 2) / (2 * wk) + 1e-14)
-            sl = max(sl_pita, sl_lebar + ISI_TENGAH_MIN_DB)
-            gain = tgt - sl; dasar = f"VO{c['level_target_db_vs_vo']:+.0f}" if tgt == vl + c["level_target_db_vs_vo"] else "BGM-2"
-            if sl > sl_pita + 1e-9:
-                dasar += f", pita lebar{ISI_TENGAH_MIN_DB:+.0f} (isi tengah jendela {sl_pita - sl_lebar:+.1f} dB)"
+            t_vo = vl + c["level_target_db_vs_vo"] + it_["selang_db"]
+            tgt = max(t_vo, ml + u3["sfx_minus_bgm_min_db"] + 4.0)
+            dasar = f"VO{c['level_target_db_vs_vo']:+.0f}" + (f" selang{it_['selang_db']:+.0f}" if it_["selang_db"] else "") \
+                + (f" peran {c['peran']}" if c.get("peran") else "") if tgt == t_vo else "BGM-2"
+            if tgt > vl + batas:
+                if tgt > t_vo:
+                    peringatan.append(f"PERINGATAN cue {c['id']}: agar terdengar di atas BGM SFX harus {tgt - vl:+.1f} dB vs VO, "
+                                      f"di atas batas {batas:+.0f} dB; dibatasi ke VO. BGM terlalu keras di titik ini (keputusan editor)")
+                tgt = vl + batas; dasar += f", batas atas VO{batas:+.0f}"
+            if it_["sl"] > it_["sl_pita"] + 1e-9:
+                dasar += f", pita lebar{ISI_TENGAH_MIN_DB:+.0f} (isi tengah jendela {it_['sl_pita'] - it_['sl_lebar']:+.1f} dB)"
+            gain = tgt - sl
             if abs(gain) > gmaks:
                 g0 = gain; gain = math.copysign(gmaks, gain); dasar += f", DIBATASI dari {g0:+.1f}"
                 peringatan.append(f"PERINGATAN cue {c['id']} ({c['berkas']}): gain hitungan {g0:+.1f} dB dibatasi ke {gain:+.1f} dB "
-                                  f"(level pita di jendela puncak {sl_pita:.1f} dB: potongan hampir sunyi atau berkas salah; cek "
+                                  f"(level pita di jendela puncak {it_['sl_pita']:.1f} dB: potongan hampir sunyi atau berkas salah; cek "
                                   "durasi cue vs puncak_ms dan isi berkas)")
-        x = x * 10 ** (gain / 20)
+        it_["x"] = it_["x"] * 10 ** (gain / 20); it_["gain"] = gain; it_["dasar"] = dasar
+    # sambungan: ekor A yang masih terdengar saat onset B -> ekor A ease-out, kepala B ease-in
+    sambungan = []
+    for k in range(1, len(item)):
+        A = None
+        for q in range(k - 1, -1, -1):  # cue sebelumnya yang ekornya masih terdengar saat onset B
+            if item[q]["t_on"] < item[k]["t_on"] and item[q]["t_ekor"] > item[k]["t_on"] + 1e-4:
+                A = item[q]; break
+        if A is None:
+            continue
+        B = item[k]; cb = B["c"]; ed = dict(cb.get("sambung") or {})
+        sama = A["ekor"].get("pita") == B["kepala"].get("pita")
+        mati = bool(ed.get("mati", sb["mati"]))
+        fo = float(ed.get("fade_out_ms", sb["fade_out_sama_ms"] if sama else sb["fade_out_beda_ms"]))
+        dd = ed.get("dalam_db", sb["dalam_sama_db"] if sama else sb["dalam_beda_db"])
+        transien = cb.get("kelas_sfx") in KELAS_TRANSIEN
+        fi = float(ed.get("fade_in_ms", sb["fade_in_transien_ms"] if transien else sb["fade_in_ms"]))
+        if transien and fi > 5.0:
+            peringatan.append(f"catatan sambung {cb['id']}: fade-in {fi:g} ms pada kelas {cb.get('kelas_sfx')} (transien bisa tumpul; keputusan editor)")
+        if not mati:
+            akhir_db = -120.0 if dd is None else float(dd)
+            s0 = int(round((B["t_on"] - A["c"]["t_mulai"]) * sr)); n_fo = max(1, int(fo * sr / 1000))
+            xa = A["x"]
+            if 0 <= s0 < len(xa):
+                u = np.linspace(0, 1, min(n_fo, len(xa) - s0))
+                g_akhir = 10 ** (akhir_db / 20)
+                kurva = g_akhir + (1 - g_akhir) * (1 - u) ** 2  # ease-out: turun cepat di awal, melandai
+                xa[s0:s0 + len(u)] *= kurva[:, None] if xa.ndim > 1 else kurva
+                xa[s0 + len(u):] *= g_akhir
+            on_b = int(round((B["t_on"] - cb["t_mulai"]) * sr)); n_fi = int(fi * sr / 1000)
+            if n_fi > 0 and on_b < len(B["x"]):
+                u = np.linspace(0, 1, min(n_fi, len(B["x"]) - on_b)) ** 2  # ease-in
+                B["x"][on_b:on_b + len(u)] *= u
+        rec = {"a": A["c"]["id"], "b": cb["id"], "t": round(B["t_on"], 3), "tumpang_ms": round((A["t_ekor"] - B["t_on"]) * 1000),
+               "ekor_a": {"pita": A["ekor"].get("pita"), "pusat_hz": A["ekor"].get("pusat_hz")},
+               "kepala_b": {"pita": B["kepala"].get("pita"), "pusat_hz": B["kepala"].get("pusat_hz")}, "pita_sama": sama,
+               "fade_out_ms": 0.0 if mati else fo, "dalam_db": None if mati else dd, "fade_in_ms": 0.0 if mati else fi,
+               "keputusan": "editor (cue.sambung)" if ed else ("--sambung" if getattr(a, "sambung_global", None) else "bawaan")}
+        sambungan.append(rec)
+        lap.append(f"sambung {rec['a']} -> {rec['b']} @{rec['t']:.3f}: ekor {rec['ekor_a']['pita']} {rec['ekor_a']['pusat_hz']:.0f} Hz / "
+                   f"kepala {rec['kepala_b']['pita']} {rec['kepala_b']['pusat_hz']:.0f} Hz ({'pita sama' if sama else 'pita beda'}), "
+                   f"tumpang {rec['tumpang_ms']} ms -> " + ("TANPA fade (editor: mati)" if mati else
+                   f"fade-out {fo:g} ms ke {'sunyi' if dd is None else f'{float(dd):+.0f} dB'}, fade-in {fi:g} ms") + f" [{rec['keputusan']}]")
+    a._sambungan = sambungan
+    for ci, it_ in enumerate(item):
+        c = it_["c"]; x = it_["x"]
         pan = float(c["pan"]) if "pan" in c else (-0.4 if ci % 2 == 0 else 0.4)
         th = (pan + 1) * math.pi / 4  # pan hukum daya tetap
         kiri, kanan = math.cos(th) * math.sqrt(2), math.sin(th) * math.sqrt(2)
-        i0 = int(round(c["t_mulai"] * sr)); x = x[:max(0, n - i0)]
+        i0 = it_["i0"]; x = x[:max(0, n - i0)]
         sfx[i0:i0 + len(x), 0] += x * kiri; sfx[i0:i0 + len(x), 1] += x * kanan
-        baris.append(f"  {c['id']:18s} {c['berkas']:22s} t_mulai {c['t_mulai']:8.3f} puncak {tp:8.3f} gain {gain:+6.1f} dB ({dasar}) pan {pan:+.2f}")
+        baris.append(f"  {c['id']:18s} {c['berkas']:22s} t_mulai {c['t_mulai']:8.3f} puncak {it_['tp']:8.3f} gain {it_['gain']:+6.1f} dB ({it_['dasar']}) pan {pan:+.2f}")
     vo2 = np.stack([vo, vo], 1)
     total = vo2 + bgm_d + sfx
     # --- loudness relatif ref
@@ -424,10 +574,14 @@ def main(argv=None):
     ap.add_argument("--bed-vs-vo", type=float)
     ap.add_argument("--sr", type=int, help="bawaan: sample rate --vo")
     ap.add_argument("--gain-maks", type=float, default=GAIN_MAKS_DB, help=f"batas |gain| hitungan per cue, dB (bawaan {GAIN_MAKS_DB:g})")
+    ap.add_argument("--sambung", help="keputusan sambungan global, kunci=nilai atau JSON (kunci: " + ", ".join(SAMBUNG_BAWAAN) + ")")
+    ap.add_argument("--log-sambung", help="tulis catatan sambungan per pasangan (JSON) untuk scripts/gerbang/sambung_sfx.py")
+    ap.add_argument("--sfx-maks-vs-vo", type=float, help="batas atas level SFX vs VO, dB (bawaan spec hierarki.batas_atas_vs_vo_db = 0)")
     a = ap.parse_args(argv)
     try:
         butuh_alat()
         a.aturan = aturan_ducking(a.ducking)
+        a.sambung_global = aturan_sambung(a.sambung)
         if a.bed_vs_vo is not None:
             a.bed_sumber = "--bed-vs-vo"
         elif a.ref_angka:
@@ -478,6 +632,11 @@ def main(argv=None):
         print(x)
     for x in baris:
         print(x)
+    if a.log_sambung:
+        json.dump({"sumber": {"cues": a.cues, "mixer": "mix_cues.py"}, "bawaan": SAMBUNG_BAWAAN,
+                   "global": a.sambung_global, "pasangan": getattr(a, "_sambungan", [])},
+                  open(a.log_sambung, "w"), indent=1, ensure_ascii=False)
+        print(f"log sambungan: {len(getattr(a, '_sambungan', []))} pasangan -> {a.log_sambung}")
     print(f"aturan ducking: {json.dumps(a.aturan)}; asal: {ATURAN_SUMBER}")
     return 0
 

@@ -9,7 +9,7 @@ Bukan pemblokir serah (pemblokir satu-satunya: serah_gate, paket I2).
   G2 offset puncak      puncak (atau onset) SFX vs frame/v_max event, per kelas
   G3 terdengar          SFX di atas VO/BGM di pita 300-2500 Hz di puncaknya (selisih >= -15 dB vs VO, >= -6 dB vs BGM)
   G4 menonjol           kekuatan onset non-vokal di cut keras vs titik acak (p70)
-  G5 yatim/spam         bunyi SFX tanpa event; lapis berlebih; kepadatan per segmen
+  G5 yatim/spam         bunyi SFX tanpa event; lapis berlebih; kepadatan per segmen (informasi, bukan batas)
   G6 ducking            fraksi duck vs fraksi kata aktif; musik pulih di jeda >= 300 ms
   G7 sub & badan        20-60 / 60-150 Hz relatif total, di jeda vs saat kata, terhadap angka referensi
   G8 lebar stereo       side-mid mix dan non-vokal
@@ -598,8 +598,10 @@ def g5(k):
                 best = (i - j + 1, di[j])
         if best[0] > mx:
             padat.append((sg, best))
-    h.baris(f"segmen melewati batas kepadatan (TH/footage <= {kp['maks_cue_per_2dtk']['talking_head']}, MG <= "
-            f"{kp['maks_cue_per_2dtk']['motion_graphic']} per 2 dtk): {len(padat)}", not padat)
+    # kepadatan = INFORMASI (KEPUTUSAN #23): jumlah bunyi tidak menentukan spam; posisi/level sama dan tanpa
+    # masuk/keluar yang menentukan (references/audio-editor.md "Memahami bunyi"). Tidak memengaruhi putusan G5.
+    h.baris(f"info kepadatan (bukan batas; TH/footage {kp['maks_cue_per_2dtk']['talking_head']}, MG "
+            f"{kp['maks_cue_per_2dtk']['motion_graphic']} per 2 dtk): {len(padat)} segmen di atas angka itu")
     for sg, (c, t) in padat[:6]:
         h.angka.append(f"    {sg['jenis']} {mmss(sg['t0'])}-{mmss(sg['t1'])}: {c} bunyi/2 dtk mulai {mmss(t)}")
     h.data = {"n_bunyi": n, "yatim": [s["puncak"] for s in yatim], "lebih": [s["puncak"] for s in lebih], "maks_100ms": maks100}

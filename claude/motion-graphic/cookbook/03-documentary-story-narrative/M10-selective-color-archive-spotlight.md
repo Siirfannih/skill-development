@@ -17,4 +17,4 @@ vault: [../_vault/03-spatial-and-ui-layouts/19-archive-photo-spotlight.md, ../_v
 - **Anti-Pattern:** Menaruh label nama menutup wajah orang lain di foto ramai (`contoh-gagal` 19), melakukan zoom melebihi 2,2× hingga arsip pecah, atau membiarkan foto diam > 2,2 dtk.
 - **Invariant:** Gunakan `SelectiveColorSpotlight.tsx` untuk mendesaturasi kerumunan sementara 1 subjek aktif tetap berwarna; gerakkan kamera `SpatialAnchorCamera` ke ruang dekat subjek dan petakan semua wajah sebelum menaruh label.
 - **Primitives/Ref:** `SelectiveColorSpotlight.tsx`, `SpatialAnchorCamera.tsx`, `scripts/lego/persepsi.py`. · Vault: `../_vault/03-spatial-and-ui-layouts/19-archive-photo-spotlight.md` · `../_vault/03-spatial-and-ui-layouts/39-selective-color-group-index.md`
-- **Gate:** `cek_komposisi.py` (`WAJAH` 0) + batas zoom arsip ≤ 2,2× + `sfx_density.py` PASS.
+- **Gate:** `cek_komposisi.py` (`WAJAH` 0) + batas zoom arsip ≤ 2,2× PASS. Bunyi dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.

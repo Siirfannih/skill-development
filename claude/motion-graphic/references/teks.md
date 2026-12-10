@@ -1,6 +1,6 @@
 # Teks di layar: kapan, huruf, posisi, subtitle, gerak
 
-Dibuka di langkah 2 (kunci huruf) dan 4 (teks per kata). Ringkasan dari V1 (bunyi lengkap: `archive/riwayat/LANTAI.md` A1-A9a). Sistem huruf diatur NEGATIF 1 dan tidak diulang. Angka ukuran dan kontras hanya ditulis di sini. Angka target per proyek ada di `spec/ref-spec/<proyek>.json`; bila beda, ref-spec menang.
+Dibuka di fase 2 (kunci huruf) dan fase 3 (gerak teks: huruf melayang per huruf, tulisan yang ditulis, §8). Ringkasan dari V1 (bunyi lengkap: `archive/riwayat/LANTAI.md` A1-A9a). Sistem huruf diatur NEGATIF 1 dan tidak diulang. Angka ukuran dan kontras hanya ditulis di sini. Angka target per proyek ada di `spec/ref-spec/<proyek>.json`; bila beda, ref-spec menang.
 
 ## Kapan teks tampil: keputusan per beat (NEGATIF 6)
 - Tiap beat punya mode dan alasan satu baris. **TEKS**: teks adalah isi beat (subjeknya, penanda hook/babak, angka atau kata yang tak bisa ditunjukkan visual, CTA). **VISUAL**: VO + visual membawa beat. **MENYATU**: teks bagian objek (label, UI).
@@ -27,8 +27,29 @@ Peran huruf adalah satu matriks, bukan dua aturan: **satu keluarga per peran, pe
 - Posisi lahir dari komposisi shot: dekat subjek, di ruang kosong, di belakang subjek (oklusi), atau menempel permukaan. Tiga tampilan berturut-turut di pita sama tanpa alasan = template.
 - Jarak ke subjek yang dirujuk maksimal ±8 % tinggi frame. Teks tidak menutupi wajah; objek boleh menutup maksimal 10 % huruf, bukan huruf pertama.
 - Ruang kosong dibiarkan kosong.
+- **Teks menempel dunia, bukan layar (T22 world-locked + parallax).** Tulisan tangan yang ditulis di atas pemandangan
+  bergeser bersama pemandangan saat kamera bergerak, kadang sedikit lebih cepat atau lambat dari latarnya. Kenapa:
+  tulisan terasa seperti anotasi yang benar-benar ditulis di tempat itu, gerak kamera menjadi terasa karena ada acuan,
+  dan arah berlawanan (teks ke kiri saat kamera ke kanan) menambah energi. Teks di lapisan overlay layar justru diam
+  sementara dunia bergeser, dan terbaca sebagai stiker. Mekanisme: taruh teks di dalam `.mg-lapis` yang ikut transform
+  kamera (`kamera.md` §3), dengan `data-z` sedikit di depan bidangnya supaya parallax-nya 0,8-1,2x latar; atau terapkan
+  transform kamera terbalik × faktor parallax pada kontainer teks. Subtitle tetap lapisan layar.
+- **Coretan menempel pada subjek.** Isi coretan pada orang berjalan, garis tepi berlapis di sekeliling grup, objek
+  dicoret: coretan mengikuti subjek (transform yang sama dengan subjek atau matte-nya, bukan koordinat layar), digambar
+  dengan tekstur tangan dan waktu bertingkat ±12 fps (step), memakai warna motif video. Kenapa: mengarahkan mata dan
+  memberi suara pribadi. Tidak menutup wajah; bila tidak ada matte, coretan di tepi subjek, bukan di atasnya.
+- **Tulisan tangan dan teks aksen hanya dipakai bila ada tempat** (cara pandang, bukan penolak). Ada tempat berarti teks terbaca jelas di atas latarnya dan tidak menimpa yang sedang ditonton: wajah/bibir, UI yang sedang diperagakan, kursor, thumbnail, teks lain, gelombang suara. Bila tidak ada tempat, jangan memaksa: pindahkan ke ruang kosong yang masih bermakna (dekat hal yang dirujuk), atau buang aksen itu beserta bunyinya. Subtitle bawah adalah lapisan wajib yang terbaca dari awal sampai akhir; tulisan tangan hanya bonus, jadi ia yang mengalah. Contoh gagal: hook "bagaimana sebuah video diedit?" di pembuka R15 Tuntunly 4-5,8 dtk menimpa UI/timeline CapCut dan terbaca sebagai tabrakan, bukan penekanan. Cara memeriksa: lihat frame terpadat aksen itu di lembar kontak dan skala HP (`scripts/gerbang/keterbacaan_hp.py`), lalu tanya apa yang tertutup.
 
 ## Ukuran dan bentuk blok
+Cara mengamatinya di referensi dan menurunkannya ke proyek: struktur `buku-editor.md` §0 (apa yang terjadi → fungsi →
+kenapa cocok → mekanisme), per kata hero.
+- **Skala mengikuti tekanan bicara, jenis huruf mengikuti nada.** Seperti dinamika musik: kata penghubung kecil ("is
+  the", "from this"), kata inti raksasa ("little box", "THE LEAP"), kontras skala 5-7:1 di kiblat editorial (siirfannih
+  Dgq7). Nada memilih peran huruf, bukan kata acak: Aksen serif italic/script untuk yang emosional-reflektif, Display
+  sans tebal untuk pernyataan konkret, tulisan tangan untuk catatan pribadi, mono/mesin ketik kecil untuk suara batin
+  atau subtitle (tetap satu keluarga per peran, NEGATIF 1). Teks besar mengisi ruang kosong dan sering berada di
+  BELAKANG subjek, atau mengambil bentuk ruang (melingkar mengikuti meja, termasker ke jendela, menumpuk mengikuti
+  tubuh), sehingga teks menjadi bagian kedalaman, bukan lapisan di atasnya.
 - Dua kutub ukuran dengan kontras skala minimal 2x dalam satu tumpukan. Maksimal 2 baris, 1-3 kata per tampil (kinetik 1-6 kata di layar), blok seimbang, tanpa kata yatim.
 - Satu baris satu ukuran dan satu sistem penekanan. Kata terpenting masuk terakhir.
 
@@ -48,7 +69,7 @@ Default datar; kedalaman dari skala, overlap, parallax, dan gerak kamera. Teks b
 | G1 | Slam | Display besar, satu baris; masuk T03; keluar T15/T14 |
 | G2 | Headline | Maksimal 2 baris; kata kuncinya G3 |
 | G3 | Aksen | Satu kata per kalimat, masuk terakhir: berat paling kontras atau 1,5-2x di barisnya |
-| G4 | Color flash | Isi huruf warna aksen + motion blur, tahan ±6 f, settle 2-3 f; satu pop kecil per kata |
+| G4 | Color flash | Isi huruf warna aksen + motion blur, tahan ±6 f, settle 2-3 f (geser/opacity, bukan pop skala) |
 | G5 | Berperspektif | Layer 3D menempel bidang ruang; blur hanya dari gerak kamera |
 | G6 | Dalam adegan | Di antara latar dan objek depan |
 | G7 | Label/pil | SemiBold kecil; bukan fokus kedua |
@@ -62,7 +83,7 @@ Peran dibedakan lewat gerak; peran yang sama bergerak sama sepanjang video. Per 
 ### 8a. Peran ke gerak
 | Situasi | Peran | A | B | C |
 |---|---|---|---|---|
-| Narasi berjalan | R1 | T19 word-pop | T01 word rise | T28 flip-up X |
+| Narasi berjalan | R1 | T33 huruf melayang | T01 word rise | T28 flip-up X |
 | Kata hero | R6 (maks 2x/video) | T02 blur-to-focus + G8 | T04 scale-down | T03 slam |
 | Kata kunci | R2 | G4/T20 | T03 kecil | T13 converge |
 | Klaim keras | R3 | T03 + shake | T25 chaotic | T14 scatter |
@@ -73,9 +94,14 @@ Peran dibedakan lewat gerak; peran yang sama bergerak sama sepanjang video. Per 
 | Label objek | R4 | T23 diegetik | G6 | - |
 
 ### Pustaka T (24 fps; masuk 3-8 f, keluar lebih pendek)
-T01 rise 24-40 px dari mask, 10-14 f, stagger 2-3 f · T02 blur 12→0 px dalam 3 f, maksimal 1 per 15 dtk · T03 slam 2,0x→1,3x→1,0x dalam 3 f + motion blur, maksimal 1 per frase · T04 scale 300→100 % dalam 8-10 f · T05 marquee select · T06 cursor activate · T07 slot swap 3-4 f, yang lama hilang ≥95 % sebelum baru mendarat · T08 inline icon · T09 sticker drop · T10 card stack · T11 typewriter 1-2 karakter/f (hanya UI/prompt) · T12 big type typing · T13 tracking converge 15 f · T14 letter scatter 12-20 f · T15 smear exit 4-6 f · T16 counter 12-27 f · T17 text on arc · T18 silinder · T19 word-pop +1…+4 f setelah onset kata, 3-4 f · T20 color flash/settle · T21 decode 5 f · T22 world-locked · T23 diegetik · T24 anchor word · T25 chaotic maksimal 1,5 dtk · T26 distorsi + transisi 5-6 f · T27 naik dari objek · T28 flip-up X 8-12 f tanpa overshoot · T29 swing Y · T30 spin Z + scale · T31 depth push · T32 word swap 3D.
+T01 rise 24-40 px dari mask, 10-14 f, stagger 2-3 f · T02 blur 12→0 px dalam 3 f, maksimal 1 per 15 dtk · T03 slam 2,0x→1,3x→1,0x dalam 3 f + motion blur, maksimal 1 per frase · T04 scale 300→100 % dalam 8-10 f · T05 marquee select · T06 cursor activate · T07 slot swap 3-4 f, yang lama hilang ≥95 % sebelum baru mendarat · T08 inline icon · T09 sticker drop · T10 card stack · T11 typewriter 1-2 karakter/f (hanya UI/prompt) · T12 big type typing · T13 tracking converge 15 f · T14 letter scatter 12-20 f · T15 smear exit 4-6 f · T16 counter 12-27 f · T17 text on arc · T18 silinder · T19 word-pop +1…+4 f setelah onset kata, 3-4 f · T20 color flash/settle · T21 decode 5 f · T22 world-locked · T23 diegetik · T24 anchor word · T25 chaotic maksimal 1,5 dtk · T26 distorsi + transisi 5-6 f · T27 naik dari objek · T28 flip-up X 8-12 f tanpa overshoot · T29 swing Y · T30 spin Z + scale · T31 depth push · T32 word swap 3D · T33 huruf melayang: per huruf, stagger 0,02-0,035 dtk, y 12-24 px + opacity (+ blur tipis ≤ 4 px), power2/3.out, tanpa scale (`pustaka/preset/teks-huruf-melayang.json`) · T34 tulis tangan: write-on per huruf kiri→kanan ±0,04-0,07 dtk/huruf, bunyi goresan sepanjang tulisan (`pustaka/preset/teks-tulis-tangan.json`).
 
 Memakainya:
 - Variasi datang dari peran, bukan mengacak gerak. Tiap 15 dtk biasanya ≥3 gerak berbeda dan ≥1 penekanan; teknik penekanan sama maksimal 2x berturut.
 - Tanpa bounce atau overshoot pada teks besar. Keluar bersama transisi shot (2-6 f) atau lewat mask, bukan fade.
 - Efek pada huruf adalah gaya terdefinisi (G8), bukan footage dalam huruf. Kurva: `spec/kurva.json`.
+
+### 8b. Melayang, ditulis, atau di-pop (cara pandang, KEPUTUSAN #24/#25)
+- **Teks hidup karena hurufnya bergerak berurutan.** Huruf yang naik satu per satu (T33) memberi mata gerak kecil yang terus berjalan dan terasa ringan; satu blok yang di-pop sekaligus (scale 0,8→1 + rotasi) terasa dipaksa, seperti stiker ditempel. Karena itu pop skala bukan bawaan untuk teks: T19 word-pop dan T03 slam dipakai hanya bila referensi memakainya atau kata itu memang dibanting.
+- **Tulisan tangan yang ditulis** (T34) memang ditulis: huruf muncul kiri→kanan dengan kecepatan tangan, dan bunyinya goresan sepanjang tulisan itu muncul (`teks.tulis`). Tulisan tangan yang di-pop bukan menulis; kelasnya `teks.blok_muncul` dan bunyinya tick/klik, bukan pensil (R14: Caveat di-scale 0,84→1 dalam 0,17 dtk diberi d_pensil/h_pen, terdengar seperti tempelan).
+- **Bunyi mengikuti apa yang terlihat**: melayang = satu swell/udara halus untuk seluruh kata, tulis = goresan, pop/geser = tick. Rinci di `audio-editor.md` §2b.
