@@ -1,4 +1,4 @@
-"""Bantuan bersama alat ukur indera paket I2 (frame_statis, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py).
+"""Bantuan bersama alat ukur indera paket I2 (frame_statis, kedip, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py).
 
 Aturan yang dipegang semua alat ukur di sini:
 - fps, ukuran, dan durasi dibaca dari media (ffprobe), tidak pernah di-hardcode;

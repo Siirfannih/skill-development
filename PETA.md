@@ -172,11 +172,12 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gate/tabrakan_cek.py` | Gerbang tabrakan: teks menimpa teks, teks menimpa objek, teks keluar zona aman, diukur dari DOM frame HTML (bukan dari mata). |
 | `claude/motion-graphic/scripts/gate/voice_fidelity.py` | Gerbang suara asli pembicara (format klip podcast/wawancara). |
 | `claude/motion-graphic/scripts/gate/voice_level.py` | Gerbang level suara asli (Lantai E23): suara asli (narasumber, rekaman sendiri, VO) tidak pernah diturunkan, di-loudness-kan, atau di-limit. Yang boleh: peredam noise, lalu gain NAIK yang bersih sampa |
-| `claude/motion-graphic/scripts/gerbang/_indera_umum.py` | Bantuan bersama alat ukur indera paket I2 (frame_statis, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py). |
+| `claude/motion-graphic/scripts/gerbang/_indera_umum.py` | Bantuan bersama alat ukur indera paket I2 (frame_statis, kedip, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py). |
 | `claude/motion-graphic/scripts/gerbang/frame_statis.py` | Alat ukur frame statis: rentang render yang bingkainya sama lebih dari N dtk tanpa alasan di peta beat. |
 | `claude/motion-graphic/scripts/gerbang/g01_g10_audio.py` | g01_g10_audio.py: meteran audio G1-G10 untuk editor (seperti loudness meter). Membaca MP4 final (+ stem WAV + events.json). |
 | `claude/motion-graphic/scripts/gerbang/g11_lapisan_duplikat.py` | PINDAH: G11 lapisan duplikat sekarang lint adaptor HyperFrames: adaptor/hyperframes/lint/g11_lapisan_duplikat.py. |
 | `claude/motion-graphic/scripts/gerbang/g12_regresi_keluhan.py` | G12 alat ukur regresi keluhan (E-sound-transisi.md §6.4 G12): setiap keluhan yang pernah disampaikan diuji ulang pada render INI, frame demi frame, dan diputus oleh editor. |
+| `claude/motion-graphic/scripts/gerbang/kedip.py` | Alat ukur kedip: flash atau dip kecerahan 1-2 frame di SELURUH render (bukan hanya di timestamp keluhan). |
 | `claude/motion-graphic/scripts/gerbang/keterbacaan_hp.py` | Alat ukur keterbacaan di HP: seberapa besar dan seberapa kontras teks yang terlihat di MP4 bila ditonton di HP. |
 | `claude/motion-graphic/scripts/gerbang/serah_gate.py` | serah_gate: SATU-SATUNYA pemblokir sebelum render diserahkan. Editor dulu, alat kedua. |
 | `claude/motion-graphic/scripts/juri/audio_bus_check.py` | Audio di Remotion hanya lewat satu bus global. <Audio> yang ditaruh di dalam <Sequence> adegan ikut berhenti saat adegan selesai, sehingga ekor kata/SFX/musik terpotong di setiap batas adegan (penyeba |
