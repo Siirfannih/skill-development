@@ -1,6 +1,6 @@
 # Teks di layar: kapan, huruf, posisi, subtitle, gerak
 
-Dibuka di langkah 2 (kunci huruf) dan 4 (teks per kata). Ringkasan dari V1 (bunyi lengkap: `archive/riwayat/LANTAI.md` A1-A9a). Sistem huruf diatur NEGATIF 1 dan tidak diulang. Angka ukuran dan kontras hanya ditulis di sini. Angka target per proyek ada di `spec/ref-spec/<proyek>.json`; bila beda, ref-spec menang.
+Dibuka di fase 2 (kunci huruf) dan fase 3 (gerak teks: huruf melayang per huruf, tulisan yang ditulis, §8). Ringkasan dari V1 (bunyi lengkap: `archive/riwayat/LANTAI.md` A1-A9a). Sistem huruf diatur NEGATIF 1 dan tidak diulang. Angka ukuran dan kontras hanya ditulis di sini. Angka target per proyek ada di `spec/ref-spec/<proyek>.json`; bila beda, ref-spec menang.
 
 ## Kapan teks tampil: keputusan per beat (NEGATIF 6)
 - Tiap beat punya mode dan alasan satu baris. **TEKS**: teks adalah isi beat (subjeknya, penanda hook/babak, angka atau kata yang tak bisa ditunjukkan visual, CTA). **VISUAL**: VO + visual membawa beat. **MENYATU**: teks bagian objek (label, UI).
@@ -41,6 +41,8 @@ Peran huruf adalah satu matriks, bukan dua aturan: **satu keluarga per peran, pe
 - **Tulisan tangan dan teks aksen hanya dipakai bila ada tempat** (cara pandang, bukan penolak). Ada tempat berarti teks terbaca jelas di atas latarnya dan tidak menimpa yang sedang ditonton: wajah/bibir, UI yang sedang diperagakan, kursor, thumbnail, teks lain, gelombang suara. Bila tidak ada tempat, jangan memaksa: pindahkan ke ruang kosong yang masih bermakna (dekat hal yang dirujuk), atau buang aksen itu beserta bunyinya. Subtitle bawah adalah lapisan wajib yang terbaca dari awal sampai akhir; tulisan tangan hanya bonus, jadi ia yang mengalah. Contoh gagal: hook "bagaimana sebuah video diedit?" di pembuka R15 Tuntunly 4-5,8 dtk menimpa UI/timeline CapCut dan terbaca sebagai tabrakan, bukan penekanan. Cara memeriksa: lihat frame terpadat aksen itu di lembar kontak dan skala HP (`scripts/gerbang/keterbacaan_hp.py`), lalu tanya apa yang tertutup.
 
 ## Ukuran dan bentuk blok
+Cara mengamatinya di referensi dan menurunkannya ke proyek: struktur `buku-editor.md` §0 (apa yang terjadi → fungsi →
+kenapa cocok → mekanisme), per kata hero.
 - **Skala mengikuti tekanan bicara, jenis huruf mengikuti nada.** Seperti dinamika musik: kata penghubung kecil ("is
   the", "from this"), kata inti raksasa ("little box", "THE LEAP"), kontras skala 5-7:1 di kiblat editorial (siirfannih
   Dgq7). Nada memilih peran huruf, bukan kata acak: Aksen serif italic/script untuk yang emosional-reflektif, Display
@@ -99,7 +101,7 @@ Memakainya:
 - Tanpa bounce atau overshoot pada teks besar. Keluar bersama transisi shot (2-6 f) atau lewat mask, bukan fade.
 - Efek pada huruf adalah gaya terdefinisi (G8), bukan footage dalam huruf. Kurva: `spec/kurva.json`.
 
-### 8b. Melayang, ditulis, atau di-pop (cara pandang, usulan KEPUTUSAN #24/#25)
+### 8b. Melayang, ditulis, atau di-pop (cara pandang, KEPUTUSAN #24/#25)
 - **Teks hidup karena hurufnya bergerak berurutan.** Huruf yang naik satu per satu (T33) memberi mata gerak kecil yang terus berjalan dan terasa ringan; satu blok yang di-pop sekaligus (scale 0,8→1 + rotasi) terasa dipaksa, seperti stiker ditempel. Karena itu pop skala bukan bawaan untuk teks: T19 word-pop dan T03 slam dipakai hanya bila referensi memakainya atau kata itu memang dibanting.
 - **Tulisan tangan yang ditulis** (T34) memang ditulis: huruf muncul kiri→kanan dengan kecepatan tangan, dan bunyinya goresan sepanjang tulisan itu muncul (`teks.tulis`). Tulisan tangan yang di-pop bukan menulis; kelasnya `teks.blok_muncul` dan bunyinya tick/klik, bukan pensil (R14: Caveat di-scale 0,84→1 dalam 0,17 dtk diberi d_pensil/h_pen, terdengar seperti tempelan).
 - **Bunyi mengikuti apa yang terlihat**: melayang = satu swell/udara halus untuk seluruh kata, tulis = goresan, pop/geser = tick. Rinci di `audio-editor.md` §2b.

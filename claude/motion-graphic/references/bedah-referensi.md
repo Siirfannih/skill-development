@@ -15,15 +15,17 @@ memegang referensi (orkestrator) mengerjakan ini sendiri, sebelum menulis brief:
    bergerak, dan bagian yang paling terasa hidup.
 2. Buat strip padat di tiap momen (8-12 fps, ±0,5 dtk; mis. `ffmpeg -ss <t-0.5> -t 1 -vf fps=12,scale=480:-1,tile=6x2`)
    dan tonton geraknya, bukan satu still.
-3. Untuk tiap momen tulis tiga hal: **apa yang terjadi** (benda, arah, urutan, siapa menutupi siapa), **kenapa
-   bekerja** (apa yang dirasakan penonton, apa yang dibawa dari adegan sebelumnya), **mekanisme** (lapisan, arah gerak,
-   objek pembawa, kapan kata jatuh, bunyinya). Contoh: kata "LEAP" raksasa + kilat invert menyapu layar → kata vonis
-   sendiri menjadi transisi; tulisan tangan bergeser ke kiri saat kamera ke kanan → teks menempel dunia.
-4. Terjemahkan ke proyek: objek pembawa kita apa, makna mana yang bisa menjadi tempat, motif penjahit apa
-   (`visual-motion.md` §1b-1c, `teks.md`, `kamera.md` §2b).
-Hasilnya ditulis di REF-SPEC.md §5a (di bawah) sebagai prinsip + mekanisme. Angka (`ref_spec.py`, meteran) tetap
-dibuat, tetapi untuk pekerja dan pemeriksa: pekerja tidak menerima videonya, jadi yang ia butuhkan adalah kenapa dan
-bagaimana, bukan hanya berapa.
+3. Untuk tiap momen tulis struktur pengamatan (`buku-editor.md` §0): **apa yang terjadi** (benda, arah, urutan, siapa
+   menutupi siapa), **fungsi** (apa yang dirasakan penonton, apa yang dibawa dari adegan sebelumnya), **kenapa cocok**
+   (kondisi footage dan cerita referensi yang membuatnya bekerja), **mekanisme** (lapisan, arah gerak, objek pembawa,
+   kapan kata jatuh, bunyinya). Contoh: kata "LEAP" raksasa + kilat invert menyapu layar → kata vonis sendiri menjadi
+   transisi; tulisan tangan bergeser ke kiri saat kamera ke kanan → teks menempel dunia.
+4. Terjemahkan ke proyek: kenapa cocok (atau tidak) di video kita, objek pembawa kita apa, makna mana yang bisa menjadi
+   tempat, motif penjahit apa (`visual-motion.md` §1b-1d, `teks.md`, `kamera.md` §2b).
+Hasilnya ditulis di REF-SPEC.md §5a (templat di bawah). Angka (`ref_spec.py`, meteran) tetap dibuat, tetapi untuk
+pekerja dan pemeriksa: pekerja tidak menerima videonya, jadi yang ia butuhkan adalah kenapa dan bagaimana, bukan hanya
+berapa. Menilai referensi hanya lewat skrip atau angka membuat editing mengejar angka (`buku-editor.md` §0 "Kenapa
+video menjadi monoton").
 
 Petakan **peran tiap referensi** dulu (acuan gaya, acuan workflow, acuan motion). Referensi yang digabung tanpa peran saling bertabrakan; kulitnya dari satu kiblat. Konflik antar-referensi diputus lewat keputusan pemilik, dicatat di ref-spec.
 
@@ -64,9 +66,18 @@ Bayangan, arah cahaya, kilau, jumlah sistem (1 per jenis benda).
 Tipe transisi, kamera, cara masuk teks, hold vs burst, dengan timestamp; kamera di panel UI juga.
 
 ## 5a. Taste (hasil menonton orkestrator)
-Per momen kunci: apa terjadi · kenapa bekerja · mekanisme · terjemahan ke proyek. Wajib mencakup: sumber motif tiap
-transisi, lensa, skala/jenis huruf vs tekanan dan nada, teks world-locked atau layar, coretan, motif penjahit, dan apa
-yang selalu bergerak di bingkai.
+Satu blok per momen kunci, strukturnya tetap (`buku-editor.md` §0):
+
+### <t> · <nama momen, mis. "LEAP" jadi transisi>
+- **Apa yang terjadi:** <benda, arah, urutan, siapa menutupi siapa, kapan kata jatuh, bunyinya>
+- **Fungsi:** <apa yang dirasakan penonton; apa yang dibawa dari adegan sebelumnya>
+- **Kenapa cocok di referensi:** <kondisi footage/cerita yang membuatnya bekerja>
+- **Mekanisme:** <lapisan, arah, kurva, pemicu, objek pembawa, bunyi>
+- **Terjemahan ke proyek:** <dipakai/tidak + kenapa cocok di video kita; objek pembawa kita; mekanisme di engine kita>
+
+Momen kunci wajib mencakup: sumber motif tiap transisi (objek pembawa, makna jadi tempat, jembatan netral) dan arah
+kamera terhadap aksi, efek dan lensa, skala dan jenis huruf terhadap tekanan dan nada, teks world-locked atau layar,
+coretan, motif penjahit, dan apa yang selalu bergerak di bingkai.
 
 ## 6. State machine babak
 ## 7. Dominance contract dan upgrade mapping

@@ -22,7 +22,7 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
   sebagai orkestrator"). Brief yang hanya berisi daftar keluhan per timestamp membuat pekerja menambal titik demi titik
   sementara rasa keseluruhannya tidak pernah diminta: R13-R16 Tuntunly tidak sekali pun meminta ragam transisi, dan
   R16 berakhir dengan 23 dari 38 transisi geser kamera. Brief menyebut rasa yang dituju beserta mekanismenya, lalu
-  keluhan sebagai contoh.
+  keluhan sebagai contoh. Format brief: §4.
 - **Struktur warisan diperiksa, bukan diwarisi diam-diam.** Komposisi yang dibangun di putaran awal membawa
   keputusannya ke setiap iterasi. Komposisi R13 Tuntunly dibangun sebagai satu panggung kamera virtual, sehingga setiap
   iterasi mewarisi geser kamera sebagai transisi bawaan. Di setiap putaran besar, orkestrator bertanya: keputusan apa
@@ -42,3 +42,43 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
   keputusan pemilik. Folder `locks_r8`/`locks_r9`/`locks_r10` per putaran boleh, tetapi satu `locks/` aktif yang dirujuk
   laporan, supaya iterasi berikut membandingkan dengan yang terakhir disetujui.
 - "Selesai" diukur bukti: tulis "siap ditinjau" hanya setelah serah selesai lewat `serah_gate.py`.
+
+## 4. Format brief orkestrator (taste dulu, baru kode)
+Orkestrator adalah head: ia menonton, pekerja membangun dan mengukur. Brief memakai urutan di bawah supaya pekerja
+menerima cara pandang, bukan hanya angka dan daftar keluhan. Mekanismenya berbeda per video; urutannya tetap.
+
+Sebelum menulis, orkestrator memeriksa tiga penyebab monoton (`buku-editor.md` §0): (1) apakah brief sebelumnya hanya
+menambal keluhan; (2) apakah adegan dibangun di satu panggung atau satu lapisan kode yang mewariskan transisi bawaan;
+(3) apakah penilaian referensi atau render bersandar pada angka, bukan pada yang ditonton.
+
+````markdown
+# BRIEF <putaran> · <proyek> (dari render <path> md5 <8 digit>)
+
+## 1. Rasa keseluruhan (hasil menonton, dengan kata)
+Ragam transisi · nyawa (aksi di bingkai) · kedalaman (latar/subjek/depan) · motif penjahit · bagian yang pemilik nilai
+paling hidup dan dijadikan standar.
+
+## 2. Temuan (akar, bukan gejala)
+| # | Keluhan pemilik / temuan | Apa yang terjadi di render | Akar (mekanisme di kode atau alur) |
+
+## 3. Bedah referensi (hanya bila ada referensi; video tidak diberikan ke pekerja)
+Per momen kunci: apa yang terjadi → fungsi → kenapa cocok di referensi → mekanisme (blok REF-SPEC §5a).
+
+## 4. Terjemahan ke proyek ini
+Objek pembawa transisi kita, makna yang bisa menjadi tempat, jembatan netral, efek yang dipakai dan kenapa cocok di
+video ini (`visual-motion.md` §1b, §1d), perlakuan teks (tekanan, nada, world-locked), motif penjahit.
+
+## 5. Prinsip putaran ini (cara pandang, bukan ambang)
+3-6 butir; tiap butir: rasa yang dituju → mekanisme → contoh dari render atau referensi.
+
+## 6. Pembagian kerja dan batas berkas
+Siapa menulis apa; komponen terkunci (`locks/`) yang tidak boleh berubah.
+
+## 7. Bukti wajib di laporan
+Tabel transisi (§1b) dan tabel efek (§1d) dengan kolom fungsi dan kenapa cocok; strip setiap transisi baru (sebelum,
+tengah, sesudah); daftar rentang diam yang tersisa dan alasannya; bunyi penonjol vs pengiring; meteran (angka untuk
+pekerja); gesekan skill.
+````
+
+Angka di brief (dB, detik, jumlah cut) hanya di bagian 2 dan 7, sebagai bukti dan bahan pemeriksa. Bagian 1, 3, 4,
+dan 5 ditulis dengan kata: apa yang dilihat dan kenapa.

@@ -20,9 +20,9 @@ memakai rig. Angka gerak ada di `spec/kamera-preset.json`, bukan di sini.
 
 Aturan praktis:
 
-- **Gerak tegas atau tidak sama sekali.** Shot yang lebih dari 2 dtk butuh gerak yang disengaja: push ≥ 10 %, pan ≥ ½
-  frame, atau zoom ≥ 2x (V1 kamera-gerak B10, dikutip di `scripts/gerbang/frame_statis.py`). Gerak 2-3 % yang tidak
-  punya alasan terbaca sebagai goyang, bukan arahan.
+- **Gerak tegas atau tidak sama sekali.** Shot yang lebih dari 2 dtk butuh gerak yang disengaja. Titik awalnya push
+  ±10 %, pan ±½ frame, atau zoom ±2x (V1 kamera-gerak B10, dikutip di `scripts/gerbang/frame_statis.py`), disesuaikan
+  dengan referensi dan isi shot. Gerak 2-3 % yang tidak punya alasan terbaca sebagai goyang, bukan arahan.
 - **Satu pertanyaan, satu gerak.** Dua gerak boleh bertumpuk hanya bila menjawab hal yang sama: orbit sambil dolly
   pelan ke subjek, atau rack focus saat orbit memindahkan perhatian. Rig menolak dua gerak yang memakai saluran yang
   sama di waktu yang sama.
@@ -43,8 +43,9 @@ Aturan praktis:
   kecil (1-3 %, C19), bukan ke nol, dan drift itu berlanjut sampai gerak berikutnya mengambil alih dengan ease-in yang
   menyambung; atau dua gerak dijadikan satu kurva yang melambat di panel lalu jalan lagi (zoom out → pan ke panel →
   push in ke timeline sebagai satu napas). Contoh gagal: pembuka R15 Tuntunly, kamera berhenti total 1,42-1,79 dtk
-  (beda frame < 1 level luma) di antara zoom out dan pan, lalu lagi 2,21-2,46 dtk. `scripts/gerbang/jeda_mati.py`
-  menunjukkan rentang seperti itu dari MP4 (indera); bila beku itu memang beat, tulis di peta beat `tahan` beralasan.
+  (beda frame < 1 level luma) di antara zoom out dan pan, lalu lagi 2,21-2,46 dtk. Bagian "jeda mati" di laporan
+  `scripts/gerbang/frame_statis.py` menunjukkan rentang seperti itu dari MP4 (indera); bila beku itu memang beat, tulis
+  di peta beat `tahan` beralasan.
 - **Kamera bergerak searah aksi, bukan pengganti transisi.** Kamera virtual di satu panggung UI membuat setiap
   sambungan mudah menjadi "kamera pindah ke panel berikut"; hasilnya rapi per sambungan tetapi monoton sebagai deret
   (R16 Tuntunly: 23 dari 38 transisi adalah geser kamera). Kamera mengikuti dan menegaskan aksi isi (kartu dilempar ke
@@ -89,12 +90,17 @@ Rig ini meniru kamera 3D After Effects supaya editor yang terbiasa AE bisa langs
 
 ## 2b. Lensa fisheye sebagai identitas (sapuan cepat di atas UI)
 
-Di kiblat editorial (siirfannih Dgq7) fisheye muncul saat kamera menyapu UI kalender dengan cepat: tepi UI melengkung
-(barrel), pusat tetap tajam dan besar, teks di tepi kabur searah gerak; saat kamera berhenti, lengkungnya hilang.
-Kenapa bekerja: bidang UI yang datar terasa seperti ruang fisik yang dilihat lewat lensa, rasa cepat dan waktu
-berlalu bertambah, mata ditarik ke kartu di tengah. Footage-nya sendiri wide/action-cam, jadi lensa digital yang sama
-menyatukan dunia UI dan dunia nyata. Dipakai sebagai identitas: setiap sapuan cepat di UI memakai lensa yang sama,
-bukan efek sekali; tidak dipakai di a-roll.
+Contoh lengkap logika efek (`buku-editor.md` §0: apa yang terjadi → fungsi → kenapa cocok → mekanisme):
+- **Apa yang terjadi.** Di kiblat editorial (siirfannih Dgq7) fisheye muncul hanya saat kamera menyapu UI kalender
+  dengan cepat: tepi UI melengkung (barrel), pusat tetap tajam dan besar, teks di tepi kabur searah gerak; saat kamera
+  berhenti, lengkungnya hilang.
+- **Fungsi.** Bidang UI yang datar terasa seperti ruang fisik yang dilihat lewat lensa, rasa cepat dan waktu berlalu
+  bertambah, dan mata ditarik ke kartu di tengah.
+- **Kenapa cocok.** Footage kiblat itu sendiri wide/action-cam (meja makan, bajaj), jadi lensa digital yang sama
+  menyatukan dunia UI dan dunia nyata. Di proyek lain, tanyakan lagi: footage studio berlensa normal tidak membawa alasan
+  yang sama. Bila cocok, pakai sebagai identitas: setiap sapuan cepat di UI memakai lensa yang sama, bukan efek sekali;
+  tidak dipakai di a-roll.
+- **Mekanisme** (di bawah).
 
 Mekanisme (HyperFrames):
 - UI tetap datar (§1); distorsi diterapkan pada KELUARAN kamera, yaitu pembungkus `.mg-kamera` adegan UI, bukan pada
@@ -148,8 +154,8 @@ berkelas `kamera.push_halus`.
 Kamera dinilai dari video, bukan dari kode:
 
 - Tonton render-nya, lalu buat strip 10 fps untuk melihat parallax dan rack focus frame demi frame.
-- `scripts/gerbang/frame_statis.py <mp4>`: rentang frame yang sama lebih dari 2 dtk, plus saran gerak per rentang.
-- `scripts/gerbang/jeda_mati.py <mp4>`: kamera berhenti total 0,15-1 dtk di antara dua gerak (jeda mati di tengah gerak).
+- `scripts/gerbang/frame_statis.py <mp4>`: rentang frame yang sama lebih dari 2 dtk, plus saran gerak per rentang; bagian
+  "jeda mati" di laporan yang sama menunjukkan kamera yang berhenti total 0,15-1 dtk di antara dua gerak.
 - `scripts/gerbang/keterbacaan_hp.py <mp4>`: ukuran teks di skala HP. Push-in sering menjadi jawabannya.
 - Angka alat ukur dilampirkan ke penyerahan. Yang memutuskan tetap editor yang sudah menonton dan mendengar
   (`scripts/gerbang/serah_gate.py`).

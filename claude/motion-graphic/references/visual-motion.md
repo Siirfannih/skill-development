@@ -9,7 +9,7 @@ Peta beat: `peta-beat.md`. Tulis tabel ringkas di `DECISIONS.md` / beat map proy
 1. **Kalimat yang diucapkan & rentang waktu** (mengacu pada transkrip VO yang sudah dikunci, bukan draf lama).
 2. **Makna visual & B-roll literal (`VIS-02`):** apa yang tampil di layar dan bagaimana ia langsung menjelaskan kalimat tersebut.
 3. **Sumber aset & mode tampilan:** apakah full-bleed, split-screen, UI produk asli, atau tipografi di atas wajah.
-4. **Transisi masuk ke adegan ini:** maksud sambungan → jenis → sumber pustaka → alasan satu kalimat (§1b).
+4. **Transisi masuk ke adegan ini:** maksud sambungan → motif → jenis dan sumber pustaka → kenapa cocok → mekanisme (§1b).
 
 Latar per babak (warna dan material, NEGATIF 2) diambil dari REF-SPEC. Untuk latar HTML/CSS/HyperFrames tanpa anatomi latar dari REF-SPEC, titik awalnya `toolkit/latar/LIBRARY.md` (6 arketipe) lewat `toolkit/latar/latar_gen.py generate`, bukan `radial-gradient` dari nol; Remotion: `LightWaveBg`.
 
@@ -24,13 +24,17 @@ Kosakata transisi sudah ada di skill: tabel hubungan → jenis di `buku-editor.m
 zoom/object-match), 14 (tile grid), 25 (jembatan dunia), 65 (masuk ke UI), M02 (montase beat, flicker siluet). Yang
 membuat video monoton bukan kurangnya pustaka, tetapi tidak ada saat untuk MEMILIH. Maka sebelum kode, per sambungan:
 
-| t | Kalimat VO | Maksud | Jenis | Sumber pustaka | Alasan |
-|---|---|---|---|---|---|
-| 9,0 | "...tiga bulan kemudian" | lompat waktu | sapuan kalender + fisheye | M01 (makna → tempat) | waktu jadi ruang yang dilewati |
+Kolomnya mengikuti struktur pengamatan (`buku-editor.md` §0): maksud dan motif adalah *apa yang terjadi*, lalu fungsi,
+kenapa cocok, dan mekanisme.
+
+| t | Kalimat VO | Maksud | Motif | Jenis · sumber pustaka | Fungsi · kenapa cocok di video ini | Mekanisme |
+|---|---|---|---|---|---|---|
+| 9,0 | "...tiga bulan kemudian" | lompat waktu | makna → tempat | sapuan kalender + fisheye · M01 | waktu jadi ruang yang dilewati; video ini memang tentang proses berbulan-bulan | kartu mengecil masuk kalender, kamera menyapu hari, lensa di keluaran kamera, berhenti di kartu lalu masuk |
 
 Maksud diambil dari daftar pendek: lanjut, masuk detail, keluar konteks, lompat waktu/tempat, kontras/vonis, daftar
-atau akumulasi, kembali ke pembicara, klimaks. Lalu baca tabelnya sebagai satu kalimat: jenis yang sama berturut-turut
-terasa sebagai mesin kecuali memang ritme (tiga cut pada daftar); ritme ditulis di kolom alasan. Contoh gagal: R16
+atau akumulasi, kembali ke pembicara, klimaks. Motif salah satu dari tiga sumber di bawah; kolom motif yang kosong
+berarti transisinya masih bawaan. Lalu baca tabelnya sebagai satu kalimat: jenis yang sama berturut-turut terasa
+sebagai mesin kecuali memang ritme (tiga cut pada daftar); ritme ditulis di kolom fungsi. Contoh gagal: R16
 Tuntunly, 38 transisi = 23 geser kamera + 12 cut, karena adegan dibangun di satu panggung kamera virtual dan setiap
 sambungan otomatis menjadi "kamera pindah panel".
 
@@ -64,6 +68,18 @@ Kamera bergerak SEARAH aksi isi, bukan menggantikan transisi (`kamera.md` §1).
   motifnya dari bagian itu.
 - **Lensa sebagai identitas.** Sapuan cepat di atas UI memakai lensa fisheye yang sama setiap kali (`kamera.md` §2b);
   lensa digital yang sama dengan lensa footage membuat dunia UI dan dunia nyata terasa satu.
+
+## 1d. Logika efek: setiap efek punya pemicu dan alasan
+Efek (di transisi, di objek, atau pada gerak gambar: fisheye, flash, invert, blur, glitch, desaturasi, shake) muncul
+karena ada pemicu spesifik di cerita atau gambar, bukan supaya frame terlihat ramai. Sebelum kode, tiap efek ditulis
+satu baris di `DECISIONS.md`:
+
+| t | Efek | Pemicu (kata/aksi) | Fungsi | Kenapa cocok di video ini | Mekanisme |
+|---|---|---|---|---|---|
+| 82,4 | fisheye | sapuan cepat ke panel Canvas | UI datar terasa ruang yang dilihat lewat lensa; mata ditarik ke tengah | identitas lensa yang sama di setiap sapuan UI; tidak dipakai di a-roll | distorsi di keluaran kamera, kekuatan ikut kecepatan sapuan (`kamera.md` §2b) |
+
+Efek yang kolom fungsinya atau kolom kenapa-cocoknya kosong dibuang. Efek yang sama di kalimat biasa dan di puncak
+cerita kehilangan dayanya: simpan efek kuat untuk momen yang memang memintanya (`buku-editor.md` §6).
 
 ## 2. Tipografi, Coretan & Kamera
 - Gunakan `:root` dan CSS dari `taste/<slug>/index.html`. Huruf mengikuti matriks peran di `teks.md` (Display, Aksen, Subtitle, Mikroteks; satu keluarga per peran, peran tetap). Subtitle: y 86 % + bayangan lembut (KEPUTUSAN #4).

@@ -11,7 +11,7 @@ alias: []
 ---
 # NN · Abstract Mechanic Name
 
-> **Cookbook, bukan template.** Yang dipinjam dari kartu ini: mekanik gerak dan syarat yang membuatnya berhasil. Yang tidak dipinjam: palet, huruf, komposisi, objek, dan kata-katanya. Angka berlabel *pengamatan* berasal dari video asli; angka di **Mekanik Remotion** adalah titik awal yang disesuaikan lewat sanding (`../../scripts/juri/sandingkan.py`), bukan target.
+> **Cookbook, bukan template.** Yang dipinjam dari kartu ini: mekanik gerak dan syarat yang membuatnya berhasil. Yang tidak dipinjam: palet, huruf, komposisi, objek, dan kata-katanya. Angka berlabel *pengamatan* berasal dari video asli; angka di **Mekanik Remotion** adalah titik awal yang disesuaikan lewat sanding (`../../scripts/juri/sandingkan.py`), bukan target. Label "Mekanik Remotion" dipertahankan untuk alat cookbook; isinya netral engine (lapisan, kurva `../../spec/kurva.json`, ruang, blur), dan padanan HyperFrames dibangun lewat `../../adaptor/hyperframes/`.
 > Sumber: <kreator / file / tautan> · <rasio, durasi> · Frame: `../../guide/referensi/sheets/<file>` · Frame kunci: `../../guide/referensi/sheets/keyframes/<id>-k*.jpg`
 > Video sumber: `<path di mesin ini>` | tidak ada di mesin ini
 > Dilihat bergerak: **ya** (<detik yang dibedah>) | **sebagian** | **tidak** (isi dari frame diam; bedah geraknya sebelum dipakai)
@@ -33,12 +33,13 @@ Satu blok per pola yang layak dipinjam (maksimal 6). Bagian yang belum terlihat 
 ### T1 · <Abstract Pattern Name> · <camera | typography | layout | texture | sfx>
 - **Trigger:** <kapan dalam cerita: emosi, struktur kalimat, posisi di naskah>
 - **Yang terlihat (termasuk gerak):** <apa bergerak, urutan masuk, cara keluar, apa tajam/lunak, apa menutupi apa> (frame kunci k…, detik …)
-- **Kenapa bekerja:** <kondisi footage/cerita yang membuatnya terbaca>
+- **Kenapa bekerja:** <fungsinya: apa yang dirasakan penonton; kondisi footage/cerita yang membuatnya terbaca>
+- **Kenapa cocok di video ini:** <diisi saat kartu dipakai: kondisi footage, cerita, dan permintaan proyek yang membuat pola ini pantas; kosong = belum layak dipakai> (struktur `../../references/buku-editor.md` §0)
 - **Mekanik Remotion (titik awal):**
   - Lapisan (bawah → atas): <latar → … → matte subjek → teks depan>
-  - Gerak: kurva `CURVE.<land|heavy|whip|reveal|leave|wind|drift>` dari `../../scripts/remotion/curves.ts` atau `Easing.bezier(a,b,c,d)`; durasi dalam frame @30 fps; arah dan titik pivot
+  - Gerak: kurva `<land|heavy|whip|reveal|leave|wind|drift>` dari `../../spec/kurva.json` (adaptor Remotion: `../../scripts/remotion/curves.ts`) atau `cubic-bezier(a,b,c,d)`; durasi dalam frame @30 fps; arah dan titik pivot
   - Ruang: <`perspective`, `rotateX/Y/Z`, `translateZ`, parallax per lapisan, kamera virtual> atau "datar"
-  - Blur & blend: <motion blur `<CameraMotionBlur shutterAngle={200} samples={16}>` (`../../references/visual-motion.md`), `filter: blur()` untuk fokus, `mixBlendMode`, mask/`clipPath`>
+  - Blur & blend: <motion blur shutter ±200° (`../../references/visual-motion.md`; Remotion: `<CameraMotionBlur>`), `filter: blur()` untuk fokus, `mixBlendMode`, mask/`clipPath`>
 - **SFX:** famili `<id>` (`../../guide/sfx/FAMILI.md`) · <karakter bunyi di video asli + perannya>; contoh lokal: `<file>` bila ada yang lolos dengar, selain itu `sfx_cari.py --famili <id>` | senyap + alasan (tick per kata mengikuti `kt_tick` proyek, `../../guide/sfx/GUIDE.md`)
 - **Pakai bila:** <kondisi> · **Jangan pakai bila:** <kondisi>
 - **Remix (anti-jiplak):**
