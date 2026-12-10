@@ -13,14 +13,17 @@ Kategori inventaris:
   BAYANGAN  definisi box-shadow / text-shadow / drop-shadow, dikelompokkan per nilai identik
   GRADIEN   definisi linear/radial/conic/repeating-gradient dikelompokkan per nilai identik, teks bergradien (background-clip:text)
   KACA/BLUR backdrop-filter, glass(), blur(...)
-  3D        perspective, rotateX/Y, rotate3d, translateZ, preserve-3d, matrix3d, impor three/@react-three
+  3D        perspective, rotateX/Y, rotate3d, translateZ, preserve-3d, matrix3d; impor three/@react-three/@remotion/three dicatat
+            terpisah (subjenis `three`) disertai pengingat register (arahan Three.js 11 Des 2026, guide/visual/GUIDE.md §Three.js)
 Memindai rekursif .html .htm .css .tsx .ts .jsx .js .mjs .py .svg (lewati node_modules, dist, build, out, .git, .bundle, public/fonts,
 dan berkas > 1,5 MB). Komentar tidak dipindai.
 
 --gerbang  memulihkan perilaku lama (K1 sans saja, K2 permukaan datar; penegak LANTAI A7/C14a versi 26 Nov): temuan per baris dengan
 tanda berikut, ERROR memblokir (exit 1), WARN hanya dicatat. Pakai bila proyek memang meminta larangan itu.
   K1-SERIF  K1-ITALIC  K2-GLASS  K2-BLUR (blur literal >= 4px; dinamis = WARN)  K2-GRADIENT (radial/conic/repeating, linear >= 3 titik,
-  teks bergradien)  K2-INSET  K2-SHADOW (>= 2 lapis atau blur > 24px)  K2-GLOW (0 0 + blur)  K2-3D  K2-BLEND (WARN)
+  teks bergradien)  K2-INSET  K2-SHADOW (>= 2 lapis atau blur > 24px)  K2-GLOW (0 0 + blur)  K2-3D (transform CSS 3D)  K2-BLEND (WARN)
+  3D-REGISTER (WARN, tidak pernah memblokir): impor three. Three.js bisa runtime tak terlihat (shader finishing) atau register 3D;
+  alat ini tidak bisa membedakan keduanya, jadi hanya mengingatkan: pastikan keputusan register ada di brief.
 Pengecualian (hanya di --gerbang): baris (atau baris di atasnya) memuat `permukaan-ok: <alasan >= 3 kata>`; alasan lebih pendek = WARN K0-ALASAN.
 Keluar: 0 (bawaan selalu; --gerbang: 0 bersih, 1 ada ERROR) · 1 jalur tidak ada.
 """
@@ -173,8 +176,10 @@ def scan_text(raw, ext):
         if m: add(n, "K2-GRADIENT", "ERROR", m.start())
         m = BGCLIP.search(ln_txt)
         if m: add(n, "K2-GRADIENT", "ERROR", m.start())
-        m = PERSP.search(ln_txt) or ROT.search(ln_txt) or IMPORT3D.search(ln_txt)
+        m = PERSP.search(ln_txt) or ROT.search(ln_txt)
         if m: add(n, "K2-3D", "ERROR", m.start())
+        m = IMPORT3D.search(ln_txt)
+        if m: add(n, "3D-REGISTER", "WARN", m.start())
         m = BLEND.search(ln_txt) or GRAIN.search(ln_txt)
         if m: add(n, "K2-BLEND", "WARN", m.start())
 
@@ -277,6 +282,13 @@ FAM_DECL = [re.compile(r"font-?family['\"]?\s*[:=]\s*([^;}\n]+)", re.I), re.comp
 GENERIC = {"sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace", "cursive", "fantasy", "inherit", "initial",
            "-apple-system", "blinkmacsystemfont", "ui-rounded", "emoji", "math", "fangsong"}
 KATEGORI = ("HURUF", "BAYANGAN", "GRADIEN", "KACA/BLUR", "3D")
+PENGINGAT_REGISTER = ("register 3D: impor three ditemukan. Bila ini register/gaya 3D (karakter, kartun, objek berpencahayaan), pastikan "
+                      "keputusan register ada di brief dan berlaku untuk seluruh video; bila runtime finishing (LUT, blur, lensa, transisi), "
+                      "tidak ada keputusan gaya tambahan. Arahan: guide/visual/GUIDE.md §Three.js.")
+
+
+def ada_three(invs):
+    return any(inv["kategori"]["3D"]["per_subjenis"].get("three") for inv in invs.values())
 
 
 def kelas_huruf(nama):
@@ -306,8 +318,10 @@ def inventaris_teks(raw, ext):
         if BGCLIP.search(l): add(n, "GRADIEN", "teks-bergradien", "background-clip:text")
         m = BACKDROP.search(l) or GLASSFN.search(l)
         if m: add(n, "KACA/BLUR", "kaca", m.group(0))
-        m = PERSP.search(l) or ROT.search(l) or IMPORT3D.search(l)
+        m = PERSP.search(l) or ROT.search(l)
         if m: add(n, "3D", "3d", m.group(0))
+        m = IMPORT3D.search(l)
+        if m: add(n, "3D", "three", m.group(0))
     for m in BLUR.finditer(t):
         if "backdrop" in t[max(0, m.start() - 20):m.start()].lower(): continue
         add(ln(m.start()), "KACA/BLUR", "blur", "blur(" + balanced(t, m.end()).strip() + ")")
@@ -371,12 +385,14 @@ def main(argv=None):
     nerr = sum(1 for r in res if r["level"] == "ERROR"); nwarn = len(res) - nerr
     ring = Counter(r["rule"] for r in res)
     if a.json:
-        d = {"mode": "gerbang" if a.gerbang else "inventaris", "berkas": nfiles, "inventaris": invs, "dilewati": skipped}
+        d = {"mode": "gerbang" if a.gerbang else "inventaris", "berkas": nfiles, "inventaris": invs, "dilewati": skipped,
+             "pengingat": [PENGINGAT_REGISTER] if ada_three(invs) else []}
         if a.gerbang: d.update({"error": nerr, "warn": nwarn, "ringkasan": dict(ring), "temuan": res, "pengecualian": exs})
         print(json.dumps(d, ensure_ascii=False, indent=1))
     elif not a.gerbang:
         for p, inv in invs.items(): cetak_inventaris(p, inv)
         for s in skipped: print(f"dilewati (besar/tak terbaca): {s}")
+        if ada_three(invs): print("pengingat " + PENGINGAT_REGISTER)
         print("inventaris saja (KEBIJAKAN-v2): jawab 'satu sistem?' lalu cocokkan dengan REF-SPEC; tidak memblokir. --gerbang = perilaku lama.")
     else:
         for r in res: print(f"{r['file']}:{r['line']}  {r['level'] if r['level']=='WARN' else 'ERR '}  {r['rule']:<12} {r['snippet']}")
@@ -386,6 +402,7 @@ def main(argv=None):
         for s in skipped: print(f"dilewati (besar/tak terbaca): {s}")
         print(f"\nringkasan: {nfiles} berkas, {nerr} error, {nwarn} warn, {len(exs)} pengecualian")
         for k, v in sorted(ring.items()): print(f"  {k:<12} {v}")
+        if ring.get("3D-REGISTER"): print("pengingat " + PENGINGAT_REGISTER)
         print("GAGAL permukaan (K1/K2): ubah ke sans datar atau beri `permukaan-ok: <alasan>` bila user meminta." if nerr else "LULUS permukaan")
     return 1 if (a.gerbang and nerr) else 0
 

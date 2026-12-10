@@ -45,7 +45,7 @@ Lima yang paling berharga dan belum ada: **M1, M8+M9, M10, M5+M6, M7**. M4 kecil
 |---|---|---|
 | **Prinsip/aturan saja** | Tulis sebagai kartu atau butir | M1, M3 (kosakata shot), M4, M5, M6, M7 (prinsip), M8 hukum 1-3 dan 7, M10 menu, M13 luminance |
 | **Port kode** (GSAP timeline → fungsi `frame`) | Tulis ulang murni terhadap `frame` | Sendi `J()` → `joint(frame)` mengembalikan string transform (yoyo `repeat:-1` → `sin`/segitiga); partikel `repeat:-1` → `(frame % periode)/periode`; kamera `look()/home()` sudah ada di `SpatialAnchorCamera`; `frameOn(el)` perlu ukuran dari data, bukan `offsetLeft` (belum teruji); tetes mengikuti path `getPointAtLength` → `@remotion/paths` (dari pengetahuan umum, belum saya cek versinya di repo); strip aliran → `x = -((seed + flow·v) % span)`; odometer, `drawDash` (clip-path) |
-| **Tidak cocok** | Jangan port | WebGL/Three latar (nebula); satu-berkas `index.html`, CDN, `file://`, `serve.py`, `?debug=1`, autoplay-loop (urusan Remotion Studio); `vo-pauses.html` (kita punya `words.json`); jembatan AE Higgsfield (`ae_*`, Windows `aerender`; tidak cocok dengan pipeline Remotion kita); `clip()` video (Remotion punya native) |
+| **Tidak cocok** | Jangan port | WebGL/Three latar (nebula) sebagai kode aslinya (CDN, jam `requestAnimationFrame`); bila latar semacam itu dibutuhkan, bangun ulang di runtime Three.js bersama dengan waktu dari nomor frame (`claude/motion-graphic/references/build-engines.md` §4; catatan 11 Des 2026: Three.js bukan lagi larangan, perannya dipilih di brief); satu-berkas `index.html`, CDN, `file://`, `serve.py`, `?debug=1`, autoplay-loop (urusan Remotion Studio); `vo-pauses.html` (kita punya `words.json`); jembatan AE Higgsfield (`ae_*`, Windows `aerender`; tidak cocok dengan pipeline Remotion kita); `clip()` video (Remotion punya native) |
 
 **Uji determinisme `export-frames`** (PC, Chromium playwright-1255 lewat puppeteer, GSAP 3.12.5 dari CDN; skrip di `bukti/uji-determinisme-*.mjs`). Hash PNG tiap frame (satu tangkapan per t):
 
@@ -95,7 +95,7 @@ Uji PPT mekanis (M1) paling pas dipasang **dua kali**: di Storyboard/block out t
 ## 6. Tulis ulang: struktur yang diusulkan (rinci di `RENCANA-ADOPSI.md`)
 
 - **Dipertahankan** (jadi kartu/aturan): M1, M4, M5, M6, M7, M8, M9, M10 (tanpa #2 dan #3), M13 luminance.
-- **Dibuang:** satu-berkas HTML, CDN, WebGL latar, `serve.py`, `vo-pauses.html`, jembatan AE, starter HTML, galeri gambar.
+- **Dibuang:** satu-berkas HTML, CDN, WebGL latar versi CDN/rAF (bukan Three.js sebagai runtime; lihat §3), `serve.py`, `vo-pauses.html`, jembatan AE, starter HTML, galeri gambar.
 - **Digabung:** M3 ke `motion-mechanics.md`; M13 ke `LANTAI.md` A7 lewat SARINGAN; M10 ke `direction.md` §13.
 - **Port ke Remotion:** `Joint`, `Stage`, partikel/path, `frameOn`, `struktur_cek.py`.
 - **Letak:** mekanik generik di `skill-development/claude/motion-graphic/` (kartu pack baru, primitif, lint). Kulit dan maskot di Soalnya Gini. Folder `v2/` tidak disentuh; masukan untuk agen v2 ada di bagian keputusan.

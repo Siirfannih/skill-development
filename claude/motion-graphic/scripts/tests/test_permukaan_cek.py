@@ -88,9 +88,17 @@ class Permukaan(unittest.TestCase):
         self.assertIn("K2-GLOW", self.rules("a.css", ".a{filter:drop-shadow(0 0 10px #0ff)}")[0])
 
     def test_3d_dan_blend(self):
-        for isi in ("import * as THREE from 'three';", "a{transform-style:preserve-3d}", "a{transform:rotateX(30deg)}", "a{transform:translateZ(40px)}"):
-            self.assertIn("K2-3D", self.rules("a.tsx" if "import" in isi else "a.css", isi)[0], isi)
+        for isi in ("a{transform-style:preserve-3d}", "a{transform:rotateX(30deg)}", "a{transform:translateZ(40px)}"):
+            self.assertIn("K2-3D", self.rules("a.css", isi)[0], isi)
         k, rc = self.rules("a.css", ".a{mix-blend-mode:multiply}"); self.assertEqual((k.get("K2-BLEND"), rc), ("WARN", 0))
+
+    def test_impor_three_pengingat_register_tidak_memblokir(self):
+        """Arahan Three.js 11 Des 2026: impor three = runtime atau register; alat hanya mengingatkan keputusan register di brief."""
+        for isi in ("import * as THREE from 'three';", "import {ThreeCanvas} from '@remotion/three';", "const {Canvas} = require('@react-three/fiber');"):
+            k, rc = self.rules("a.tsx", isi)
+            self.assertEqual((k, rc), ({"3D-REGISTER": "WARN"}, 0), isi)
+        r = self.cek("b.tsx", "import * as THREE from 'three';\n", "--gerbang")
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("register 3D", r.stdout); self.assertIn("brief", r.stdout)
 
     def test_komentar_tidak_dipindai(self):
         self.assertEqual(self.rules("a.css", "/* font-family: Georgia; backdrop-filter: blur(9px) */ a{color:red}"), ({}, 0))
@@ -122,6 +130,14 @@ class Inventaris(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertEqual(json.loads(r.stdout)["mode"], "inventaris")
         for kat in ("HURUF", "BAYANGAN", "GRADIEN", "KACA/BLUR", "3D"): self.assertGreater(k[kat]["total"], 0, kat)
+
+    def test_three_dicatat_dengan_pengingat(self):
+        f = self.d / "a.tsx"; f.write_text("import * as THREE from 'three';\nconst s={transform:'rotateY(20deg)'};\n")
+        r = run(PERMUKAAN, f); self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("pengingat register 3D", r.stdout)
+        r = run(PERMUKAAN, f, "--json"); d = json.loads(r.stdout)
+        self.assertEqual(d["inventaris"][str(f)]["kategori"]["3D"]["per_subjenis"], {"3d": 1, "three": 1}); self.assertEqual(len(d["pengingat"]), 1)
+        g = self.d / "b.css"; g.write_text(".a{transform:rotateX(30deg)}\n")
+        self.assertEqual(json.loads(run(PERMUKAAN, g, "--json").stdout)["pengingat"], [])
 
     def test_teks_laporan_dan_exit_nol(self):
         f = self.d / "a.css"; f.write_text(".a{font-family:'Instrument Serif',serif}\n.b{font-style:italic}\n")
