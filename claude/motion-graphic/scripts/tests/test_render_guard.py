@@ -3,7 +3,7 @@
 batas waktu mematikan seluruh grup proses, kunci proyek menyerialkan, INT/TERM/SIGKILL pada render.sh mematikan grup, sisa Chrome milik proyek
 disapu (hanya path proyek itu), temp per job dihapus, dan `tunggu.sh hentikan` mematikan grup job. Bukti dengan Chrome nyata:
 steward/changes/2026-11-27-render-yatim-lanjutan.md."""
-import json, os, shutil, signal, subprocess, tempfile, time, unittest
+import json, os, shutil, signal, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
@@ -263,7 +263,7 @@ class GerbangFinalUkur(Dasar):
     qc/ukur_render.jsonl (bukan "informasi" yang hilang); satu-satunya pemblokir penyerahan = mode `serah` (serah_gate.py)."""
     def final(self, ketat):
         (self.p / "audio").mkdir(); (self.p / "audio/ORDER.json").write_text("{}")
-        env = {"PYTHON": os.sys.executable, "FINAL_MAKS_DTK": "30", **({"KETAT": "1"} if ketat else {})}
+        env = {"PYTHON": sys.executable, "FINAL_MAKS_DTK": "30", **({"KETAT": "1"} if ketat else {})}
         return self.render("final", "Komp", str(self.p / "out.mp4"), env=env, timeout=120)
 
     def test_audio_order_di_luar_target_dicatat_dan_belum_diserahkan(self):
@@ -305,7 +305,7 @@ class GerbangFinalUkur(Dasar):
         self.assertEqual(r.returncode, 1, out); self.assertIn("Render penuh ditolak (KETAT=1, pilihan editor)", out)
 
     def test_folder_audio_tidak_ada_tetap_keluar_keras(self):
-        r = self.render("final", "Komp", str(self.p / "out.mp4"), env={"PYTHON": os.sys.executable})
+        r = self.render("final", "Komp", str(self.p / "out.mp4"), env={"PYTHON": sys.executable})
         self.assertEqual(r.returncode, 1); self.assertIn("gerbang audio", r.stdout + r.stderr)
 
     def test_serah_tanpa_manifest_ditolak(self):
