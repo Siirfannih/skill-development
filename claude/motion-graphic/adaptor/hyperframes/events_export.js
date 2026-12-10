@@ -5,13 +5,22 @@
  *        const ev = MGEvents.kumpulkan({ fps: 24 });            // objek events.json
  *   2) CLI (Node + puppeteer-core; Chrome dari cache HyperFrames/puppeteer atau env CHROME):
  *        node adaptor/hyperframes/events_export.js <proyek>/index.html --fps 24 [--out events.json]
- *      Alat tidak ada -> keluar 2 dengan perintah pasang.
+ *      Alat tidak ada -> keluar 2 dengan perintah pasang. Halaman dimuat sampai DOMContentLoaded lalu menunggu
+ *      window.__timelines terisi; TIDAK menunggu networkidle0, karena video/audio lokal ratusan MB membuat jaringan tidak
+ *      pernah diam (R14: habis waktu 60 dtk). Sesudah timeline terdaftar, event `load` ditunggu paling lama
+ *      MG_EVENTS_TUNGGU_MUAT_DTK (bawaan 5) dtk tanpa gagal. Batas: MG_EVENTS_TIMEOUT_DTK (bawaan 60) untuk parse halaman
+ *      dan 30 dtk untuk timeline.
  *
  * Sumber event (semuanya dari timeline, tidak ada waktu yang ditulis tangan di sini):
  *   - rig kamera (window.__mgKamera, dari kamera.js): kelas dari spec/kamera-preset.json, t potong / v_max dihitung jalur;
  *   - tween GSAP di semua window.__timelines yang target-nya ber-atribut data-mg-kelas (mis. "teks.blok_muncul",
- *     "transisi.flash_negatif", "objek.pop"): t = awal tween (waktu global), v_max dari kurva ease tween itu;
- *   - clip [data-mg-kelas] tanpa tween: t = data-start.
+ *     "transisi.flash_negatif", "objek.pop"): t = awal tween dalam waktu KOMPOSISI (waktu lokal timeline terluar yang
+ *     terdaftar di window.__timelines; bukan waktu globalTimeline GSAP, yang bergeser sebesar waktu muat halaman),
+ *     v_max dari kurva ease tween itu;
+ *   - tween berdurasi 0 (tl.set, .to(..., {duration: 0})) TIDAK menjadi event: set hanya mengatur keadaan (visibilitas,
+ *     posisi awal), bukan gerak yang berbunyi. Kontrak: satu elemen data-mg-kelas = satu tween berdurasi > 0 = satu event.
+ *     Elemen ber-kelas yang hanya punya set: pakai data-start (jalur clip di bawah) atau catatan_ekspor menyebutnya;
+ *   - clip [data-mg-kelas] tanpa tween berdurasi > 0: t = data-start.
  * Segmen: elemen [data-mg-segmen="talking_head|footage|motion_graphic"] dengan data-start/data-duration.
  * Struktur (busur BGM, meteran G10): elemen [data-mg-babak] = awal babak baru (data-start, babak pertama di 0 tidak dihitung
  *   sebagai batas); elemen [data-mg-engsel] = engsel cerita (data-start). CLI --struktur <json {babak_batas, engsel}>
@@ -25,10 +34,18 @@
 
   function angka(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
 
-  function waktuGlobal(anim) {
-    var t = anim.startTime(), p = anim.parent;
-    while (p && p.parent) { t = p.startTime() + t / (p.timeScale() || 1); p = p.parent; }
-    return t;
+  // Waktu komposisi sebuah tween = waktunya di timeline TERLUAR yang terdaftar di window.__timelines (root komposisi).
+  // Jangan menjumlah sampai globalTimeline GSAP: timeline root dibuat saat skrip halaman jalan, jadi startTime-nya di
+  // globalTimeline = waktu muat halaman (R14: +0,167 dtk = +4 f), dan runtime/render menyeek waktu LOKAL root.
+  // Tanpa leluhur terdaftar (tidak terjadi lewat kumpulkan()) jatuh ke waktu global seperti sebelumnya.
+  function waktuKomposisi(anim, terdaftar) {
+    var t = anim.startTime(), p = anim.parent, hasil = null;
+    while (p) {
+      if (terdaftar.indexOf(p) >= 0) hasil = t;   // t di sini = waktu lokal p
+      if (!p.parent) break;
+      t = p.startTime() + t / (p.timeScale() || 1); p = p.parent;
+    }
+    return hasil !== null ? hasil : t;
   }
 
   function pVmaxEase(ease) {
@@ -86,13 +103,17 @@
       });
     });
     // 2) tween GSAP pada elemen ber-data-mg-kelas
-    var dilihat = new Set();
+    var dilihat = new Set(), tweenDilihat = new Set(), hanyaSet = new Map();
     var tls = window.__timelines || {};
+    var terdaftar = Object.keys(tls).map(function (k) { return tls[k]; });
     Object.keys(tls).forEach(function (nama) {
       tls[nama].getChildren(true, true, false).forEach(function (tw, i) {
+        if (tweenDilihat.has(tw)) return;   // timeline terdaftar yang bersarang di root: tween yang sama jangan dihitung dua kali
+        tweenDilihat.add(tw);
         (tw.targets() || []).forEach(function (el) {
           if (!el || !el.getAttribute || !el.getAttribute("data-mg-kelas")) return;
-          var kelas = el.getAttribute("data-mg-kelas"), t = waktuGlobal(tw), d = tw.duration();
+          var kelas = el.getAttribute("data-mg-kelas"), t = waktuKomposisi(tw, terdaftar), d = tw.duration();
+          if (!(d > 0)) { if (!hanyaSet.has(el)) hanyaSet.set(el, nama + ":tween#" + i); return; }  // tl.set: bukan event
           var tv = t + d * (d > 0 ? pVmaxEase(tw.vars.ease) : 0);
           dilihat.add(el);
           ev.push({ frame: Math.round(t * fps), t: Math.round(t * fps) / fps, kelas: kelas, lapis: kelas.split(".")[0],
@@ -103,12 +124,18 @@
         });
       });
     });
-    // 3) clip ber-data-mg-kelas tanpa tween
+    // 3) clip ber-data-mg-kelas tanpa tween berdurasi > 0
     document.querySelectorAll("[data-mg-kelas][data-start]").forEach(function (el) {
+      hanyaSet.delete(el);
       if (dilihat.has(el)) return;
       var t = angka(el.getAttribute("data-start"), 0), kelas = el.getAttribute("data-mg-kelas");
       ev.push({ frame: Math.round(t * fps), t: Math.round(t * fps) / fps, kelas: kelas, lapis: kelas.split(".")[0],
         teks: (el.textContent || "").trim().slice(0, 80) || undefined, sumber: "clip #" + (el.id || el.tagName.toLowerCase()) });
+    });
+    hanyaSet.forEach(function (sumber, el) {
+      if (dilihat.has(el)) return;
+      catatan.push("#" + (el.id || el.className || el.tagName) + " (" + el.getAttribute("data-mg-kelas") + "): hanya tween durasi 0 (" +
+        sumber + ", mis. tl.set) dan tanpa data-start -> tidak ada event; beri satu tween berdurasi > 0 atau data-start");
     });
     // wajib_bunyi menurut tabel I1 dan segmen
     var tab = tabelKelas();
@@ -205,10 +232,26 @@ if (typeof window === "undefined" && typeof require === "function" && require.ma
       // runtime HyperFrames menyediakan window.__timelines; di Chrome polos templat yang hanya menulis
       // window.__timelines["main"] = tl melempar TypeError tanpa ini (sama dengan lint/tl_dump.js).
       await pg.evaluateOnNewDocument(function () { window.__timelines = window.__timelines || {}; });
-      await pg.goto("file://" + path.resolve(html), { waitUntil: "networkidle0", timeout: 60000 });
+      var batasNav = Math.max(1, +(process.env.MG_EVENTS_TIMEOUT_DTK || 60));
+      var batasMuat = Math.max(0, +(process.env.MG_EVENTS_TUNGGU_MUAT_DTK || 5));
+      try {
+        await pg.goto("file://" + path.resolve(html), { waitUntil: "domcontentloaded", timeout: batasNav * 1000 });
+      } catch (e) {
+        throw new Error(html + ": halaman tidak selesai di-parse (DOMContentLoaded) dalam " + batasNav + " dtk (" +
+          String(e.message || e).split("\n")[0] + "). Periksa skrip sinkron yang macet; naikkan MG_EVENTS_TIMEOUT_DTK bila memang lambat.");
+      }
+      try {
+        await pg.waitForFunction(function () { return window.__timelines && Object.keys(window.__timelines).length > 0; }, { timeout: 30000 });
+      } catch (e) {
+        throw new Error(html + ": window.__timelines masih kosong 30 dtk sesudah DOMContentLoaded. Komposisi harus mendaftarkan " +
+          "timeline root: window.__timelines[\"<id komposisi>\"] = tl (cek galat skrip di konsol, mis. GSAP gagal dimuat).");
+      }
+      // skrip yang mendaftar sesudah DOMContentLoaded (font siap, onload) diberi waktu sampai `load`; media yang terus dimuat
+      // tidak ditunggu lebih dari batasMuat dtk dan bukan galat.
+      await pg.waitForFunction(function () { return document.readyState === "complete"; }, { timeout: batasMuat * 1000 + 1 })
+        .catch(function () { console.error("catatan: event load belum datang setelah " + batasMuat + " dtk (media masih dimuat); ekspor memakai timeline yang sudah terdaftar"); });
       var ada = await pg.evaluate(function () { return !!window.MGEvents; });
       if (!ada) await pg.addScriptTag({ path: __filename });
-      await pg.waitForFunction(function () { return window.__timelines && Object.keys(window.__timelines).length > 0; }, { timeout: 30000 });
       var st = arg("--struktur") ? Object.assign({ sumber: arg("--struktur") }, JSON.parse(fs.readFileSync(arg("--struktur"), "utf8"))) : null;
       var out = await pg.evaluate(function (fps, sb, st) { return window.MGEvents.kumpulkan({ fps: fps, segmenBawaan: sb, struktur: st }); }, +arg("--fps"), arg("--segmen-bawaan"), st);
       var js = JSON.stringify(out, null, 1);

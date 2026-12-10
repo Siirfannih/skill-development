@@ -8,7 +8,11 @@ Aturan yang dipaksakan (E §6.2/§6.3, KEPUTUSAN-IRFAN #1/#1b):
   - satu event = satu bunyi 'utama' (zoom-through boleh + riser, dinyatakan di kelas);
   - event kelas wajib (transisi, kamera, teks; objek di MG) tidak boleh tanpa SFX; kelas tak berbunyi (drift) tidak boleh diberi SFX;
   - batas kepadatan: <= 2 bunyi/100 ms, TH/footage <= 4 per 2 dtk, MG <= 8 per 2 dtk, berkas sama >= 1 dtk, whoosh <= 1/dtk;
-  - varian bergilir (tidak sama berturut-turut); pitch menurut kelas.
+  - varian bergilir (tidak sama berturut-turut); pitch menurut kelas;
+  - `durasi` cue (panjang potongan yang diputar mixer) tidak pernah berakhir sebelum puncak berkas + ekor ukur
+    (ukur.g3_terdengar.jendela_dtk, jendela yang dipakai mixer dan G3 untuk mengukur level di puncak), walau aturan
+    kelas (mis. "durasi_gerak+0.1") lebih pendek. Tanpa ini mixer memotong whoosh sebelum puncaknya lalu menyetel level
+    dari sisa yang hampir sunyi (R14: gain +112 dB). --periksa menolak cue yang melanggar.
 
 Pemakaian:
   python turunkan_cue.py --events events.json --katalog sfx_katalog.json --keluar cues.json [--kelas spec/sfx-kelas.json]
@@ -158,14 +162,27 @@ def pitch_untuk(prof, kk, ev, nomor):
     return round(mid + half * pola[nomor % len(pola)], 3)
 
 
-def durasi_untuk(prof, ev, dur_berkas):
+def ekor_puncak(spec):
+    """detik sesudah puncak yang wajib ikut diputar: jendela ukur level di puncak (G3; mixer memakai jendela yang sama)."""
+    return float(spec.get("ukur", {}).get("g3_terdengar", {}).get("jendela_dtk", 0.08))
+
+
+def durasi_min_puncak(puncak_ms, pitch, dalam, dur_berkas, ekor):
+    """durasi potongan (detik timeline) minimal supaya puncak + ekor ikut diputar; dibatasi sisa berkas."""
+    pit = pitch or 1.0
+    return max(0.0, min(dur_berkas / pit - dalam, puncak_ms / 1000.0 / pit - dalam + ekor))
+
+
+def durasi_untuk(prof, ev, dur_berkas, d_min=0.0):
     d = prof.get("durasi")
     if d == "durasi_gerak+0.1":
-        return round(min(dur_berkas, ev.get("durasi_gerak", 0.25) + 0.1), 3)
-    if d == "durasi_gerak":
-        return round(min(dur_berkas, max(ev.get("durasi_gerak", 0.4), 0.05)), 3)
-    hi = prof.get("ekor_maks_dtk", prof.get("durasi_dtk", [0, dur_berkas])[1])
-    return round(min(dur_berkas, hi), 3)
+        x = min(dur_berkas, ev.get("durasi_gerak", 0.25) + 0.1)
+    elif d == "durasi_gerak":
+        x = min(dur_berkas, max(ev.get("durasi_gerak", 0.4), 0.05))
+    else:
+        x = min(dur_berkas, prof.get("ekor_maks_dtk", prof.get("durasi_dtk", [0, dur_berkas])[1]))
+    # dibulatkan KE ATAS ke ms supaya pembulatan tidak memotong ekor yang baru dijamin
+    return math.ceil(max(x, d_min) * 1000 - 1e-6) / 1000.0
 
 
 # ---------- penurunan ----------
@@ -219,7 +236,8 @@ def turunkan(ev, kat, spec):
                      "t_puncak": round(target, 4), "t_mulai": round(t_mulai, 4), "mulai_dalam_berkas": round(dalam, 4),
                      "puncak_ms": m["puncak_ms"], "onset_ms": m["onset_ms"], "acuan": prof["acuan"],
                      "level_target_db_vs_vo": round((lv[0] + lv[1]) / 2, 1), "level_rentang_db": lv,
-                     "durasi": durasi_untuk(prof, e, m["durasi"]), "pitch": pit,
+                     "durasi": durasi_untuk(prof, e, m["durasi"], durasi_min_puncak(m["puncak_ms"], pit, dalam, m["durasi"],
+                                                                                    ekor_puncak(spec))), "pitch": pit,
                      "alasan": f"{kk} {e.get('sumber', '')} {e.get('teks', '')}".strip()})
         nomor[kk] += 1
         for bag, bp in prof.get("bagian_izin", {}).items():
@@ -337,6 +355,12 @@ def periksa(doc, ev, kat, spec, sudah_valid=False):
                 harus = c["t_puncak"] - geser
             else:
                 harus = c["t_puncak"] - m["durasi"]
+            if b == "utama" and isinstance(c.get("durasi"), (int, float)):
+                dmin = durasi_min_puncak(m["puncak_ms"], c.get("pitch", 1.0), dalam, m["durasi"], ekor_puncak(spec))
+                if c["durasi"] < dmin - 0.001:
+                    err.append(f"cue {c['id']}: durasi {c['durasi']:.3f} dtk berakhir sebelum puncak berkas + ekor ukur "
+                               f"({dmin:.3f} dtk; puncak_ms {m['puncak_ms']}): mixer akan memotong sebelum puncak dan level "
+                               f"dihitung dari sisa yang hampir sunyi. Turunkan ulang cue")
             if abs((c["t_mulai"] - dalam) - harus) > 0.001:
                 err.append(f"cue {c['id']}: t_mulai {c['t_mulai']:.4f} != t_puncak - offset berkas = {harus:.4f} "
                            f"(waktu bukan diturunkan dari puncak katalog)")

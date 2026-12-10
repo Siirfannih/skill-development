@@ -72,8 +72,9 @@ menghasilkan gambar yang sama di kedua engine.
 
 **HyperFrames** (`adaptor/hyperframes/kamera.js`, contoh lengkap `adaptor/hyperframes/contoh-kamera.html`):
 
-1. Salin pustaka ke proyek: `adaptor/hyperframes/pasang.sh <proyek>`. Skrip ini membundel ulang spec, lalu menyalin
-   `lib/mg/*` (HyperFrames tidak boleh mengambil berkas saat render).
+1. Salin pustaka ke proyek: `adaptor/hyperframes/pasang.sh <proyek>`. Skrip ini memeriksa `spec.gen.js` masih sama
+   dengan `spec/*.json` (`bundel_spec.py --cek`, tidak menulis repo skill), lalu menyalin `lib/mg/*` (HyperFrames tidak
+   boleh mengambil berkas saat render). Bundel basi -> keluar 1; bundel ulang hanya oleh pemelihara skill (`--bundel`).
 2. Markup: `.mg-kamera > .mg-dunia > .mg-lapis[data-z]`. Atribut lapis: `data-z`, `data-x`, `data-y`, `data-rx`,
    `data-ry`, `data-rz`, `data-skala`, `data-jangkar`, `data-kompensasi`, `data-penuh`, `data-dof="mati"`.
 3. Skrip:

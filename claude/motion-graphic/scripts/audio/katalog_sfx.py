@@ -21,6 +21,8 @@ import argparse, hashlib, json, os, shutil, subprocess, sys
 
 AKAR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 KELAS_JSON = os.path.join(AKAR, "spec", "sfx-kelas.json")
+ISI_TENGAH_MIN_DB = -12.0  # sama dengan mix_cues.ISI_TENGAH_MIN_DB
+KELAS_ISI_TENGAH = ("hit", "whoosh", "whoosh_pendek")
 EKST = (".wav", ".flac", ".mp3", ".ogg", ".m4a", ".aif", ".aiff")
 
 
@@ -124,6 +126,10 @@ def main(argv=None):
             kat["berkas"][nama] = {"path": os.path.abspath(f), "md5": md5(f), "kelas": kls, "varian_grup": g, **m}
             print(f"{nama:48s} {kls:13s} puncak {m['puncak_ms']:5d} ms  onset {m['onset_ms']:5d} ms  "
                   f"durasi {m['durasi']:.3f}  {m['lufs_s']:6.1f} LUFS  tengah {m['isi_tengah_db']:+.1f} dB")
+            if kls in KELAS_ISI_TENGAH and m["isi_tengah_db"] < ISI_TENGAH_MIN_DB:
+                print(f"  PERINGATAN {nama}: isi tengah {m['isi_tengah_db']:+.1f} dB < {ISI_TENGAH_MIN_DB:+.0f} dB untuk kelas {kls} "
+                      "(dominan bass/sub): tidak terbaca di pita VO 300-2500 Hz; mix_cues.py tidak mendongkraknya lebih dari berkas "
+                      "ber-isi-tengah -12 dB, jadi G3 bisa kurang. Pilih berkas lain untuk kelas ini (thump untuk bunyi bass)")
             if kls not in ("riser", "swell") and m["puncak_ms"] > 1000:
                 print(f"  PERINGATAN {nama}: puncak {m['puncak_ms']} ms > 1 dtk untuk kelas {kls}; potong berkas ke bagian yang "
                       "benar-benar diputar (scripts/audio/sfx_potong.py) lalu ukur ulang, karena katalog harus mengukur berkas yang dimainkan mixer")
