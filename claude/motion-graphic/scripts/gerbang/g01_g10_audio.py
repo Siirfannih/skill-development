@@ -598,7 +598,7 @@ def g5(k):
                 best = (i - j + 1, di[j])
         if best[0] > mx:
             padat.append((sg, best))
-    # kepadatan = INFORMASI (KEPUTUSAN #23 usulan): jumlah bunyi tidak menentukan spam; posisi/level sama dan tanpa
+    # kepadatan = INFORMASI (KEPUTUSAN #23): jumlah bunyi tidak menentukan spam; posisi/level sama dan tanpa
     # masuk/keluar yang menentukan (references/audio-editor.md "Memahami bunyi"). Tidak memengaruhi putusan G5.
     h.baris(f"info kepadatan (bukan batas; TH/footage {kp['maks_cue_per_2dtk']['talking_head']}, MG "
             f"{kp['maks_cue_per_2dtk']['motion_graphic']} per 2 dtk): {len(padat)} segmen di atas angka itu")

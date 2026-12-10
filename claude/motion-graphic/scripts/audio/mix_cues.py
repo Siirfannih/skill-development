@@ -10,7 +10,7 @@ Yang dikerjakan, berurutan:
      dengan --events juga dicek turunkan_cue.periksa (cue yatim, t_mulai bukan turunan, kepadatan).
   2. BGM: level diatur supaya BGM - VO saat kata aktif = ref (`nonvokal_vokal_db` di --ref-angka, atau --bed-vs-vo);
      ducking mengikuti FRASA VO (kata dari --kata / events.json "kata", selain itu selubung VO; jeda antarkata < 300 ms
-     tetap ter-duck) dan pulih di jeda. Bawaan (KEPUTUSAN #26 usulan, keluhan Irfan R14 "mendem"): duck pita lebar 6 dB
+     tetap ter-duck) dan pulih di jeda. Bawaan (KEPUTUSAN #26, keluhan Irfan R14 "mendem"): duck pita lebar 6 dB
      secukupnya, TANPA carve pita VO per kata dan TANPA potong bass; attack 20 ms, release 120 ms. Carve pita VO
      300-2500 Hz dan potong bass 80-200 Hz (aturan lama E §6.3) hanya bila editor memintanya:
      --ducking "duck_db=6,bass_db=6,lebar_db=0,tahan_jeda_ms=0". Pita = bin STFT, definisi yang sama dengan meteran G6.
@@ -21,7 +21,7 @@ Yang dikerjakan, berurutan:
      < 0,5 dtk) berselang-seling level (`hierarki.selang_db`, -2 dB tiap cue kedua) supaya tidak terdengar sama.
      Pan bergantian kiri/kanan (atau `pan` di cue), fade-out 10 ms di ujung potongan (atau `fade_out_ms`).
      Cue boleh membawa `gain_db` (keputusan editor, menimpa level hitungan; di atas VO dicetak PERINGATAN) dan `pan`.
-  3b. SAMBUNGAN (pengganti batas kepadatan, KEPUTUSAN #23 usulan): bila ekor cue A masih terdengar (katalog ekor_ms)
+  3b. SAMBUNGAN (pengganti batas kepadatan, KEPUTUSAN #23): bila ekor cue A masih terdengar (katalog ekor_ms)
      saat onset cue B, ekor A di-fade ease-out mulai onset B dan kepala B di-fade ease-in, sehingga keduanya bertumpuk
      tanpa tabrakan. Bentuk sambungan dari spektrum ekor A vs kepala B (katalog_sfx.py: pita rendah/tengah/tinggi):
      pita sama -> fade-out lebih cepat dan sampai sunyi; pita beda -> fade-out lebih panjang ke -12 dB lalu ekor tetap
@@ -62,14 +62,14 @@ KELAS_ISI_TENGAH = ("hit", "whoosh", "whoosh_pendek")  # kelas yang bunyinya har
 
 ATURAN_BAWAAN = {"duck_db": 0.0, "pita_hz": [300.0, 2500.0], "bass_db": 0.0, "bass_hz": [80.0, 200.0],
                  "attack_ms": 20.0, "release_ms": 120.0, "lebar_db": 6.0, "tahan_jeda_ms": 300.0}
-ATURAN_SUMBER = ("KEPUTUSAN #26 usulan (keluhan Irfan R14: BGM di-carve per kata + bass dipotong = 'mendem'): duck pita lebar "
+ATURAN_SUMBER = ("KEPUTUSAN #26, EQ dip BGM lewat ffmpeg #32 (keluhan Irfan R14: BGM di-carve per kata + bass dipotong = 'mendem'): duck pita lebar "
                  "6 dB per frasa (jeda antarkata < 300 ms tetap ter-duck), tanpa carve pita VO dan tanpa potong bass. 6 dB = "
                  "titik awal secukupnya: 5 dB hanya pulih +4,1 dB di rantai uji (syarat G6 >= 4 dB di pita 300-2500 Hz, "
                  "definisi G6 tidak diubah), 6 dB memberi ruang. "
                  "tahan 300 ms = jeda_min G6: jeda yang diukur G6 tetap pulih. Release 120 ms (<= 250 ms, E §6.3). Aturan lama "
                  "E §6.3 (duck_db=6 pita VO, bass_db=6, lebar_db=0, tahan_jeda_ms=0) tersedia lewat --ducking.")
 
-# Sambungan SFX bertumpuk (KEPUTUSAN #23 usulan). TITIK AWAL, bukan ambang: editor menimpa per pasangan (cue.sambung) atau
+# Sambungan SFX bertumpuk (KEPUTUSAN #23). TITIK AWAL, bukan ambang: editor menimpa per pasangan (cue.sambung) atau
 # global (--sambung). Sumber:
 #   fade_out_sama_ms 10 / fade_out_beda_ms 30  arahan pemilik review R14 ("selesai +-10-30 ms setelah onset cue-2"; pita sama
 #                     lebih cepat). Bentuk fade tidak terukur dari mix referensi (ekor dan kepala bercampur) -> ASUMSI.

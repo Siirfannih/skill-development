@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Alat ukur gerak tanpa SFX: detik render yang bergeraknya terlihat tetapi tidak ada satu pun cue SFX.
 
-Indera, bukan polisi. Prinsip pemilik (usulan KEPUTUSAN #23, "one frame, one shot"): gerak yang terlihat umumnya
+Indera, bukan polisi. Prinsip pemilik (KEPUTUSAN #23, "one frame, one shot"): gerak yang terlihat umumnya
 terdengar; gerak yang bisu harus keputusan editor, bukan kebetulan pipeline. Meteran G1 hanya menghitung
 event yang terekspor dari timeline; gerak di dalam klip pra-render (<video> MG yang animasinya ada di dalam MP4) tidak
 pernah menjadi event, jadi tidak pernah diberi cue dan G1 tetap 100 %. Alat ini membaca MP4 FINAL (bukan kode engine)

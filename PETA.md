@@ -71,7 +71,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/references/revisi-orkestrasi.md` | **Revisi, QC dua lapis, dan pola delegasi** — Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan mendasar yang seharusnya tertangkap di sesi produksi. |
 | `claude/motion-graphic/references/roughcut.md` | **Rough cut: fase 1 dari lima fase editing** — Keputusan Irfan #14 (10 Des 2026) membagi editing menjadi lima fase: (1) rough cut, (2) fast edit (peta beat, layout, gaya, subtitle, teks), (3) full edit, (4) evaluasi, (5) review Irfan. |
 | `claude/motion-graphic/references/taste-workflow.md` | **Langkah 2 · Pilih gaya dan kunci keputusan (`taste/<slug>/index.html`)** — Prinsip: contoh kode hidup yang terukur, bukan esai aturan panjang. |
-| `claude/motion-graphic/references/teks.md` | **Teks di layar: kapan, huruf, posisi, subtitle, gerak** — Dibuka di langkah 2 (kunci huruf) dan 4 (teks per kata). |
+| `claude/motion-graphic/references/teks.md` | **Teks di layar: kapan, huruf, posisi, subtitle, gerak** — Dibuka di fase 2 (kunci huruf) dan fase 3 (gerak teks: huruf melayang per huruf, tulisan yang ditulis, §8). |
 | `claude/motion-graphic/references/visual-motion.md` | **Langkah 3-4 · Beat, makna B-roll, dan audit kode pra-render** — Kapan dan kenapa (komposisi, ritme, kamera, transisi): buku-editor.md §3–6. |
 
 ## motion-graphic · guide (rasa per urusan)
@@ -142,7 +142,6 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/audio/musik_cari.py` | Kumpulkan kandidat musik per kategori suasana dari Mixkit (Tier 2 musik, guide/sfx/FAMILI.md §4). |
 | `claude/motion-graphic/scripts/audio/myinstants_unduh.py` | Unduh SEMUA suara dari hasil pencarian myinstants.com (sumber gratis, guide/sfx/FAMILI.md §2 tingkat 2). |
 | `claude/motion-graphic/scripts/audio/pace_read.py` | Baca tempo video lalu usulkan kategori suasana untuk audio (Lantai E25). |
-| `claude/motion-graphic/scripts/audio/pustaka_sfx.py` | pustaka_sfx.py: letak pustaka SFX kurasi, asal tiap berkas katalog, dan tanda potongan olahan per-cue. |
 | `claude/motion-graphic/scripts/audio/recut.py` | Terapkan rentang buang ke suara + video wajah (sinkron bibir) dan buat peta waktu lama -> baru. |
 | `claude/motion-graphic/scripts/audio/sfx_cari.py` | Cari kandidat SFX per famili bunyi di sumber gratis berlisensi (Tier 2, guide/sfx/FAMILI.md §Sumber). |
 | `claude/motion-graphic/scripts/audio/sfx_comfort.py` | Comfort scorecard for SFX files: hiss = share of energy above 6 kHz (desis) bite = share in 2–6 kHz (where harshness lives) rough = envelope modulation 30–150 Hz relative to the mean envelope (grit /  |
@@ -174,12 +173,11 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gate/voice_fidelity.py` | Gerbang suara asli pembicara (format klip podcast/wawancara). |
 | `claude/motion-graphic/scripts/gate/voice_level.py` | Gerbang level suara asli (Lantai E23): suara asli (narasumber, rekaman sendiri, VO) tidak pernah diturunkan, di-loudness-kan, atau di-limit. Yang boleh: peredam noise, lalu gain NAIK yang bersih sampa |
 | `claude/motion-graphic/scripts/gerbang/_indera_umum.py` | Bantuan bersama alat ukur indera paket I2 (frame_statis, kedip, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py). |
-| `claude/motion-graphic/scripts/gerbang/frame_statis.py` | Alat ukur frame statis: rentang render yang bingkainya sama lebih dari N dtk tanpa alasan di peta beat. |
+| `claude/motion-graphic/scripts/gerbang/frame_statis.py` | Alat ukur frame diam: bingkai sama lebih dari N dtk, dan jeda mati (kamera beku sebentar di tengah gerak), tanpa alasan di peta beat. |
 | `claude/motion-graphic/scripts/gerbang/g01_g10_audio.py` | g01_g10_audio.py: meteran audio G1-G10 untuk editor (seperti loudness meter). Membaca MP4 final (+ stem WAV + events.json). |
 | `claude/motion-graphic/scripts/gerbang/g11_lapisan_duplikat.py` | PINDAH: G11 lapisan duplikat sekarang lint adaptor HyperFrames: adaptor/hyperframes/lint/g11_lapisan_duplikat.py. |
 | `claude/motion-graphic/scripts/gerbang/g12_regresi_keluhan.py` | G12 alat ukur regresi keluhan (E-sound-transisi.md §6.4 G12): setiap keluhan yang pernah disampaikan diuji ulang pada render INI, frame demi frame, dan diputus oleh editor. |
 | `claude/motion-graphic/scripts/gerbang/gerak_sfx.py` | Alat ukur gerak tanpa SFX: detik render yang bergeraknya terlihat tetapi tidak ada satu pun cue SFX. |
-| `claude/motion-graphic/scripts/gerbang/jeda_mati.py` | Alat ukur jeda mati di tengah gerak: kamera berhenti TOTAL sebentar di antara dua gerak, lalu bergerak lagi. |
 | `claude/motion-graphic/scripts/gerbang/kedip.py` | Alat ukur kedip: flash atau dip kecerahan 1-2 frame di SELURUH render (bukan hanya di timestamp keluhan). |
 | `claude/motion-graphic/scripts/gerbang/keterbacaan_hp.py` | Alat ukur keterbacaan di HP: seberapa besar dan seberapa kontras teks yang terlihat di MP4 bila ditonton di HP. |
 | `claude/motion-graphic/scripts/gerbang/sambung_sfx.py` | Alat ukur sambungan SFX: di mana bunyi bertumpuk, dan apakah tumpukan itu tersambung atau bertabrakan. |

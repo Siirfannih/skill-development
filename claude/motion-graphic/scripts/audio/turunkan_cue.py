@@ -7,14 +7,14 @@ Aturan yang dipaksakan (E §6.2/§6.3, KEPUTUSAN-IRFAN #1/#1b):
     riser rata-akhir: t_mulai = t_potong - durasi berkas;
   - satu event = satu bunyi 'utama' (zoom-through boleh + riser, dinyatakan di kelas);
   - event kelas wajib (transisi, kamera, teks; objek di MG) tidak boleh tanpa SFX; kelas tak berbunyi (drift) tidak boleh diberi SFX;
-  - kepadatan BUKAN batas (KEPUTUSAN #23 usulan, "one frame, one shot"): angka spec `kepadatan` dicetak sebagai PERINGATAN
+  - kepadatan BUKAN batas (KEPUTUSAN #23, "one frame, one shot"): angka spec `kepadatan` dicetak sebagai PERINGATAN
     dan tidak pernah menolak cue. Satu-satunya batas fisik: berkas yang sama dua kali pada frame yang sama. Pemilih tetap
     mendahulukan varian yang belum dipakai >= berkas_sama_jeda_min_dtk (variasi), lalu jatuh ke batas fisik;
-  - varian bergilir (tidak sama berturut-turut); pitch 1,0 (suara asli, KEPUTUSAN #26 usulan); rentang `pitch_variasi`
+  - varian bergilir (tidak sama berturut-turut); pitch 1,0 (suara asli, KEPUTUSAN #26); rentang `pitch_variasi`
     kelas hanya dipakai bila editor memilih --variasi-pitch;
   - level = peran kelas di spec `hierarki` (aksen -3..0 dB, pengiring -8..-3 dB vs VO; kata kunci = aksen); mix_cues.py
     menjaga batas atas <= VO;
-  - bunyi mengikuti jenis gerak (KEPUTUSAN #24 usulan): berkas goresan (kelas `gores`, atau `tick` bernama pensil/pena/tangan/
+  - bunyi mengikuti jenis gerak (KEPUTUSAN #24): berkas goresan (kelas `gores`, atau `tick` bernama pensil/pena/tangan/
     gores/tulis/scribble/pencil/write/scratch) untuk event selain teks.tulis dan teks.tulis yang tween-nya memakai scale
     dicetak sebagai PERINGATAN (indera, bukan penolak); pemilih tidak memilih goresan untuk event selain teks.tulis
     selama ada berkas lain di kelas yang sama;
@@ -38,7 +38,7 @@ import argparse, hashlib, json, math, os, re, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pustaka_sfx as ps  # noqa: E402
+import katalog_sfx as ps  # noqa: E402  (pustaka kurasi: olahan, cue_olahan)
 
 AKAR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 KELAS_JSON = os.path.join(AKAR, "spec", "sfx-kelas.json")
@@ -374,7 +374,7 @@ def t_bunyi(c):
 
 def cek_kepadatan(cues, spec, ev):
     """-> (err, peringatan). err hanya batas fisik: berkas sama dua kali dalam satu frame. Angka spec `kepadatan` lainnya
-    = informasi untuk editor (KEPUTUSAN #23 usulan): dicetak sebagai PERINGATAN, tidak menolak."""
+    = informasi untuk editor (KEPUTUSAN #23): dicetak sebagai PERINGATAN, tidak menolak."""
     err = []; kp = spec["kepadatan"]; seg = sorted(ev["segmen"], key=lambda s: s["t0"])
     info = []
     tb = sorted(((t_bunyi(c), c) for c in cues), key=lambda x: x[0])
@@ -521,7 +521,7 @@ def main(argv=None):
     ap.add_argument("--periksa", metavar="CUES_JSON")
     ap.add_argument("--gaya", default="", help="gaya katalog yang didahulukan, koma (mis. editorial_halus,sinematik); kosong = semua")
     ap.add_argument("--variasi-pitch", action="store_true",
-                    help="pakai rentang pitch_variasi kelas (bawaan: pitch 1,0 = suara asli, KEPUTUSAN #26 usulan)")
+                    help="pakai rentang pitch_variasi kelas (bawaan: pitch 1,0 = suara asli, KEPUTUSAN #26)")
     a = ap.parse_args(argv)
     spec = muat_kelas(a.kelas); ev = json.load(open(a.events)); kat = json.load(open(a.katalog))
     gaya = [g.strip() for g in a.gaya.split(",") if g.strip()]

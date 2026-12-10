@@ -95,7 +95,7 @@ if __name__ == "__main__":
     ok, _ = gerbang([lap]); print("gerbang potong:", "LULUS" if ok else "GAGAL (hilang saat masih keras)")
     if a.out:
         sf.write(a.out, out, sr)
-        # asal potongan untuk katalog_sfx.py (scripts/audio/pustaka_sfx.py): turunan pustaka, bukan olahan per-cue
+        # asal potongan untuk katalog_sfx.py (bagian pustaka kurasi): turunan pustaka, bukan olahan per-cue
         import hashlib, os
         json.dump({"dari": os.path.abspath(a.file), "md5_sumber": hashlib.md5(open(a.file, "rb").read()).hexdigest(),
                    "proses": f"sfx_potong.py --sampai {a.sampai}"}, open(a.out + ".asal.json", "w"), ensure_ascii=False)

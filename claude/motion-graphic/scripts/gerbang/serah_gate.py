@@ -14,7 +14,7 @@ Render boleh diserahkan bila dua syarat terpenuhi untuk md5 render INI:
       (ditulis g12_regresi_keluhan.py) memuat render_md5 = md5 render ini dan strip_md5 = md5 strip.jpg. VERDICT tulisan
       tangan tanpa strip, atau strip render lama, ditolak (temuan A2/B2 F001 putaran 2).
       Putusan BELUM TERATASI tidak memblokir (itu keputusan editor) tetapi dicetak di depan.
-Angka alat ukur (frame_statis, kedip, gerak_sfx, sambung_sfx, jeda_mati, G1-G12, keterbacaan_hp) TIDAK wajib dalam target; dilampirkan dari `ukur` manifest
+Angka alat ukur (frame_statis termasuk jeda mati, kedip, gerak_sfx, sambung_sfx, G1-G12, keterbacaan_hp) TIDAK wajib dalam target; dilampirkan dari `ukur` manifest
 dan dicetak apa adanya, termasuk yang di luar target, supaya keputusan editor terlihat. Lampiran boleh JSON
 (`ukur_*.json`, keluaran --json alat ukur) atau JSON Lines (`ukur_*.jsonl`, catatan render.sh: satu butir per baris);
 lampiran yang tidak terbaca dicetak "tidak terbaca" dan tidak memblokir.

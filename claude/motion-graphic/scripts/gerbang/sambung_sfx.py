@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Alat ukur sambungan SFX: di mana bunyi bertumpuk, dan apakah tumpukan itu tersambung atau bertabrakan.
 
-Indera, bukan polisi (KEPUTUSAN #9: editor dulu, alat kedua). Pengganti angka "maks N cue per detik" (usulan
-KEPUTUSAN #23): SFX terasa spam bukan karena jumlahnya, tetapi karena (1) dua bunyi di pita yang sama bertumpuk tanpa
+Indera, bukan polisi (KEPUTUSAN #9: editor dulu, alat kedua). Pengganti angka "maks N cue per detik" (KEPUTUSAN
+#23): SFX terasa spam bukan karena jumlahnya, tetapi karena (1) dua bunyi di pita yang sama bertumpuk tanpa
 masuk/keluar, (2) bunyi berurutan di posisi dan level yang sama. Alat ini melaporkan fakta per pasangan dan saran;
 keputusan sambungan tetap milik editor (cue `sambung` / mix_cues.py --sambung). Prinsipnya: references/audio-editor.md
 "Memahami bunyi".

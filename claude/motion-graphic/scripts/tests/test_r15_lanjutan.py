@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Tes lanjutan review R15: pustaka kurasi + asal katalog, potongan olahan, gaya bunyi, onset per objek, jeda mati, kunci.
 
+Konsolidasi (#35, tanpa script baru): resolusi pustaka hidup di katalog_sfx.py (bukan pustaka_sfx.py), jeda mati
+menjadi bagian laporan frame_statis.py (bukan jeda_mati.py). Perilaku dan angka sama; yang pindah hanya rumahnya.
+
 Ditulis negatif dulu (gagal pada basis aeada0c9). Kasus nyata opsional:
   MG_UJI_R15_QC  folder qc R15 Tuntunly (cues.json, sfx_katalog.json): 27 potongan c-pb-ev-* menutup 84 cue;
   MG_UJI_R15     render R15 (render/r15.mp4): jeda mati pembuka 1,42-1,79 dan 2,21-2,46 dtk;
@@ -35,7 +38,7 @@ class ResolusiPustaka(unittest.TestCase):
     """urutan akar: env > repo (Asset/musik) > lama; SFXIrfan lama hanya bila repo tidak ada."""
 
     def setUp(self):
-        import pustaka_sfx as ps
+        import katalog_sfx as ps
         self.ps = ps; self.tmp = tempfile.mkdtemp()
         self.env1, self.repo = os.path.join(self.tmp, "kenyset"), os.path.join(self.tmp, "repo", "Asset", "musik")
         self.lama = {k: os.path.join(self.tmp, "sfx", k) for k in ("SFXIrfan", "Kenyset", "Epidemic")}
@@ -78,7 +81,7 @@ class ResolusiPustaka(unittest.TestCase):
 @unittest.skipUnless(os.path.isdir(PUSTAKA_REPO), "repo tanpa Asset/musik")
 class PustakaRepo(unittest.TestCase):
     def test_manifest_cocok_semua(self):
-        import pustaka_sfx as ps
+        import katalog_sfx as ps
         m = ps.cek_manifest()
         self.assertGreaterEqual(m["berkas"], 35)
         self.assertEqual((m["beda"], m["hilang"]), ([], []))
@@ -143,7 +146,7 @@ class KatalogAsal(unittest.TestCase):
 
     def test_derau_sintetis_bukan_turunan_pustaka(self):
         """selubung meluruh saja tidak cukup: derau pendek tidak boleh 'cocok' ke scaningfast/whoosh pustaka."""
-        import numpy as np, soundfile as sf, pustaka_sfx as ps
+        import numpy as np, soundfile as sf, katalog_sfx as ps
         rng = np.random.default_rng(7); n = int(0.25 * 48000)
         x = rng.standard_normal(n) * np.exp(-np.arange(n) / (0.04 * 48000)) * 0.5
         p = os.path.join(self.tmp, "derau.wav"); sf.write(p, x, 48000)
@@ -302,38 +305,38 @@ class JedaMati(unittest.TestCase):
         return out
 
     def test_beku_di_antara_gerak_besar(self):
-        import jeda_mati as jm
-        r = jm.cari(self.deret((30, 8), (0.4, 9), (25, 8)), 24)
+        import frame_statis as jm
+        r = jm.cari_jeda_mati(self.deret((30, 8), (0.4, 9), (25, 8)), 24)
         self.assertEqual(len(r), 1); self.assertTrue(r[0]["mati"]); self.assertAlmostEqual(r[0]["dtk"], 9 / 24, places=3)  # frame 8..17 beku
 
     def test_besar_lalu_gerak_pelan_tetap_mati(self):
-        import jeda_mati as jm
-        r = jm.cari(self.deret((40, 6), (0.5, 6), (5, 4), (2, 4)), 24)
+        import frame_statis as jm
+        r = jm.cari_jeda_mati(self.deret((40, 6), (0.5, 6), (5, 4), (2, 4)), 24)
         self.assertTrue(r and r[0]["mati"])
 
     def test_drift_tidak_beku_bukan_jeda(self):
-        import jeda_mati as jm
-        self.assertEqual(jm.cari(self.deret((30, 8), (1.5, 9), (25, 8)), 24), [])
+        import frame_statis as jm
+        self.assertEqual(jm.cari_jeda_mati(self.deret((30, 8), (1.5, 9), (25, 8)), 24), [])
 
     def test_potong_satu_frame_bukan_gerak(self):
-        import jeda_mati as jm
-        r = jm.cari(self.deret((2, 8), (60, 1), (0.3, 9), (2, 8)), 24)
+        import frame_statis as jm
+        r = jm.cari_jeda_mati(self.deret((2, 8), (60, 1), (0.3, 9), (2, 8)), 24)
         self.assertFalse(any(x["mati"] for x in r))
 
     def test_tahan_panjang_bukan_jeda_mati(self):
-        import jeda_mati as jm
-        self.assertFalse(any(x["mati"] for x in jm.cari(self.deret((30, 8), (0.3, 48), (25, 8)), 24)))
+        import frame_statis as jm
+        self.assertFalse(any(x["mati"] for x in jm.cari_jeda_mati(self.deret((30, 8), (0.3, 48), (25, 8)), 24)))
 
     def test_peta_beat_tahan_disengaja(self):
-        import jeda_mati as jm
-        self.assertEqual(jm.alasan_tahan({"tahan": [{"t0": 0.3, "t1": 0.8, "alasan": "beat"}]}, 0.33, 0.75), "beat")
+        import frame_statis as jm
+        self.assertEqual(jm.alasan_peta({"tahan": [{"t0": 0.3, "t1": 0.8, "alasan": "beat"}]}, 0.33, 0.75, porsi=jm.JEDA_PORSI_TAHAN), "beat")
 
     @unittest.skipUnless(os.environ.get("MG_UJI_R15") and ADA_NP and shutil.which("ffmpeg"), "butuh MG_UJI_R15 (render/r15.mp4)")
     def test_r15_pembuka(self):
-        import jeda_mati as jm
+        import frame_statis as jm
         from _indera_umum import probe
         p = os.environ["MG_UJI_R15"]
-        r = [x for x in jm.cari(jm.beda_per_frame(p), probe(p)["fps"]) if x["mati"]]
+        r = [x for x in jm.cari_jeda_mati(jm.beda_per_frame(p), probe(p)["fps"]) if x["mati"]]
         awal = [x for x in r if x["t0"] < 3.0]
         self.assertEqual(len(awal), 2, awal)
         self.assertTrue(1.30 <= awal[0]["t0"] <= 1.45 and 1.75 <= awal[0]["t1"] <= 1.85, awal[0])
@@ -359,6 +362,95 @@ class KunciBerkas(unittest.TestCase):
             self.assertEqual(json.load(open(js))["berubah"][0]["berkas"], os.path.join("audio", "bgm.wav"))
         finally:
             shutil.rmtree(tmp)
+
+
+class Konsolidasi(unittest.TestCase):
+    """#35: dua alat dilebur ke alat yang sudah ada; rumah lama tidak boleh hidup lagi."""
+
+    def test_script_lama_tidak_ada(self):
+        self.assertFalse(os.path.exists(os.path.join(AUDIO, "pustaka_sfx.py")))
+        self.assertFalse(os.path.exists(os.path.join(GERBANG, "jeda_mati.py")))
+
+    def test_turunkan_cue_dan_doctor_memakai_katalog(self):
+        tc = open(os.path.join(AUDIO, "turunkan_cue.py"), encoding="utf-8").read()
+        self.assertNotIn("pustaka_sfx", tc); self.assertIn("import katalog_sfx", tc)
+        doc = open(os.path.join(REPO, "tools", "doctor.sh"), encoding="utf-8").read()
+        self.assertNotIn("pustaka_sfx.py", doc); self.assertNotIn("jeda_mati.py", doc)
+        self.assertIn("katalog_sfx.py\" --status-pustaka", doc)
+
+    def test_rujukan_aktif_tanpa_nama_lama(self):
+        aktif = [os.path.join(MG, "SKILL.md"), os.path.join(REPO, "PETA.md")]
+        for d in ("references", os.path.join("guide", "sfx")):
+            aktif += [os.path.join(MG, d, f) for f in os.listdir(os.path.join(MG, d)) if f.endswith(".md")]
+        for f in aktif:
+            s = open(f, encoding="utf-8").read()
+            self.assertNotIn("pustaka_sfx.py", s, f); self.assertNotIn("jeda_mati.py", s, f)
+
+    @unittest.skipUnless(os.path.isdir(PUSTAKA_REPO), "repo tanpa Asset/musik")
+    def test_status_pustaka_cli(self):
+        env = {k: v for k, v in os.environ.items() if k != "MG_SFX_PUSTAKA"}
+        r = subprocess.run([PY, os.path.join(AUDIO, "katalog_sfx.py"), "--status-pustaka"], capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        import re
+        m = re.search(r"md5 cocok (\d+)/(\d+)", r.stdout)
+        self.assertTrue(m and m.group(1) == m.group(2) and int(m.group(1)) >= 35, r.stdout)
+        r = subprocess.run([PY, os.path.join(AUDIO, "katalog_sfx.py"), "--status-pustaka", "--json"], capture_output=True, text=True, env=env)
+        self.assertEqual(json.loads(r.stdout)["manifest"]["beda"], [])
+
+    @unittest.skipUnless(os.path.isdir(PUSTAKA_REPO), "repo tanpa Asset/musik")
+    def test_asal_cli_tanpa_isi(self):
+        r = subprocess.run([PY, os.path.join(AUDIO, "katalog_sfx.py"), "--asal", os.path.join(PUSTAKA_REPO, "Enter.mp3"), "--tanpa-isi"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('"jenis": "pustaka"', r.stdout); self.assertIn("Asset/musik/Enter.mp3", r.stdout)
+
+    def test_katalog_tanpa_sumber_ditolak(self):
+        r = subprocess.run([PY, os.path.join(AUDIO, "katalog_sfx.py"), "--keluar", os.devnull], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+
+
+def video_jeda(path, pola, fps=24, W=640, H=360):
+    """pola: daftar (gerak|beku, n frame). Latar bertekstur digeser 12 px/frame saat gerak, beku = frame sama."""
+    import numpy as np, cv2
+    rng = np.random.default_rng(4)
+    latar = cv2.resize((rng.random((H // 8, W // 2, 3)) * 255).astype(np.uint8), (W * 4, H), interpolation=cv2.INTER_NEAREST)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", path], stdin=subprocess.PIPE)
+    x = 0
+    for jenis, n in pola:
+        for _ in range(n):
+            if jenis == "gerak":
+                x += 12
+            p.stdin.write(np.ascontiguousarray(latar[:, x:x + W]).tobytes())
+    p.stdin.close(); p.wait()
+
+
+@unittest.skipUnless(ADA_NP and ada("cv2") and shutil.which("ffmpeg"), "butuh numpy + cv2 + ffmpeg")
+class FrameStatisJedaMati(unittest.TestCase):
+    """laporan frame_statis memuat bagian jeda mati (dulu jeda_mati.py): angka sama, satu alat, satu JSON."""
+
+    def jalan(self, mp4, *arg):
+        js = mp4 + ".json"
+        r = subprocess.run([PY, os.path.join(GERBANG, "frame_statis.py"), mp4, "--json", js, *arg], capture_output=True, text=True)
+        return r, json.load(open(js))
+
+    def test_beku_di_tengah_gerak_dilaporkan(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "jeda.mp4"); video_jeda(p, [("gerak", 24), ("beku", 10), ("gerak", 24)])
+            r, js = self.jalan(p)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("jeda mati", r.stdout); self.assertIn("JEDA MATI", r.stdout)
+            self.assertEqual(len(js["jeda_mati"]), 1, js["jeda_mati"]); self.assertEqual(js["rentang"], [])
+            self.assertTrue(0.9 <= js["jeda_mati"][0]["t0"] <= 1.05 and 1.3 <= js["jeda_mati"][0]["t1"] <= 1.45, js["jeda_mati"])
+            pb = os.path.join(d, "peta.json"); json.dump({"tahan": [{"t0": 0.95, "t1": 1.4, "alasan": "jeda baca"}]}, open(pb, "w"))
+            r, js = self.jalan(p, "--peta-beat", pb)
+            self.assertEqual(r.returncode, 0, r.stdout); self.assertEqual(js["jeda_mati"], [])
+
+    def test_gerak_terus_tanpa_jeda(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "gerak.mp4"); video_jeda(p, [("gerak", 60)])
+            r, js = self.jalan(p)
+            self.assertEqual(r.returncode, 0, r.stdout); self.assertEqual(js["jeda_mati"], [])
 
 
 if __name__ == "__main__":
