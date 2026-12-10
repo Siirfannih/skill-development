@@ -29,7 +29,7 @@ The `//` comments below are explanations only - real JSON files cannot contain c
   "logos": { "brand": "logos/brand_white.png" },        // keys used by inserts
   "inserts": [ ... ],
   "text": [ ... ],
-  "look": { "halftone": "assets/halftone_1080x1920.png", "halftone_opacity": 24, "vignette": 42, "grain": 4 },
+  "look": { "halftone": "assets/halftone_1080x1920.png", "halftone_opacity": 24, "vignette": 42, "grain": 4 },   // optional "grain_seed": 7
   "fonts": { "anton": "Anton-Regular", "serif": "Didot-Bold", "didot": "Didot", "sub": "HelveticaNeue-Medium" }   // PostScript names
 }
 ```

@@ -203,6 +203,7 @@ def treat_color(rgb, c=22, sat=-18):
 
 
 def noise(canvas, amt, rng):
+    """Uniform grain in [-amt, +amt] % (std = amt / 100 / sqrt(3)). rng comes from frame_rng() so grain is a pure function of (seed, frame)."""
     n = (rng.random(canvas.shape[:2], dtype=np.float32) * 2 - 1) * (amt / 100.0)
     canvas += n[:, :, None]
     np.clip(canvas, 0, 1, out=canvas)
@@ -240,6 +241,14 @@ def draw_ring(canvas, cx, cy, rad, sw, col, end):
     canvas += col * a[:, :, None]
 
 
+GRAIN_SEED = 7     # default; override with look.grain_seed in the EDL or --grain-seed
+
+
+def frame_rng(seed, k):
+    """Deterministic RNG for frame k: same (seed, k) -> same grain, whatever the worker split."""
+    return np.random.default_rng([int(seed), int(k)])
+
+
 # ----------------------------------------------------------------------------------------------- renderer
 class Renderer:
     def __init__(self, plan, cache):
@@ -249,7 +258,8 @@ class Renderer:
         self.black, self.white = hexrgb(plan['bw_black']), hexrgb(plan['bw_white'])
         self.accent, self.uibg = hexrgb(plan['accent']), hexrgb(plan['ui_bg'])
         self.readers, self.stills, self.logo_img = {}, {}, {}
-        self.rng = np.random.default_rng(7)
+        self.seed = int(plan['look'].get('grain_seed', GRAIN_SEED))
+        self.rng = frame_rng(self.seed, 0)       # replaced at the start of every frame()
         pr = plan['presenter']
         self.crop = self._presenter_crop()
         cw, ch, cx, cy = self.crop
@@ -711,6 +721,8 @@ class Renderer:
 
     def frame(self, t, front=None, behind=None):
         W, H = self.W, self.H
+        # fresh RNG per frame: grain depends only on (seed, frame index), never on --workers or chunking
+        self.rng = frame_rng(self.seed, int(round(t * self.fps)))
         base = self.base_scale(t)
         c = self.presenter(t, base=base)
         if behind is not None and behind[:, :, 3].max() > 0:           # words behind the head
@@ -883,9 +895,12 @@ def main():
     ap.add_argument('--stills', nargs='*', type=float)
     ap.add_argument('--out-dir')
     ap.add_argument('--workers', type=int, default=max(1, min(8, (os.cpu_count() or 4) - 2)))
+    ap.add_argument('--grain-seed', type=int, help='grain seed (default: look.grain_seed in the EDL, else %d)' % GRAIN_SEED)
     a = ap.parse_args()
     t_start = time.time()
     plan = build_plan(a.edl)
+    if a.grain_seed is not None:
+        plan['look']['grain_seed'] = a.grain_seed
     cache = tempfile.mkdtemp(prefix='reel_')
     prepare_text(plan, cache)
     plan_path = os.path.join(cache, 'plan.json')

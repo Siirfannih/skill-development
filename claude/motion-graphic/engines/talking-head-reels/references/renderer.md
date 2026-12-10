@@ -43,7 +43,9 @@ The full render prints size, fps, duration, whether audio is present and the int
    horizontal motion blur; split blocks (footage half sliding in, presenter half, divider);
    invert and silhouette flashes.
 4. Front text (all other text).
-5. Look: halftone overlay, vignette, grain.
+5. Look: halftone overlay, vignette, grain. Grain is drawn from a fresh RNG per frame
+   (`default_rng([grain_seed, frame])`, seed 7 unless `look.grain_seed` or `--grain-seed`), so the
+   same frame is pixel-identical whatever `--workers` is used.
 
 Each insert is composed at its own local time like a precomp: clips cover their area (`fx` picks
 the horizontal focus), push from `zoom[0]` to `zoom[1]`, play at `speed` (slowed automatically if a
