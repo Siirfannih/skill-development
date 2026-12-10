@@ -5,7 +5,7 @@ dan cek silang menolak preset rusak (uji negatif). Juga unit panen.py dan pabrik
 
 Jalankan di PC (butuh jsonschema): ~/work/mg-venv/bin/python -m unittest claude/motion-graphic/scripts/tests/test_pustaka.py
 """
-import copy, hashlib, json, os, subprocess, sys, unittest
+import copy, hashlib, json, os, re, subprocess, sys, unittest
 from pathlib import Path
 
 MG = Path(__file__).resolve().parents[2]
@@ -331,6 +331,40 @@ class TestKePustakaDaftar(unittest.TestCase):
         self.assertEqual(kode, 0, out)
         d = json.loads((self.tmp / "preset" / ("%s.json" % self.ID)).read_text())
         self.assertEqual(d["r2h_lint"], {"blocker": 0, "peringatan": 2, "log": "pustaka/hyperframes/%s/r2h-lint.json" % self.ID})
+
+
+class VersiHyperFrames(unittest.TestCase):
+    """Satu sumber versi CLI: adaptor/hyperframes/VERSI. Tidak ada perintah npx untuk hyperframes tanpa versi; versi lain hanya boleh
+    di catatan bukti diff lama (field "alat" preset/INDEX dan TRANSLATION_NOTES yang mencatat CLI saat diff dijalankan).
+    adaptor/hyperframes/lint/ dikecualikan sementara: dikerjakan paket lain (pin menyusul di sana)."""
+
+    LEWATI = ("adaptor/hyperframes/lint/",)
+    SEJARAH = re.compile(r'"alat": "npx hyperframes@[0-9.]+ diff')
+
+    def berkas(self):
+        r = subprocess.run(["git", "ls-files", "-z"], cwd=MG, capture_output=True, text=True)
+        if r.returncode != 0:
+            self.skipTest("bukan checkout git")
+        for rel in r.stdout.split("\0"):
+            if rel and not rel.startswith(self.LEWATI) and rel.endswith((".md", ".py", ".sh", ".html", ".json", ".js", ".ts")):
+                p = MG / rel
+                if p.is_file():
+                    yield rel, p.read_text(encoding="utf-8", errors="replace")
+
+    def test_versi_tunggal(self):
+        self.assertRegex(indeks.HF_VERSI, r"^\d+\.\d+\.\d+$")
+        self.assertEqual(indeks.HF_NPX, "npx hyperframes@" + indeks.HF_VERSI)
+
+    def test_tanpa_npx_hyperframes_tanpa_versi(self):
+        salah = []
+        for rel, s in self.berkas():
+            for i, baris in enumerate(s.splitlines(), 1):
+                if re.search(r"npx (-y )?hyperframes(?!@)\b", baris):
+                    salah.append("%s:%d" % (rel, i))
+                for m in re.finditer(r"npx (?:-y )?hyperframes@([0-9.]+)", baris):
+                    if m.group(1) != indeks.HF_VERSI and not self.SEJARAH.search(baris):
+                        salah.append("%s:%d versi %s" % (rel, i, m.group(1)))
+        self.assertEqual(salah, [])
 
 
 if __name__ == "__main__":

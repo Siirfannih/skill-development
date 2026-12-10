@@ -12,7 +12,7 @@
   #16 JejakGerbangLama       templat/pabrik/peta migrasi skill tidak mewajibkan audio_phone.py / mix_check.py / KONTRAK-WAJIB
 
 Env (tes di-skip dengan alasan bila tidak ada): node (EventsWaktuKomposisi), MG_UJI_PUPPETEER + Chrome + gsap.min.js lokal
-(EventsCliChrome; gsap dari MG_UJI_GSAP atau cache npx hyperframes), numpy/scipy/soundfile/pyloudnorm/jsonschema/ffmpeg
+(EventsCliChrome; gsap dari MG_UJI_GSAP atau cache npx hyperframes@<adaptor/hyperframes/VERSI>), numpy/scipy/soundfile/pyloudnorm/jsonschema/ffmpeg
 (Mixer*). Jalankan: python3 scripts/tests/test_gesekan_r14.py -v
 """
 import glob, http.server, importlib, io, json, os, re, shutil, socketserver, stat, struct, subprocess, sys, tempfile, threading

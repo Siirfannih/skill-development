@@ -233,7 +233,7 @@
     "log": "pustaka/bukti/r2h-lint/FlashCut.json"
   },
   "diff": {
-    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2",
+    "alat": "npx hyperframes@0.9.99 diff, tier T2",
     "asli": "PC ~/work/i5-r2h (Remotion FlashCut/InvertFlash)",
     "ssim_mean": 0.9968,
     "ssim_p05": 0.9965,

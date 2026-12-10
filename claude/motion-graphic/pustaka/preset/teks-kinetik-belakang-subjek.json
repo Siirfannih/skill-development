@@ -236,7 +236,7 @@
    "path": "pustaka/hyperframes/teks-kinetik-raksasa/index.html",
    "status": "jalan",
    "asal": "native",
-   "pemakaian": "lapis=belakang-subjek; subjek = potongan subjek beralpha (mis. npx hyperframes remove-background / matte roto) yang sejajar 1:1 dengan footage; nilai demo di pustaka/hyperframes/teks-kinetik-raksasa/demo-belakang-subjek.json"
+   "pemakaian": "lapis=belakang-subjek; subjek = potongan subjek beralpha (mis. npx hyperframes@0.10.31 remove-background / matte roto) yang sejajar 1:1 dengan footage; nilai demo di pustaka/hyperframes/teks-kinetik-raksasa/demo-belakang-subjek.json"
   }
  },
  "demo": {
