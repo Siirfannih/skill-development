@@ -10,6 +10,7 @@
 
 ## Cara (pilih yang cocok)
 - Tentukan satu fokus per momen dulu, baru isi pendukung. Pendukung lebih kecil, redup, atau diam.
+- Staging, solid form, dan appeal (satu fokus, ruang/cahaya konsisten, ritme) dijelaskan sebagai prinsip animasi di `../gerak/PRINSIP-ANIMASI.md` §7, §12, §13.
 - Palet: satu keluarga aksen dominan + netral (01, 04, 05, 06). Mau ramai? Pilih gaya maksimalis secara sadar dan konsisten satu sistem (02), tulis di brief.
 - Grafik di atas footage: menyatu (warna/cahaya footage) **atau** dunia sendiri layar penuh (01). Jangan setengah-setengah.
 - UI = UI asli (05: post IG, lock screen, notes). Bangun ukuran asli, kamera yang zoom.

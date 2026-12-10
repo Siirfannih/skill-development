@@ -3,6 +3,7 @@
 **Tujuan.** Setiap perpindahan terasa punya arah dan alasan; tidak ada yang "nongol" atau patah.
 
 ## Cara (pilih yang cocok)
+- Kosakata untuk menamai apa yang kurang dari sebuah gerak (elemen, kamera, visual): 13 prinsip animasi di `PRINSIP-ANIMASI.md`. Jawab tiga pertanyaan per beat (gerak utama + bobot, sebelum/sesudah, ke mana mata) sebelum menulis kode.
 - Kapan elemen bergerak dan kapan diam: peta beat (`../../references/visual-motion.md`); di bawah ini caranya.
 - Cut di ketukan: kata, beat musik, atau puncak gerak.
 - Easing ekspresif (spring / ease-out kuat); linear hanya untuk drift dan loop. Kurvanya dipilih per gerak dari `spec/kurva.json` (Lantai B13a; adaptor membacanya: HyperFrames lewat `adaptor/hyperframes/`, Remotion lewat `toolkit/gerak/curves.ts`): tentukan dulu geraknya apa (dilempar masuk, mendarat berat, ganti keadaan, keluar), baru kurvanya; satu gerak utama + reaksi berjeda tidak rata.
@@ -37,4 +38,4 @@
 Kecepatan, gaya easing, jenis transisi, kamera, jumlah overshoot. Energi gerak mengikuti tempo video (lihat `../audio/`).
 
 ## Detail lanjut
-`../../references/visual-motion.md`
+`../../references/visual-motion.md` · `PRINSIP-ANIMASI.md` (13 prinsip + latihan `../../toolkit/gerak/latihan-13-prinsip.html`)

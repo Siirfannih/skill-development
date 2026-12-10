@@ -80,6 +80,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 |---|---|
 | `claude/motion-graphic/guide/audio/GUIDE.md` | **Audio: musik mengikuti niat tiap beat** — Tujuan. Musik terasa satu tubuh dengan video: tempo searah dengan cut dan bicara, dan bentuknya (naik, turun, tahan, diam) mengikuti niat emosi tiap beat, bukan satu bed rata. |
 | `claude/motion-graphic/guide/gerak/GUIDE.md` | **Gerak: smooth, tidak kaku, cutout rapi** — Tujuan. Setiap perpindahan terasa punya arah dan alasan; tidak ada yang "nongol" atau patah. |
+| `claude/motion-graphic/guide/gerak/PRINSIP-ANIMASI.md` | **Prinsip animasi: cara pandang untuk gerak, kamera, dan visual** — ## Kenapa ini ada |
 | `claude/motion-graphic/guide/hindari/GUIDE.md` | **Hindari (cek akhir)** — Ini daftar pindai, bukan larangan teknik. |
 | `claude/motion-graphic/guide/referensi/18-arthur-brooks-ukuran.md` | **Kartu 18 · Tambahan ukuran: proporsi teks, skala subjek, kedalaman** — Sumber: ~/work/_downloads/g9xoKm5DEeU/video.mp4 (1280×720, 30 fps), 17:56–18:53, frame tiap 0,5 dtk (114 frame, frames/f_NNN.jpg; ts = 17:56 + (NNN−1)×0,5 dtk). |
 | `claude/motion-graphic/guide/referensi/README.md` | **Video referensi Irfan (catatan ukur)** — Contact sheet per video di sheets/ (24 frame bertimestamp). |
