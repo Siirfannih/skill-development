@@ -169,6 +169,16 @@ Periksa ketiganya sebelum menulis brief (`revisi-orkestrasi.md` §4).
 
 **Prinsip.** Ritme mengikuti ucapan, bukan grid beat (D c3). Potongan berfungsi seperti tanda baca. Prinsip lintas referensi: **cepat di gambar, tenang di teks** (koreksi 04, `guide/referensi/README.md`).
 
+**Tempo: gerak mengikuti cara bicara (KEPUTUSAN #38).**
+- Durasi sebuah aksi = durasi topik yang sedang diucapkan. Aksi selesai bersamaan dengan kalimat atau gagasannya, dan transisi keluar jatuh saat topik berganti. Dengan begitu "selesai"-nya tidak terlihat.
+- Kecepatan ikut intonasi: kata yang ditekan mendapat gerak tegas, penjelasan yang mengalir mendapat gerak mengalir. Bukan "dibuat cepat" atau "dibuat pelan".
+- Dua kegagalan yang akarnya sama:
+  1. Visual cepat selesai lalu diam menunggu, sementara pembicara masih di topik itu. Contoh Tuntunly R17: Claude selesai mengedit timeline di ±3 dtk, padahal VO baru selesai bertanya di ±5,3 dtk.
+  2. Kamera atau visual tiba-tiba diam.
+  Akarnya: gerak dibuat di lapisannya sendiri dan durasinya tidak dihitung dari VO.
+- Mekanisme: setiap blok gerak dijangkarkan ke awal dan akhir frasa VO (`kata.json` t0/t1 + transkrip). Kalau aksinya habis duluan, tambah langkah aksi yang bermakna. Contoh dari R18: pita CapCut terus diedit sementara Google diketik. Jangan memperlambat easing sampai merayap, dan jangan menahan kamera diam.
+- Brief orkestrator menyebut jangkar frasa VO per blok.
+
 **Titik awal angka (berbeda per genre; `guide/referensi/README.md`, `guide/referensi/ukuran/`):**
 
 | Genre | Cut/menit | Shot median |

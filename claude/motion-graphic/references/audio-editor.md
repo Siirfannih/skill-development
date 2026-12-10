@@ -158,6 +158,20 @@ timeline engine ──► events.json ──► turunkan_cue.py ──► cues.j
    `python ../scripts/gerbang/g01_g10_audio.py g10-ref --ref-bgm <ref utama> --ref-engsel <dtk> --ref-segenre <ref2> <ref3> --ref-angka ref.json --keluar ref.json`
    Ref boleh berupa folder demucs, WAV BGM, atau MP4. MP4 dipisah dulu dengan demucs. Bila demucs tidak ada atau gagal, meteran berhenti dengan "PASANG DULU" (exit 2); pemisahan sederhana REPET-SIM hanya dipakai dengan `--izinkan-repet`, dan angkanya ditandai kurang andal. Parameter G10 dibaca dari `../spec/sfx-kelas.json` (`ukur.g10_busur`); blok `bgm_busur` yang dibuat dengan parameter lain ditolak (exit 2). Contoh Dgq7: `../scripts/tests/data/ref_bgm_busur_dgq7.json` (engsel 17,6 dtk, E §4). Output "UKUR: dalam target / di luar target" plus baris `saran:` berwaktu; exit 1 bila di luar target, 2 bila alat/masukan belum ada.
 
+## 3b. Menilai audio tanpa telinga (KEPUTUSAN #36)
+
+Model tidak bisa mendengar, jadi urutan menilai audio adalah:
+1. **Laporan telinga owner adalah kebenaran.** Contoh: "BGM kecil sampai jadi noise".
+2. **Orkestrator MELIHAT gambar spektrogram per stem dan mix** (ffmpeg `showspectrumpic`, skala log), lalu membacanya seperti editor: instrumen apa ada di mana, ada groove (garis kick/bass) atau tidak, dan di mana bertabrakan dengan pita suara VO.
+3. Keputusan editor diambil dari situ, misalnya mengganti sumber, menata ulang, atau menaikkan level.
+4. Angka (dB, LUFS, persen pita) dipakai pekerja untuk mengeksekusi dan memverifikasi. Angka bukan patokan utama penilaian.
+
+Kasus Tuntunly R17:
+- Hitungan pita menyimpulkan "energi BGM di sub-bass". Spektrogram menunjukkan kebalikannya.
+- Instrumental hasil pemisahan vokal kehilangan bass/kick dan hanya menyisakan dengung ±400–900 Hz di zona suara, ditambah tik hi-hat.
+- Menaikkan gain tidak menolong. Yang perlu diganti adalah sumbernya.
+- Pelajarannya: BGM hasil pemisahan vokal diperiksa dulu lewat spektrogram, dibandingkan dengan lagu aslinya, sebelum dipakai.
+
 ## 4. Membaca meteran
 
 | Meteran | Yang diukur dari MP4/stem | Target | Saran bila di luar target |
