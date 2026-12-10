@@ -120,11 +120,50 @@ def run(cmd, **kw):
         die('command failed (%s): %s' % (e.returncode, ' '.join(str(c) for c in cmd)[:400]))
 
 
+# Matte contract: gray 0..255 on stdin is full range (0 = transparent, 255 = opaque). ProRes is limited range by spec
+# and MOV does not carry a range flag, so the conversion is written out explicitly and stored 10-bit (64..940, 877 levels).
+# ffmpeg decoding back to gray (render_reel.Reader) returns exactly 0 and 255 again, so alpha reaches 0 and 1.
+MATTE_ENCODE = {'codec': 'prores_ks', 'profile': 'LT (1)', 'pix_fmt': 'yuv422p10le', 'bits': 10,
+                'range': 'limited (tv) 10-bit: gray 0..255 -> Y 64..940; decode to gray gives 0..255 (alpha 0..1)',
+                'filter': 'scale=in_range=full:out_range=limited'}
+
+
 def write_gray_prores(ffmpeg, w, h, fps, dst):
-    """Start an ffmpeg process that turns raw 8-bit gray frames on stdin into a ProRes LT matte file."""
+    """Start an ffmpeg process that turns raw 8-bit gray frames on stdin into a ProRes LT matte file (see MATTE_ENCODE)."""
     return subprocess.Popen([ffmpeg, '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', '%dx%d' % (w, h),
-                             '-r', str(fps), '-i', '-', '-c:v', 'prores_ks', '-profile:v', '1', '-pix_fmt', 'yuv422p10le', dst],
+                             '-r', str(fps), '-i', '-', '-vf', MATTE_ENCODE['filter'], '-c:v', 'prores_ks', '-profile:v', '1',
+                             '-pix_fmt', 'yuv422p10le', dst],
                             stdin=subprocess.PIPE)
+
+
+def file_hash(path, algo='md5'):
+    import hashlib
+    h = hashlib.new(algo)
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def write_matte_sidecar(dst, model, params, extra=None):
+    """Write <matte>.json next to a finished matte: model, parameters, encode/range and md5 of the output file.
+
+    Call after the writer process has been closed and waited for. Returns the sidecar path."""
+    side = os.path.splitext(dst)[0] + '.json'
+    data = {'matte': os.path.basename(dst), 'md5': file_hash(dst), 'model': model, 'params': params,
+            'encode': MATTE_ENCODE, 'values': '0 = transparent / background, 255 = opaque / subject'}
+    data.update(extra or {})
+    with open(side, 'w') as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+    return side
+
+
+def vision_model(tool_name, request):
+    """Model record for an Apple Vision helper: request type and sha256 of its Swift source (the binary is a local build)."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vision', tool_name + '.swift')
+    return {'name': 'Apple Vision ' + request, 'tool': tool_name,
+            'source_sha256': file_hash(src, 'sha256') if os.path.exists(src) else None,
+            'license': 'system framework (macOS), not bundled'}
 
 
 def box_blur(m, r):

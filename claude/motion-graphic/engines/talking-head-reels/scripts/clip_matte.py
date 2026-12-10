@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import box_blur, find_ffmpeg, probe, write_gray_prores  # noqa: E402
+from common import box_blur, find_ffmpeg, probe, vision_model, write_gray_prores, write_matte_sidecar  # noqa: E402
 from vision_tools import tool, upright_proxy  # noqa: E402
 
 
@@ -78,6 +78,12 @@ def main():
         o = np.clip((box_blur(o, 2) - 0.55) / 0.3, 0, 1)    # choke 1-2 px: no fringe of the old background
         wr.stdin.write((o * 255 + 0.5).astype(np.uint8).tobytes())
     wr.stdin.close(); wr.wait()
+    req = {'person': ('person_track', 'VNGeneratePersonSegmentationRequest (accurate)'),
+           'largest': ('largest_subject_mask', 'VNGenerateForegroundInstanceMaskRequest (largest instance)')}.get(
+        a.mode, ('subject_mask', 'VNGenerateForegroundInstanceMaskRequest'))
+    write_matte_sidecar(a.out, vision_model(*req), {'mode': a.mode, 'smooth': a.smooth, 'size': [W, H], 'fps': fps,
+                                                    'frames': len(A), 'source': os.path.basename(a.clip),
+                                                    'median_span': span, 'choke': [0.55, 0.3]})
     os.remove(proxy)
     print('matte %s: %d frames %dx%d (%s%s)' % (a.out, len(A), W, H, a.mode, ', smooth' if a.smooth else ''))
 
