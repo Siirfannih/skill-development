@@ -43,7 +43,7 @@ Pemetaan ini menyambungkan ID historis ke modul v2 (`references/{kontrak-wajib,t
 | E23 | `SKILL.md` (NEGATIF 9) + `references/audio-workflow.md` | `scripts/gate/cut_check.py`, `scripts/gate/voice_level.py` |
 | E24 | `references/audio-workflow.md` | `scripts/gate/sfx_density.py` |
 | E25 | `references/audio-workflow.md` | `scripts/audio/music_fit.py` |
-| E25a | `references/audio-workflow.md` | `scripts/audio/audio_phone.py` |
+| E25a | `references/audio-workflow.md` | `scripts/gerbang/g01_g10_audio.py` (G3 terdengar; uji speaker HP dilepas, KEPUTUSAN #10) |
 | F26 | `SKILL.md` (Alur editor) + `references/kontrak-wajib.md` | `scripts/juri/tahap.py`, `scripts/juri/render.sh` |
 | F26a | `SKILL.md` (Alur editor) + `references/visual-motion.md` | `scripts/lihat.py` |
 | F27 | `references/revisi-orkestrasi.md` | `scripts/juri/revisi_cek.py` |

@@ -15,6 +15,11 @@ Yang dikerjakan, berurutan:
   3. SFX: level pita 300-2500 Hz = level VO di jendela puncak + `level_target_db_vs_vo` (cue), dan tidak di bawah
      BGM + (syarat G3 SFX-BGM + 4 dB); pan bergantian kiri/kanan (atau `pan` di cue), fade-out 10 ms (atau `fade_out_ms`).
      Cue boleh membawa `gain_db` (menimpa level hitungan) dan `pan` (-1..1).
+     Ukuran level SFX = max(level pita, level pita lebar + ISI_TENGAH_MIN_DB): berkas dengan isi tengah normal
+     (>= -12 dB) diukur di pita seperti G3; berkas dominan bass/sub (R14: impact isi tengah -18 dB) tidak didongkrak lebih
+     dari berkas ber-isi-tengah -12 dB, jadi pita lebarnya tidak meledak dan limiter bersama tidak menekan VO.
+     Gain hitungan dibatasi +-GAIN_MAKS_DB (bawaan 24, --gain-maks); tiap cue yang dibatasi, terpotong sebelum puncak,
+     atau isi tengahnya < -12 dB dicetak sebagai PERINGATAN.
   4. loudness akhir relatif ref: target LUFS dari ref-spec (E18 "Master loudness") atau --lufs; true peak <= batas E18
      lewat limiter puncak yang kurva gainnya dipakai sama ke semua stem, sehingga stem_vo + stem_music + stem_sfx = mix.
 Deterministik: tidak ada angka acak; masukan sama -> berkas keluaran sama (md5).
@@ -23,6 +28,7 @@ Pemakaian:
   python mix_cues.py cues.json --vo vo.wav --bgm bgm.wav --out mix.wav --stem-dir audio/mix \\
       --ref-angka ref.json --ref-spec ../../spec/ref-spec/<proyek>.json [--events events.json] [--kata kata.json] \\
       [--ducking "duck_db=6,bass_db=6,release_ms=120"] [--katalog sfx_katalog.json] [--lufs -14] [--bed-vs-vo -2.4] [--sr N]
+      [--gain-maks 24]
   --ducking: JSON berkas atau "kunci=nilai,...": duck_db, pita_hz (mis. 300-2500), bass_db, bass_hz (80-200), attack_ms,
              release_ms (<= 250), lebar_db (duck pita lebar tambahan, bawaan 0).
   --sr: sample rate keluaran; bawaan = sample rate berkas --vo (dibaca dari media, tidak di-hardcode).
@@ -35,6 +41,10 @@ AKAR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(AKAR, "spec", "schema", "cues.schema.json")
 KELAS_JSON = os.path.join(AKAR, "spec", "sfx-kelas.json")
+
+GAIN_MAKS_DB = 24.0       # batas |gain| hitungan per cue (R14: potongan hampir sunyi -> +112 dB tanpa batas)
+ISI_TENGAH_MIN_DB = -12.0  # di bawah ini berkas dianggap dominan bass/sub untuk ukuran level (katalog: isi_tengah_db)
+KELAS_ISI_TENGAH = ("hit", "whoosh", "whoosh_pendek")  # kelas yang bunyinya harus terbaca di pita VO
 
 ATURAN_BAWAAN = {"duck_db": 6.0, "pita_hz": [300.0, 2500.0], "bass_db": 6.0, "bass_hz": [80.0, 200.0],
                  "attack_ms": 20.0, "release_ms": 120.0, "lebar_db": 0.0}
@@ -321,7 +331,8 @@ def mix(doc, kat_doc, vo_path, bgm_path, a, ev=None):
     lo, hi = u3["pita_hz"]; w = u3["jendela_dtk"]
     vb = bp(vo, lo, hi, sr); mb = bp(bgm_d.mean(1), lo, hi, sr)
     vref = db_rms(vb[m_vo])
-    kat = kat_doc["berkas"]; sfx = np.zeros((n, 2)); baris = []
+    kat = kat_doc["berkas"]; sfx = np.zeros((n, 2)); baris = []; peringatan = []
+    gmaks = getattr(a, "gain_maks", GAIN_MAKS_DB)
     for ci, c in enumerate(cues):
         x = baca(kat[c["berkas"]]["path"], sr, 1)
         pit = c.get("pitch", 1.0)
@@ -338,16 +349,35 @@ def mix(doc, kat_doc, vo_path, bgm_path, a, ev=None):
             x[:fi] *= np.linspace(0, 1, fi)
         pk_dlm = c["puncak_ms"] / 1000 / pit - c.get("mulai_dalam_berkas", 0.0)  # puncak di dalam potongan
         tp = c["t_mulai"] + pk_dlm
+        if pk_dlm + w > len(x) / sr + 1e-6:
+            peringatan.append(f"PERINGATAN cue {c['id']} ({c['berkas']}): potongan {len(x) / sr:.3f} dtk berakhir sebelum puncak + "
+                              f"jendela ukur ({pk_dlm:.3f} + {w:.3f} dtk); turunkan ulang cue (turunkan_cue.py menjamin durasi)")
+        it = kat[c["berkas"]].get("isi_tengah_db")
+        if c.get("kelas_sfx") in KELAS_ISI_TENGAH and isinstance(it, (int, float)) and it < ISI_TENGAH_MIN_DB:
+            peringatan.append(f"PERINGATAN cue {c['id']} ({c['berkas']}): isi tengah {it:+.1f} dB < {ISI_TENGAH_MIN_DB:+.0f} dB untuk kelas "
+                              f"{c['kelas_sfx']} (dominan bass/sub): level diukur pita lebar - 12 dB, G3 di pita VO bisa kurang; "
+                              "pilih berkas yang terbaca di 300-2500 Hz")
         if "gain_db" in c:
             gain = float(c["gain_db"]); dasar = "gain_db cue"
+            if abs(gain) > gmaks:
+                peringatan.append(f"PERINGATAN cue {c['id']}: gain_db cue {gain:+.1f} dB melewati batas +-{gmaks:g} dB (tidak dibatasi: tulisan editor)")
         else:
             i, j = int(max(0, tp - w) * sr), int((tp + w) * sr)
             vl = max(db_rms(vb[i:j]), vref)
             ml = db_rms(mb[i:j])
             tgt = max(vl + c["level_target_db_vs_vo"], ml + u3["sfx_minus_bgm_min_db"] + 4.0)
             xb = bp(x, lo, hi, sr); k0 = int(round(max(0.0, pk_dlm) * sr)); wk = int(w * sr)
-            sl = 10 * np.log10(np.sum(xb[max(0, k0 - wk):k0 + wk] ** 2) / (2 * wk) + 1e-14)
+            sl_pita = 10 * np.log10(np.sum(xb[max(0, k0 - wk):k0 + wk] ** 2) / (2 * wk) + 1e-14)
+            sl_lebar = 10 * np.log10(np.sum(x[max(0, k0 - wk):k0 + wk] ** 2) / (2 * wk) + 1e-14)
+            sl = max(sl_pita, sl_lebar + ISI_TENGAH_MIN_DB)
             gain = tgt - sl; dasar = f"VO{c['level_target_db_vs_vo']:+.0f}" if tgt == vl + c["level_target_db_vs_vo"] else "BGM-2"
+            if sl > sl_pita + 1e-9:
+                dasar += f", pita lebar{ISI_TENGAH_MIN_DB:+.0f} (isi tengah jendela {sl_pita - sl_lebar:+.1f} dB)"
+            if abs(gain) > gmaks:
+                g0 = gain; gain = math.copysign(gmaks, gain); dasar += f", DIBATASI dari {g0:+.1f}"
+                peringatan.append(f"PERINGATAN cue {c['id']} ({c['berkas']}): gain hitungan {g0:+.1f} dB dibatasi ke {gain:+.1f} dB "
+                                  f"(level pita di jendela puncak {sl_pita:.1f} dB: potongan hampir sunyi atau berkas salah; cek "
+                                  "durasi cue vs puncak_ms dan isi berkas)")
         x = x * 10 ** (gain / 20)
         pan = float(c["pan"]) if "pan" in c else (-0.4 if ci % 2 == 0 else 0.4)
         th = (pan + 1) * math.pi / 4  # pan hukum daya tetap
@@ -373,6 +403,7 @@ def mix(doc, kat_doc, vo_path, bgm_path, a, ev=None):
     gr = -20 * np.log10(gl.min())
     lap.append(f"loudness: {l1:.1f} LUFS (target {a.lufs:.1f}, {a.lufs_sumber}); true peak {tp1:+.1f} dBTP (maks {a.tp_maks:+.1f}); "
                f"limiter bersama: reduksi maks {gr:.1f} dB, aktif {100 * np.mean(gl < 0.999):.1f} % sampel")
+    lap.extend(peringatan)
     if gr > 6:
         lap.append("catatan: limiter menekan > 6 dB: puncak SFX/VO terlalu tajam untuk target loudness ini; turunkan level kelas hit "
                    "atau ubah target --lufs (keputusan editor)")
@@ -392,6 +423,7 @@ def main(argv=None):
     ap.add_argument("--lufs", type=float); ap.add_argument("--tp-maks", type=float)
     ap.add_argument("--bed-vs-vo", type=float)
     ap.add_argument("--sr", type=int, help="bawaan: sample rate --vo")
+    ap.add_argument("--gain-maks", type=float, default=GAIN_MAKS_DB, help=f"batas |gain| hitungan per cue, dB (bawaan {GAIN_MAKS_DB:g})")
     a = ap.parse_args(argv)
     try:
         butuh_alat()

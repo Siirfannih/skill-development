@@ -7,8 +7,11 @@ decode baru. 30 Nov 2026 (Tuntunly Canvas): 4 music_fit.py paralel atas puluhan 
 ±1 jam, disk PC penuh 100 %, render master crash dua kali.
 
 Yang dilakukan (hanya stdlib, isi earshot tidak diubah):
-  1. Gerbang disk: menolak jalan (keluar 3) bila ruang bebas < MG_MIN_FREE_GB (bawaan 10), setelah lebih dulu
-     memangkas cache decoded lama.
+  1. Gerbang disk menurut kebutuhan NYATA panggilan ini: decode semua berkas audio/video di argumen (durasi lewat
+     ffprobe x 384 000 B/dtk = float32 48 kHz stereo; tanpa ffprobe ditaksir dari ukuran berkas, dibulatkan ke atas)
+     + cadangan MG_EARSHOT_CADANGAN_GB (bawaan 1) untuk model/embedding/berkas sementara. Bebas < kebutuhan -> cache
+     decoded lama dipangkas dulu, masih kurang -> keluar 3 dengan angka kebutuhan. MG_MIN_FREE_GB menimpa dengan ambang
+     tetap (dulu bawaan 10 GB: menolak uji yang hanya diberi ±5 GB walau satu panggilan butuh < 1 GB, R14).
   2. Batas bersamaan: paling banyak MG_EARSHOT_SLOTS (bawaan 2) proses earshot sekaligus (kunci file di /tmp);
      panggilan berikutnya menunggu, bukan menumpuk.
   3. Setelah tiap panggilan: cache decoded dipangkas ke MG_EARSHOT_DECODED_GB (bawaan 3), file terlama dulu.
@@ -21,7 +24,11 @@ Lewati pembungkus hanya untuk uji alat: set EARSHOT=/path/earshot.
 import fcntl, os, shutil, subprocess, sys, time
 
 AMAN = os.path.abspath(__file__)
-MIN_FREE_GB = float(os.environ.get("MG_MIN_FREE_GB", "10"))
+MIN_FREE_GB = float(os.environ["MG_MIN_FREE_GB"]) if os.environ.get("MG_MIN_FREE_GB") else None  # None = hitung kebutuhan
+CADANGAN_GB = float(os.environ.get("MG_EARSHOT_CADANGAN_GB", "1"))
+B_PER_DTK = 48000 * 2 * 4      # cache decoded earshot: float32 48 kHz stereo (±23 MB/menit)
+B_PER_DTK_TERKOMPRESI = 16000  # taksiran tanpa ffprobe: anggap 128 kbps (terburuk untuk mp3/m4a; WAV jadi ditaksir berlebih)
+EKST_MEDIA = (".wav", ".flac", ".mp3", ".ogg", ".m4a", ".aac", ".aif", ".aiff", ".opus", ".mp4", ".mov", ".mkv", ".webm")
 CAP_GB = float(os.environ.get("MG_EARSHOT_DECODED_GB", "3"))
 SLOTS = max(1, int(os.environ.get("MG_EARSHOT_SLOTS", "2")))
 LOCK_DIR = os.path.join(os.environ.get("TMPDIR", "/tmp"), "earshot-aman-locks")
@@ -116,6 +123,39 @@ def free_gb(path):
     return shutil.disk_usage(path or "/").free / GB
 
 
+def durasi_dtk(p):
+    """durasi media (ffprobe); tanpa ffprobe/gagal -> taksiran dari ukuran berkas (ke atas)."""
+    if shutil.which("ffprobe"):
+        try:
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                               capture_output=True, text=True, timeout=60)
+            return float(r.stdout.strip().splitlines()[0])
+        except Exception:
+            pass
+    return os.path.getsize(p) / B_PER_DTK_TERKOMPRESI
+
+
+def media_di(args):
+    out = []
+    for a in args:
+        if os.path.isfile(a) and a.lower().endswith(EKST_MEDIA):
+            out.append(a)
+        elif os.path.isdir(a):
+            for root, _, names in os.walk(a):
+                out += [os.path.join(root, n) for n in names if n.lower().endswith(EKST_MEDIA)]
+    return out
+
+
+def kebutuhan_gb(args):
+    """-> (ambang GB, penjelasan). MG_MIN_FREE_GB = ambang tetap; selain itu decode argumen + cadangan."""
+    if MIN_FREE_GB is not None:
+        return MIN_FREE_GB, f"MG_MIN_FREE_GB={MIN_FREE_GB:g}"
+    fs = media_di(args); dur = sum(durasi_dtk(p) for p in fs)
+    dec = dur * B_PER_DTK / GB
+    return dec + CADANGAN_GB, (f"decode {len(fs)} berkas, {dur:.0f} dtk audio = {dec:.2f} GB (float32 48 kHz stereo) + "
+                               f"cadangan {CADANGAN_GB:g} GB (MG_EARSHOT_CADANGAN_GB); MG_MIN_FREE_GB menimpa")
+
+
 def take_slot():
     os.makedirs(LOCK_DIR, exist_ok=True)
     said = False
@@ -138,11 +178,13 @@ def main():
         print("FAIL: earshot tidak ditemukan (set EARSHOT_REAL=/path/earshot)", file=sys.stderr); return 127
     dec = decoded_dir(exe)
     probe = dec or os.path.expanduser("~")
-    if free_gb(probe) < MIN_FREE_GB:
+    butuh, asal = kebutuhan_gb(sys.argv[1:])
+    if free_gb(probe) < butuh:
         prune(dec, 0, min_age_s=600)  # cache lama boleh dibuang; yang < 10 menit mungkin sedang dibaca proses lain
-    if free_gb(probe) < MIN_FREE_GB:
-        print(f"FAIL disk: ruang bebas {free_gb(probe):.1f} GB < {MIN_FREE_GB:g} GB (MG_MIN_FREE_GB). earshot tidak dijalankan. "
-              "Bersihkan cache/scratch milik proyekmu sendiri dulu (orkestrasi.md §7).", file=sys.stderr)
+    if free_gb(probe) < butuh:
+        print(f"FAIL disk: ruang bebas {free_gb(probe):.1f} GB < butuh {butuh:.1f} GB ({asal}). earshot tidak dijalankan. "
+              "Bersihkan cache/scratch milik proyekmu sendiri dulu (orkestrasi.md §7) atau kurangi berkas per panggilan.",
+              file=sys.stderr)
         return 3
     slot = take_slot()
     try:

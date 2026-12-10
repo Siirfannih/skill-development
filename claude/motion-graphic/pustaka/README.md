@@ -72,7 +72,7 @@ Tulis dari nol hanya bila salah satu kondisi ini terpenuhi:
 - Preset terdekat harus dibongkar strukturnya, bukan sekadar diubah angkanya. Misalnya urutan lapis berbeda, jumlah objek tumbuh, atau tata letak berbasis subjek.
 - Adaptor kandidat berstatus `rusak`, atau port-nya gagal diff (SSIM mean di bawah 0,95).
 
-Saat menulis dari nol, tetap pakai rig kamera I2 (`adaptor/hyperframes/kamera.js`), kurva bernama di `spec/kurva.json`, dan kontrak event: satu elemen `data-mg-kelas` sama dengan satu tween sama dengan satu event. Bila elemen baru itu berhasil di proyek, panen.
+Saat menulis dari nol, tetap pakai rig kamera I2 (`adaptor/hyperframes/kamera.js`), kurva bernama di `spec/kurva.json`, dan kontrak event: satu elemen `data-mg-kelas` sama dengan satu tween berdurasi > 0 sama dengan satu event. `tl.set` / tween durasi 0 pada elemen itu boleh (visibilitas, posisi awal) dan tidak menjadi event; elemen yang hanya punya set butuh `data-start` (lihat `catatan_ekspor`). Bila elemen baru itu berhasil di proyek, panen.
 
 Aset Remotion (`scripts/remotion/ae-primitives/`, `pabrik/kandidat/`, `toolkit/`) tidak ditulis ulang dengan tangan. Terjemahkan dengan skill `remotion-to-hyperframes`: lint, terjemah dengan props sebagai variabel, lalu `npx hyperframes diff` terhadap render Remotion. Contohnya ada di `hyperframes/transisi-whip/TRANSLATION_NOTES.md`.
 
