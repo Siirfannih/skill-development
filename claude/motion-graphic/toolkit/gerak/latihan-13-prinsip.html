@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Latihan 13 prinsip animasi (A tanpa · B dengan)</title>
+<!--
+  Latihan gerak: satu prinsip per layar, panel A (prinsip tidak dipakai) di atas panel B (prinsip dipakai).
+  Sumber ajaran: referensi 99 earn.edits "13 Animation Principles" (guide/referensi/99-earnedits-13-prinsip-animasi.md).
+  Semua gerak memakai kurva kanonik curves.js (Lantai B13a); jangan menulis easing sendiri di sini.
+  Jejak abu-abu = posisi 1/12 dtk sebelumnya (onion skin) supaya SPACING terlihat di still/strip, bukan hanya saat diputar.
+
+  Buka: dari folder ini jalankan `python3 -m http.server 8765` lalu buka http://localhost:8765/latihan-13-prinsip.html
+        (modul ES tidak jalan dari file://).
+  Kunci: ←/→ ganti prinsip · spasi jeda/putar · O jejak on/off.
+  URL:  ?d=1..13  &t=detik  &still=1 (tanpa putar, untuk tangkap frame).
+  API tangkap frame: window.__seek(d, t) menggambar ulang deterministik (fungsi murni dari t, tanpa Math.random).
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1017; display: grid; place-items: center; overflow: hidden; }
+  canvas { height: 100vh; width: auto; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { move, react, dur, lerp, clamp01 } from "./curves.js";
+
+const FPS = 60, LOOP = 3, TAU = Math.PI * 2;
+const PX = 40, PW = 1000, PH = 740, YA = 330, YB = 1130, GROUND = 640;
+const INK = "#111111", PAPER = "#f4f2ec", RED = "#c0141c", MUTE = "#8a8a8a";
+const FONT = "Inter, 'Helvetica Neue', Arial, sans-serif";
+const c = document.getElementById("c"), ctx = c.getContext("2d");
+
+// ---------- alat gambar (koordinat panel 1000×740) ----------
+function ball(x, yBase, r, o = {}) {           // lingkaran berjangkar di titik bawah: squash tidak menembus lantai
+  ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.translate(x, yBase); ctx.rotate(o.rot || 0);
+  ctx.scale(o.sx ?? 1, o.sy ?? 1); ctx.fillStyle = o.fill || INK;
+  ctx.beginPath(); ctx.arc(0, -r, r, 0, TAU); ctx.fill(); ctx.restore();
+}
+function box(x, yBase, w, h, o = {}) {          // persegi berjangkar di tengah-bawah
+  ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.translate(x, yBase); ctx.rotate(o.rot || 0);
+  ctx.scale(o.sx ?? 1, o.sy ?? 1); ctx.fillStyle = o.fill || INK;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h, w, h, o.radius || 0); ctx.fill(); ctx.restore();
+}
+function boxC(x, y, s, o = {}) {                // persegi berjangkar di pusat (untuk rotasi/morf)
+  ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.translate(x, y); ctx.rotate(o.rot || 0);
+  ctx.scale(o.sc ?? 1, o.sc ?? 1); ctx.fillStyle = o.fill || INK;
+  ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, o.radius || 0); ctx.fill(); ctx.restore();
+}
+function poly(pts, fill = INK) { ctx.fillStyle = fill; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); }
+function ground(y = GROUND) { ctx.fillStyle = "#9a9a9a"; ctx.fillRect(60, y, PW - 120, 6); }
+function label(t, x, y, size = 26, color = MUTE, align = "left") { ctx.fillStyle = color; ctx.font = `500 ${size}px ${FONT}`; ctx.textAlign = align; ctx.fillText(t, x, y); }
+function dashed(pts) { ctx.save(); ctx.strokeStyle = "#b5b5b5"; ctx.lineWidth = 4; ctx.setLineDash([14, 12]); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore(); }
+// Busur lempar: x mengalir (drift), y = garis lurus + angkatan parabola. Dipakai karena arc() (x land, y heavy)
+// dengan beda tinggi besar menghasilkan lintasan siku/L, bukan busur (terlihat di render latihan 11 Des 2026).
+const lempar = (f, start, frames, from, to, lift, curve = "drift") => { const p = move(f, start, frames, curve);
+  return { x: lerp(from.x, to.x, p), y: lerp(from.y, to.y, p) - lift * 4 * p * (1 - p) }; };
+const sampleF = (fn, f0, f1) => { const p = []; for (let f = f0; f <= f1; f += 2) p.push(fn(f)); return p; };
+
+// ---------- 13 latihan: A(F, g) dan B(F, g); F = frame dalam loop (0..180), g.ghost = sedang menggambar jejak ----------
+const D = [
+  { nama: "Timing & Spacing", id: "Timing & jarak antar-frame",
+    kenapa: "Durasi memberi tahu berat benda; jarak antar-frame memberi tahu kecepatannya berubah.",
+    A: "sama durasi, jarak rata", B: "durasi dari jarak + bobot, kurva land",
+    draw(F, side, g) {
+      const rows = [{ r: 34, y: 300, w: 0.7, n: "ringan" }, { r: 62, y: 600, w: 1.35, n: "berat" }];
+      for (const R of rows) {
+        if (!g.ghost) { ground(R.y); }
+        const fr = side === "A" ? 54 : dur(740, FPS, R.w);
+        const p = side === "A" ? clamp01((F - 24) / 54) : move(F, 24, fr, "land");
+        ball(lerp(130, 870, p), R.y, R.r);
+        if (!g.ghost) label(`${R.n} · ${fr} f`, 70, R.y - R.r * 2 - 24);
+      }
+    } },
+  { nama: "Anticipation", id: "Antisipasi",
+    kenapa: "Gerak balik kecil sebelum gerak besar menyiapkan mata penonton, jadi aksinya tidak mengejutkan.",
+    A: "langsung melesat", B: "mundur + mengkerut (wind), lalu melesat",
+    draw(F, side, g) {
+      if (!g.ghost) ground();
+      if (side === "A") { box(lerp(220, 780, move(F, 30, 36, "land")), GROUND, 140, 140); return; }
+      const xB = (f) => 220 - 60 * move(f, 24, 22, "wind") + 620 * move(f, 46, 34, "land");
+      const wind = move(F, 24, 22, "wind") * (1 - move(F, 46, 10, "land"));
+      const st = Math.min(0.35, Math.abs(xB(F) - xB(F - 1)) / 55);
+      box(xB(F), GROUND, 140, 140, { sx: (1 + 0.2 * wind) * (1 + st), sy: (1 - 0.2 * wind) / (1 + st) });
+    } },
+  { nama: "Ease In & Ease Out", id: "Percepatan & perlambatan",
+    kenapa: "Benda nyata butuh waktu untuk mulai dan berhenti; linear terbaca seperti mesin.",
+    A: "linear", B: "kurva heavy (pelan mulai, tiba tegas)",
+    draw(F, side, g) {
+      const curve = (f) => side === "A" ? clamp01((f - 30) / 80) : move(f, 30, 80, "heavy");
+      if (!g.ghost) {
+        ground();
+        ctx.strokeStyle = "#c9c9c9"; ctx.lineWidth = 3; ctx.strokeRect(560, 60, 380, 220);
+        ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath();
+        for (let i = 0; i <= 80; i++) { const x = 560 + 380 * i / 80, y = 280 - 220 * curve(30 + i); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke();
+        const u = clamp01((F - 30) / 80); ball(560 + 380 * u, 280 - 220 * curve(F) + 12, 12, { fill: RED });
+        label("posisi ↑  waktu →", 560, 316, 22);
+      }
+      ball(lerp(130, 870, curve(F)), GROUND, 44);
+    } },
+  { nama: "Squash & Stretch", id: "Mengkerut & memanjang",
+    kenapa: "Bentuk yang berubah saat cepat dan saat membentur memberi rasa lentur dan bobot benturan.",
+    A: "bola kaku", B: "memanjang searah laju, gepeng saat membentur (volume tetap)",
+    draw(F, side, g) {
+      if (!g.ghost) ground();
+      const u = (F / FPS % 1 + 1) % 1, h = 400 * 4 * u * (1 - u), vn = Math.abs(1 - 2 * u);
+      let sy = 1;
+      if (side === "B") {
+        sy = 1 + 0.38 * vn * vn;
+        const d = 1 - Math.min(u, 1 - u) / 0.06;
+        if (d > 0) sy = 1 - 0.42 * d;
+      }
+      ball(500, GROUND - h, 60, { sx: 1 / sy, sy });
+    } },
+  { nama: "Follow Through", id: "Gerak susulan",
+    kenapa: "Bagian yang lentur tidak ikut berhenti bersamaan dengan badan; ia menyusul lalu mengendap.",
+    A: "berhenti mati", B: "ujung atas tertinggal, lalu melampaui dan bergoyang reda",
+    draw(F, side, g) {
+      if (!g.ghost) ground();
+      const x = (f) => lerp(180, 720, move(f, 30, 56, "land"));
+      let off = 0;
+      if (side === "B") {                        // pegas teredam digerakkan percepatan badan (deterministik, per frame)
+        let o = 0, v = 0;
+        for (let f = 2; f <= Math.floor(F); f++) {
+          const ab = x(f) - 2 * x(f - 1) + x(f - 2);
+          v += -0.045 * o - 0.11 * v - 0.55 * ab; o = Math.max(-70, Math.min(70, o + v));
+        }
+        off = o;
+      }
+      const X = x(F), w = 110, h = 280;
+      poly([[X - w / 2, GROUND], [X + w / 2, GROUND], [X + w / 2 + off, GROUND - h], [X - w / 2 + off, GROUND - h]]);
+    } },
+  { nama: "Arcs", id: "Lintasan melengkung",
+    kenapa: "Sendi dan lemparan bergerak di busur; garis lurus terasa seperti benda digeser di rel.",
+    A: "lurus (x dan y kurva sama)", B: "busur lempar: y = garis + angkatan parabola",
+    draw(F, side, g) {
+      const from = { x: 150, y: 620 }, to = { x: 850, y: 210 };
+      const pos = (f) => side === "A" ? { x: lerp(from.x, to.x, move(f, 30, 70, "land")), y: lerp(from.y, to.y, move(f, 30, 70, "land")) } : lempar(f, 30, 70, from, to, 300);
+      if (!g.ghost) dashed(sampleF((f) => { const p = pos(f); return [p.x, p.y]; }, 30, 100));
+      const p = pos(F); ball(p.x, p.y + 40, 40);
+    } },
+  { nama: "Staging", id: "Panggung & arah perhatian",
+    kenapa: "Satu hal utama per momen; yang lain mundur supaya mata tahu harus melihat ke mana.",
+    A: "semua sama berat, semua bergerak", B: "satu pahlawan membesar, sisanya redup dan diam",
+    onion: false,
+    draw(F, side) {
+      const pts = [[160, 160], [380, 120], [620, 170], [840, 130], [250, 360], [500, 380], [760, 350], [140, 560], [400, 600], [640, 580], [870, 560]];
+      const p = side === "B" ? move(F, 48, 36, "land") : 0;
+      pts.forEach(([x, y], i) => {
+        const hero = i === 5, bob = 12 * Math.sin(TAU * (F / FPS * 1.1 + i * 0.37)) * (hero ? 1 : 1 - p);
+        const r = hero ? 36 * (1 + 1.4 * p) : 36 * (1 - 0.3 * p);
+        ball(x, y + r + bob, r, { alpha: hero ? 1 : 1 - 0.68 * p, fill: hero && p > 0 ? INK : INK });
+      });
+    } },
+  { nama: "Straight Ahead & Pose to Pose", id: "Lurus terus vs pose ke pose",
+    kenapa: "Straight ahead = organik tapi melantur; pose to pose = kunci dulu, isi antara dengan kurva, hasil terkendali.",
+    A: "straight ahead (frame demi frame)", B: "pose to pose (K1 → K2 → K3)",
+    draw(F, side, g) {
+      if (side === "A") {
+        const path = []; let x = 120, y = 600, a = -0.55;
+        for (let i = 0; i <= Math.min(Math.floor(F), 170); i++) { a += 0.05 * Math.sin(i * 0.21) + 0.045 * Math.sin(i * 0.047 + 1); x += 4.6 * Math.cos(a); y += 4.6 * Math.sin(a); path.push([x, y]); }
+        if (!g.ghost && path.length > 1) dashed(path);
+        ball(x, y + 34, 34); return;
+      }
+      const K = [{ x: 150, y: 600 }, { x: 500, y: 230 }, { x: 850, y: 600 }];
+      const pos = (f) => f < 75 ? lempar(f, 25, 50, K[0], K[1], 120, "heavy") : lempar(f, 75, 50, K[1], K[2], 120, "heavy");
+      if (!g.ghost) {
+        dashed(sampleF((f) => { const p = pos(f); return [p.x, p.y]; }, 25, 125));
+        K.forEach((k, i) => { ctx.strokeStyle = RED; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(k.x, k.y, 40, 0, TAU); ctx.stroke(); label(`K${i + 1}`, k.x, k.y - 58, 26, RED, "center"); });
+      }
+      const p = pos(F); ball(p.x, p.y + 34, 34);
+    } },
+  { nama: "Secondary Action", id: "Aksi pendukung",
+    kenapa: "Gerak kecil pendukung (kepala telat, tangan terangkat) membuat aksi utama terasa utuh tanpa merebut fokus.",
+    A: "hanya badan melompat", B: "kepala telat react(1) + tangan terangkat saat di udara",
+    draw(F, side, g) {
+      if (!g.ghost) ground();
+      const T = 0.9 * FPS, hop = (f) => { const u = ((f / T) % 1 + 1) % 1; return 190 * 4 * u * (1 - u); };
+      const u = ((F / T) % 1 + 1) % 1, by = GROUND - hop(F), X = 500;
+      const lag = side === "B" ? react(1, FPS) : 0;
+      const hy = by - 140 + (hop(F) - hop(F - lag));
+      if (side === "B") {
+        const lift = Math.sin(Math.PI * u);
+        ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.lineCap = "round";
+        for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(X + s * 62, by - 80); ctx.lineTo(X + s * (62 + 70 * Math.cos(0.3 + 0.9 * lift)), by - 80 - 70 * Math.sin(0.3 + 0.9 * lift)); ctx.stroke(); }
+      }
+      ball(X, by, 72);
+      ball(X, hy, 44, { rot: side === "B" ? 0.1 * Math.sin(TAU * u) : 0 });
+    } },
+  { nama: "Slow In & Slow Out", id: "Masuk & keluar pelan (transformasi)",
+    kenapa: "Perubahan bentuk, skala, dan putaran juga butuh awal dan akhir yang bertahap, bukan hanya perpindahan.",
+    A: "putar + morf linear", B: "putar + morf kurva heavy",
+    draw(F, side) {
+      const p = side === "A" ? clamp01((F - 30) / 90) : move(F, 30, 90, "heavy");
+      boxC(500, 370, 260, { rot: p * Math.PI / 2, radius: 130 * p });
+      if (side) { ctx.fillStyle = "#d6d6d6"; ctx.fillRect(200, 660, 600, 10); ctx.fillStyle = INK; ctx.fillRect(200, 660, 600 * p, 10); }
+    } },
+  { nama: "Exaggeration", id: "Pembesaran",
+    kenapa: "Gerak penting dilebihkan supaya terbaca di layar kecil dan sekilas; realistis sering terbaca datar.",
+    A: "realistis (naik 10 %)", B: "antisipasi gepeng, melonjak 55 %, mengendap",
+    onion: false,
+    draw(F, side) {
+      ground();
+      let sy;
+      if (side === "A") sy = 1 + 0.1 * move(F, 46, 14, "land") * (1 - move(F, 70, 30, "land"));
+      else {
+        const squash = move(F, 26, 20, "wind"), shoot = move(F, 46, 10, "whip");
+        sy = 1 - 0.45 * squash + 1.0 * shoot;
+        if (F > 56) sy = 1 + 0.55 * Math.exp(-(F - 56) / 9) * Math.cos((F - 56) / 7);
+      }
+      for (const [x, k] of [[380, 1], [620, 1]]) box(x, GROUND, 130, 260, { sy: k * sy, sx: 1 / Math.sqrt(sy) });
+    } },
+  { nama: "Solid Form", id: "Bentuk padat",
+    kenapa: "Geometri, perspektif, dan hubungan ruang konsisten di tiap frame; kalau tidak, objek terasa kertas yang dilipat.",
+    A: "palsu: lebar dikecilkan, bayangan tetap", B: "kotak 3D: proyeksi + bayangan dari arah cahaya",
+    onion: false,
+    draw(F, side) {
+      const th = F / FPS * 1.1;
+      if (side === "A") { const w = 40 + 320 * Math.abs(Math.cos(th)); box(500, 520, w, 220, { fill: "#7d7d7d" }); return; }
+      const sx = 170, sy = 110, sz = 120, tilt = -0.42, f = 1300, cx = 500, cy = 360;
+      const V = [];
+      for (const X of [-sx, sx]) for (const Y of [-sy, sy]) for (const Z of [-sz, sz]) {
+        let x = X * Math.cos(th) + Z * Math.sin(th), z = -X * Math.sin(th) + Z * Math.cos(th), y = Y;
+        const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+        V.push({ x, y: y2, z: z2 });
+      }
+      const P = V.map((v) => [cx + v.x * f / (f + v.z + 600), cy + v.y * f / (f + v.z + 600)]);
+      const faces = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]];
+      const L = { x: 0.5, y: -0.7, z: -0.5 }, Ln = Math.hypot(L.x, L.y, L.z);
+      const out = faces.map((fc) => {
+        const [a, b, d] = [V[fc[0]], V[fc[1]], V[fc[3]]];
+        const u = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z }, w = { x: d.x - a.x, y: d.y - a.y, z: d.z - a.z };
+        let n = { x: u.y * w.z - u.z * w.y, y: u.z * w.x - u.x * w.z, z: u.x * w.y - u.y * w.x };
+        const ctr = fc.reduce((s, i) => ({ x: s.x + V[i].x / 4, y: s.y + V[i].y / 4, z: s.z + V[i].z / 4 }), { x: 0, y: 0, z: 0 });
+        if (n.x * ctr.x + n.y * ctr.y + n.z * ctr.z < 0) n = { x: -n.x, y: -n.y, z: -n.z };
+        const nl = Math.hypot(n.x, n.y, n.z), vis = n.z < 0, lit = Math.max(0, -(n.x * L.x + n.y * L.y + n.z * L.z) / (nl * Ln));
+        return { fc, vis, z: ctr.z, g: Math.round(70 + 150 * lit) };
+      }).filter((o) => o.vis).sort((a, b) => b.z - a.z);
+      for (const o of out) poly(o.fc.map((i) => P[i]), `rgb(${o.g},${o.g},${o.g})`);
+    } },
+  { nama: "Appeal", id: "Daya tarik",
+    kenapa: "Hierarki, ritme, dan satu aksen membuat gerak enak ditonton; seragam = benar tapi membosankan.",
+    A: "lima bentuk sama, jeda rata i × konstanta", B: "satu pahlawan merah, jeda react() tak rata, kurva land",
+    onion: false,
+    draw(F, side) {
+      if (side === "A") {
+        for (let i = 0; i < 5; i++) { const s = clamp01((F - 20 - i * 12) / 14); boxC(140 + i * 180, 370, 110, { sc: s, fill: "#6f6f6f" }); }
+        return;
+      }
+      const hero = move(F, 20, 34, "land"), hs = hero * (1 + 0.12 * Math.sin(Math.PI * clamp01((F - 34) / 24)));
+      ctx.save(); ctx.globalAlpha = move(F, 26, 24, "reveal"); ctx.fillStyle = RED; ctx.font = `700 92px ${FONT}`; ctx.textAlign = "center";
+      ctx.fillText("Prinsip", 500, 150 + 30 * (1 - move(F, 26, 24, "reveal"))); ctx.restore();
+      ball(500, 470 + 120 * hs, 120 * hs, { fill: RED });
+      const sq = [[200, 250, 70], [820, 300, 54], [250, 600, 60], [790, 620, 82]];
+      sq.forEach(([x, y, s], i) => { const p = move(F, 44 + react(i + 1, FPS), 26, "land"); boxC(x, y + 40 * (1 - p), s, { sc: p, rot: 0.25 * (1 - p) }); });
+    } },
+];
+
+// ---------- render ----------
+let cur = 0, t = 0, playing = true, onion = true, last = null;
+const q = new URLSearchParams(location.search);
+if (q.has("d")) cur = Math.max(0, Math.min(12, +q.get("d") - 1));
+if (q.has("t")) t = +q.get("t");
+if (q.get("still") === "1") playing = false;
+
+function panel(d, side, y, F) {
+  ctx.save(); ctx.translate(PX, y);
+  ctx.fillStyle = PAPER; ctx.beginPath(); ctx.roundRect(0, 0, PW, PH, 28); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(0, 0, PW, PH, 28); ctx.clip();
+  if (onion && d.onion !== false) {
+    for (let k = 6; k >= 1; k--) {
+      const Fg = F - k * FPS / 12; if (Fg < 0) continue;
+      ctx.save(); ctx.globalAlpha = 0.22 * (1 - k / 7); d.draw(Fg, side, { ghost: true }); ctx.restore();
+    }
+  }
+  d.draw(F, side, { ghost: false });
+  ctx.restore();
+  ctx.fillStyle = side === "A" ? MUTE : RED; ctx.font = `700 30px ${FONT}`; ctx.textAlign = "left";
+  ctx.fillText(side === "A" ? `A · tanpa — ${d.A}` : `B · dengan — ${d.B}`, PX + 6, y - 18);
+}
+
+function wrap(text, x, y, maxW, lh) {
+  const words = text.split(" "); let line = "";
+  for (const w of words) { const test = line ? line + " " + w : w; if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; } else line = test; }
+  ctx.fillText(line, x, y);
+}
+
+function render() {
+  const d = D[cur], tl = ((t % LOOP) + LOOP) % LOOP, F = tl * FPS;
+  ctx.fillStyle = "#0b1017"; ctx.fillRect(0, 0, 1080, 1920);
+  ctx.textAlign = "left"; ctx.fillStyle = "#9fb0c4"; ctx.font = `500 30px ${FONT}`;
+  ctx.fillText(`(${cur + 1}/13) Prinsip animasi · ${d.id}`, PX, 70);
+  ctx.fillStyle = "#ffffff"; ctx.font = `800 76px ${FONT}`; ctx.fillText(d.nama, PX, 160);
+  ctx.fillStyle = "#d7dee8"; ctx.font = `400 34px ${FONT}`; wrap(d.kenapa, PX, 220, 1000, 44);
+  panel(d, "A", YA, F); panel(d, "B", YB, F);
+  ctx.fillStyle = "#6b7a8c"; ctx.font = `400 26px ${FONT}`; ctx.textAlign = "left";
+  ctx.fillText(`t ${tl.toFixed(2)} s · f ${Math.round(F)} @${FPS} · ←/→ ganti · spasi jeda · O jejak`, PX, 1905);
+}
+
+function tick(now) {
+  if (playing) { if (last !== null) t += (now - last) / 1000; last = now; render(); }
+  requestAnimationFrame(tick);
+}
+window.__seek = (d, time) => { cur = Math.max(0, Math.min(12, d - 1)); t = time; playing = false; render(); return true; };
+window.__drills = D.map((d) => d.nama);
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") { cur = (cur + 1) % 13; t = 0; }
+  if (e.key === "ArrowLeft") { cur = (cur + 12) % 13; t = 0; }
+  if (e.key === " ") { playing = !playing; last = null; }
+  if (e.key.toLowerCase() === "o") onion = !onion;
+  render();
+});
+render(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
