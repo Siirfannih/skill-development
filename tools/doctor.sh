@@ -6,7 +6,10 @@
 #   ./tools/doctor.sh --fix      PEMASANG, bukan pemeriksa: menjalankan tools/sync.sh (symlink skill, hook SessionStart, rujukan di folder masuk remote) lalu periksa ulang
 #   ./tools/doctor.sh --repo     tambah cek pemeliharaan repo (PETA, cookbook, NEGATIF, sumber, font)
 #   ./tools/doctor.sh --pc       tambah probe server render lewat ssh (PC_HOST, PC_REPO, PC_PY, PC_EKSPOR_PY, PC_CAPCUT); alat yang belum ada dicetak "PASANG DULU: <perintah>" dan exit 1
-#   ./tools/doctor.sh --offline  jangan menyentuh jaringan (lewati `git fetch` status repo); tanpa jaringan fetch dilewati diam-diam
+#   ./tools/doctor.sh --offline  jangan menyentuh jaringan (lewati `git fetch` status repo dan probe ssh server); tanpa jaringan fetch dilewati diam-diam
+# Cadangan server: di macOS (atau dengan --pc), alat indera yang tidak ada di mesin ini tetapi siap di server dicatat
+# "siap (<PC_HOST>)" beserta perintah ssh-nya, bukan KURANG. Satu probe ssh (lazy, sekali per jalan) dipakai bersama oleh
+# cadangan ini dan bagian --pc, jadi tidak ada dua logika deteksi.
 # Boleh digabung (mis. --repo --offline). Folder akun dari CLAUDE_CONFIG_DIR (bawaan ~/.claude).
 # Python skrip repo: $MG_PY, lalu python3/python di PATH, lalu ~/work/mg-venv sebagai cadangan terakhir; font lokal: $FONTS_LOKAL (bawaan ~/fonts-lokal).
 # Probe Remotion yang nyata (bundle + still) sengaja tidak ada: butuh node_modules dan unduhan Chrome (±100 MB); alat ini hanya memeriksa node >= 18 dan npx.
@@ -34,6 +37,31 @@ done
 punya() { [ -n "$PY" ] && "$PY" -c "import $1" >/dev/null 2>&1; }
 bin_di() { command -v "$1" 2>/dev/null || { [ -n "$PY" ] && ls "$(dirname "$PY")/$1" 2>/dev/null; }; }
 
+# Server render (PC): kerja berat (render, demucs, whisper, earshot) jalan di sana. Perintah selalu memuat jalur repo dan venv yang benar.
+PC_HOST="${PC_HOST:-pc-server}"; PC_REPO="${PC_REPO:-\$HOME/work/skill-development}"; PC_PY="${PC_PY:-\$HOME/work/mg-venv/bin/python}"
+pcsh() { ssh -o ConnectTimeout=8 -o BatchMode=yes "$PC_HOST" "$1" 2>/dev/null; }
+pcjalan() { echo "ssh $PC_HOST 'cd $PC_REPO && $PC_PY claude/motion-graphic/$1'"; }
+# Satu probe ssh, dijalankan saat pertama dibutuhkan (hanya di macOS atau dengan --pc; tidak dengan --offline).
+# Token: JALAN REPO PY EARSHOT CHROMIUM FFMPEG FFPROBE m:<modul>. Chromium harus benar-benar bisa DIJALANKAN (bukan hanya
+# modul terimpor): cache browser di drive noexec (mis. symlink ~/.cache/ms-playwright ke NTFS) membuat alat visual gagal diam-diam (10 Des 2026).
+PC_MODUL="numpy PIL playwright earshot faster_whisper soundfile scipy jsonschema cv2 pyloudnorm demucs"
+pc_cek=0; pc_ada=""
+pc_punya() {
+  if [ "$pc_cek" = 0 ]; then
+    pc_cek=1
+    if [ "$offline" = 0 ] && { [ "$pc" = 1 ] || [ "$(uname)" = Darwin ]; } && command -v ssh >/dev/null 2>&1; then
+      pc_ada=" $(pcsh "echo JALAN; test -d $PC_REPO/claude/motion-graphic && echo REPO
+        command -v ffmpeg >/dev/null && echo FFMPEG; command -v ffprobe >/dev/null && echo FFPROBE
+        if test -x $PC_PY; then echo PY; test -x \$(dirname $PC_PY)/earshot && echo EARSHOT
+          for m in $PC_MODUL; do $PC_PY -c \"import \$m\" 2>/dev/null && echo m:\$m; done
+          $PC_PY -c 'from playwright.sync_api import sync_playwright as s; p = s().start(); p.chromium.launch().close(); p.stop()' >/dev/null 2>&1 && echo CHROMIUM
+        fi" | tr '\n' ' ') "
+    fi
+  fi
+  case "$pc_ada" in *" $1 "*) return 0 ;; esac
+  return 1
+}
+
 # 1. Render frame (melihat hasil sendiri): board.py, lihat.py, jelajah_gaya.py
 if [ -n "$PY" ] && "$PY" -c 'from playwright.sync_api import sync_playwright as s
 with s() as p: p.chromium.launch().close()' >/dev/null 2>&1; then
@@ -42,6 +70,9 @@ with s() as p: p.chromium.launch().close()' >/dev/null 2>&1; then
 elif [ -n "$PY" ]; then
   bad "render frame: Playwright ada, Chromium belum ($PY -m playwright install chromium)"
   catat "Render frame, lihat per lapis" "KURANG" "\`$PY -m playwright install chromium\`"
+elif pc_punya CHROMIUM && pc_punya m:numpy && pc_punya m:PIL; then
+  ok "render frame: tidak ada di mesin ini; siap di $PC_HOST ($PC_PY, Chromium jalan)"
+  catat "Render frame, lihat per lapis" "siap ($PC_HOST)" "\`$(pcjalan scripts/lihat.py)\`, \`scripts/storyboard/board.py\`"
 else
   bad "render frame: tidak ada Python dengan numpy + PIL + playwright (python3 -m venv <venv> && <venv>/bin/pip install numpy pillow playwright && <venv>/bin/python -m playwright install chromium; lalu MG_PY=<venv>/bin/python)"
   catat "Render frame, lihat per lapis" "KURANG" "buat venv dengan numpy, pillow, playwright; lalu \`playwright install chromium\`"
@@ -59,13 +90,18 @@ if [ -n "$PY" ] && command -v ffmpeg >/dev/null; then
   extra=""; punya cv2 && extra=" + OpenCV"
   ok "analisa gerak: ref_spec.py, banding.py ($PY$extra)"
   catat "Analisa gerak dan ukuran frame" "siap" "\`$PY claude/motion-graphic/scripts/ref_spec.py <video atau folder>\`; frame rapat: \`ffmpeg -i v.mp4 -vf fps=10 f_%04d.jpg\`"
+elif pc_punya m:numpy && pc_punya m:PIL && pc_punya FFMPEG; then
+  ok "analisa gerak: tidak ada di mesin ini; siap di $PC_HOST ($PC_PY + ffmpeg)"
+  catat "Analisa gerak dan ukuran frame" "siap ($PC_HOST)" "\`$(pcjalan scripts/ref_spec.py) <video atau folder>\`, \`scripts/juri/frame_audit.py\`"
 else bad "analisa gerak: butuh Python di atas + ffmpeg"
   catat "Analisa gerak dan ukuran frame" "KURANG" "lengkapi butir 1 dan 2"; fi
 
 # 4. Dengar (audio: musik, SFX, level, ritme)
 E="$(bin_di earshot)"
 if [ -n "$E" ]; then ok "dengar: earshot ($E)"
-  catat "Dengar audio (musik, SFX, level, sinkron)" "siap" "\`$E describe / timeline / sheet <file>\` (\`$E --help\`)"
+  catat "Dengar audio (musik, SFX, level, sinkron)" "siap" "\`${PY:-python3} claude/motion-graphic/scripts/audio/earshot_aman.py describe / timeline / compare <file>\` (pembungkus earshot: gerbang disk + batas proses; \`$E --help\`)"
+elif pc_punya EARSHOT; then ok "dengar: tidak ada di mesin ini; earshot siap di $PC_HOST"
+  catat "Dengar audio (musik, SFX, level, sinkron)" "siap ($PC_HOST)" "\`$(pcjalan scripts/audio/earshot_aman.py) describe|timeline|compare <file>\`"
 else bad "dengar: earshot tidak terpasang (pip install earshot di venv yang sama)"
   catat "Dengar audio (musik, SFX, level, sinkron)" "KURANG" "pasang earshot"; fi
 
@@ -73,7 +109,8 @@ else bad "dengar: earshot tidak terpasang (pip install earshot di venv yang sama
 T=""
 if punya faster_whisper; then T="modul Python faster_whisper di $PY"
 elif W="$(bin_di whisper-cli)" && [ -n "$W" ]; then T="$W"
-elif W="$(bin_di whisper)" && [ -n "$W" ]; then T="$W"; fi
+elif W="$(bin_di whisper)" && [ -n "$W" ]; then T="$W"
+elif pc_punya m:faster_whisper; then T="faster_whisper di $PC_HOST ($PC_PY; via ssh)"; fi
 if [ -n "$T" ]; then ok "transkrip: $T"
   catat "Transkrip narasi" "siap" "$T; simpan kata + stempel waktu (words.json)"
 else bad "transkrip: tidak ada Whisper (pip install faster-whisper di venv yang sama)"
@@ -109,8 +146,12 @@ fi
 
 # Alat tambahan (tidak menghentikan apa pun)
 if punya soundfile; then ok "ukur audio: numpy + soundfile"; catat "Ukur audio (level, potongan VO)" "siap" "\`$PY claude/motion-graphic/scripts/audio/…\`"
+elif pc_punya m:soundfile; then ok "ukur audio: tidak ada di mesin ini; siap di $PC_HOST"; catat "Ukur audio (level, potongan VO)" "siap ($PC_HOST)" "\`$(pcjalan scripts/gerbang/g01_g10_audio.py)\`, \`scripts/audio/…\`"
 else note "ukur audio: soundfile tidak ada (pip install soundfile)"; catat "Ukur audio (level, potongan VO)" "belum" "pip install soundfile"; fi
-D="$(bin_di demucs)"; [ -n "$D" ] && { ok "pisah stem: demucs"; catat "Pisah stem musik" "siap" "\`$D\`"; } || { note "demucs tidak terpasang (pasang saat tugas audio)"; catat "Pisah stem musik" "belum" "pip install demucs"; }
+D="$(bin_di demucs)"
+if [ -n "$D" ]; then ok "pisah stem: demucs"; catat "Pisah stem musik" "siap" "\`$D\`"
+elif pc_punya m:demucs; then ok "pisah stem: tidak ada di mesin ini; demucs siap di $PC_HOST"; catat "Pisah stem musik" "siap ($PC_HOST)" "\`ssh $PC_HOST '$PC_PY -m demucs …'\`"
+else note "demucs tidak terpasang (pasang saat tugas audio)"; catat "Pisah stem musik" "belum" "pip install demucs"; fi
 command -v tesseract >/dev/null && { ok "baca teks di frame: tesseract"; catat "Baca teks di frame (OCR)" "siap" "\`tesseract\`, \`scripts/juri/teks_cek.py\`"; } || { note "tesseract tidak terpasang (sudo apt install tesseract-ocr)"; catat "Baca teks di frame (OCR)" "belum" "pasang tesseract-ocr"; }
 FL="${FONTS_LOKAL:-$HOME/fonts-lokal}"
 [ -d "$FL" ] && ok "font lokal berlisensi ada ($FL)" || note "folder font lokal ($FL; atur FONTS_LOKAL) tidak ada: font berlisensi diganti padanan (fonts/README.md §B)"
@@ -122,35 +163,31 @@ elif command -v npx >/dev/null; then
   note "mesin ini belum dibenchmark: jalankan tools/bench-render/bench.sh sekali sebelum render pertama (menulis $RP)"
 fi
 
-# Server render (PC): kerja berat (render, demucs, whisper, earshot) jalan di sana. Perintah selalu memuat jalur repo dan venv yang benar.
+# Bagian --pc: daftar lengkap dari probe yang sama + cek tambahan (node, skrip aktif, alat/ekspor).
 if [ "$pc" = 1 ]; then
-  PC_HOST="${PC_HOST:-pc-server}"; PC_REPO="${PC_REPO:-\$HOME/work/skill-development}"; PC_PY="${PC_PY:-\$HOME/work/mg-venv/bin/python}"
   echo; echo "== Server render ($PC_HOST) =="
-  pcsh() { ssh -o ConnectTimeout=8 -o BatchMode=yes "$PC_HOST" "$1" 2>/dev/null; }
-  pcjalan() { echo "ssh $PC_HOST 'cd $PC_REPO && $PC_PY claude/motion-graphic/$1'"; }
-  if ! pcsh true; then
+  if [ "$offline" = 1 ]; then
+    note "server render: --offline, probe ssh $PC_HOST dilewati"
+  elif ! pc_punya JALAN; then
     bad "server render: $PC_HOST tidak terjangkau. PASANG DULU: pastikan ssh $PC_HOST berjalan (kunci, jaringan)"
     catat "Server render" "KURANG" "ssh $PC_HOST tidak terjangkau"
   else
     ok "server render: $PC_HOST terjangkau"
-    pcsh "test -d $PC_REPO/claude/motion-graphic" && ok "repo di server: $PC_REPO" \
+    pc_punya REPO && ok "repo di server: $PC_REPO" \
       || { bad "repo di server tidak ada. PASANG DULU: ssh $PC_HOST 'git clone <url repo> $PC_REPO'"; catat "Repo di server" "KURANG" "git clone ke $PC_REPO"; }
-    if pcsh "test -x $PC_PY"; then
+    if pc_punya PY; then
       ok "venv server: $PC_PY"
       # cv2: frame_statis, keterbacaan_hp, g12 (_indera_umum.py); pyloudnorm: mix_cues.py (temuan B2 F005 putaran 2)
       for pair in numpy:numpy PIL:pillow playwright:playwright earshot:earshot faster_whisper:faster-whisper soundfile:soundfile scipy:scipy jsonschema:jsonschema cv2:opencv-python-headless pyloudnorm:pyloudnorm; do
         m="${pair%%:*}"; p="${pair##*:}"
-        if pcsh "$PC_PY -c 'import $m'"; then ok "server: modul $m"
+        if pc_punya "m:$m"; then ok "server: modul $m"
         else bad "server: modul $m tidak ada. PASANG DULU: ssh $PC_HOST '$PC_PY -m pip install $p'"; catat "Modul $m di server" "KURANG" "ssh $PC_HOST '$PC_PY -m pip install $p'"; fi
       done
-      pcsh "test -x \$(dirname $PC_PY)/earshot" && catat "Dengar audio (earshot di server)" "siap" "\`$(pcjalan scripts/audio/earshot_aman.py) compare|critique|timeline <file>\`" \
+      pc_punya EARSHOT && catat "Dengar audio (earshot di server)" "siap" "\`$(pcjalan scripts/audio/earshot_aman.py) compare|critique|timeline <file>\`" \
         || { bad "server: perintah earshot tidak ada. PASANG DULU: ssh $PC_HOST '$PC_PY -m pip install earshot'"; catat "Dengar audio (earshot di server)" "KURANG" "pip install earshot di venv server"; }
     else bad "venv server tidak ada ($PC_PY). PASANG DULU: ssh $PC_HOST 'python3 -m venv ~/work/mg-venv && ~/work/mg-venv/bin/pip install numpy pillow scipy soundfile playwright earshot faster-whisper jsonschema opencv-python-headless pyloudnorm'"
       catat "Venv server" "KURANG" "buat venv di server"; fi
-    # Chromium harus benar-benar bisa DIJALANKAN (bukan hanya modul terimpor): cache browser di drive noexec
-    # (mis. symlink ~/.cache/ms-playwright ke NTFS) membuat alat visual gagal diam-diam (ditemukan 10 Des 2026).
-    if pcsh "$PC_PY -c 'from playwright.sync_api import sync_playwright as s
-with s() as p: p.chromium.launch().close()'"; then ok "server: Chromium bisa dijalankan (Playwright)"
+    if pc_punya CHROMIUM; then ok "server: Chromium bisa dijalankan (Playwright)"
     else bad "server: Chromium tidak bisa dijalankan. PASANG DULU: ssh $PC_HOST '$PC_PY -m playwright install chromium' (bila cache ada di drive noexec: set PLAYWRIGHT_BROWSERS_PATH ke folder di disk ext4, mis. ~/work/.pw-exec)"
       catat "Chromium di server" "KURANG" "playwright install chromium / PLAYWRIGHT_BROWSERS_PATH ke disk yang bisa exec"; fi
     # node >= 22: puppeteer-core (adaptor/hyperframes/events_export.js, lint/tl_dump.js) butuh node >= 22.12. PATH ssh
@@ -161,7 +198,7 @@ with s() as p: p.chromium.launch().close()'"; then ok "server: Chromium bisa dij
     else alt="$(pcsh '$HOME/.local/bin/node --version')"
       bad "server: node ${nv:-tidak ada} di PATH ssh (< 22). PASANG DULU: node >= 22.12 untuk puppeteer-core (events_export.js, tl_dump.js)${alt:+; node $alt ada di ~/.local/bin: jalankan pipeline dengan PATH=\$HOME/.local/bin:\$PATH atau set PC_NODE=~/.local/bin/node}"
       catat "node >= 22 di server" "KURANG" "node >= 22.12 (puppeteer-core); set PATH/PC_NODE"; fi
-    for b in ffmpeg ffprobe; do pcsh "command -v $b" >/dev/null && ok "server: $b" || { bad "server: $b tidak ada. PASANG DULU: ssh $PC_HOST 'sudo apt install ffmpeg'"; catat "$b di server" "KURANG" "apt install ffmpeg"; }; done
+    for b in ffmpeg ffprobe; do pc_punya "$(echo "$b" | tr a-z A-Z)" && ok "server: $b" || { bad "server: $b tidak ada. PASANG DULU: ssh $PC_HOST 'sudo apt install ffmpeg'"; catat "$b di server" "KURANG" "apt install ffmpeg"; }; done
     # Skrip aktif v3 (indera, meteran, rough cut, pustaka, ekspor), relatif ke claude/motion-graphic di repo server.
     # Skrip lama yang sudah diganti (audio/mix_check.py, gate/sfx_density.py -> G1-G12, references/audio-editor.md) tidak diperiksa.
     for f in scripts/juri/frame_audit.py scripts/audio/earshot_aman.py scripts/gerbang/g01_g10_audio.py scripts/gerbang/serah_gate.py \
