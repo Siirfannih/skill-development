@@ -17,4 +17,4 @@ vault: [../_vault/01-camera-and-transitions/25-radial-burst-world-bridge.md]
 - **Anti-Pattern:** Menyelipkan aset 3D mentah pada proyek `render_mode: 2d-flat`, memotong kata kunci penting ke tepi layar tanpa `bleed-display`, atau membiarkan transisi tanpa suara puncak.
 - **Invariant:** Jembatani dua dunia berbeda lewat burst/goresan radial vektor 2D (`FlashCut` + mask radial) di puncak energi; jaga kedalaman lewat `SpatialDepthStage` 2,5D (bukan mesh 3D) dan ikat puncak ke sub-impact (`Pilar 5`).
 - **Primitives/Ref:** `SpatialDepthStage.tsx`, `FlashCut.tsx`, `Kursor.tsx`, `curves.ts` (`CURVE.whip`). · Vault: `../_vault/01-camera-and-transitions/25-radial-burst-world-bridge.md`
-- **Gate:** `motion_lint.py` + `cek_komposisi.py` + `sfx_density.py` (`aksen`) PASS.
+- **Gate:** `motion_lint.py` + `cek_komposisi.py` PASS. Bunyi (`aksen`) dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.

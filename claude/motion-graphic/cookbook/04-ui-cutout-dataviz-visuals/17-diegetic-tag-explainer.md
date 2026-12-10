@@ -17,4 +17,4 @@ vault: [../_vault/03-spatial-and-ui-layouts/17-diegetic-tag-explainer.md]
 - **Anti-Pattern:** Memakai aset 3D plastik/AI pada proyek bergaya 2D editorial, menaruh tag menutupi label lain, atau membiarkan ikon muncul tanpa suara tick/pop.
 - **Invariant:** Bangun label tag diegetic 2D SVG/HTML dengan sumbu gerak terikat (`axis-locked`), sisipkan ikon/pil inline di dalam judul yang mendorong kata sekitar lewat spring, dan beri klik/pop ringan pada tiap tag.
 - **Primitives/Ref:** `SpatialAnchorCamera.tsx`, `HighlighterSweep.tsx`, `curves.ts` (`CURVE.land`/`react`). · Vault: `../_vault/03-spatial-and-ui-layouts/17-diegetic-tag-explainer.md`
-- **Gate:** `cek_komposisi.py` + `motion_lint.py` + `sfx_density.py` PASS.
+- **Gate:** `cek_komposisi.py` + `motion_lint.py` PASS. Bunyi dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.

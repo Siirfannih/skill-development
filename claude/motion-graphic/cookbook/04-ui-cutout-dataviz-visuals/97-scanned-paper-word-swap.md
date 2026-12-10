@@ -17,4 +17,4 @@ vault: [../_vault/02-typography-and-captions/97-scanned-paper-word-swap.md]
 - **Anti-Pattern:** Menggunakan satu tekstur kertas statis berulang di semua beat tanpa variasi medium, melanggar kontras teks di atas tekstur ramai, atau membiarkan gerak stop-motion memakai `Math.random()`.
 - **Invariant:** Rancang komposisi halaman dengan slot kata terukur, swap antar-medium taktil (kertas scan, sobekan, coretan, stempel) tepat di onset kata, dan gunakan PRNG berbiji (`acak.ts`) + `onTwos` deterministik dengan foley kertas (`Pilar 4`).
 - **Primitives/Ref:** `acak.ts`, `Scrim.tsx`, `TeksBlok.tsx`, `curves.ts`. · Vault: `../_vault/02-typography-and-captions/97-scanned-paper-word-swap.md`
-- **Gate:** `kt_ocr.py` + `sfx_density.py` (`taktil` & `tick`) + cek kontras p10 ≥ 4,5:1 PASS.
+- **Gate:** `kt_ocr.py` + cek kontras p10 ≥ 4,5:1 PASS. Bunyi (`taktil` & `tick`) dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.

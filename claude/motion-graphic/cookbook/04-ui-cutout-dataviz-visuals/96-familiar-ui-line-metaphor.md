@@ -17,4 +17,4 @@ vault: [../_vault/03-spatial-and-ui-layouts/96-familiar-ui-line-metaphor.md]
 - **Anti-Pattern:** Membungkus UI harian ke dalam bezel iPhone fisik atau membuat mockup SaaS fiktif yang tidak disebut brief, menaruh kata narasi ke kolom prompt saat bukan aksi ketik, atau memakai opacity fade lambat saat flip terang-gelap.
 - **Invariant:** Tampilkan 1 UI familier frameless per kalimat (search bar, chat bubble, kanvas, typo-to-correction) yang direkonstruksi di kode; lakukan flip polaritas terang↔gelap dalam 0–2 frame di ketukan kata negasi/koreksi.
 - **Primitives/Ref:** `Kursor.tsx`, `FlashCut.tsx`, `InvertFlash.tsx`, `curves.ts`. · Vault: `../_vault/03-spatial-and-ui-layouts/96-familiar-ui-line-metaphor.md`
-- **Gate:** `TKS-14` (narasi tidak bocor ke input UI) + `teks_cek.py` + `sfx_density.py` PASS.
+- **Gate:** `TKS-14` (narasi tidak bocor ke input UI) + `teks_cek.py` PASS. Bunyi dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.

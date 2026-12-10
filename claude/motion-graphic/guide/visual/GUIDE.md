@@ -22,7 +22,7 @@
 - Cek: `scripts/palette_check.py render.mp4 --max 1` untuk brand satu aksen.
 
 ## Kualitas render
-- **Bukan render three.js mentah**. Visual akhir dibangun dengan React/CSS/SVG di Remotion atau AE; three.js hanya untuk plate 3D yang sudah final (material, cahaya, anti-alias) dan lolos still 100 % berdampingan dengan referensi.
+- **Bukan render three.js mentah**. Visual akhir dibangun dengan HTML/CSS/SVG di engine proyek (HyperFrames, Remotion) atau AE; three.js hanya untuk plate 3D yang sudah final (material, cahaya, anti-alias) dan lolos still 100 % berdampingan dengan referensi.
 - Still per beat dibandingkan dengan frame referensi setara sebelum render penuh.
 
 ## Cara memutuskan (alasan dari koreksi Irfan; rujukan menimbang, bukan aturan)

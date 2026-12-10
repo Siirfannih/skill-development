@@ -17,4 +17,4 @@ vault: [../_vault/03-spatial-and-ui-layouts/88-metaphor-object-scene-chain.md]
 - **Anti-Pattern:** Menggambar kiasan ucapan secara harfiah sebagai adegan konyol (`D22b`), memakai render 3D mentah, atau membiarkan benda diagram diam membeku > 1 dtk.
 - **Invariant:** Pilih bentuk penjelas dari kata kerja aksi (`exploded view`, `stick figure`, `line-art`, `graph`, `map-route`), hubungkan dua bagian dengan busur tergambar, dan jaga transisi benda terurai/morph lewat `curves.ts`.
 - **Primitives/Ref:** `SpatialDepthStage.tsx`, `HighlighterSweep.tsx`, `curves.ts` (`CURVE.drift`/`reveal`). · Vault: `../_vault/03-spatial-and-ui-layouts/88-metaphor-object-scene-chain.md`
-- **Gate:** `board.py` (`metafora` terisi penuh) + `motion_lint.py` + `sfx_density.py` PASS.
+- **Gate:** `board.py` (`metafora` terisi penuh) + `motion_lint.py` PASS. Bunyi dibaca dari `gerak_sfx.py` + G1/G5 (`g01_g10_audio.py`): indera, bukan gerbang.
