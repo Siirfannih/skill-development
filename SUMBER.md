@@ -146,3 +146,9 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 ## `claude/motion-graphic/references/teks.md` Posisi · `buku-editor.md` §3
 
 - "Tulisan tangan/teks aksen hanya dipakai bila ada tempat" (`teks.md` Posisi, `buku-editor.md` §3 butir 2): Irfan 10 Des 2026 13:28, dari hook pembuka R15 Tuntunly 4–5,8 dtk yang menimpa UI/timeline CapCut. Prinsip, tanpa alat baru (tween_tabrakan.py lama dibuang karena lolos palsu).
+
+## `scripts/audio/pustaka_sfx.py` · `katalog_sfx.py` asal/olahan/gaya · `turunkan_cue.py` olahan/larangan/--gaya · `guide/sfx/FAMILI.json` gaya + larangan · `guide/sfx/pustaka.md5.json` · `scripts/gerbang/gerak_sfx.py` onset per objek · `events_klip.py --beruntun` · `scripts/gerbang/jeda_mati.py` · `scripts/baseline_lock.py approve-berkas` · `references/audio-editor.md` §2c · `kamera.md` §1 jeda baca · `revisi-orkestrasi.md` Kunci antar-iterasi
+
+- Review R15 Tuntunly, Irfan 10 Des 2026 14:37 (dirangkum Gemini; dipakai maksudnya, bukan usulan "maks 1 bunyi"): dead hold kamera pembuka 0–2,5 dtk; whoosh kasar/nging/riser tinggi; grid produksi 38–41 dtk tanpa pop beruntun; dinding fisheye 69–76 dtk berulang; BGM bervokal dan teks 01:30 regresi antar-iterasi; pertanyaan "kenapa aset melenceng dari pustaka".
+- Akar dari LAPORAN-R15 §9 dan data qc R15 (dibaca, tidak diubah): 84/163 cue memakai potongan `c-pb-ev-*.wav`; 0/72 berkas katalog ber-md5 pustaka; pustaka SFXIrfan diunggah Irfan ke repo `Asset/musik` 10 Des 2026 14:52 (commit 5dfc9022), arahan koordinator: bawaan pustaka = repo, Kenyset/Epidemic lewat env, nama folder tetap.
+- Angka titik awal (gaya, onset rapat 30/dtk, jeda mati diam < 1 level, besar 10, gerak 3) dikalibrasi pada R15 10 Des 2026; ASUMSI satu proyek.

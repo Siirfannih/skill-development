@@ -52,7 +52,7 @@ Satu keluarga grotesk (mirip Helvetica Neue / SF Pro) Medium–Bold, huruf kecil
   - Gerak: push `scale` 1,0 → 1,10 selama 24 f `CURVE.heavy`, `translate` −5 % x dan −4 % y; pindah tokoh: potong atau pan `CURVE.heavy` ±40 f.
   - Ruang: 3 lapis (abu-abu kabur / teks / tokoh berwarna).
   - Blur & blend: lapis abu `blur(2px)`; tanpa blend mode.
-- **SFX:** famili `glitch`, `mekanik` · `Pergantianfoto:gambarpertama.mp3` di kemunculan pertama; sesudahnya `Pergantianfoto.mp3` satu klik; bunyi rana kamera di asli (label AST "single-lens reflex camera", tidak ada di SFXIrfan).
+- **SFX:** famili `glitch`, `mekanik` · `Pergantianfoto_gambarpertama.mp3` di kemunculan pertama; sesudahnya `Pergantianfoto.mp3` satu klik; bunyi rana kamera di asli (label AST "single-lens reflex camera", tidak ada di SFXIrfan).
 - **Pakai bila:** ada foto kelompok beresolusi cukup untuk mem-matte tokoh. · **Jangan pakai bila:** tokoh tidak bisa dipisah dari latar.
 - **Remix (anti-jiplak):**
   1. Foto tim UMKM → pertahankan satu orang berwarna, sisa abu-abu · ganti kata besar ke jabatan, di belakang kepala.

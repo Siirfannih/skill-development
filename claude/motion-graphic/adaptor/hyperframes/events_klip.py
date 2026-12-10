@@ -25,6 +25,13 @@ Deteksi (beda frame klip SUMBER, metrik yang sama dengan scripts/gerbang/gerak_s
     --ulang 1.0  gerak bersambung lebih lama dari 1 dtk (R14 produksi.mp4: terbang menembus kartu 2,7 dtk tanpa lembah;
                  dinding.mp4: pan 4,6 dtk) diberi event "lanjut" tiap 1 dtk = resolusi meteran gerak_sfx.py. 0 = mati.
     --jarak-min 0.2  ASUMSI: dua bunyi < 0,2 dtk terdengar satu (bukan batas kepadatan; gerak sedekat itu satu gundukan).
+Kemunculan beruntun (opsional, per klip; keputusan editor): --beruntun ID[,ID] atau atribut data-mg-klip-beruntun.
+  Satu gundukan energi bisa berisi puluhan kartu kecil yang muncul berselang 1-3 frame (R15 produksi.mp4: grid kartu
+  0,45-2,0 dtk = satu gundukan yang naik terus, 5 cue untuk puluhan kartu). Dengan --beruntun, kemunculan lokal per frame
+  (indera onset per objek scripts/gerbang/gerak_sfx.py onset_lokal: petak diam lalu isinya berganti tetap) menjadi event
+  "beruntun" berjarak >= --jarak-beruntun dtk (bawaan 0,08 = 2 frame @24 fps: pop/pluk beruntun tetap terdengar sebagai
+  rentetan, bukan satu dengung). Event beruntun yang jatuh < --jarak-beruntun dari event gundukan/lanjut/potong tidak
+  ditambah. Jangan dipakai untuk permukaan yang bergeser (pan, dinding fisheye): di sana satu bunyi gerak cukup.
 Waktu komposisi = data-start + (t_klip - data-media-start); event di luar [data-start, data-start + data-duration) dibuang.
 Event baru: id "klip-NNN", wajib_bunyi true (gerak terlihat = wajib bunyi, KEPUTUSAN #23), sumber "klip #id src@t".
 Event klip lama (id klip-*) dihapus dulu, jadi alat ini aman dijalankan ulang. Event klip yang jatuh <= --jarak-ada dtk
@@ -32,7 +39,7 @@ dari event timeline yang sudah ada tidak ditambahkan (sudah berbunyi) dan dicata
 
 Pakai:
   python3 adaptor/hyperframes/events_klip.py <proyek>/index.html --events events.json [--out events.json]
-          [--semua-video --kecuali a-roll,matte-a] [--kelas objek.muncul] [--fps-komposisi dari events.json]
+          [--semua-video --kecuali a-roll,matte-a] [--kelas objek.muncul] [--beruntun produksi-v] [--jarak-beruntun 0.08]
 Keluar 0 = ditulis; 1 = masukan tidak sah (kelas tak dikenal/tak berbunyi, klip tidak ada); 2 = alat tidak ada.
 """
 import argparse, json, os, sys
@@ -42,9 +49,10 @@ AKAR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sys.path.insert(0, os.path.join(AKAR, "scripts", "gerbang"))
 sys.path.insert(0, os.path.join(AKAR, "scripts", "audio"))
 from _indera_umum import probe  # noqa: E402
-from gerak_sfx import energi_per_frame  # noqa: E402
+from gerak_sfx import energi_per_frame, onset_lokal  # noqa: E402
 
 AMBANG, NAIK, POTONG, JARAK_MIN, JARAK_ADA, ULANG = 4.0, 6.0, 40.0, 0.2, 0.1, 1.0
+JARAK_BERUNTUN = 0.08
 
 
 class _Video(HTMLParser):
@@ -108,6 +116,21 @@ def deteksi(e, fps, ambang=AMBANG, naik=NAIK, potong=POTONG, jarak_min=JARAK_MIN
     return sorted(out, key=lambda o: o["f"])
 
 
+def beruntun(onset, fps, ada, jarak=JARAK_BERUNTUN):
+    """onset = kemunculan lokal per frame; ada = event deteksi() klip yang sama. -> event {f, jenis: beruntun, n} berjarak
+    >= jarak dtk satu sama lain dan dari event yang ada (n = jumlah kemunculan yang diwakili)."""
+    out, f_ada = [], [o["f"] for o in ada]
+    for f, n in enumerate(onset):
+        if n <= 0:
+            continue
+        if out and (f - out[-1]["f"]) < jarak * fps - 1e-9:
+            out[-1]["n"] += n; continue
+        if any(abs(f - g) < jarak * fps - 1e-9 for g in f_ada):
+            continue
+        out.append({"f": f, "jenis": "beruntun", "f_puncak": f, "n_f": 1, "n": n})
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("html")
@@ -121,6 +144,8 @@ def main(argv=None):
     ap.add_argument("--potong", type=float, default=POTONG); ap.add_argument("--jarak-min", type=float, default=JARAK_MIN)
     ap.add_argument("--jarak-ada", type=float, default=JARAK_ADA)
     ap.add_argument("--ulang", type=float, default=ULANG, help="dtk; event lanjut di gerak bersambung (0 = mati)")
+    ap.add_argument("--beruntun", default="", help="id <video> (koma) yang kemunculan beruntunnya dijadikan event; 'semua' = semua klip")
+    ap.add_argument("--jarak-beruntun", type=float, default=JARAK_BERUNTUN)
     a = ap.parse_args(argv)
     import turunkan_cue as tc
     spec = tc.muat_kelas()
@@ -162,7 +187,11 @@ def main(argv=None):
         fps_k = probe(path)["fps"]
         e = energi_per_frame(path)
         n0 = len(baru)
-        for o in deteksi(e, fps_k, a.ambang, a.naik, a.potong, a.jarak_min, a.ulang):
+        det = deteksi(e, fps_k, a.ambang, a.naik, a.potong, a.jarak_min, a.ulang)
+        pilih_b = {x.strip() for x in a.beruntun.split(",") if x.strip()}
+        if "data-mg-klip-beruntun" in v or "semua" in pilih_b or vid in pilih_b:
+            det = sorted(det + beruntun(onset_lokal(path), fps_k, det, a.jarak_beruntun), key=lambda o: o["f"])
+        for o in det:
             ts = o["f"] / fps_k
             if not (ms - 1e-9 <= ts < ms + dur):
                 continue
@@ -173,9 +202,11 @@ def main(argv=None):
             k = a.kelas_potong if o["jenis"] == "potong" else kls
             x = {"frame": fr, "t": fr / fps, "kelas": k, "lapis": spec["kelas_event"][tc.kanonik(spec, k)]["lapis"],
                  "v_max_frame": int(round((mulai + o["f_puncak"] / fps_k - ms) * fps)), "durasi_gerak": round(o["n_f"] / fps_k, 4),
-                 "wajib_bunyi": True, "sumber": f"klip #{vid} {src}@{ts:.3f} ({o['jenis']})"}
+                 "wajib_bunyi": True, "sumber": f"klip #{vid} {src}@{ts:.3f} ({o['jenis']}"
+                                                   + (f", {o['n']} kemunculan" if o["jenis"] == "beruntun" else "") + ")"}
             baru.append(x)
-        laporan.append(f"  #{vid} {src}: {len(baru) - n0} event (komposisi {mulai:g}-{mulai + dur:g} dtk, media-start {ms:g})")
+        nb = sum(1 for x in baru[n0:] if "(beruntun" in x["sumber"])
+        laporan.append(f"  #{vid} {src}: {len(baru) - n0} event{f' ({nb} beruntun)' if nb else ''} (komposisi {mulai:g}-{mulai + dur:g} dtk, media-start {ms:g})")
     baru.sort(key=lambda x: (x["t"], x["kelas"]))
     for i, x in enumerate(baru):
         x["id"] = f"klip-{i + 1:03d}"

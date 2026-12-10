@@ -147,7 +147,7 @@ Belum dibedah (gambar diam).
   - Lapisan: foto `blur(24px)` + grain → kartu putih → simbol → status.
   - Gerak: kartu `translateY` 30 px → 0 + `scale` 0,96 → 1 `CURVE.land` 10 f; status berdenyut opasitas 0,5 ↔ 1 periode 24 f.
   - Ruang: datar. Blur & blend: blur latar.
-- **SFX:** famili `ui` · `Popup user interface : AI.mp3` saat kartu muncul; `ResponAI:AIpopup.mp3` saat respons.
+- **SFX:** famili `ui` · `Popup user interface _ AI.mp3` saat kartu muncul; `ResponAI_AIpopup.mp3` saat respons.
 - **Pakai bila:** adegan AI. · **Jangan pakai bila:** adegan di luar topik AI.
 - **Remix (anti-jiplak):**
   1. Chat pelanggan → pertahankan kartu di latar buram · ganti ke bubble pesan.

@@ -18,6 +18,12 @@ Aturan yang dipaksakan (E §6.2/§6.3, KEPUTUSAN-IRFAN #1/#1b):
     gores/tulis/scribble/pencil/write/scratch) untuk event selain teks.tulis dan teks.tulis yang tween-nya memakai scale
     dicetak sebagai PERINGATAN (indera, bukan penolak); pemilih tidak memilih goresan untuk event selain teks.tulis
     selama ada berkas lain di kelas yang sama;
+  - bahan katalog = bunyi sumber (KEPUTUSAN #28: batas integritas, bukan selera): potongan olahan per-cue (kolom katalog
+    `olahan`, atau berkas bernama id cue seperti c-pb-ev-010.wav di katalog lama) dan berkas larangan pemilik (`dilarang`,
+    guide/sfx/FAMILI.json) tidak pernah dipilih; --periksa menolak potongan olahan yang dipakai cue selain pemiliknya
+    (R15: 27 potongan pembuka menutup 84 dari 163 cue) dan memberi PERINGATAN untuk berkas larangan;
+  - gaya (opsional --gaya editorial_halus[,sinematik]): kandidat dengan `gaya` katalog itu didahulukan; tanpa yang cocok,
+    kelas memakai semua kandidat dan --periksa mencetak PERINGATAN untuk cue bergaya lain (indera, bukan penolak);
   - `durasi` cue (panjang potongan yang diputar mixer) tidak pernah berakhir sebelum puncak berkas + ekor ukur
     (ukur.g3_terdengar.jendela_dtk, jendela yang dipakai mixer dan G3 untuk mengukur level di puncak), walau aturan
     kelas (mis. "durasi_gerak+0.1") lebih pendek. Tanpa ini mixer memotong whoosh sebelum puncaknya lalu menyetel level
@@ -31,6 +37,9 @@ Keluar 0 bila tidak ada pelanggaran; 1 bila ada (semua pelanggaran dicetak, cues
 import argparse, hashlib, json, math, os, re, sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pustaka_sfx as ps  # noqa: E402
+
 AKAR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 KELAS_JSON = os.path.join(AKAR, "spec", "sfx-kelas.json")
 EPS = 1e-6
@@ -42,6 +51,34 @@ def berkas_gores(nama, m):
     if m.get("kelas") == "gores":
         return True
     return m.get("kelas") == "tick" and bool(RE_GORES.search(nama) or RE_GORES.search(os.path.basename(os.path.dirname(m.get("path", "")))))
+
+
+def info_olahan(nama, m):
+    """-> (alasan, id cue pemilik) bila berkas katalog = potongan olahan per-cue; (None, None) bila bukan.
+    Kolom katalog `olahan` (katalog_sfx.py), atau nama berkas = id cue untuk katalog lama tanpa kolom itu."""
+    o = m.get("olahan")
+    if o:
+        return o.get("alasan") or "olahan per-cue", o.get("cue")
+    al = ps.olahan(nama)
+    return (al, ps.cue_olahan(nama)) if al else (None, None)
+
+
+def cek_olahan(cues, kat):
+    """batas integritas: potongan olahan hanya untuk cue pemiliknya (tanpa pemilik: paling banyak satu cue)."""
+    err, pakai = [], defaultdict(list)
+    for c in cues:
+        m = kat["berkas"].get(c.get("berkas"))
+        if m and info_olahan(c["berkas"], m)[0]:
+            pakai[c["berkas"]].append(c.get("id", "?"))
+    for b in sorted(pakai):
+        al, pemilik = info_olahan(b, kat["berkas"][b])
+        ids = pakai[b]
+        salah = [i for i in ids if i != pemilik] if pemilik else ids[1:]
+        if salah:
+            err.append(f"potongan olahan {b} ({al}) dipakai {len(salah)} cue selain " + (f"pemiliknya {pemilik}" if pemilik else "cue pertama")
+                       + f": {', '.join(salah[:6])}{' ...' if len(salah) > 6 else ''}. Fade dan panjangnya dibuat untuk satu gerak; "
+                       "pakai berkas sumbernya (kolom asal katalog) lewat katalog lalu turunkan ulang")
+    return err
 
 
 # ---------- spesifikasi kelas ----------
@@ -130,13 +167,29 @@ def validasi_events(ev, spec):
 
 # ---------- pemilihan berkas ----------
 class Pemilih:
-    def __init__(self, kat, spec, fps=24.0):
-        self.kat = kat["berkas"]; self.spec = spec; self.fps = fps
+    def __init__(self, kat, spec, fps=24.0, gaya=None):
+        self.kat = kat["berkas"]; self.spec = spec; self.fps = fps; self.gaya = list(gaya or [])
         self.idx = defaultdict(int); self.akhir = {}; self.pakai = defaultdict(list)
-        self.grup_gerak = None; self.err = []
+        self.grup_gerak = None; self.err = []; self.catatan = []
+
+    def tersisih(self, nama, m):
+        """bukan bahan pilihan: potongan olahan per-cue atau larangan pemilik."""
+        return bool(info_olahan(nama, m)[0] or m.get("dilarang"))
 
     def kandidat(self, kelas_sfx):
-        return sorted(n for n, m in self.kat.items() if m["kelas"] in kelas_sfx)
+        c = sorted(n for n, m in self.kat.items() if m["kelas"] in kelas_sfx and not self.tersisih(n, m))
+        if self.gaya and c:
+            g = [n for n in c if self.kat[n].get("gaya") in self.gaya]
+            if g:
+                return g
+            cat = f"gaya: kelas {sorted(kelas_sfx)} tanpa berkas bergaya {self.gaya} di katalog; dipakai yang ada " \
+                  f"({sorted({self.kat[n].get('gaya', '?') for n in c})}). Dengarkan, atau cari berkas yang sifatnya cocok"
+            if cat not in self.catatan:
+                self.catatan.append(cat)
+        return c
+
+    def tersisih_kelas(self, kelas_sfx):
+        return sorted(n for n, m in self.kat.items() if m["kelas"] in kelas_sfx and self.tersisih(n, m))
 
     def bebas(self, nama, t, jeda=None):
         """jeda None = batas fisik (berkas sama tidak dua kali dalam satu frame); angka = preferensi variasi."""
@@ -219,12 +272,12 @@ def level_untuk(spec, prof, ev=None):
     return prof.get("peran", "-"), list(prof["level_db_vs_vo"])
 
 
-def turunkan(ev, kat, spec, variasi_pitch=False, peringatan=None):
+def turunkan(ev, kat, spec, variasi_pitch=False, peringatan=None, gaya=None):
     err = validasi_events(ev, spec)
     if err:
         return [], err
     fps = ev["fps"]; seg = sorted(ev["segmen"], key=lambda s: s["t0"])
-    pm = Pemilih(kat, spec, fps)
+    pm = Pemilih(kat, spec, fps, gaya)
     cues = []; nomor = defaultdict(int)
     pakai_kelas = defaultdict(set)
     whoosh = [n for n, m in kat["berkas"].items() if m["kelas"] == "whoosh"]
@@ -256,8 +309,11 @@ def turunkan(ev, kat, spec, variasi_pitch=False, peringatan=None):
             (lambda n: (kat["berkas"][n]["puncak_ms"] - kat["berkas"][n]["onset_ms"]) / 1000.0 / pit)
         nama = pm.pilih(kk + ("+kk" if e.get("kata_kunci") else ""), cands, target, urut, ke_bunyi)
         if not nama:
+            sis = pm.tersisih_kelas(sfx)
             err.append(f"event {e['id']} ({kk}) t={e['t']:.3f}: tidak ada berkas katalog kelas {sfx} yang bisa dipakai "
-                       f"(katalog kosong, atau semua varian sudah dipakai pada frame yang sama: batas fisik)")
+                       f"(katalog kosong, atau semua varian sudah dipakai pada frame yang sama: batas fisik)"
+                       + (f"; {len(sis)} berkas kelas ini disisihkan sebagai potongan olahan per-cue/larangan "
+                          f"({', '.join(sis[:4])}): masukkan berkas sumbernya ke katalog" if sis else ""))
             continue
         m = kat["berkas"][nama]; pakai_kelas[kk].add(nama)
         # pitch = varispeed (resample): titik di dalam berkas bergeser menjadi ms / pitch
@@ -303,9 +359,11 @@ def turunkan(ev, kat, spec, variasi_pitch=False, peringatan=None):
                                   f"(saran {prof['varian_min']}, E §6.3 anti-monoton); dengarkan apakah terasa berulang, "
                                   "tambah varian atau bedakan level/pan")
     err += pm.err
+    if peringatan is not None:
+        peringatan.extend(pm.catatan)
     cues.sort(key=lambda c: (c["t_mulai"], c["id"]))
     if not err:
-        err += periksa({"cues": cues}, ev, kat, spec, sudah_valid=True, peringatan=peringatan)
+        err += periksa({"cues": cues}, ev, kat, spec, sudah_valid=True, peringatan=peringatan, gaya=gaya)
     return cues, err
 
 
@@ -363,7 +421,7 @@ def cek_kepadatan(cues, spec, ev):
     return err, info
 
 
-def periksa(doc, ev, kat, spec, sudah_valid=False, peringatan=None):
+def periksa(doc, ev, kat, spec, sudah_valid=False, peringatan=None, gaya=None):
     """-> daftar pelanggaran (TOLAK). Temuan yang bersifat indera (kepadatan, bunyi vs jenis gerak) masuk `peringatan`
     (list) bila diberikan; tidak pernah menjadi pelanggaran."""
     info = []
@@ -392,6 +450,12 @@ def periksa(doc, ev, kat, spec, sudah_valid=False, peringatan=None):
         sah = izin[b]["sfx"] if b in izin else prof["sfx"] + prof.get("sfx_kata_kunci", [])
         if m["kelas"] not in sah:
             err.append(f"cue {c.get('id')}: berkas kelas '{m['kelas']}' bukan kelas SFX {kk} ({sah})")
+        if m.get("dilarang"):
+            info.append(f"larangan: cue {c.get('id')} memakai {c.get('berkas')} yang ada di daftar larangan pemilik ({m['dilarang']})")
+        if gaya and m.get("gaya") and m["gaya"] not in gaya:
+            info.append(f"gaya: cue {c.get('id')} ({c.get('berkas')}) bergaya {m['gaya']} (pusat {m.get('sifat', {}).get('pusat_hz', '?')} Hz, "
+                        f">6 kHz {m.get('sifat', {}).get('tinggi_6k', '?')}), bukan {gaya}. Dengarkan di speaker HP: "
+                        "bunyi dipilih dari sifatnya, bukan dari kata di nama berkas")
         if kk != "teks.tulis" and berkas_gores(c.get("berkas", ""), m):
             info.append(f"bunyi-gerak: cue {c.get('id')} ({c.get('berkas')}) = bunyi goresan pada event {eid} ({kk}) yang "
                         "tidak menulis. Goresan terdengar jujur hanya bila yang terlihat memang ditulis (write-on kiri ke kanan); "
@@ -435,6 +499,7 @@ def periksa(doc, ev, kat, spec, sudah_valid=False, peringatan=None):
     for e in ev["events"]:
         if e.get("wajib_bunyi") and e["id"] not in per_event:
             err.append(f"event {e['id']} ({e['kelas']}) t={e['t']:.3f}: wajib berbunyi tetapi tanpa cue (KEPUTUSAN #1b)")
+    err += cek_olahan([c for c in cues if c.get("event") in evs], kat)
     e2, i2 = cek_kepadatan([c for c in cues if c.get("event") in evs and c.get("berkas") in kat["berkas"]
                             and isinstance(c.get("t_mulai"), (int, float))], spec, ev)
     err += e2; info += i2
@@ -454,13 +519,15 @@ def main(argv=None):
     ap.add_argument("--kelas", default=KELAS_JSON)
     ap.add_argument("--keluar")
     ap.add_argument("--periksa", metavar="CUES_JSON")
+    ap.add_argument("--gaya", default="", help="gaya katalog yang didahulukan, koma (mis. editorial_halus,sinematik); kosong = semua")
     ap.add_argument("--variasi-pitch", action="store_true",
                     help="pakai rentang pitch_variasi kelas (bawaan: pitch 1,0 = suara asli, KEPUTUSAN #26 usulan)")
     a = ap.parse_args(argv)
     spec = muat_kelas(a.kelas); ev = json.load(open(a.events)); kat = json.load(open(a.katalog))
+    gaya = [g.strip() for g in a.gaya.split(",") if g.strip()]
     if a.periksa:
         info = []
-        err = periksa(json.load(open(a.periksa)), ev, kat, spec, peringatan=info)
+        err = periksa(json.load(open(a.periksa)), ev, kat, spec, peringatan=info, gaya=gaya)
         for x in info:
             print("PERINGATAN:", x)
         for x in err:
@@ -470,7 +537,7 @@ def main(argv=None):
     if not a.keluar:
         ap.error("beri --keluar atau --periksa")
     info = []
-    cues, err = turunkan(ev, kat, spec, a.variasi_pitch, info)
+    cues, err = turunkan(ev, kat, spec, a.variasi_pitch, info, gaya)
     for x in info:
         print("PERINGATAN:", x)
     for x in err:

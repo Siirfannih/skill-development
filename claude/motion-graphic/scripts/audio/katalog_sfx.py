@@ -13,6 +13,16 @@ Yang diukur per berkas (metode audit E, audit-e/analisa2.py):
                Dipakai mix_cues.py untuk memilih bentuk sambungan dua SFX yang bertumpuk (ekor tinggi vs kepala tinggi =
                pita sama = tabrakan bila tidak di-fade). Ini data indera, bukan aturan: editor yang memutuskan sambungan
                (references/audio-editor.md "Memahami bunyi").
+  sifat, gaya  karakter bunyi: pusat spektrum bagian terdengar, porsi energi > 6 kHz, serangan (puncak-20 dB -> puncak),
+               lama terdengar; gaya = editorial_halus / terang_tajam / kasar / sinematik menurut guide/sfx/FAMILI.json `gaya`
+               (indera: references/audio-editor.md "Pilih bunyi dari sifatnya", bukan dari kata di nama berkas)
+  asal         pustaka / turunan / proyek terhadap pustaka kurasi (MG_SFX_PUSTAKA, scripts/audio/pustaka_sfx.py): md5 sama,
+               sidecar <berkas>.asal.json, atau isi cocok (sidik selubung 3 pita). Katalog yang tidak terlacak ke pustaka
+               dicetak PERINGATAN KERAS: R15 membangun 72 berkas dari folder proyek tanpa satu pun md5 pustaka.
+  olahan       potongan per-cue (nama = id cue turunkan_cue, mis. c-pb-ev-010.wav, atau sidecar {"olahan"/"cue"}): fade dan
+               panjang sudah dipanggang untuk satu cue. Dicatat dan diberi PERINGATAN KERAS; turunkan_cue.py tidak memilihnya
+               (batas integritas, bukan selera). Masukkan berkas sumbernya ke katalog, bukan potongannya.
+  dilarang     berkas di daftar larangan pemilik (FAMILI.json `larangan`), dicocokkan lewat nama atau asal.
 Kenapa: cue harus ditempatkan dengan t_mulai = t_puncak - puncak_ms. Tanpa angka ini whoosh jatuh 0,2-1,0 dtk
 terlambat (R13: median +168 ms, E §3.2).
 
@@ -21,12 +31,20 @@ Pemakaian:
   kelas salah satu dari spec/sfx-kelas.json "sfx_kelas" (hit, klik, whoosh, whoosh_pendek, thump, riser, swell, tick, gores, pluck, pop).
   varian_grup bawaan = nama folder. Berkas audio: .wav .flac .mp3 .ogg .m4a .aif .aiff (dibaca lewat ffmpeg).
   --sr 48000 (sample rate ukur; bukan sample rate mixer)
+  --pustaka DIR[:DIR]  akar pustaka tambahan (bawaan: env MG_SFX_PUSTAKA); <repo>/Asset/musik selalu ikut
+                       (urutan: scripts/audio/pustaka_sfx.py)
+  --tanpa-isi          lewati pencocokan isi (lebih cepat; asal hanya dari md5/path/sidecar)
 Keluar 0 bila semua berkas terukur; 1 bila ada berkas gagal/kosong/kelas tak dikenal; 2 bila alat belum terpasang.
 """
 import argparse, hashlib, json, os, shutil, subprocess, sys
 
-AKAR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import pustaka_sfx as ps  # noqa: E402
+
+AKAR = os.path.normpath(os.path.join(HERE, "..", ".."))
 KELAS_JSON = os.path.join(AKAR, "spec", "sfx-kelas.json")
+FAMILI_JSON = os.path.join(AKAR, "guide", "sfx", "FAMILI.json")
 ISI_TENGAH_MIN_DB = -12.0  # sama dengan mix_cues.ISI_TENGAH_MIN_DB
 PITA_HZ = {"rendah": (20.0, 400.0), "tengah": (400.0, 3000.0), "tinggi": (3000.0, 20000.0)}
 KEPALA_DTK, EKOR_DTK, EKOR_TURUN_DB = 0.060, 0.100, 40.0
@@ -91,6 +109,56 @@ def kepala_ekor(x, sr, onset_ms=None):
     return int(round(ujung / sr * 1000)), kep, ek
 
 
+def sifat(x, sr):
+    """karakter bunyi pada bagian terdengar (selubung >= puncak - 30 dB): pusat spektrum, porsi energi > 6 kHz,
+    serangan (titik pertama >= puncak - 20 dB sampai puncak), lama terdengar."""
+    import numpy as np
+    e = env_db(x, sr); pk = int(np.argmax(e))
+    akt = np.nonzero(e >= e[pk] - 30.0)[0]
+    i0, i1 = int(akt[0] * 0.005 * sr), min(len(x), int((akt[-1] + 1) * 0.005 * sr))
+    seg = x[i0:i1]
+    X = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))) ** 2 if len(seg) >= 16 else np.zeros(2)
+    f = np.fft.rfftfreq(len(seg), 1 / sr) if len(seg) >= 16 else np.zeros(2)
+    tot = float(X.sum()) + 1e-20
+    on = int(np.argmax(e >= e[pk] - 20.0))
+    return {"pusat_hz": round(float((f * X).sum() / tot), 1), "tinggi_6k": round(float(X[f >= 6000].sum() / tot), 3),
+            "serangan_ms": (pk - on) * 5, "aktif_ms": int(round((i1 - i0) / sr * 1000))}
+
+
+def muat_famili(path=FAMILI_JSON):
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def gaya_dari(s, kelas, fam):
+    """tag gaya dari ukuran `sifat` dan definisi FAMILI.json `gaya` (urutan: terang_tajam, kasar, sinematik, editorial_halus)."""
+    g = fam.get("gaya", {})
+    tt, ks, sn = g.get("terang_tajam", {}), g.get("kasar", {}), g.get("sinematik", {})
+    if tt and s["tinggi_6k"] >= tt.get("tinggi_6k_min", 0.3) and s["aktif_ms"] >= tt.get("aktif_min_ms", 100):
+        return "terang_tajam"
+    if ks and kelas in ks.get("kelas", []) and s["serangan_ms"] < ks.get("serangan_maks_ms", 150):
+        return "kasar"
+    if sn and (s["serangan_ms"] >= sn.get("serangan_min_ms", 400) or
+               (s["aktif_ms"] >= sn.get("aktif_min_ms_bila_sub", 1500) and s["pusat_hz"] <= sn.get("pusat_maks_hz_bila_sub", 250))):
+        return "sinematik"
+    return "editorial_halus"
+
+
+def larangan(fam):
+    """{nama tanpa ekstensi, huruf kecil: alasan} dari FAMILI.json `larangan`."""
+    return {os.path.splitext(b["nama"])[0].lower(): b.get("alasan", "") for b in fam.get("larangan", {}).get("berkas", []) if b.get("nama")}
+
+
+def dilarang(nama, asal, lar):
+    for kand in (nama, (asal or {}).get("pustaka") or ""):
+        st = os.path.splitext(os.path.basename(kand))[0].lower()
+        if st and st in lar:
+            return f"{os.path.basename(kand)}: {lar[st]}"
+    return None
+
+
 def ukur(x, sr):
     """-> dict ukuran satu sinyal mono (dipakai juga oleh tes)."""
     import numpy as np, scipy.signal as ss, pyloudnorm as pyln
@@ -111,7 +179,8 @@ def ukur(x, sr):
     tengah = float(10 * np.log10((np.mean(ss.sosfilt(bp, x) ** 2) + 1e-14) / (np.mean(x ** 2) + 1e-14)))
     ekor_ms, kep, ek = kepala_ekor(x, sr, on * 5)
     return {"puncak_ms": pk * 5, "onset_ms": on * 5, "durasi": round(dur, 4),
-            "lufs_s": round(lufs, 1), "isi_tengah_db": round(tengah, 1), "ekor_ms": ekor_ms, "kepala": kep, "ekor": ek}
+            "lufs_s": round(lufs, 1), "isi_tengah_db": round(tengah, 1), "ekor_ms": ekor_ms, "kepala": kep, "ekor": ek,
+            "sifat": sifat(x, sr)}
 
 
 def md5(path):
@@ -122,15 +191,47 @@ def md5(path):
     return h.hexdigest()
 
 
+def keras(kat, roots, sumber):
+    """baris PERINGATAN KERAS: pustaka tidak ada/kosong, katalog tidak terlacak ke pustaka, potongan olahan, larangan."""
+    B, out = kat["berkas"], []
+    bar = "!" * 100
+    if not roots or not kat["pustaka"]["berkas"]:
+        out += [bar, f"PERINGATAN KERAS: pustaka SFX kurasi tidak ada atau kosong ({sumber}). Asal tiap berkas tidak bisa dilacak.",
+                "  Pustaka SFXIrfan ikut repo di Asset/musik (git pull); Kenyset/Epidemic lewat MG_SFX_PUSTAKA; "
+                "cek dengan scripts/audio/pustaka_sfx.py status", bar]
+    proyek = sorted(n for n, m in B.items() if m["asal"]["jenis"] == "proyek" and not m.get("olahan"))
+    if B and proyek:
+        out += [bar, f"PERINGATAN KERAS: {len(proyek)}/{len(B)} berkas katalog tidak terlacak ke pustaka kurasi "
+                     f"(md5, sidecar .asal.json, dan isi tidak cocok): {', '.join(proyek[:8])}{' ...' if len(proyek) > 8 else ''}.",
+                "  Bunyi pustaka sudah didengar dan dinamai pemilik; bunyi lain harus lolos dengar dulu (guide/sfx/GUIDE.md Cara 3-4). "
+                "Bila memang salinan pustaka, tulis sidecar <berkas>.asal.json {\"dari\": <path pustaka>}", bar]
+    ol = sorted(n for n, m in B.items() if m.get("olahan"))
+    if ol:
+        out += [bar, f"PERINGATAN KERAS: {len(ol)} potongan olahan per-cue masuk katalog ({', '.join(ol[:6])}{' ...' if len(ol) > 6 else ''}).",
+                "  Fade/ease dan panjangnya dibuat untuk satu cue; dipakai di cue lain, bentuk itu ikut ke gerak yang salah. "
+                "turunkan_cue.py tidak memilihnya. Masukkan berkas sumbernya (lihat kolom asal) ke katalog", bar]
+    dl = sorted(n for n, m in B.items() if m.get("dilarang"))
+    if dl:
+        out += [f"PERINGATAN KERAS: {len(dl)} berkas ada di daftar larangan pemilik (FAMILI.json larangan): "
+                + "; ".join(B[n]["dilarang"] for n in dl[:4]) + ". turunkan_cue.py tidak memilihnya"]
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sumber", nargs="+", help="DIR_ATAU_BERKAS:kelas[:varian_grup]")
     ap.add_argument("--keluar", required=True)
     ap.add_argument("--sr", type=int, default=48000)
     ap.add_argument("--kelas-json", default=KELAS_JSON)
+    ap.add_argument("--famili-json", default=FAMILI_JSON)
+    ap.add_argument("--pustaka", help="akar pustaka kurasi dipisah ':' (bawaan: env MG_SFX_PUSTAKA, lalu folder bawaan)")
+    ap.add_argument("--tanpa-isi", action="store_true", help="asal hanya dari md5/path/sidecar (tanpa pencocokan isi)")
     a = ap.parse_args(argv)
     butuh()
     kelas_sah = set(json.load(open(a.kelas_json))["sfx_kelas"])
+    fam = muat_famili(a.famili_json); lar = larangan(fam)
+    roots, sumber = ps.akar(a.pustaka)
+    idx = ps.Indeks(roots)
     kat = {"versi": 1, "sr_ukur": a.sr,
            "metode": "selubung RMS hop 5 ms/win 10 ms; onset = puncak-12 dB; LUFS BS.1770; isi_tengah = 300-2500 Hz vs pita lebar; "
                      "ekor = puncak-40 dB; kepala 60 ms dari onset / ekor 100 ms terakhir: pusat spektrum + pita <400/400-3000/>3000 Hz",
@@ -157,11 +258,23 @@ def main(argv=None):
             if nama in kat["berkas"]:
                 print(f"GAGAL {f}: nama berkas ganda dengan {kat['berkas'][nama]['path']}"); gagal += 1; continue
             g = grup or os.path.basename(os.path.dirname(os.path.abspath(f)))
-            kat["berkas"][nama] = {"path": os.path.abspath(f), "md5": md5(f), "kelas": kls, "varian_grup": g, **m}
+            h = md5(f); sc = ps.baca_sidecar(f)
+            asal = idx.asal(f, h, isi=not a.tanpa_isi)
+            m["gaya"] = gaya_dari(m["sifat"], kls, fam)
+            kat["berkas"][nama] = {"path": os.path.abspath(f), "md5": h, "kelas": kls, "varian_grup": g, **m, "asal": asal}
+            ol = ps.olahan(nama, sc)
+            if ol:
+                kat["berkas"][nama]["olahan"] = {"alasan": ol, "cue": ps.cue_olahan(nama, sc)}
+            dl = dilarang(nama, asal, lar)
+            if dl:
+                kat["berkas"][nama]["dilarang"] = dl
             print(f"{nama:48s} {kls:13s} puncak {m['puncak_ms']:5d} ms  onset {m['onset_ms']:5d} ms  "
                   f"durasi {m['durasi']:.3f}  {m['lufs_s']:6.1f} LUFS  tengah {m['isi_tengah_db']:+.1f} dB  "
                   f"ekor {m['ekor_ms']} ms  kepala {m['kepala']['pita']} {m['kepala']['pusat_hz']:.0f} Hz / ekor {m['ekor']['pita']} "
                   f"{m['ekor']['pusat_hz']:.0f} Hz")
+            print(f"  asal {asal['jenis']}" + (f" {asal['pustaka']}" if asal.get("pustaka") else "") + f" ({asal['dasar']})"
+                  f" · gaya {m['gaya']} (pusat {m['sifat']['pusat_hz']:.0f} Hz, >6 kHz {m['sifat']['tinggi_6k']:.0%}, "
+                  f"serangan {m['sifat']['serangan_ms']} ms)" + (" · OLAHAN per-cue" if ol else "") + (" · DILARANG" if dl else ""))
             if kls in KELAS_ISI_TENGAH and m["isi_tengah_db"] < ISI_TENGAH_MIN_DB:
                 print(f"  PERINGATAN {nama}: isi tengah {m['isi_tengah_db']:+.1f} dB < {ISI_TENGAH_MIN_DB:+.0f} dB untuk kelas {kls} "
                       "(dominan bass/sub): tidak terbaca di pita VO 300-2500 Hz; mix_cues.py tidak mendongkraknya lebih dari berkas "
@@ -169,6 +282,14 @@ def main(argv=None):
             if kls not in ("riser", "swell") and m["puncak_ms"] > 1000:
                 print(f"  PERINGATAN {nama}: puncak {m['puncak_ms']} ms > 1 dtk untuk kelas {kls}; potong berkas ke bagian yang "
                       "benar-benar diputar (scripts/audio/sfx_potong.py) lalu ukur ulang, karena katalog harus mengukur berkas yang dimainkan mixer")
+    B = kat["berkas"].values()
+    ring = {j: sum(1 for m in B if m["asal"]["jenis"] == j) for j in ("pustaka", "turunan", "proyek")}
+    ring["olahan"] = sum(1 for m in B if m.get("olahan")); ring["dilarang"] = sum(1 for m in B if m.get("dilarang"))
+    ring["gaya"] = {g: sum(1 for m in B if m.get("gaya") == g) for g in sorted({m.get("gaya") for m in B if m.get("gaya")})}
+    kat["pustaka"] = {"sumber": sumber, "akar": roots, "berkas": len(idx.files)}
+    kat["asal_ringkas"] = ring
+    for x in keras(kat, roots, sumber):
+        print(x)
     with open(a.keluar, "w") as fo:
         json.dump(kat, fo, indent=1, ensure_ascii=False)
     print(f"{len(kat['berkas'])} berkas -> {a.keluar}; gagal {gagal}")

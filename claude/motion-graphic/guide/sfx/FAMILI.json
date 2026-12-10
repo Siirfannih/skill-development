@@ -1,5 +1,43 @@
 {
   "keterangan": "Famili bunyi untuk sfx_vet.py --famili dan sfx_cari.py --famili. Rentang = karakter yang terukur di video referensi (earshot timeline pada stem demucs no_vocals), dilebarkan untuk variasi; bukan target. Penjelasan dan bukti: FAMILI.md.",
+  "gaya": {
+    "keterangan": "Karakter bunyi (indera, bukan penolak). katalog_sfx.py mengukur tiap berkas (kolom `sifat`) lalu memberi satu tag `gaya` dengan urutan cek terang_tajam, kasar, sinematik, lalu editorial_halus. Angka = titik awal dari bunyi yang dikeluhkan di R15 (cymbal ring, riser tinggi, whoosh udara kasar) dibanding bunyi pustaka yang lolos (Woosh, pop up, Enter). `gaya` per famili di bawah = karakter yang umumnya dicari untuk famili itu. Prinsipnya: references/audio-editor.md 'Pilih bunyi dari sifatnya'.",
+    "terang_tajam": {
+      "deskripsi": "nging/desis: energi di atas 6 kHz dominan dan bertahan (cymbal ring, laser ting, scan desis). Di video editorial bertutur terdengar menusuk, terutama di speaker HP",
+      "tinggi_6k_min": 0.3,
+      "aktif_min_ms": 100
+    },
+    "kasar": {
+      "deskripsi": "whoosh udara dengan serangan mendadak (desis meledak, bukan mengembang); famili air di referensi memakai serangan >= 150 ms",
+      "kelas": [
+        "whoosh",
+        "whoosh_pendek"
+      ],
+      "serangan_maks_ms": 150
+    },
+    "sinematik": {
+      "deskripsi": "riser/swell yang naik pelan atau boom/sub panjang: aksen besar trailer; di editorial dipakai jarang, di titik puncak cerita",
+      "serangan_min_ms": 400,
+      "aktif_min_ms_bila_sub": 1500,
+      "pusat_maks_hz_bila_sub": 250
+    },
+    "editorial_halus": {
+      "deskripsi": "low-mid, serangan tidak mendadak, tidak berdering tinggi: tap, klik lembut, pop, kertas, whoosh mekanis lembut"
+    }
+  },
+  "larangan": {
+    "keterangan": "Daftar larangan pemilik yang dibaca mesin (sumber manusia: SFXIRFAN.md 'Dilarang'). Berkas tetap ada di pustaka, tidak dipakai. Cocok bila nama berkas (tanpa ekstensi, huruf kecil) sama, atau asal berkas katalog (kolom asal.pustaka) menunjuk berkas ini. turunkan_cue.py tidak memilihnya; --periksa memberi PERINGATAN.",
+    "berkas": [
+      {
+        "nama": "Wooshcameramovementtransisi.mp3",
+        "alasan": "serangan mendadak +16 dB dalam 50 ms setelah pra-gulung 0,9 dtk, ekor 1,9 dtk; dipotong di tengah terdengar kering dan kasar"
+      },
+      {
+        "nama": "scaningfast.mp3",
+        "alasan": "desis: 61 % energi di atas 10 kHz"
+      }
+    ]
+  },
   "famili": {
     "air": {
       "nama": "Air & Whip Motion",
@@ -20,7 +58,8 @@
         "swoosh"
       ],
       "kenyset_regex": "whoosh|swoosh|swish|woosh|spin",
-      "pilar": "transisi"
+      "pilar": "transisi",
+      "gaya": "editorial_halus"
     },
     "riser": {
       "nama": "Riser & Reverse Swell",
@@ -38,7 +77,8 @@
         "transition",
         "cinematic"
       ],
-      "pilar": "aksen"
+      "pilar": "aksen",
+      "gaya": "sinematik"
     },
     "impact": {
       "nama": "Low Impact & Drop",
@@ -57,7 +97,8 @@
         "boom",
         "impact"
       ],
-      "pilar": "transisi/aksen"
+      "pilar": "transisi/aksen",
+      "gaya": "sinematik"
     },
     "stab": {
       "nama": "Tonal Stab & Accent Note",
@@ -74,7 +115,8 @@
       "mixkit": [
         "cinematic"
       ],
-      "pilar": "aksen"
+      "pilar": "aksen",
+      "gaya": "editorial_halus"
     },
     "ui": {
       "nama": "Digital UI Pop & Tap",
@@ -93,7 +135,8 @@
         "click"
       ],
       "kenyset_regex": "pop|bubble|plop|notif|message|mensaje|ping|bloop|button|confirm|tap|success|acceptation|erreur|game-start|shine|appearance|bright|ui-sound|ui_sci|ui-pop|ui-interface|text-sound|interface-digital|handy|tiktok|marimba",
-      "pilar": "tick"
+      "pilar": "tick",
+      "gaya": "editorial_halus"
     },
     "mekanik": {
       "nama": "Click, Key & Shutter",
@@ -115,7 +158,8 @@
         "click"
       ],
       "kenyset_regex": "mouse-click|ipad_click|app click|computer-mouse|keyboard|typing",
-      "pilar": "tick"
+      "pilar": "tick",
+      "gaya": "editorial_halus"
     },
     "glitch": {
       "nama": "Digital Glitch & Data Stutter",
@@ -133,7 +177,8 @@
         "glitch"
       ],
       "kenyset_regex": "glitch|sci-fi|processing",
-      "pilar": "transisi"
+      "pilar": "transisi",
+      "gaya": "editorial_halus"
     },
     "taktil": {
       "nama": "Tactile Paper & Object Foley",
@@ -153,7 +198,8 @@
         "paper"
       ],
       "kenyset_regex": "flipcard|paper",
-      "pilar": "taktil"
+      "pilar": "taktil",
+      "gaya": "editorial_halus"
     },
     "ruang": {
       "nama": "Room Tone & Analog Bed",
@@ -169,7 +215,8 @@
         "warm analog tape hiss"
       ],
       "mixkit": [],
-      "pilar": "bed"
+      "pilar": "bed",
+      "gaya": "editorial_halus"
     }
   }
 }

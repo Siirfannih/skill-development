@@ -36,6 +36,15 @@ Aturan praktis:
   dipertahankan), dan keadaannya sama dengan sebelum dan sesudahnya: bidang yang miring sejak awal tetap miring dengan
   sudut yang sama, tidak berubah sudut di tengah gerak "turun". Contoh gagal: pembuka R15 Tuntunly 3,84-5,6 dtk,
   timeline CapCut dimiringkan dengan trek terangkat; yang diminta cukup kamera geser + zoom, UI tetap datar.
+- **Jeda baca boleh, kamera tetap hidup.** Di antara dua gerak, penonton sering butuh setengah detik untuk membaca
+  panel yang baru didatangi. Jeda itu sah; yang patah adalah kamera yang MATI: gerak besar berhenti mendadak, bingkai
+  beku total (hanya kursor kecil bergerak), lalu gerak berikutnya mulai dari nol. Penonton membacanya sebagai render
+  tersendat, bukan napas. Editor menjaga jeda tetap hidup dengan dua cara: ease-out gerak pertama mendarat ke drift
+  kecil (1-3 %, C19), bukan ke nol, dan drift itu berlanjut sampai gerak berikutnya mengambil alih dengan ease-in yang
+  menyambung; atau dua gerak dijadikan satu kurva yang melambat di panel lalu jalan lagi (zoom out → pan ke panel →
+  push in ke timeline sebagai satu napas). Contoh gagal: pembuka R15 Tuntunly, kamera berhenti total 1,42-1,79 dtk
+  (beda frame < 1 level luma) di antara zoom out dan pan, lalu lagi 2,21-2,46 dtk. `scripts/gerbang/jeda_mati.py`
+  menunjukkan rentang seperti itu dari MP4 (indera); bila beku itu memang beat, tulis di peta beat `tahan` beralasan.
 - **Tahan perlu alasan.** Frame yang sama lebih dari 2 dtk tanpa alasan di `tahan` peta beat
   (`references/peta-beat.md`) adalah titik bosan. `scripts/gerbang/frame_statis.py` mengukurnya dari MP4 dan memberi
   saran gerak per rentang.
@@ -112,6 +121,7 @@ Kamera dinilai dari video, bukan dari kode:
 
 - Tonton render-nya, lalu buat strip 10 fps untuk melihat parallax dan rack focus frame demi frame.
 - `scripts/gerbang/frame_statis.py <mp4>`: rentang frame yang sama lebih dari 2 dtk, plus saran gerak per rentang.
+- `scripts/gerbang/jeda_mati.py <mp4>`: kamera berhenti total 0,15-1 dtk di antara dua gerak (jeda mati di tengah gerak).
 - `scripts/gerbang/keterbacaan_hp.py <mp4>`: ukuran teks di skala HP. Push-in sering menjadi jawabannya.
 - Angka alat ukur dilampirkan ke penyerahan. Yang memutuskan tetap editor yang sudah menonton dan mendengar
   (`scripts/gerbang/serah_gate.py`).

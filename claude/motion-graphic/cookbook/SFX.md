@@ -35,7 +35,7 @@ Kebutuhan bunyi tiap pola ditulis sebagai **famili** (karakter), bukan nama file
 ## `ui` · Digital UI Pop & Tap
 
 - **Karakter:** soft clean digital user interface pop or tap
-- **SFXIrfan:** `Kinetictypography(gunakansecaraacak).mp3`, `Variasitransisiataucut.mp3`, `pop up.mp3`, `Notif.mp3`, `Popup user interface : AI.mp3`, `ResponAI:AIpopup.mp3`, `ES_User Interface, Click, Pops, Glass, UI, Pops`, `ES_User Interface, Click, UI Buttons, Confirm, Menu`, `ES_User Interface, Alert, Notification, Message, Text`, `ES_User Interface, Click, Button, Double Click, Fast, Phone Tap`
+- **SFXIrfan:** `Kinetictypography(gunakansecaraacak).mp3`, `Variasitransisiataucut.mp3`, `pop up.mp3`, `Notif.mp3`, `Popup user interface _ AI.mp3`, `ResponAI_AIpopup.mp3`, `ES_User Interface, Click, Pops, Glass, UI, Pops`, `ES_User Interface, Click, UI Buttons, Confirm, Menu`, `ES_User Interface, Alert, Notification, Message, Text`, `ES_User Interface, Click, Button, Double Click, Fast, Phone Tap`
 - **Epidemic lokal (PAKAI):** tidak ada; Kenyset: nama file cocok `pop|bubble|plop|notif|message|mensaje|ping|bloop|button|confirm|tap|success|acceptation|erreur|game-start|shine|appearance|bright|ui-sound|ui_sci|ui-pop|ui-interface|text-sound|interface-digital|handy|tiktok|marimba`
 - **Cari:** `python3 scripts/audio/sfx_cari.py --famili ui --out projects/<proyek>/sfx/kandidat` (kata kunci: "soft ui pop", "interface tap soft")
 
@@ -49,7 +49,7 @@ Kebutuhan bunyi tiap pola ditulis sebagai **famili** (karakter), bukan nama file
 ## `glitch` · Digital Glitch & Data Stutter
 
 - **Karakter:** short digital glitch stutter or data blip for a hard cut
-- **SFXIrfan:** `Pergantianfoto:gambarpertama.mp3`, `Katapertama.mp3`, `Cut.mp3`, `Scanning dan gerak kurva.mp3`, `ES_User Interface, Glitch, Glitch Databend 04`, `ES_Scifi, Computer, Short Beeps, Glitch 02`
+- **SFXIrfan:** `Pergantianfoto_gambarpertama.mp3`, `Katapertama.mp3`, `Cut.mp3`, `Scanning dan gerak kurva.mp3`, `ES_User Interface, Glitch, Glitch Databend 04`, `ES_Scifi, Computer, Short Beeps, Glitch 02`
 - **Epidemic lokal (PAKAI):** tidak ada; Kenyset: nama file cocok `glitch|sci-fi|processing`
 - **Cari:** `python3 scripts/audio/sfx_cari.py --famili glitch --out projects/<proyek>/sfx/kandidat` (kata kunci: "short digital glitch", "data glitch transition")
 

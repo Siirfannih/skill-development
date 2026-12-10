@@ -87,8 +87,11 @@ FORBIDDEN_SFX = [
     ("sinus sintetis", re.compile(_B + r"(?:sine(?:[ _-]*wave)?|sinus)" + _E, re.I)),
     ("rope-creak", re.compile(_B + r"rope[ _-]*creak" + _E, re.I)),
     ("bank sintetis", re.compile(_B + r"sfx[ _-]*render" + _E, re.I)),
-    # whoosh kasar di ~/sfx/SFXIrfan (katalog SFXIRFAN.md §Dilarang): serangan mendadak / desis > 10 kHz
-    ("whoosh kasar", re.compile(_B + r"(?:wooshcameramovementtransisi|scaningfast)" + _E, re.I)),
+    # whoosh kasar di pustaka SFXIrfan (Asset/musik; daftar larangan guide/sfx/FAMILI.json `larangan`): serangan mendadak / desis > 10 kHz
+    ("whoosh kasar", re.compile(_B + r"(?:" + "|".join(
+        re.escape(os.path.splitext(x["nama"])[0]) for x in json.load(open(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "guide", "sfx", "FAMILI.json"), encoding="utf-8"))
+        .get("larangan", {}).get("berkas", [])) + r")" + _E, re.I)),
 ]
 
 

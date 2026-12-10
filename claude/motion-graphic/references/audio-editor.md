@@ -76,6 +76,40 @@ Bagian ini cara pandang, bukan ambang. Angka di dalamnya adalah titik awal dari 
 
 Bentuk dan durasi fade ekor tidak bisa dibaca dari campuran (ekor dan kepala bertumpuk, demucs menyisakan perkusi musik), jadi 10/30 ms dan −12 dB adalah ASUMSI dari arahan pemilik (review R14); dengarkan dan timpa per pasangan.
 
+## 2c. Pilih bunyi dari sifatnya, bukan dari nama berkasnya
+
+Nama berkas adalah kata, bukan bunyi. "glass", "whoosh", "swell" di nama tidak menjamin bunyinya cocok untuk video
+editorial bertutur. Editor memilih dari **sifat** yang terdengar: di mana energinya (low-mid yang hangat atau desis di
+atas 6 kHz), bagaimana ia masuk (mengembang atau meledak), berapa lama ia berdering. Di video seperti Tuntunly (VO
+dekat, speaker HP, UI dan kartu), bunyi yang terasa profesional umumnya halus: tap, klik lembut, pop, kertas, whoosh
+mekanis low-mid. Bunyi sinematik (riser cymbal, boom, whoosh besar) dipakai jarang, di puncak cerita.
+
+Contoh R15: "swell" di 2,0 dan 3,46 dtk memakai riser cymbal terbalik (50 % energi di atas 6 kHz, berdering) dan
+terdengar sebagai nging di pembuka; berkas `cymbal.wav` dan `c-pb-ev-004.wav` sama isinya. Dinding fisheye 69-76 dtk
+memutar 2-3 berkas berulang di bawah VO; yang dibutuhkan satu low swoosh saat dinding masuk, lalu VO dan BGM.
+
+Alat sebagai indera:
+- `katalog_sfx.py` mengukur `sifat` (pusat spektrum, porsi > 6 kHz, serangan, lama terdengar) dan memberi tag `gaya`
+  (`editorial_halus`, `terang_tajam`, `kasar`, `sinematik`; definisi dan titik awal angka di `guide/sfx/FAMILI.json`
+  `gaya`). `turunkan_cue.py --gaya editorial_halus` mendahulukan berkas bergaya itu; `--periksa --gaya ...` mencetak
+  PERINGATAN untuk cue bergaya lain. Tag ini bukan vonis: dengar dulu, lalu putuskan.
+- Larangan pemilik dibaca mesin dari `FAMILI.json` `larangan` (sumber manusia: `guide/sfx/SFXIRFAN.md` Dilarang);
+  berkas itu tidak dipilih `turunkan_cue.py`, di katalog ditandai `dilarang`.
+- Pustaka kurasi lebih dulu. SFXIrfan ikut repo di `Asset/musik`; Kenyset/Epidemic lewat env `MG_SFX_PUSTAKA`
+  (`scripts/audio/pustaka_sfx.py status`). Katalog proyek mencatat `asal` tiap berkas (pustaka, turunan, proyek);
+  berkas yang tidak terlacak ke pustaka dicetak PERINGATAN KERAS. R15: 0 dari 72 berkas katalog ber-md5 pustaka;
+  43 ternyata turunan SFXIrfan/Kenyset/Epidemic (isi cocok), 29 tidak terlacak.
+- **Katalog berisi bunyi sumber, bukan potongan per-cue.** Fade/ease yang dipanggang ke berkas (karena mixer belum punya
+  otomasi gain) dibuat untuk satu gerak. Begitu potongan itu masuk katalog, pemilih memakainya lagi di gerak lain dengan
+  fade yang salah. R15: 27 potongan pembuka `c-pb-ev-*.wav` menutup 84 dari 163 cue. Potongan bernama id cue
+  (atau sidecar `{"olahan": true, "cue": ...}`) ditandai `olahan`; `turunkan_cue.py` tidak memilihnya dan `--periksa`
+  menolak potongan yang dipakai cue selain pemiliknya (batas integritas).
+
+**Banyak yang muncul, sedikit bunyi.** Meteran per detik bisa lolos padahal puluhan kartu muncul (R15 38-41 dtk: grid
+produksi, 5 cue). `gerak_sfx.py` juga menghitung kemunculan lokal per objek dan mencetak rasio kemunculan : cue di
+rentang RAPAT. Kartu yang muncul beruntun cocok diberi pop/pluk beruntun pelan yang mengikuti kemunculannya
+(`events_klip.py --beruntun <id klip>` untuk klip pra-render); permukaan yang bergeser (pan, dinding) cukup satu bunyi.
+
 ## 3. Alur kerja
 
 ```
@@ -122,6 +156,7 @@ timeline engine ──► events.json ──► turunkan_cue.py ──► cues.j
 | G4 menonjol | kekuatan onset non-vokal di cut keras vs p70 titik acak | ≥ acak + 20 poin (≥ 50 %) | satu hit tegas, kosongkan bunyi lain di sekitarnya |
 | G5 yatim/spam | bunyi SFX tanpa event; bunyi kedua per event; kepadatan per segmen (informasi) | yatim ≤ 5 %, lapis berlebih 0 | hapus bunyi yatim atau tambah event-nya di timeline; bagian padat: dengar sambungannya (§2b) |
 | gerak_sfx | detik render yang bergerak (piksel berubah, persentil 60 per detik) tanpa satu cue pun | 0 detik, kecuali tertulis di peta_beat `sunyi` beralasan | `events_klip.py` untuk klip pra-render, atau tulis `sunyi` bila disengaja |
+| gerak_sfx onset | kemunculan lokal per objek (petak diam lalu isinya berganti) per detik; rasio kemunculan : cue di rentang RAPAT (≥ 30/dtk) | informasi (tidak mengubah putusan) | kartu beruntun: `events_klip.py --beruntun`; permukaan bergeser: satu bunyi cukup |
 | sambung_sfx | pasangan bunyi bertumpuk: pita ekor/kepala, tumpang, fade yang dipakai; deret seragam (posisi & level sama) | 0 tabrakan (pita sama, tumpang ≥ 30 ms, tanpa fade) | biarkan mixer menyambung atau tulis `sambung` di cue; selang level/pan |
 | G6 ducking | di pita 300–2500 Hz (pita duck): duck > 3 dB vs kata aktif; musik pulih di tiap jeda ≥ 300 ms | duck ≤ kata aktif + 10 poin; pulih ≥ 4 dB dalam 400 ms | release ≤ 250 ms; stop-down yang disengaja dicatat sebagai keputusan |
 | G7 sub & badan | 20–60 / 60–150 Hz relatif total | total & jeda ≥ ref − 3 dB, saat kata ≤ ref + 2 dB | cabut low-shelf/HPF global |
@@ -130,7 +165,7 @@ timeline engine ──► events.json ──► turunkan_cue.py ──► cues.j
 | G10 busur BGM | kontur energi BGM (median per bar 2,5 dtk, rata-rata makro 8 dtk) dibandingkan dengan kontur ref yang dilengkungkan ke engsel; porsi gerak makro; rentang makro p90−p10; build ke engsel. Novelty spektral di batas babak/engsel dicetak sebagai angka saja | korelasi bentuk, porsi makro, rentang, dan build ≥ nilai terendah di antara ref utama dan ref segenre (Dgq7 + rel/edl/alb: ≥ 0,25 / ≥ 0,47 / ≥ 3,7 dB / ≥ 2,2 dB) | susun lagu/lapisan yang memuncak di engsel lalu mereda; kurangi lompatan level per blok |
 
 Angka kepadatan yang tidak bisa dibaca dari stem (2 bunyi/100 ms, berkas sama dalam 1 dtk, whoosh per detik) dicetak `turunkan_cue.py` sebagai PERINGATAN; batas fisik berkas sama di frame sama ditolak.
-`python ../scripts/gerbang/gerak_sfx.py final.mp4 --cues cues.json [--peta-beat peta_beat.json] --json ukur_gerak_sfx.json` dan `python ../scripts/gerbang/sambung_sfx.py cues.json --log-sambung sambung.json --json ukur_sambung_sfx.json` menulis lampiran `ukur_*.json` untuk serah_gate (dilampirkan, tidak memblokir). Ambang "event tampak di render" di G1 masih kalibrasi implementer dan menunggu keputusan.
+`python ../scripts/gerbang/gerak_sfx.py final.mp4 --cues cues.json [--peta-beat peta_beat.json] --json ukur_gerak_sfx.json` dan `python ../scripts/gerbang/sambung_sfx.py cues.json --log-sambung sambung.json --json ukur_sambung_sfx.json` menulis lampiran `ukur_*.json` untuk serah_gate (dilampirkan, tidak memblokir). Visual: `python ../scripts/gerbang/jeda_mati.py final.mp4 --json ukur_jeda_mati.json` (kamera beku di tengah gerak, `kamera.md` §1). Ambang "event tampak di render" di G1 masih kalibrasi implementer dan menunggu keputusan.
 
 Hasil pada R13 (diuji ulang oleh `../scripts/tests/test_audio_v3.py` kelas `NegatifR13`): di luar target di G1, G2, G3, G5, G6, G7, G8, dan G9; G4 dalam target. G4 terbukti bisa di luar target pada kasus sintetis cut tanpa hit di atas bed padat (`../scripts/tests/test_audio_temuan_a.py` kelas `F004G4Negatif`).
 

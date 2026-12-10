@@ -139,7 +139,7 @@ alias: []
   - Gerak: `scale` 1→2 `CURVE.heavy` 12–16 f dengan pivot di dock; glow lingkaran `filter: blur(40px)` membesar 8–10 f lalu meluruh `CURVE.leave`.
   - Ruang: datar.
   - Blur & blend: `<CameraMotionBlur shutterAngle={200} samples={16}>` pada zoom; glow `mixBlendMode: "screen"`.
-- **SFX:** famili `air`, `mekanik`, `ui` · `Woosh.mp3` di zoom; `ResponAI:AIpopup.mp3` bila jawaban AI muncul; ketik `Keyboardtyping.mp3` hanya bila teks benar-benar diketik di UI.
+- **SFX:** famili `air`, `mekanik`, `ui` · `Woosh.mp3` di zoom; `ResponAI_AIpopup.mp3` bila jawaban AI muncul; ketik `Keyboardtyping.mp3` hanya bila teks benar-benar diketik di UI.
 - **Pakai bila:** UI atau dock asli yang bersih dan satu tindakan jelas. · **Jangan pakai bila:** UI padat tanpa elemen yang bisa jadi target zoom.
 - **Remix (anti-jiplak):**
   1. Aplikasi Jadisatu → pertahankan zoom ke satu elemen · ganti wallpaper dan dock menjadi dashboard produk asli.

@@ -153,6 +153,14 @@ if [ -n "$D" ]; then ok "pisah stem: demucs"; catat "Pisah stem musik" "siap" "\
 elif pc_punya m:demucs; then ok "pisah stem: tidak ada di mesin ini; demucs siap di $PC_HOST"; catat "Pisah stem musik" "siap ($PC_HOST)" "\`ssh $PC_HOST '$PC_PY -m demucs …'\`"
 else note "demucs tidak terpasang (pasang saat tugas audio)"; catat "Pisah stem musik" "belum" "pip install demucs"; fi
 command -v tesseract >/dev/null && { ok "baca teks di frame: tesseract"; catat "Baca teks di frame (OCR)" "siap" "\`tesseract\`, \`scripts/juri/teks_cek.py\`"; } || { note "tesseract tidak terpasang (sudo apt install tesseract-ocr)"; catat "Baca teks di frame (OCR)" "belum" "pasang tesseract-ocr"; }
+# Pustaka SFX kurasi: SFXIrfan ikut repo (Asset/musik, md5 di guide/sfx/pustaka.md5.json); Kenyset/Epidemic opsional lewat
+# MG_SFX_PUSTAKA. Katalog proyek yang tidak terlacak ke pustaka dicetak PERINGATAN KERAS oleh katalog_sfx.py.
+PS_OUT="$(python3 "$REPO/claude/motion-graphic/scripts/audio/pustaka_sfx.py" status 2>&1)"; PS_RC=$?
+PS_RING="$(echo "$PS_OUT" | grep -E 'berkas audio|md5 cocok|TIDAK ADA' | sed 's/^ *//' | tr '\n' ';' | sed 's/;$//')"
+if [ "$PS_RC" = 0 ]; then ok "pustaka SFX kurasi: $PS_RING"
+  catat "Pustaka SFX kurasi" "siap" "\`python3 claude/motion-graphic/scripts/audio/pustaka_sfx.py status\`; tambahan: MG_SFX_PUSTAKA=<folder>[:<folder>]"
+else note "pustaka SFX kurasi kosong, hilang, atau md5 beda: $PS_RING (git pull untuk Asset/musik; pustaka tambahan lewat MG_SFX_PUSTAKA)"
+  catat "Pustaka SFX kurasi" "KURANG" "git pull (Asset/musik) lalu \`pustaka_sfx.py status\`"; fi
 FL="${FONTS_LOKAL:-$HOME/fonts-lokal}"
 [ -d "$FL" ] && ok "font lokal berlisensi ada ($FL)" || note "folder font lokal ($FL; atur FONTS_LOKAL) tidak ada: font berlisensi diganti padanan (fonts/README.md §B)"
 
@@ -205,7 +213,7 @@ if [ "$pc" = 1 ]; then
              scripts/gerbang/frame_statis.py scripts/gerbang/keterbacaan_hp.py scripts/audio/turunkan_cue.py scripts/audio/mix_cues.py \
              scripts/audio/katalog_sfx.py scripts/roughcut/roughcut.py pustaka/indeks.py alat/ekspor/ke_otio.py alat/ekspor/ke_capcut.py \
              alat/ekspor/ke_ae_jsx.py alat/ekspor/cek_pratinjau.py scripts/gerbang/gerak_sfx.py scripts/gerbang/sambung_sfx.py \
-             adaptor/hyperframes/events_klip.py; do
+             adaptor/hyperframes/events_klip.py scripts/gerbang/jeda_mati.py scripts/audio/pustaka_sfx.py; do
       if pcsh "test -f $PC_REPO/claude/motion-graphic/$f"; then ok "server: $f"; catat "$f di server" "siap" "\`$(pcjalan $f)\`"
       else bad "server: $f tidak ada. PASANG DULU: ssh $PC_HOST 'cd $PC_REPO && git pull' (atau pcrun --sync <worktree>/claude/motion-graphic)"; catat "$f di server" "KURANG" "git pull di $PC_REPO atau pcrun --sync"; fi
     done
