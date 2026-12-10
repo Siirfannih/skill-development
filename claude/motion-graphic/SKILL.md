@@ -23,7 +23,7 @@ Kamu tidak melihat video kecuali lewat frame dan tidak mendengar kecuali lewat a
 
 ## Meteran editor (bukan gerbang)
 
-Alat ukur membaca MP4/WAV final dan mengembalikan angka, supaya keputusanmu terukur: kerangka `scripts/gerbang/` (termasuk `frame_statis.py` untuk frame diam), `scripts/audio/turunkan_cue.py` (cue SFX turun dari event, dilarang ditulis tangan) dan `scripts/audio/katalog_sfx.py` (puncak bunyi tiap berkas SFX), `scripts/gerbang/keterbacaan_hp.py` (teks, subtitle, dan UI di skala HP), tabel kelas di `spec/sfx-kelas.json`. Daftar skrip lain hanya di `PETA.md`. Hasil meteran dibaca dengan mata dan telinga; angka merah dibereskan atau diberi alasan tertulis. FPS dan sample rate selalu dibaca dari media, tidak ditulis tetap.
+Alat ukur membaca MP4/WAV final dan mengembalikan angka, supaya keputusanmu terukur: kerangka `scripts/gerbang/` (termasuk `frame_statis.py` untuk frame diam dan `kedip.py` untuk flash/dip 1-2 frame di seluruh video), `scripts/audio/turunkan_cue.py` (cue SFX turun dari event, dilarang ditulis tangan) dan `scripts/audio/katalog_sfx.py` (puncak bunyi tiap berkas SFX), `scripts/gerbang/keterbacaan_hp.py` (teks, subtitle, dan UI di skala HP), tabel kelas di `spec/sfx-kelas.json`. Daftar skrip lain hanya di `PETA.md`. Hasil meteran dibaca dengan mata dan telinga; angka merah dibereskan atau diberi alasan tertulis. FPS dan sample rate selalu dibaca dari media, tidak ditulis tetap.
 
 ## Arsitektur tiga lapis
 
