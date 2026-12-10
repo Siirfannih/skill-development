@@ -141,6 +141,14 @@ class KatalogAsal(unittest.TestCase):
         self.assertTrue(o); self.assertEqual(o["cue"], "c-pb-ev-010")
         self.assertEqual(self.kat["asal_ringkas"]["olahan"], 1)
 
+    def test_derau_sintetis_bukan_turunan_pustaka(self):
+        """selubung meluruh saja tidak cukup: derau pendek tidak boleh 'cocok' ke scaningfast/whoosh pustaka."""
+        import numpy as np, soundfile as sf, pustaka_sfx as ps
+        rng = np.random.default_rng(7); n = int(0.25 * 48000)
+        x = rng.standard_normal(n) * np.exp(-np.arange(n) / (0.04 * 48000)) * 0.5
+        p = os.path.join(self.tmp, "derau.wav"); sf.write(p, x, 48000)
+        self.assertIsNone(ps.Indeks([PUSTAKA_REPO]).cocok_isi(p)[0])
+
     def test_larangan_dan_gaya(self):
         w = self.kat["berkas"]["Wooshcameramovementtransisi.mp3"]
         self.assertIn("Wooshcameramovementtransisi", w.get("dilarang", ""))

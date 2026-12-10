@@ -41,8 +41,9 @@ EKST = (".wav", ".flac", ".mp3", ".ogg", ".m4a", ".aif", ".aiff")
 # id cue turunkan_cue = "c-" + id event (ev-001, pb-ev-010, klip-003) [+ "-" + bagian]; berkas bernama id cue = potongan per-cue
 RE_OLAHAN = re.compile(r"^c-(?:[a-z0-9]+-)*(?:ev|klip)-\d+(?:-[a-z_]+)?$", re.I)
 SIDIK_SR, SIDIK_HOP, SIDIK_N = 16000, 160, 512
-PITA_SIDIK = ((20, 400), (400, 3000), (3000, 8000))
+PITA_SIDIK = ((20, 150), (150, 400), (400, 1000), (1000, 3000), (3000, 6000), (6000, 8000))
 SIDIK_MIN_FRAME, SIDIK_COCOK, SIDIK_MAKS_DTK = 6, 0.95, 30.0
+SIDIK_BALANS_DB = 4.0  # beda keseimbangan antar-pita (dB rms) maksimal pada posisi cocok: salinan/potongan/fade ~0-2 dB
 
 
 def akar(env=None, repo=None):
@@ -167,7 +168,7 @@ def _baca(path, sr=SIDIK_SR, maks=None):
 
 
 def sidik(x, sr=SIDIK_SR):
-    """-> matriks (3, n_frame) energi dB per pita (lantai -80 dB relatif puncak berkas)."""
+    """-> matriks (n_pita, n_frame) energi dB per pita (lantai -80 dB relatif puncak berkas)."""
     import numpy as np
     if len(x) < SIDIK_N:
         x = np.pad(x, (0, SIDIK_N - len(x)))
@@ -188,8 +189,18 @@ def bagian_aktif(S, turun=30.0):
     return S[:, i[0]:i[-1] + 1] if len(i) else S
 
 
+def beda_balans(q, seg):
+    """rms (dB) beda keseimbangan antar-pita q vs seg setelah selisih level per frame dibuang (gain/fade tidak dihitung)."""
+    import numpy as np
+    d = q - seg
+    d = d - d.mean(axis=0, keepdims=True)
+    return float(np.sqrt((d ** 2).mean()))
+
+
 def skor_cocok(q, ref):
-    """NCC geser (rata-rata 3 pita) potongan q di dalam ref -> (skor terbaik, geser frame). q lebih pendek dari ref."""
+    """NCC geser (rata-rata pita) potongan q di dalam ref -> (skor, geser frame) terbaik yang keseimbangan spektrumnya juga
+    sama (beda_balans <= SIDIK_BALANS_DB). Selubung saja tidak cukup: semua bunyi yang meluruh berkorelasi tinggi.
+    Tidak ada posisi yang lolos keduanya -> skor dibatasi di bawah SIDIK_COCOK. q lebih pendek dari ref."""
     import numpy as np
     m, n = q.shape[1], ref.shape[1]
     if m < SIDIK_MIN_FRAME or n < m:
@@ -204,8 +215,12 @@ def skor_cocok(q, ref):
         sd = np.sqrt(np.maximum(s2 - s * s / m, 1e-12))
         skor += np.where(sa > 1e-6, c / (sd * sa + 1e-12), 0.0)
     skor /= q.shape[0]
+    calon = [int(k) for k in np.argsort(-skor)[:8] if skor[k] >= SIDIK_COCOK]
+    for k in calon:
+        if beda_balans(q, ref[:, k:k + m]) <= SIDIK_BALANS_DB:
+            return float(skor[k]), k
     k = int(np.argmax(skor))
-    return float(skor[k]), k
+    return (min(float(skor[k]), SIDIK_COCOK - 0.001) if calon else float(skor[k])), k
 
 
 class Indeks:

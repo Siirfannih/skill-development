@@ -98,7 +98,7 @@ Alat sebagai indera:
 - Pustaka kurasi lebih dulu. SFXIrfan ikut repo di `Asset/musik`; Kenyset/Epidemic lewat env `MG_SFX_PUSTAKA`
   (`scripts/audio/pustaka_sfx.py status`). Katalog proyek mencatat `asal` tiap berkas (pustaka, turunan, proyek);
   berkas yang tidak terlacak ke pustaka dicetak PERINGATAN KERAS. R15: 0 dari 72 berkas katalog ber-md5 pustaka;
-  43 ternyata turunan SFXIrfan/Kenyset/Epidemic (isi cocok), 29 tidak terlacak.
+  sebagian salinan/potongan pustaka (isi cocok), sisanya tidak terlacak.
 - **Katalog berisi bunyi sumber, bukan potongan per-cue.** Fade/ease yang dipanggang ke berkas (karena mixer belum punya
   otomasi gain) dibuat untuk satu gerak. Begitu potongan itu masuk katalog, pemilih memakainya lagi di gerak lain dengan
   fade yang salah. R15: 27 potongan pembuka `c-pb-ev-*.wav` menutup 84 dari 163 cue. Potongan bernama id cue
