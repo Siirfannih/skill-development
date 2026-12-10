@@ -22,8 +22,18 @@
 - Video untuk brand: palet dan gaya ikon dari brand (token di repo produk). Dari referensi ambil struktur, gerak, dan komposisi; warna, emoji 3D, kaca, atau gradien hanya kalau brief menyebutnya.
 - Cek: `scripts/palette_check.py render.mp4 --max 1` untuk brand satu aksen.
 
+## Three.js: runtime atau register 3D (arahan Irfan 11 Des 2026)
+Dulu tertulis "bukan render three.js mentah". Larangan itu lahir dari satu kegagalan nyata: satu video mencampur motion graphic flat, talking head, dan kartun 3D, sehingga terasa seperti tiga video berbeda yang dijahit. Masalahnya bukan alatnya, melainkan register yang tidak pernah diputuskan. Karena itu larangan diganti arahan: sebelum memakai Three.js, tentukan perannya.
+- **Runtime tak terlihat.** Three.js sebagai tempat menjalankan shader finishing di atas footage atau grafik: LUT, blur latar, lensa, grain, transisi. Penonton tidak melihat "3D"; ia melihat footage yang sama dengan finishing yang lebih rapi. Register visual tidak berubah, jadi peran ini boleh di video apa pun (talking head, MG flat) tanpa keputusan gaya tambahan.
+- **Register/gaya 3D.** Karakter, kartun 3D, objek bermaterial dan berpencahayaan. Ini keputusan gaya tingkat video: diambil di brief, lalu berlaku konsisten dari frame pertama sampai terakhir. Jangan dicampur dengan register lain (MG flat + talking head + kartun 3D) kecuali konsep memang menuntutnya dan Irfan menyetujuinya di brief.
+- **Cara melihat:** jeda frame mana pun lalu tanya "apakah penonton melihat dunia 3D di sini?". Ya = register, butuh keputusan brief. Tidak = runtime.
+- **Kapan register 3D tepat:** maskot/brand yang memang hidup di 3D (Brandgini: semua benda digambar dengan kode, maskot KLIK, `Brandgini/test-produksi/ADDENDUM-3-VISUAL.md`); objek fisik yang butuh cahaya, bayangan, dan parallax nyata (produk diputar, isi benda diurai); karakter yang bergerak di ruang.
+- **Kapan tidak:** talking head editorial (dunia kamera sudah jadi register-nya); penjelas UI (UI asli datar, kamera 2,5D yang bergerak sudah cukup); video yang di brief sudah memilih register flat: satu objek 3D di sana terbaca sebagai aset salah tempel (anti-pola kartu 98 dan 17: aset 3D di proyek 2D).
+- **Contoh gagal nyata:** pencampuran tiga register dalam satu video (alasan larangan lama); uji rekonstruksi 12 Nov kartu 30: objek 3D masih mentah, terlalu bertekstur dan kasar di samping kata flat, karena material dan cahaya belum diselesaikan.
+- **Jebakan teknis:** tone mapping ACES (bawaan banyak contoh) menggeser hex merek dan diam-diam meng-grade footage. Bawaan kita NoToneMapping, colorspace keluaran dan alpha ditulis eksplisit, waktu dari nomor frame. Rincian: `references/build-engines.md` §4.
+
 ## Kualitas render
-- **Bukan render three.js mentah**. Visual akhir dibangun dengan HTML/CSS/SVG di engine proyek (HyperFrames, Remotion) atau AE; three.js hanya untuk plate 3D yang sudah final (material, cahaya, anti-alias) dan lolos still 100 % berdampingan dengan referensi.
+- Plate 3D (peran register) selesai dulu: material, cahaya, anti-alias. Still 100 % berdampingan dengan referensi sebelum render penuh; mentah di samping grafik yang rapi terbaca sebagai dua kualitas.
 - Still per beat dibandingkan dengan frame referensi setara sebelum render penuh.
 
 ## Cara memutuskan (alasan dari koreksi Irfan; rujukan menimbang, bukan aturan)

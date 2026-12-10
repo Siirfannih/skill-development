@@ -20,6 +20,12 @@ Pasangan sumber sama yang geometrinya BERBEDA (blur-fill di belakang video kecil
 catatan dan tidak dihitung: itu pola komposisi, bukan lapisan duplikat. Pasangan yang memang disengaja dinyatakan
 dengan atribut `data-mg-lapis-ganda="<alasan>"` pada salah satu elemen dan tetap dicetak.
 
+LAPORAN filter pada footage (tidak memengaruhi putusan G11, tidak pernah membuat keluar 1): `filter`/`backdrop-filter` CSS
+(selain `none`) pada <video> atau pembungkus langsungnya, dari style inline atau aturan <style> yang mengenai elemen itu,
+dicetak sebagai `FILTER-FOOTAGE` dengan saran. Alasan dan pengecualian: references/kamera.md §"Footage dan filter CSS".
+Pengecualian: elemen atau pembungkus ber-`data-dof="paksa"` (rig kamera kamera.js: blur DOF pada lapis video yang dipilih
+sadar) dicetak sebagai catatan. Filter yang dipasang lewat JS saat runtime (gsap.to(el, {filter}), kamera.js) tidak terbaca.
+
 Pakai:  python3 adaptor/hyperframes/lint/g11_lapisan_duplikat.py <index.html> [--cek-media] [--json out.json]
 Keluar: 0 DALAM TARGET · 1 DI LUAR TARGET · 2 masukan tidak ada / di luar cakupan (folder, berkas bukan HTML).
 """
@@ -29,6 +35,7 @@ from html.parser import HTMLParser
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts", "gerbang"))
 from _indera_umum import putusan  # noqa: E402  (format keluaran sama dengan alat ukur: UKUR ... + saran)
 
+FILTER_PROP = ("filter", "-webkit-filter", "backdrop-filter", "-webkit-backdrop-filter")
 TURUNAN = ("fish", "fisheye", "blur", "blurred", "lens", "fx", "copy", "dup", "bg", "fill", "glow", "neg")
 GEOM = ("position", "inset", "top", "left", "right", "bottom", "width", "height", "object-fit", "transform-origin")
 
@@ -56,11 +63,12 @@ class Pengurai(HTMLParser):
         if tag == "video" and a.get("src"):
             a["_baris"] = self.getpos()[0]
             a["_induk"] = tuple(x[1] for x in self._tumpuk)
+            a["_pembungkus"] = (self._tumpuk[-1][0], self._tumpuk[-1][2]) if self._tumpuk else None
             self.video.append(a)
         if tag == "style":
             self._dalam_style = True
         if tag not in KOSONG:
-            self._tumpuk.append((tag, f"{tag}#{a.get('id') or ''}.{'.'.join(sorted((a.get('class') or '').split()))}"))
+            self._tumpuk.append((tag, f"{tag}#{a.get('id') or ''}.{'.'.join(sorted((a.get('class') or '').split()))}", a))
 
     def handle_endtag(self, tag):
         if tag == "style":
@@ -87,14 +95,14 @@ def aturan_css(css):
     return out
 
 
-def cocok(sel, el):
+def cocok(sel, el, tag_el="video"):
     """Selektor sederhana: bagian terakhir (compound) dicocokkan ke tag/#id/.kelas elemen."""
     last = sel.split()[-1]
     m = re.fullmatch(r"([a-zA-Z0-9]*)((?:[#.][\w\-]+)*)", last)
     if not m:
         return False
     tag, rest = m.group(1), m.group(2)
-    if tag and tag != "video":
+    if tag and tag != tag_el:
         return False
     kelas = set((el.get("class") or "").split())
     for jenis, nama in re.findall(r"([#.])([\w\-]+)", rest):
@@ -116,6 +124,38 @@ def geometri(el, aturan):
             if k.strip().lower() in GEOM:
                 g[k.strip().lower()] = " ".join(v.split())
     return g
+
+
+def filter_el(el, aturan, tag_el="video"):
+    """Deklarasi filter/backdrop-filter (selain none) yang mengenai elemen: aturan <style> lalu style inline."""
+    f = {}
+    for sels, dek in aturan:
+        if any(cocok(s, el, tag_el) for s in sels):
+            f.update({k: v for k, v in dek.items() if k in FILTER_PROP})
+    for d in (el.get("style") or "").split(";"):
+        if ":" in d:
+            k, v = d.split(":", 1)
+            if k.strip().lower() in FILTER_PROP:
+                f[k.strip().lower()] = " ".join(v.split())
+    return {k: v for k, v in f.items() if v and not v.lower().startswith("none")}
+
+
+def filter_footage(video, aturan):
+    """-> (temuan, dikecualikan): filter CSS pada <video> atau pembungkus langsungnya."""
+    temuan, kecuali = [], []
+    for v in video:
+        target = [("video", v, filter_el(v, aturan))]
+        if v.get("_pembungkus"):
+            tag_p, attr_p = v["_pembungkus"]
+            target.append((f"pembungkus <{tag_p}>", attr_p, filter_el(attr_p, aturan, tag_p)))
+        rig = v.get("data-dof") == "paksa" or bool(v.get("_pembungkus") and v["_pembungkus"][1].get("data-dof") == "paksa")
+        for letak, el, f in target:
+            if not f:
+                continue
+            butir = {"video": v.get("id") or v["src"], "baris": v["_baris"], "letak": letak,
+                     "id": el.get("id") or "", "filter": f}
+            (kecuali if rig else temuan).append(butir)
+    return temuan, kecuali
 
 
 def satu_selektor(a, b, aturan):
@@ -169,7 +209,7 @@ def ukur_html(path, cek_media):
                      "dasar": "nama" if sama_nama else "media identik (ffprobe)", "geometri_sama": sama_geom,
                      "izin": a.get("data-mg-lapis-ganda") or b.get("data-mg-lapis-ganda")}
             (pasangan if sama_geom and not butir["izin"] else catatan).append(butir)
-    return len(vs), pasangan, catatan
+    return len(vs), pasangan, catatan, filter_footage(vs, aturan)
 
 
 def main():
@@ -184,7 +224,7 @@ def main():
         print(f"DI LUAR CAKUPAN: {a.sumber} bukan index.html. Lint G11 ini hanya untuk HyperFrames/HTML; untuk Remotion "
               "periksa lapisan ganda di strip/lembar kontak render (scripts/gerbang/frame_statis.py --strip, bukti tonton serah_gate).")
         sys.exit(2)
-    n, pas, cat = ukur_html(a.sumber, a.cek_media); jenis = "HyperFrames/HTML, lint adaptor"
+    n, pas, cat, (flt, flt_ok) = ukur_html(a.sumber, a.cek_media); jenis = "HyperFrames/HTML, lint adaptor"
     baris = [f"g11_lapisan_duplikat {a.sumber} ({jenis})",
              f"  elemen video terbaca: {n} · pasangan sumber sama + waktu beririsan: {len(pas) + len(cat)}",
              f"  lapisan duplikat (geometri sama, tanpa izin): {len(pas)} (target E §6.4: 0)"]
@@ -196,7 +236,17 @@ def main():
     for x in cat:
         why = f"izin: {x['izin']}" if x["izin"] else "geometri beda (blur-fill/PiP)"
         baris.append(f"    catatan {x['a']} x {x['b']} · {x['src'][0]} · irisan {x['irisan_dtk']} dtk · {why}")
+    baris.append(f"  laporan filter CSS pada footage (tidak memengaruhi putusan): {len(flt)}")
+    for x in flt:
+        isi = "; ".join(f"{k}: {v}" for k, v in x["filter"].items())
+        baris.append(f"    FILTER-FOOTAGE {x['video']} (baris {x['baris']}) · {x['letak']}{' #' + x['id'] if x['id'] and x['letak'] != 'video' else ''} · {isi}")
+    for x in flt_ok:
+        baris.append(f"    catatan filter {x['video']} · {x['letak']} · rig kamera data-dof=\"paksa\" (dipilih sadar)")
     saran = []
+    if flt:
+        saran.append("Filter CSS pada footage (FILTER-FOOTAGE): warna/blur footage diurus di pre-grade FFmpeg atau shader runtime, "
+                     "bukan CSS di <video>; alasannya di references/kamera.md §\"Footage dan filter CSS\". Bila memang dipilih "
+                     "(mis. blur DOF lewat rig), pakai data-dof=\"paksa\" dan periksa di render, bukan di pratinjau.")
     if pas:
         saran.append("Satu footage, satu lapisan. Efek lensa/blur dipasang sebagai perlakuan pada lapisan itu sendiri "
                      "(HyperFrames: npx hyperframes media-treatment) atau diganti gerak kamera yang menggerakkan wajah dan latar "
@@ -204,7 +254,8 @@ def main():
         saran.append("Hapus berkas turunan yang tidak dipakai dari assets/ supaya tidak terpasang lagi (E §3.5: aroll_fish.mp4 148 MB tertinggal).")
         saran.append("Bila tumpukan memang disengaja, tulis alasannya di atribut data-mg-lapis-ganda dan tonton strip 24 fps di sambungannya.")
     sys.exit(putusan("g11_lapisan_duplikat", not pas, baris, saran, a.json,
-                     {"sumber": a.sumber, "elemen_video": n, "duplikat": pas, "catatan": cat}))
+                     {"sumber": a.sumber, "elemen_video": n, "duplikat": pas, "catatan": cat,
+                      "filter_footage": flt, "filter_footage_dikecualikan": flt_ok}))
 
 
 if __name__ == "__main__":

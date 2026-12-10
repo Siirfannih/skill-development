@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import box_blur, find_ffmpeg, project_config, save_json, write_gray_prores  # noqa: E402
+from common import box_blur, find_ffmpeg, project_config, save_json, vision_model, write_gray_prores, write_matte_sidecar  # noqa: E402
 from vision_tools import tool, upright_proxy  # noqa: E402
 
 
@@ -107,6 +107,12 @@ def main():
             print('   frame %d' % n, flush=True)
     for w_ in (wb, wh):
         w_.stdin.close(); w_.wait()
+    model = vision_model('person_track', 'VNGeneratePersonSegmentationRequest (accurate) + VNDetectFaceRectanglesRequest')
+    common_params = {'size': [mw, mh], 'fps': fps, 'frames': n, 'source': os.path.basename(cfg['presenter']),
+                     'guided_filter': {'radius': r, 'eps': eps}, 'body_contrast': [0.42, 0.22], 'body_median_frames': 3}
+    write_matte_sidecar(os.path.join(P, 'matte', 'presenter_body.mov'), model, dict(common_params, kind='body'))
+    write_matte_sidecar(os.path.join(P, 'matte', 'presenter_head.mov'), model,
+                        dict(common_params, kind='head', head_ellipse=[0.98, 1.40, -0.22], head_contrast=[0.35, 0.30], face_smooth_frames=9))
     with open(faces_path, 'w') as fh:
         for f in faces:
             fh.write(json.dumps(f) + '\n')
