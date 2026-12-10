@@ -28,3 +28,7 @@ Pembanding: komposisi Remotion 1920x1080, 24 fps, 48 frame, `WhipPanTransition a
 | tumpang | `{"gaya":"tumpang"}` | 0,9965 | 0,9951 | 0,9949 | 0,9790 | 0,792 = 0,792 | ya |
 
 Frame whip (18–23) SSIM 0,9950–0,9955; frame diam 0,9966. Bukti: `final-v3/.bukti/I5/r2h-transisi-whip/<varian>/` (summary.json, worst.jpg, frames.tsv, log.txt, at/summary.json, events-*.json).
+
+## Versi CLI
+Diff di atas memakai HyperFrames CLI 0.9.99. Versi CLI skill sekarang dipin ke 0.10.31 (`adaptor/hyperframes/VERSI`);
+adaptor ini **belum diuji ulang di 0.10.31**.

@@ -462,7 +462,7 @@
      "path": "pustaka/hyperframes/teks-kinetik-raksasa/index.html",
      "status": "jalan",
      "asal": "native",
-     "pemakaian": "lapis=belakang-subjek; subjek = potongan subjek beralpha (mis. npx hyperframes remove-background / matte roto) yang sejajar 1:1 dengan footage; nilai demo di pustaka/hyperframes/teks-kinetik-raksasa/demo-belakang-subjek.json"
+     "pemakaian": "lapis=belakang-subjek; subjek = potongan subjek beralpha (mis. npx hyperframes@0.10.31 remove-background / matte roto) yang sejajar 1:1 dengan footage; nilai demo di pustaka/hyperframes/teks-kinetik-raksasa/demo-belakang-subjek.json"
     }
    },
    "demo": {
@@ -1034,7 +1034,7 @@
     "log": "pustaka/bukti/r2h-lint/ScaleLadder.json"
    },
    "diff": {
-    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2",
+    "alat": "npx hyperframes@0.9.99 diff, tier T2",
     "asli": "PC ~/work/i5-r2h (Remotion Demo.tsx pabrik)",
     "ssim_mean": 0.9904,
     "ssim_p05": 0.9876,
@@ -2254,7 +2254,7 @@
     "log": "pustaka/bukti/r2h-lint/FlashCut.json"
    },
    "diff": {
-    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2",
+    "alat": "npx hyperframes@0.9.99 diff, tier T2",
     "asli": "PC ~/work/i5-r2h (Remotion FlashCut/InvertFlash)",
     "ssim_mean": 0.9968,
     "ssim_p05": 0.9965,
@@ -2452,7 +2452,7 @@
     "log": "pustaka/bukti/r2h-lint/WhipPanTransition.json"
    },
    "diff": {
-    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2 min-mean 0,95 / p05 0,85 / cell 0,75",
+    "alat": "npx hyperframes@0.9.99 diff, tier T2 min-mean 0,95 / p05 0,85 / cell 0,75",
     "asli": "PC ~/work/i5-r2h (Remotion 4.0.380, PNG bt709)",
     "ssim_mean": 0.9965,
     "ssim_p05": 0.9951,
@@ -4439,7 +4439,7 @@
     "peringatan": 0,
     "log": "pustaka/bukti/r2h-lint/MotionBlurWrapper.json"
    },
-   "catatan": "Tanpa event. Di HyperFrames pakai render --page-motion-blur (lihat spec/kamera-preset.json C03 blur)."
+   "catatan": "Tanpa event. Di HyperFrames pakai atribut data-motion-blur=\"on\" di root komposisi (opsional data-motion-blur-shutter, bawaan 240; -samples, bawaan min 32; -tier auto|filter|capture); render --page-motion-blur hanya menerima off untuk mematikannya (diperiksa di hyperframes@0.10.31). Lihat spec/kamera-preset.json C03 blur."
   },
   {
    "id": "kamera-spatial-anchor",
@@ -5337,7 +5337,7 @@
     "peringatan": 0,
     "log": "pustaka/bukti/r2h-lint/DirectionalBlur.json"
    },
-   "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya --page-motion-blur."
+   "catatan": "Tanpa event: filter pembantu. Sudah terterjemah di dalam transisi-whip (filter SVG); HyperFrames juga punya motion blur halaman lewat atribut data-motion-blur=\"on\" di root komposisi (render --page-motion-blur off hanya mematikannya)."
   },
   {
    "id": "aksen-invert-flash",

@@ -187,7 +187,7 @@
     "log": "pustaka/bukti/r2h-lint/WhipPanTransition.json"
   },
   "diff": {
-    "alat": "npx hyperframes diff (CLI 0.9.99), tier T2 min-mean 0,95 / p05 0,85 / cell 0,75",
+    "alat": "npx hyperframes@0.9.99 diff, tier T2 min-mean 0,95 / p05 0,85 / cell 0,75",
     "asli": "PC ~/work/i5-r2h (Remotion 4.0.380, PNG bt709)",
     "ssim_mean": 0.9965,
     "ssim_p05": 0.9951,

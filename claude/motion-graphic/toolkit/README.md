@@ -4,6 +4,8 @@ Primitif **mekanik** untuk video Remotion dan storyboard HTML. Bukan gaya: tidak
 
 Mulai: `toolkit/mulai.sh <folder-proyek> [remotion|storyboard]` (menyalin kerangka + modul, tidak menimpa berkas yang ada; `--perbarui` menyegarkan modul saja). Tulis hanya yang belum ada.
 
+Flag GL headless (WebGL latar) punya satu sumber: `latar/gl-headless.json`. `remotion_gl` dibaca `starter/remotion.config.ts` (bawaan `angle`); `chromium_args` (ANGLE + SwiftShader) dipakai Chromium/Playwright langsung (`tests/render_latar.py`). Saat render produksi, env `GL` dan profil mesin `tools/bench-render` (`render.sh`, `lego/lapisan.py`) tetap menang. Jangan menulis flag GL sendiri di konfigurasi/skrip skill; rujuk berkas ini.
+
 | Modul | Isi | Pakai bila |
 |---|---|---|
 | `gerak/curves.ts` + `curves.js` | 7 kurva bernama (land, heavy, whip, reveal, leave, wind, drift), `dur`, `exitDur`, `react`, `move`, `arc`, `drift`. `.js` = kembaran ESM, nilai sama (diuji `tests/parity.mjs`). | selalu; jangan menulis easing sendiri (`motion_lint.py` menolaknya) |

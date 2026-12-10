@@ -11,7 +11,9 @@ Pakai:
   approve: simpan frame acuan satu adegan
     python3 baseline_lock.py approve render.mp4 S08 12.0,13.5,15.2 --dir locks --note "D-014"
   check: bandingkan render baru dengan semua adegan terkunci
-    python3 baseline_lock.py check render_baru.mp4 --dir locks [--shift S08=+2.3] [--tol 0.5]
+    python3 baseline_lock.py check render_baru.mp4 --dir locks [--shift S08=+2.3] [--tol 0.5] [--pix-delta 24]
+  uji determinisme ketat (setiap beda nilai piksel dihitung; mis. render --workers 1 vs 4):
+    python3 baseline_lock.py check render_b.mp4 --dir locks --pix-delta 0 --tol 0
   approve-berkas: kunci berkas komponen (md5; path disimpan relatif ke folder induk --dir)
     python3 baseline_lock.py approve-berkas bgm audio/bgm_r14.wav,audio/bgm_r14.json --dir locks --note "D-016 BGM instrumental"
   check: juga memeriksa berkas terkunci (tanpa video: hanya berkas)
@@ -30,7 +32,7 @@ import numpy as np
 from PIL import Image
 
 W, H = 960, 540   # cukup untuk menangkap perubahan layout, ringan untuk disimpan
-PIX_DELTA = 24    # beda nilai piksel (0–255) yang dianggap berubah; di bawah ini = noise encode
+PIX_DELTA = 24    # bawaan --pix-delta: beda nilai piksel (0–255) yang dianggap berubah; di bawah ini = noise encode
 
 
 def grab(video, t, out):
@@ -139,12 +141,12 @@ def check(a):
                 out = os.path.join(tmp, "now.png")
                 grab(a.video, t, out)
                 base, cur = load(os.path.join(a.dir, fr["file"])), load(out)
-                changed = float((np.abs(base - cur) > PIX_DELTA).mean() * 100)
+                changed = float((np.abs(base - cur) > a.pix_delta).mean() * 100)
                 worst = max(worst, changed)
                 if changed > a.tol:
                     failed.append((scene, t, changed))
             status = "PASS" if worst <= a.tol else "FAIL"
-            print(f"{status} {scene}: perubahan terbesar {worst:.2f}% piksel (batas {a.tol}%)")
+            print(f"{status} {scene}: perubahan terbesar {worst:.2f}% piksel (batas {a.tol}%, beda piksel > {a.pix_delta})")
     if a.json:
         json.dump({"adegan": [{"adegan": s_, "t": t, "persen": c} for s_, t, c in failed], "berkas": berkas, "berubah": bad_berkas},
                   open(a.json, "w"), indent=1, ensure_ascii=False)
@@ -184,6 +186,8 @@ def main(argv=None):
     s.add_argument("--dir", default="locks"); s.add_argument("--note", required=True)
     s = sub.add_parser("check"); s.add_argument("video", nargs="?"); s.add_argument("--dir", default="locks")
     s.add_argument("--shift", action="append"); s.add_argument("--tol", type=float, default=0.5); s.add_argument("--json")
+    s.add_argument("--pix-delta", type=int, default=PIX_DELTA,
+                   help=f"beda nilai piksel (0-255) yang dihitung berubah; bawaan {PIX_DELTA} (abaikan noise encode), 0 = ketat")
     s = sub.add_parser("unlock"); s.add_argument("scene"); s.add_argument("--dir", default="locks"); s.add_argument("--note", required=True)
     a = p.parse_args(argv)
     {"approve": approve, "approve-berkas": approve_berkas, "check": check, "unlock": unlock}[a.cmd](a)

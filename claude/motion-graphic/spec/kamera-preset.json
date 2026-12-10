@@ -116,7 +116,7 @@
           2,
           3
         ],
-        "catatan": "blur hanya 2-3 frame terakhir; di HyperFrames lewat motion blur halaman (render --page-motion-blur), bukan filter CSS pada footage"
+        "catatan": "blur hanya 2-3 frame terakhir; di HyperFrames lewat motion blur halaman: atribut data-motion-blur=\"on\" di root komposisi (shutter bawaan 240, sampel min 32, tier auto|filter|capture), bukan filter CSS pada footage. Flag render --page-motion-blur hanya menerima off (mematikan)"
       },
       "kelas_event": "transisi.zoom_through",
       "sumber": "V1 C03: +-3x selama +-12-14 f, ease-in kuat, potong di kecepatan puncak"

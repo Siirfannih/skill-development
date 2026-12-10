@@ -1,0 +1,6 @@
+{
+ "_tentang": "Satu sumber flag GL headless tingkat skill untuk latar WebGL (LightWaveBg). Remotion: starter/remotion.config.ts membaca remotion_gl (mulai.sh menyalin berkas ini ke src/toolkit/latar/). Chromium/Playwright langsung (toolkit/tests/render_latar.py): chromium_args. Saat render produksi lewat scripts/juri/render.sh atau scripts/lego/lapisan.py, urutan menang: env GL > profil mesin tools/bench-render (render-profile.json, host sama) > remotion_gl di sini.",
+ "remotion_gl": "angle",
+ "chromium_args": ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+ "catatan": "remotion_gl angle: di Mac memakai GPU (benchmark Mac M2: angle tercepat, swangle software +-6 mnt); di PC tanpa GPU tetap jatuh ke SwiftShader. chromium_args sengaja memaksa SwiftShader supaya uji piksel latar sama di Mac dan PC. Pakai swangle hanya lewat env GL bila angle gagal."
+}

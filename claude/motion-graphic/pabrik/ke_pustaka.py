@@ -12,7 +12,8 @@ Sumber kebenaran preset = pustaka/preset/<id>.json; komponen Remotion dan adapto
          .default() atau `p.<prop> ?? <angka>`), GSAP 3.15.0 ber-SRI, timeline kosong terdaftar, wrapper data-mg-segmen
       3. TRANSLATION_NOTES.md berisi hasil lint + daftar langkah yang masih harus dikerjakan
      Sesudahnya: terjemahkan mekanik (skill r2h), beri data-mg-kelas pada tween berbunyi, jalankan
-     `npx hyperframes diff <render-remotion.mp4> pustaka/hyperframes/<id>` (tier T2: mean >= 0,95) dan simpan summary.json.
+     `npx hyperframes@<adaptor/hyperframes/VERSI> diff <render-remotion.mp4> pustaka/hyperframes/<id>` (tier T2: mean >= 0,95)
+     dan simpan summary.json.
 
   ke_pustaka.py daftar <Nama> --id <preset-id> [--diff summary.json] [--kelas KELAS ...] [--kategori K]
       Spec kandidat (asal "pabrik") dari registry.json + variabel adaptor HF + lint r2h + skor diff, didaftarkan lewat
@@ -177,7 +178,7 @@ def rangka(a):
     open(os.path.join(tujuan, "TRANSLATION_NOTES.md"), "w", encoding="utf-8").write(
         "# %s: catatan terjemahan Remotion -> HyperFrames\n\nSumber: `pabrik/kandidat/%s/%s.tsx`. Rangka dibuat `pabrik/ke_pustaka.py rangka`.\n\n"
         "## Lint r2h\nblocker %s, peringatan %s.\n\n%s\n\n## Belum dikerjakan\n- terjemahkan mekanik ke timeline GSAP\n"
-        "- beri data-mg-kelas pada tween berbunyi\n- `npx hyperframes diff` terhadap render Remotion, simpan summary.json\n"
+        "- beri data-mg-kelas pada tween berbunyi\n- `" + indeks.HF_NPX + " diff` terhadap render Remotion, simpan summary.json\n"
         "- `pabrik/ke_pustaka.py daftar %s --id %s --diff <summary.json>`\n" % (a.id, a.nama, a.nama, lint.get("blockers"), lint.get("warnings"), temuan, a.nama, a.id))
     print("rangka: pustaka/hyperframes/%s/ (%d variabel dari props zod; lint r2h blocker=%s)" % (a.id, len(var), lint.get("blockers")))
     return 0
@@ -247,7 +248,7 @@ def daftar(a):
             os.makedirs(os.path.dirname(tujuan), exist_ok=True)
             shutil.copyfile(a.diff, tujuan)
         rel_log = os.path.relpath(tujuan, MG)
-        spec["diff"] = {"alat": "npx hyperframes diff, tier T2 min-mean 0,95", "asli": "render Remotion pabrik/kandidat/%s" % a.nama,
+        spec["diff"] = {"alat": indeks.HF_NPX + " diff, tier T2 min-mean 0,95", "asli": "render Remotion pabrik/kandidat/%s" % a.nama,
                         "ssim_mean": s["mean"], "ssim_p05": s["p05"], "lulus": s["mean"] >= 0.95, "log": rel_log}
         if s["mean"] >= 0.95:
             spec["adaptor"]["hyperframes"]["status"] = "jalan"

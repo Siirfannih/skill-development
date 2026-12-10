@@ -28,3 +28,7 @@ Pembanding: komposisi Remotion 1920x1080, 24 fps, 48 frame, potong A→B di fram
 | negatif | `<InvertFlash at=18>` | `{"mode":"negatif"}` | 0,9966 | 0,9965 | 0,9960 | 0,9791 | sama | ya |
 
 Frame kilat 18–19 (kilat): SSIM 1,000 (putih = putih); exposure frame 19–20 (luruh) 0,9991 / 0,9977. `diff --at` (proyek tanpa render) SSIM 0,996–0,997 tetapi `pass=false` karena peringatan CLI "yours ends early: 8 of 9 frames compared" (9 snapshot diambil, 8 dibandingkan); gerbang memakai diff render penuh. Bukti: `final-v3/.bukti/I5/r2h-transisi-flash/<varian>/`.
+
+## Versi CLI
+Diff di atas memakai HyperFrames CLI 0.9.99. Versi CLI skill sekarang dipin ke 0.10.31 (`adaptor/hyperframes/VERSI`);
+adaptor ini **belum diuji ulang di 0.10.31**.

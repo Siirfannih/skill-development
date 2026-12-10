@@ -33,6 +33,9 @@ EVENTS_SKEMA = os.path.join(AKAR, "spec", "schema", "events.schema.json")
 URUT_KATEGORI = ["subtitle", "teks", "transisi", "kamera", "ui", "aksen", "latar", "sfx-rangkaian"]
 URUT_STATUS = {"siap": 0, "kandidat": 1, "perlu-adaptor": 2}
 JENIS_BERKAS = {"kartu", "vault", "pabrik", "toolkit", "ae-primitives", "spec"}
+# satu sumber versi CLI HyperFrames untuk semua perintah yang dicetak/ditulis skill (dokumen menulis versi yang sama)
+HF_VERSI = open(os.path.join(AKAR, "adaptor", "hyperframes", "VERSI"), encoding="utf-8").read().strip()
+HF_NPX = "npx hyperframes@" + HF_VERSI
 
 
 def muat(p):
@@ -300,7 +303,7 @@ def cari(kata, kategori=None, kelas=None, status=None, segmen=None, semua=False)
         ev = ",".join(sorted({e["kelas"] for e in d.get("events", [])})) or "-"
         print("%-30s %-13s %-13s %3d%%  ev=%s\n    kapan: %s\n    hf: %s" % (d["id"], d["kategori"], d["status"], d["tingkat_jadi"], ev, d["kapan"][0], hf))
     if not hasil:
-        print("tidak ada preset yang cocok; lihat README 'kapan menulis dari nol' dan katalog HyperFrames (npx hyperframes catalog --query)")
+        print("tidak ada preset yang cocok; lihat README 'kapan menulis dari nol' dan katalog HyperFrames (%s catalog --query)" % HF_NPX)
     return hasil
 
 

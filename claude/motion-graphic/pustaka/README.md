@@ -50,13 +50,13 @@ Spec setiap preset memuat `kapan` dan `jangan`. Baca keduanya sebelum memakai pr
 
 Bila tidak ada preset siap yang cocok, langkah berikutnya:
 1. Cari kandidat dengan `cari ... --semua`.
-2. Lihat katalog blok HyperFrames: `npx hyperframes catalog` (jangan memakai `--skill` atau perintah `events`; data keluar butuh izin Irfan).
+2. Lihat katalog blok HyperFrames: `npx hyperframes@0.10.31 catalog` (jangan memakai `--skill` atau perintah `events`; data keluar butuh izin Irfan).
 3. Pilih kartu cookbook yang relevan.
 
 ## 2. Sesuaikan, jangan menulis ulang
 
 1. Salin folder adaptor ke proyek, lalu pasang pustaka MG: `bash adaptor/hyperframes/pasang.sh <folder>`. Langkah ini menyalin `lib/mg/` (rig kamera, events_export, bundel spec).
-2. Ubah hanya parameter. Cara yang paling bersih adalah berkas variabel JSON: `npx hyperframes render <folder> --variables-file nilai.json --fps <fps proyek>`. Untuk demo pustaka, `bash pustaka/render_demo.sh <id> [folder] [nilai.json]` menulis nilai itu sebagai bawaan lalu merender MP4, strip, dan events.json (hanya di PC).
+2. Ubah hanya parameter. Cara yang paling bersih adalah berkas variabel JSON: `npx hyperframes@0.10.31 render <folder> --variables-file nilai.json --fps <fps proyek>`. Untuk demo pustaka, `bash pustaka/render_demo.sh <id> [folder] [nilai.json]` menulis nilai itu sebagai bawaan lalu merender MP4, strip, dan events.json (hanya di PC).
 3. Patuhi rentang. Angka yang `sumber_angka`-nya mengutip `spec/kamera-preset.json`, D-spek, atau KEPUTUSAN-IRFAN adalah angka referensi. Nilai di luar rentang membuat rig kamera melempar galat, dan itu disengaja.
 4. Isi waktu dari whisper, bukan tebakan. Contohnya `kata` [{w,t0,t1}] untuk subtitle dan `kata` [{w,t,aksen}] untuk teks kinetik.
 5. Event dan SFX ikut otomatis. Setiap tween berbunyi punya `data-mg-kelas`, dan `lib/mg/events_export.js` menulis events.json. Bunyinya diturunkan oleh `scripts/audio/turunkan_cue.py` (paket I1). Jangan menambah SFX manual pada momen yang tidak mengeluarkan event. Klip MG pra-render (`<video>` yang animasinya ada di dalam MP4) tidak punya tween: tandai `data-mg-klip` (kelas lain lewat `data-mg-klip-kelas`) lalu jalankan `python3 adaptor/hyperframes/events_klip.py index.html --events events.json` sesudah ekspor. Waktunya = data-start + waktu gerak di klip − data-media-start.
@@ -74,7 +74,7 @@ Tulis dari nol hanya bila salah satu kondisi ini terpenuhi:
 
 Saat menulis dari nol, tetap pakai rig kamera I2 (`adaptor/hyperframes/kamera.js`), kurva bernama di `spec/kurva.json`, dan kontrak event: satu elemen `data-mg-kelas` sama dengan satu tween berdurasi > 0 sama dengan satu event. `tl.set` / tween durasi 0 pada elemen itu boleh (visibilitas, posisi awal) dan tidak menjadi event; elemen yang hanya punya set butuh `data-start` (lihat `catatan_ekspor`). Bila elemen baru itu berhasil di proyek, panen.
 
-Aset Remotion (`scripts/remotion/ae-primitives/`, `pabrik/kandidat/`, `toolkit/`) tidak ditulis ulang dengan tangan. Terjemahkan dengan skill `remotion-to-hyperframes`: lint, terjemah dengan props sebagai variabel, lalu `npx hyperframes diff` terhadap render Remotion. Contohnya ada di `hyperframes/transisi-whip/TRANSLATION_NOTES.md`.
+Aset Remotion (`scripts/remotion/ae-primitives/`, `pabrik/kandidat/`, `toolkit/`) tidak ditulis ulang dengan tangan. Terjemahkan dengan skill `remotion-to-hyperframes`: lint, terjemah dengan props sebagai variabel, lalu `npx hyperframes@0.10.31 diff` terhadap render Remotion. Contohnya ada di `hyperframes/transisi-whip/TRANSLATION_NOTES.md`.
 
 ## 4. Panen dari proyek
 
@@ -125,3 +125,14 @@ python3 pustaka/indeks.py cek         # skema + cek silang; keluar 1 bila ada pe
 - sinkron tidaknya INDEX.
 
 Demo memakai media sintetis (`hyperframes/_aset/footage.svg` dan `subjek.svg`). Sebelum preset dipakai di produksi, uji sekali di footage nyata proyek dan lihat strip-nya.
+
+### Versi CLI HyperFrames
+
+Versi CLI dipin di satu tempat: `adaptor/hyperframes/VERSI` (saat ini `0.10.31`). `indeks.py` dan `pabrik/ke_pustaka.py`
+membaca berkas itu (`indeks.HF_NPX`); dokumen menulis versi yang sama secara eksplisit (`npx hyperframes@0.10.31 ...`).
+`test_pustaka.py` menolak perintah npx untuk hyperframes tanpa versi atau dengan versi selain `VERSI`, kecuali field
+`diff.alat` di preset yang mencatat versi CLI saat diff lama dijalankan (0.9.99).
+
+Status uji ulang: diff SSIM adaptor `hyperframes/teks-scale-ladder`, `transisi-flash`, `transisi-whip` dijalankan dengan
+CLI 0.9.99 dan **belum diuji ulang di 0.10.31**. Saat menaikkan `VERSI`, jalankan ulang diff tiap adaptor `siap`/`jalan`
+lalu perbarui TRANSLATION_NOTES dan `diff` di preset-nya.

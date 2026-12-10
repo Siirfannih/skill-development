@@ -364,6 +364,30 @@ class KunciBerkas(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+@unittest.skipUnless(ADA_NP and ada("PIL") and shutil.which("ffmpeg"), "butuh numpy + Pillow + ffmpeg")
+class KunciPixDelta(unittest.TestCase):
+    """--pix-delta: bawaan 24 (noise encode diabaikan, perilaku lama), 0 = uji determinisme ketat."""
+
+    def test_beda_satu_nilai_lolos_bawaan_gagal_ketat(self):
+        from PIL import Image
+        tmp = tempfile.mkdtemp()
+        try:
+            a_, b_ = os.path.join(tmp, "a.png"), os.path.join(tmp, "b.png")
+            Image.new("RGB", (64, 36), (100, 100, 100)).save(a_)
+            Image.new("RGB", (64, 36), (101, 101, 101)).save(b_)
+            alat = os.path.join(MG, "scripts", "baseline_lock.py"); locks = os.path.join(tmp, "locks")
+            r = subprocess.run([PY, alat, "approve", a_, "S01", "0", "--dir", locks, "--note", "uji"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            r = subprocess.run([PY, alat, "check", b_, "--dir", locks], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn("beda piksel > 24", r.stdout)
+            r = subprocess.run([PY, alat, "check", b_, "--dir", locks, "--pix-delta", "0", "--tol", "0"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr); self.assertIn("FAIL S01", r.stdout)
+            r = subprocess.run([PY, alat, "check", a_, "--dir", locks, "--pix-delta", "0", "--tol", "0"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        finally:
+            shutil.rmtree(tmp)
+
+
 class Konsolidasi(unittest.TestCase):
     """#35: dua alat dilebur ke alat yang sudah ada; rumah lama tidak boleh hidup lagi."""
 

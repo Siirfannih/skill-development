@@ -25,3 +25,7 @@ Pembanding: `ScaleLadderA` = `DemoA` apa adanya, 1280x720, 30 fps, 96 frame; PNG
 | DemoA, font sama (Arimo) | 0,9904 | 0,9876 | 0,9872 | 0,9655 | sama (1,933) | ya (T2) |
 
 `diff --at` (12 waktu, tanpa render): mean 0,9908, `pass=false` hanya karena peringatan CLI "yours ends early: 11 of 12 frames compared". Bukti: `final-v3/.bukti/I5/r2h-teks-scale-ladder/demoA/`, demo default (Inter, 24 fps) `demo-default/lembar.jpg`.
+
+## Versi CLI
+Diff di atas memakai HyperFrames CLI 0.9.99. Versi CLI skill sekarang dipin ke 0.10.31 (`adaptor/hyperframes/VERSI`);
+adaptor ini **belum diuji ulang di 0.10.31**.

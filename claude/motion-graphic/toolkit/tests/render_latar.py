@@ -7,7 +7,8 @@ import numpy as np
 from PIL import Image
 
 TK = Path(__file__).resolve().parents[1]
-ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"]
+# flag GL dari satu sumber skill (toolkit/latar/gl-headless.json); akses file:// khusus pembantu uji ini
+ARGS = json.loads((TK / "latar" / "gl-headless.json").read_text(encoding="utf-8"))["chromium_args"] + ["--allow-file-access-from-files"]
 
 
 class Perender:

@@ -108,6 +108,12 @@ class Mulai(unittest.TestCase):
         self.assertNotRegex(s, r"from \"[^\"]*(scripts/remotion|\.\./\.\./toolkit/)")
         self.assertIn('"remotion": "4.0.380"', (p / "package.json").read_text())
         self.assertEqual(lint.lint(p / "src"), [])   # kerangka lolos gerbang sendiri
+        # flag GL: config starter membaca satu sumber toolkit/latar/gl-headless.json yang ikut tersalin
+        self.assertTrue((p / "src/toolkit/latar/gl-headless.json").is_file())
+        cfg = (p / "remotion.config.ts").read_text()
+        self.assertIn('from "./src/toolkit/latar/gl-headless.json"', cfg)
+        self.assertIn("gl.remotion_gl", cfg)
+        self.assertNotRegex(cfg, r'setChromiumOpenGlRenderer\(\s*"')
 
     def test_storyboard(self):
         p = self.jalan("storyboard")
