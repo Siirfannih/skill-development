@@ -21,7 +21,7 @@ memegang referensi (orkestrator) mengerjakan ini sendiri, sebelum menulis brief:
    kapan kata jatuh, bunyinya). Contoh: kata "LEAP" raksasa + kilat invert menyapu layar → kata vonis sendiri menjadi
    transisi; tulisan tangan bergeser ke kiri saat kamera ke kanan → teks menempel dunia.
 4. Terjemahkan ke proyek: kenapa cocok (atau tidak) di video kita, objek pembawa kita apa, makna mana yang bisa menjadi
-   tempat, motif penjahit apa (`visual-motion.md` §1b-1d, `teks.md`, `kamera.md` §2b).
+   tempat, motif penjahit apa (`visual-motion.md` §1b, §1d; `buku-editor.md` §5-6; `teks.md`; `kamera.md` §2b).
 Hasilnya ditulis di REF-SPEC.md §5a (templat di bawah). Angka (`ref_spec.py`, meteran) tetap dibuat, tetapi untuk
 pekerja dan pemeriksa: pekerja tidak menerima videonya, jadi yang ia butuhkan adalah kenapa dan bagaimana, bukan hanya
 berapa. Menilai referensi hanya lewat skrip atau angka membuat editing mengejar angka (`buku-editor.md` §0 "Kenapa

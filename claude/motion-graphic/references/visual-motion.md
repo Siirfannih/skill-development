@@ -2,14 +2,14 @@
 
 Kapan dan kenapa (komposisi, ritme, kamera, transisi): `buku-editor.md` §3–6. File ini berisi cara kerjanya.
 
-Sebagian besar revisi berulang lahir karena model baru sadar cacat warna, posisi, FPS, atau tumpang-tindih *setelah* render penuh. Fase ini mengunci makna visual per kalimat dan memaksa **audit kode sebelum renderer dijalankan**.
+Revisi berulang lahir karena cacat warna, posisi, FPS, atau tumpang-tindih baru disadari *setelah* render penuh. Fase ini mengunci makna visual per kalimat dan memaksa **audit kode sebelum render**.
 
 ## 1. Tabel Beat Sebelum Kode
 Peta beat: `peta-beat.md`. Tulis tabel ringkas di `DECISIONS.md` / beat map proyek dengan 3 kolom wajib per adegan:
 1. **Kalimat yang diucapkan & rentang waktu** (mengacu pada transkrip VO yang sudah dikunci, bukan draf lama).
 2. **Makna visual & B-roll literal (`VIS-02`):** apa yang tampil di layar dan bagaimana ia langsung menjelaskan kalimat tersebut.
 3. **Sumber aset & mode tampilan:** apakah full-bleed, split-screen, UI produk asli, atau tipografi di atas wajah.
-4. **Transisi masuk ke adegan ini:** maksud sambungan → motif → jenis dan sumber pustaka → kenapa cocok → mekanisme (§1b).
+4. **Transisi masuk:** maksud → motif → jenis/sumber → kenapa cocok → mekanisme (§1b).
 
 Latar per babak (warna dan material, NEGATIF 2) diambil dari REF-SPEC. Untuk latar HTML/CSS/HyperFrames tanpa anatomi latar dari REF-SPEC, titik awalnya `toolkit/latar/LIBRARY.md` (6 arketipe) lewat `toolkit/latar/latar_gen.py generate`, bukan `radial-gradient` dari nol; Remotion: `LightWaveBg`.
 
@@ -19,67 +19,35 @@ Aturan keras isi visual:
 - **UI produk asli:** ambil komponen nyata dari repo (`UI/tuntunly-canvas-v16/`, `projects/tuntunly-canvas-remake/remotion/src/blok/`) dan pastikan isi layar sesuai topik kalimat yang diucapkan.
 
 ## 1b. Transisi dipilih dari makna kalimat (tabel transisi)
-Kosakata transisi sudah ada di skill: tabel hubungan → jenis di `buku-editor.md` §6, preset `pustaka/preset/transisi-*.json`
-(`flash`, `grid-flash`, `mosaic`, `whip`, `cut-in-punch`, `scene-chain`, `zoom-through`), dan kartu cookbook M01 (rantai
-zoom/object-match), 14 (tile grid), 25 (jembatan dunia), 65 (masuk ke UI), M02 (montase beat, flicker siluet). Yang
-membuat video monoton bukan kurangnya pustaka, tetapi tidak ada saat untuk MEMILIH. Maka sebelum kode, per sambungan:
-
-Kolomnya mengikuti struktur pengamatan (`buku-editor.md` §0): maksud dan motif adalah *apa yang terjadi*, lalu fungsi,
-kenapa cocok, dan mekanisme.
+Kosakata transisi sudah ada: tabel hubungan → jenis (`buku-editor.md` §6), preset `pustaka/preset/transisi-*.json`
+(`flash`, `grid-flash`, `mosaic`, `whip`, `cut-in-punch`, `scene-chain`, `zoom-through`), kartu M01, 14, 25, 65, M02. Yang
+membuat video monoton bukan kurangnya pustaka, tetapi tidak ada saat untuk MEMILIH. Maka sebelum kode, per sambungan
+(kolom = struktur pengamatan `buku-editor.md` §0):
 
 | t | Kalimat VO | Maksud | Motif | Jenis · sumber pustaka | Fungsi · kenapa cocok di video ini | Mekanisme |
 |---|---|---|---|---|---|---|
-| 9,0 | "...tiga bulan kemudian" | lompat waktu | makna → tempat | sapuan kalender + fisheye · M01 | waktu jadi ruang yang dilewati; video ini memang tentang proses berbulan-bulan | kartu mengecil masuk kalender, kamera menyapu hari, lensa di keluaran kamera, berhenti di kartu lalu masuk |
+| 9,0 | "...tiga bulan kemudian" | lompat waktu | makna → tempat | sapuan kalender + fisheye · M01 | waktu jadi ruang yang dilewati; videonya tentang proses berbulan-bulan | kartu mengecil masuk kalender, kamera menyapu hari, berhenti di kartu lalu masuk |
 
 Maksud diambil dari daftar pendek: lanjut, masuk detail, keluar konteks, lompat waktu/tempat, kontras/vonis, daftar
 atau akumulasi, kembali ke pembicara, klimaks. Motif salah satu dari tiga sumber di bawah; kolom motif yang kosong
 berarti transisinya masih bawaan. Lalu baca tabelnya sebagai satu kalimat: jenis yang sama berturut-turut terasa
-sebagai mesin kecuali memang ritme (tiga cut pada daftar); ritme ditulis di kolom fungsi. Contoh gagal: R16
-Tuntunly, 38 transisi = 23 geser kamera + 12 cut, karena adegan dibangun di satu panggung kamera virtual dan setiap
-sambungan otomatis menjadi "kamera pindah panel".
+sebagai mesin kecuali memang ritme (tiga cut pada daftar); ritme ditulis di kolom fungsi. Contoh gagal:
+`buku-editor.md` §6 "Kesalahan umum" (kamera virtual sebagai transisi bawaan).
 
-**Transisi bermotif.** Di referensi editorial terbaik (siirfannih Dgq7) tidak ada transisi bawaan; tiap sambungan
-punya motif dari salah satu dari tiga sumber:
-- **Objek pembawa.** Benda terakhir di adegan A bergerak searah dan menutup bingkai; adegan B muncul dari balik benda
-  yang sama atau serupa (match on action): tangan meraih lalu menjadi tangan di pegangan kereta; orang lewat menutup
-  lensa menjadi wipe ke kota berikut. Di UI produk, pembawanya kartu adegan, klip di timeline, playhead, kursor,
-  panel, tombol, jendela app (M01; vault 20).
-- **Makna kalimat menjadi tempat.** "Di awal tahun ini" → kartu adegan mengecil masuk ke UI kalender, kamera menyapu
-  hari (waktu berlalu), berhenti di kartu berikut lalu masuk. Kata vonis sendiri bisa menjadi transisi: kata raksasa +
-  kilat menyapu layar ("THE LEAP", `transisi-flash`). Di Tuntunly: "3 bulan" → kalender/timeline waktu; "produksi
-  massal" → grid flash/mosaic; "bekerja proper" → cut-in punch; kembali ke pembicara → kartu UI mengecil/terbuka ke
-  a-roll (match zoom), bukan geser kamera lagi.
-- **Jembatan netral.** Tilt ke langit lalu turun ke tempat baru (`transisi-whip`, kartu 25), dip hitam saat suasana
-  berubah, sapuan kuas berwarna motif. Dipakai saat tidak ada benda atau makna yang bisa membawa.
-Kamera bergerak SEARAH aksi isi, bukan menggantikan transisi (`kamera.md` §1).
+Tiga sumber motif (objek pembawa, makna jadi tempat, jembatan netral): `buku-editor.md` §6 "Dari mana motifnya". Kamera bergerak SEARAH aksi isi, bukan menggantikan transisi (`kamera.md` §1).
 
-## 1c. Nyawa, kedalaman, dan motif penjahit
-- **Selalu ada aksi di dalam bingkai.** Footage selalu bergerak (drift/genggam), dan di atasnya selalu ada yang sedang
-  ditulis, masuk, atau berubah: kursor bekerja, klip ditarik, teks dibangun. Kamera yang menggeser bidang yang sudah
-  jadi bukan aksi: penonton melihat gambar diam yang berpindah (R16 4-6 dtk: timeline selesai dibangun di 4 dtk, lalu
-  kamera hanya menggesernya). Bangun bertahap mengikuti VO; diam hanya disengaja (jeda baca, punchline, dip) dan
-  ditulis di `tahan` peta beat.
-- **Kedalaman tiga lapis** bila adegannya memungkinkan: latar (paling lambat), subjek/UI, lapisan depan (teks,
-  coretan, elemen kabur) paling cepat, sehingga gerak kamera menghasilkan parallax (`kamera.md` §2 lapis 3D). Di
-  a-roll: teks besar di belakang subjek bila ada matte, di sampingnya bila tidak; tidak menutup wajah.
-- **Motif penjahit.** Pilih satu motif dan pakai dari awal sampai akhir: warna coretan (mis. biru + kuning), campuran
-  huruf yang tetap perannya, gaya kartu, dan satu bentuk transisi khas yang muncul lagi di titik penting. Motif inilah
-  yang membuat adegan berbeda terasa satu dunia. Bila sebagian video sudah dinilai paling hidup oleh pemilik, ambil
-  motifnya dari bagian itu.
-- **Lensa sebagai identitas.** Sapuan cepat di atas UI memakai lensa fisheye yang sama setiap kali (`kamera.md` §2b);
-  lensa digital yang sama dengan lensa footage membuat dunia UI dan dunia nyata terasa satu.
+## 1c. Nyawa, kedalaman, motif penjahit
+Direncanakan di tabel beat sebelum kode: `buku-editor.md` §5 (akhir).
 
 ## 1d. Logika efek: setiap efek punya pemicu dan alasan
-Efek (di transisi, di objek, atau pada gerak gambar: fisheye, flash, invert, blur, glitch, desaturasi, shake) muncul
-karena ada pemicu spesifik di cerita atau gambar, bukan supaya frame terlihat ramai. Sebelum kode, tiap efek ditulis
-satu baris di `DECISIONS.md`:
+Efek (fisheye, flash, invert, blur, glitch, desaturasi, shake) muncul karena pemicu spesifik di cerita atau gambar,
+bukan supaya frame ramai. Sebelum kode, satu baris per efek di `DECISIONS.md`:
 
 | t | Efek | Pemicu (kata/aksi) | Fungsi | Kenapa cocok di video ini | Mekanisme |
 |---|---|---|---|---|---|
 | 82,4 | fisheye | sapuan cepat ke panel Canvas | UI datar terasa ruang yang dilihat lewat lensa; mata ditarik ke tengah | identitas lensa yang sama di setiap sapuan UI; tidak dipakai di a-roll | distorsi di keluaran kamera, kekuatan ikut kecepatan sapuan (`kamera.md` §2b) |
 
-Efek yang kolom fungsinya atau kolom kenapa-cocoknya kosong dibuang. Efek yang sama di kalimat biasa dan di puncak
-cerita kehilangan dayanya: simpan efek kuat untuk momen yang memang memintanya (`buku-editor.md` §6).
+Kolom fungsi atau kenapa-cocok kosong = efek dibuang. Efek kuat disimpan untuk momen yang memintanya (`buku-editor.md` §6).
 
 ## 2. Tipografi, Coretan & Kamera
 - Gunakan `:root` dan CSS dari `taste/<slug>/index.html`. Huruf mengikuti matriks peran di `teks.md` (Display, Aksen, Subtitle, Mikroteks; satu keluarga per peran, peran tetap). Subtitle: y 86 % + bayangan lembut (KEPUTUSAN #4).

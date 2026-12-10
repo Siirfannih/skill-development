@@ -37,10 +37,10 @@ Efek yang tidak bisa mengisi langkah 2 dan 3 tidak dipakai. Langkah 3 yang menja
 Struktur yang sama dipakai di REF-SPEC §5a (`bedah-referensi.md`), tabel transisi dan tabel efek (`visual-motion.md` §1b, §1d), brief orkestrator (`revisi-orkestrasi.md` §4), kartu cookbook (`cookbook/KARTU-TEMPLATE.md`), dan catatan tonton (§8).
 
 **Empat cara pandang yang lahir dari menonton** (rinciannya di bab dan dokumen terkait):
-- **Transisi selalu bermotif.** Motifnya datang dari objek pembawa, makna kalimat yang menjadi tempat, atau jembatan netral. Kamera bergerak searah aksi isinya dan bukan pengganti transisi (§6; `visual-motion.md` §1b).
+- **Transisi selalu bermotif.** Motifnya datang dari objek pembawa, makna kalimat yang menjadi tempat, atau jembatan netral. Kamera bergerak searah aksi isinya dan bukan pengganti transisi (§6; tabel di `visual-motion.md` §1b).
 - **Setiap efek punya pemicu dan alasan**: fungsi → kenapa cocok → mekanisme (tabel di atas; `visual-motion.md` §1d).
 - **Teks besar–kecil–variatif.** Ukuran ikut tekanan bicara, jenis huruf ikut nada, teks besar di belakang subjek, teks mengambil bentuk ruang (§3; `teks.md`).
-- **Tulisan menempel pada dunia, bukan pada layar.** Tulisan ikut gerak kamera dengan sedikit parallax, coretan mengikuti subjek, dan satu motif penjahit dipakai dari awal sampai akhir (`teks.md` Posisi; `visual-motion.md` §1c).
+- **Tulisan menempel pada dunia, bukan pada layar.** Tulisan ikut gerak kamera dengan sedikit parallax, coretan mengikuti subjek, dan satu motif penjahit dipakai dari awal sampai akhir (`teks.md` Posisi; §5 "Nyawa, kedalaman, dan motif penjahit").
 
 **Orkestrator dan pekerja.** Orkestrator (head) menonton lalu menurunkan pengamatannya; pekerja membangun dan mengukur. Pekerja tidak menerima video referensi, jadi brief membawa apa yang terjadi → kenapa → kenapa cocok → mekanisme, bukan hanya berapa. Pekerja boleh fokus ke angka; orkestrator tidak menilai dengan angka.
 
@@ -259,6 +259,22 @@ Cara teknis (rig 2,5D, preset, kurva) ada di `kamera.md`, `spec/kamera-preset.js
 - Dua tween bertabrakan.
 - Stagger seragam.
 
+**Nyawa, kedalaman, dan motif penjahit.**
+- **Selalu ada aksi di dalam bingkai.** Footage selalu bergerak (drift/genggam), dan di atasnya selalu ada yang sedang
+  ditulis, masuk, atau berubah: kursor bekerja, klip ditarik, teks dibangun. Kamera yang menggeser bidang yang sudah
+  jadi bukan aksi: penonton melihat gambar diam yang berpindah (R16 4-6 dtk: timeline selesai dibangun di 4 dtk, lalu
+  kamera hanya menggesernya). Bangun bertahap mengikuti VO; diam hanya disengaja (jeda baca, punchline, dip) dan
+  ditulis di `tahan` peta beat.
+- **Kedalaman tiga lapis** bila adegannya memungkinkan: latar (paling lambat), subjek/UI, lapisan depan (teks,
+  coretan, elemen kabur) paling cepat, sehingga gerak kamera menghasilkan parallax (`kamera.md` §2 lapis 3D). Di
+  a-roll: teks besar di belakang subjek bila ada matte, di sampingnya bila tidak; tidak menutup wajah.
+- **Motif penjahit.** Pilih satu motif dan pakai dari awal sampai akhir: warna coretan (mis. biru + kuning), campuran
+  huruf yang tetap perannya, gaya kartu, dan satu bentuk transisi khas yang muncul lagi di titik penting. Motif inilah
+  yang membuat adegan berbeda terasa satu dunia. Bila sebagian video sudah dinilai paling hidup oleh pemilik, ambil
+  motifnya dari bagian itu.
+- **Lensa sebagai identitas.** Sapuan cepat di atas UI memakai lensa fisheye yang sama setiap kali (`kamera.md` §2b);
+  lensa digital yang sama dengan lensa footage membuat dunia UI dan dunia nyata terasa satu.
+
 ---
 
 ## 6. Transisi
@@ -279,10 +295,21 @@ Cara teknis (rig 2,5D, preset, kurva) ada di `kamera.md`, `spec/kamera-preset.js
 | B-roll berenergi | tile grid 5–7 f | vault 14 |
 | Makna "kelabu" atau babak gelap | desaturasi 9–11 f di kata pemicunya, pivot gelap→terang | `cookbook/_vault/04-tactile-textures-and-grading/76-meaning-triggered-desaturation.md`, `cookbook/_vault/04-tactile-textures-and-grading/58-single-hue-act-lighting.md` |
 
-**Dari mana motifnya.** Di kiblat editorial tidak ada transisi bawaan: tiap sambungan dibawa objek di bingkai (benda
-terakhir A menutup lensa, B muncul dari balik benda serupa), oleh makna kalimat yang menjadi tempat ("awal tahun" →
-kalender yang disapu), atau oleh jembatan netral (langit, dip hitam, sapuan kuas warna motif). Cara memilihnya per
-kalimat dan tabelnya: `visual-motion.md` §1b. Kamera boleh bergerak, searah aksi, tetapi tidak menggantikan pilihan ini.
+**Dari mana motifnya.** Di kiblat editorial (siirfannih Dgq7) tidak ada transisi bawaan; tiap sambungan punya motif
+dari salah satu dari tiga sumber:
+- **Objek pembawa.** Benda terakhir di adegan A bergerak searah dan menutup bingkai; adegan B muncul dari balik benda
+  yang sama atau serupa (match on action): tangan meraih lalu menjadi tangan di pegangan kereta; orang lewat menutup
+  lensa menjadi wipe ke kota berikut. Di UI produk, pembawanya kartu adegan, klip di timeline, playhead, kursor,
+  panel, tombol, jendela app (M01; vault 20).
+- **Makna kalimat menjadi tempat.** "Di awal tahun ini" → kartu adegan mengecil masuk ke UI kalender, kamera menyapu
+  hari (waktu berlalu), berhenti di kartu berikut lalu masuk. Kata vonis sendiri bisa menjadi transisi: kata raksasa +
+  kilat menyapu layar ("THE LEAP", `transisi-flash`). Di Tuntunly: "3 bulan" → kalender/timeline waktu; "produksi
+  massal" → grid flash/mosaic; "bekerja proper" → cut-in punch; kembali ke pembicara → kartu UI mengecil/terbuka ke
+  a-roll (match zoom), bukan geser kamera lagi.
+- **Jembatan netral.** Tilt ke langit lalu turun ke tempat baru (`transisi-whip`, kartu 25), dip hitam saat suasana
+  berubah, sapuan kuas berwarna motif. Dipakai saat tidak ada benda atau makna yang bisa membawa.
+Cara memilihnya per kalimat dan tabelnya: `visual-motion.md` §1b. Kamera boleh bergerak, searah aksi isinya, tetapi
+tidak menggantikan pilihan ini (`kamera.md` §1).
 
 Lalu periksa empat hal:
 1. Dari mana transisi lahir: gerak tangan, arah kamera, atau kata?

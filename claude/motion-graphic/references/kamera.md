@@ -51,7 +51,7 @@ Aturan praktis:
   (R16 Tuntunly: 23 dari 38 transisi adalah geser kamera). Kamera mengikuti dan menegaskan aksi isi (kartu dilempar ke
   kanan, kamera ikut ke kanan); sambungan antar-adegan tetap dipilih dari makna kalimat (`visual-motion.md` §1b,
   `buku-editor.md` §6). Menggeser bidang yang sudah selesai dibangun juga bukan aksi: bingkai perlu sesuatu yang
-  sedang terjadi di dalamnya (`visual-motion.md` §1c).
+  sedang terjadi di dalamnya (`buku-editor.md` §5 "Nyawa, kedalaman, dan motif penjahit").
 - **Tahan perlu alasan.** Frame yang sama lebih dari 2 dtk tanpa alasan di `tahan` peta beat
   (`references/peta-beat.md`) adalah titik bosan. `scripts/gerbang/frame_statis.py` mengukurnya dari MP4 dan memberi
   saran gerak per rentang.
