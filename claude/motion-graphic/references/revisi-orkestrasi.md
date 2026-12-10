@@ -16,6 +16,19 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 **Siapa yang menang**: penonton steril dan meteran hanya masukan. Bila keduanya lulus tetapi pemilik menolak, pemilik menang; selera diputus user dan dicatat di `DECISIONS.md`.
 
 ## 3. Revisi = diff terarah (toward the middle)
+- **Brief orkestrator menilai rasa keseluruhan dulu, baru keluhan.** Sebelum menulis brief, orkestrator menonton
+  render utuh dan menilai ragam transisi, nyawa (aksi di bingkai), kedalaman, dan motif penjahit (`buku-editor.md` §8
+  "Rasa keseluruhan"), lalu membandingkannya dengan referensi yang ia tonton sendiri (`bedah-referensi.md` "Menonton
+  sebagai orkestrator"). Brief yang hanya berisi daftar keluhan per timestamp membuat pekerja menambal titik demi titik
+  sementara rasa keseluruhannya tidak pernah diminta: R13-R16 Tuntunly tidak sekali pun meminta ragam transisi, dan
+  R16 berakhir dengan 23 dari 38 transisi geser kamera. Brief menyebut rasa yang dituju beserta mekanismenya, lalu
+  keluhan sebagai contoh.
+- **Struktur warisan diperiksa, bukan diwarisi diam-diam.** Komposisi yang dibangun di putaran awal membawa
+  keputusannya ke setiap iterasi. Komposisi R13 Tuntunly dibangun sebagai satu panggung kamera virtual, sehingga setiap
+  iterasi mewarisi geser kamera sebagai transisi bawaan. Di setiap putaran besar, orkestrator bertanya: keputusan apa
+  yang dibawa struktur ini tanpa pernah dipilih (transisi, lapisan, ritme)? Bila ada, brief meminta tabel transisi
+  baru (`visual-motion.md` §1b) dan memisahkan adegan dari panggung bersama bila perlu. Kunci (`locks/`) tetap
+  menjaga yang sudah disetujui pemilik; struktur yang tidak pernah disetujui bukan kunci.
 - Catat kata user verbatim + cakupan di `DECISIONS.md`. Bagian yang tidak disebut tetap utuh (`baseline_lock.py approve` untuk adegan yang sudah disetujui).
 - Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di langkah 6 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali. Keluhan dibaca sebagai kelas lalu diperiksa di seluruh video dengan meterannya: flash/glitch → `scripts/gerbang/kedip.py`, frame diam → `frame_statis.py`, teks kecil → `keterbacaan_hp.py`. (R14 Tuntunly: K01 dibereskan di 36,2 dtk, dua flash sekelas di 13,1 dan 69,5 dtk tertinggal karena G12 hanya menguji timestamp.)
 - Dilarang over-koreksi global atau melompat ke kutub sebaliknya. Contoh R14: keluhan "SFX spam" dijawab dengan mengurangi gerak demi angka kepadatan, hasilnya kartu workflow bisu. Perbaiki mekanismenya (sambungan bunyi, `audio-editor.md` §2b), dan pastikan gerak yang tersisa tetap berbunyi (`gerak_sfx.py`).

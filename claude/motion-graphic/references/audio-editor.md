@@ -58,6 +58,16 @@ Bagian ini cara pandang, bukan ambang. Angka di dalamnya adalah titik awal dari 
 
 **Bunyi mengikuti jenis gerak.** Telinga percaya bunyi bila sumbernya masuk akal. Goresan pensil di atas teks yang di-pop (R14: tulisan tangan dianimasikan scale 0,84→1 + rotasi dalam 0,17 dtk, diberi d_pensil/h_pen) terdengar seperti tempelan, karena yang terlihat tidak ditulis. Teks yang ditulis kiri→kanan (`teks.tulis`) diberi goresan sepanjang tulisan itu muncul; teks yang di-pop diberi tick/klik; teks yang melayang per huruf diberi satu swell/udara untuk seluruh kata. `turunkan_cue.py --periksa` memberi PERINGATAN bila goresan jatuh di event yang tidak menulis.
 
+**Riser dan whoosh panjang butuh bangunan dan pukulan.** Bunyi yang naik selama 1-3 dtk menjanjikan sesuatu: telinga
+menunggu puncak. Janji itu ditepati hanya bila dua hal ada bersamanya: **bangunan visual** selama bunyinya terdengar
+(kamera atau isi bergerak makin cepat, elemen menumpuk, cahaya naik) dan **pukulan** di ujungnya (cut, kata hero,
+hit/impact yang berbobot, tepat di puncak gerak visual, bukan di awal gerak). Tanpa keduanya riser menjadi bunyi
+yatim: desis yang naik di atas gambar diam lalu berhenti, dan terdengar sebagai "nging". Contoh R16 Tuntunly: riser
+2,9 dtk (6,13 → 9,0) ke zoom-through, bagian yang terdengar (±8,0-9,0) jatuh di atas bingkai yang sudah berhenti
+bergerak, ujungnya klik aplikasi di awal zoom-through sementara puncak gerak visual baru 0,46 dtk kemudian. Bila
+gambarnya tidak membangun, jangan pakai riser: satu whoosh pendek di puncak gerak, atau sunyi lalu pukulan (cookbook
+M22 "vacuum before hit"). Riser dipakai jarang, di puncak cerita, bersama bangunan visual yang memang ada.
+
 **Kenapa melayang per huruf terasa hidup.** Huruf yang naik berurutan (stagger ±0,02–0,035 dtk, geser kecil + opacity, tanpa scale) memberi mata gerak kecil yang terus berjalan; satu blok yang di-pop sekaligus terasa dipaksa, apalagi bila dibunyikan dengan goresan. Preset: `pustaka/preset/teks-huruf-melayang.json`, `teks-tulis-tangan.json`; bab gerak teks di `teks.md`.
 
 **Contoh kegagalan R14** (keluhan pemilik pada review R14):

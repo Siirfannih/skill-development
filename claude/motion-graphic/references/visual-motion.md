@@ -9,6 +9,7 @@ Peta beat: `peta-beat.md`. Tulis tabel ringkas di `DECISIONS.md` / beat map proy
 1. **Kalimat yang diucapkan & rentang waktu** (mengacu pada transkrip VO yang sudah dikunci, bukan draf lama).
 2. **Makna visual & B-roll literal (`VIS-02`):** apa yang tampil di layar dan bagaimana ia langsung menjelaskan kalimat tersebut.
 3. **Sumber aset & mode tampilan:** apakah full-bleed, split-screen, UI produk asli, atau tipografi di atas wajah.
+4. **Transisi masuk ke adegan ini:** maksud sambungan → jenis → sumber pustaka → alasan satu kalimat (§1b).
 
 Latar per babak (warna dan material, NEGATIF 2) diambil dari REF-SPEC. Untuk latar HTML/CSS/HyperFrames tanpa anatomi latar dari REF-SPEC, titik awalnya `toolkit/latar/LIBRARY.md` (6 arketipe) lewat `toolkit/latar/latar_gen.py generate`, bukan `radial-gradient` dari nol; Remotion: `LightWaveBg`.
 
@@ -17,11 +18,58 @@ Aturan keras isi visual:
 - **Anti B-roll tempelan:** hindari kotak B-roll melayang kecil di atas talking head yang terasa seperti stiker tempelan; gunakan penuh layar, layar terbagi yang proporsional, atau menyatu dalam UI editor.
 - **UI produk asli:** ambil komponen nyata dari repo (`UI/tuntunly-canvas-v16/`, `projects/tuntunly-canvas-remake/remotion/src/blok/`) dan pastikan isi layar sesuai topik kalimat yang diucapkan.
 
+## 1b. Transisi dipilih dari makna kalimat (tabel transisi)
+Kosakata transisi sudah ada di skill: tabel hubungan → jenis di `buku-editor.md` §6, preset `pustaka/preset/transisi-*.json`
+(`flash`, `grid-flash`, `mosaic`, `whip`, `cut-in-punch`, `scene-chain`, `zoom-through`), dan kartu cookbook M01 (rantai
+zoom/object-match), 14 (tile grid), 25 (jembatan dunia), 65 (masuk ke UI), M02 (montase beat, flicker siluet). Yang
+membuat video monoton bukan kurangnya pustaka, tetapi tidak ada saat untuk MEMILIH. Maka sebelum kode, per sambungan:
+
+| t | Kalimat VO | Maksud | Jenis | Sumber pustaka | Alasan |
+|---|---|---|---|---|---|
+| 9,0 | "...tiga bulan kemudian" | lompat waktu | sapuan kalender + fisheye | M01 (makna → tempat) | waktu jadi ruang yang dilewati |
+
+Maksud diambil dari daftar pendek: lanjut, masuk detail, keluar konteks, lompat waktu/tempat, kontras/vonis, daftar
+atau akumulasi, kembali ke pembicara, klimaks. Lalu baca tabelnya sebagai satu kalimat: jenis yang sama berturut-turut
+terasa sebagai mesin kecuali memang ritme (tiga cut pada daftar); ritme ditulis di kolom alasan. Contoh gagal: R16
+Tuntunly, 38 transisi = 23 geser kamera + 12 cut, karena adegan dibangun di satu panggung kamera virtual dan setiap
+sambungan otomatis menjadi "kamera pindah panel".
+
+**Transisi bermotif.** Di referensi editorial terbaik (siirfannih Dgq7) tidak ada transisi bawaan; tiap sambungan
+punya motif dari salah satu dari tiga sumber:
+- **Objek pembawa.** Benda terakhir di adegan A bergerak searah dan menutup bingkai; adegan B muncul dari balik benda
+  yang sama atau serupa (match on action): tangan meraih lalu menjadi tangan di pegangan kereta; orang lewat menutup
+  lensa menjadi wipe ke kota berikut. Di UI produk, pembawanya kartu adegan, klip di timeline, playhead, kursor,
+  panel, tombol, jendela app (M01; vault 20).
+- **Makna kalimat menjadi tempat.** "Di awal tahun ini" → kartu adegan mengecil masuk ke UI kalender, kamera menyapu
+  hari (waktu berlalu), berhenti di kartu berikut lalu masuk. Kata vonis sendiri bisa menjadi transisi: kata raksasa +
+  kilat menyapu layar ("THE LEAP", `transisi-flash`). Di Tuntunly: "3 bulan" → kalender/timeline waktu; "produksi
+  massal" → grid flash/mosaic; "bekerja proper" → cut-in punch; kembali ke pembicara → kartu UI mengecil/terbuka ke
+  a-roll (match zoom), bukan geser kamera lagi.
+- **Jembatan netral.** Tilt ke langit lalu turun ke tempat baru (`transisi-whip`, kartu 25), dip hitam saat suasana
+  berubah, sapuan kuas berwarna motif. Dipakai saat tidak ada benda atau makna yang bisa membawa.
+Kamera bergerak SEARAH aksi isi, bukan menggantikan transisi (`kamera.md` §1).
+
+## 1c. Nyawa, kedalaman, dan motif penjahit
+- **Selalu ada aksi di dalam bingkai.** Footage selalu bergerak (drift/genggam), dan di atasnya selalu ada yang sedang
+  ditulis, masuk, atau berubah: kursor bekerja, klip ditarik, teks dibangun. Kamera yang menggeser bidang yang sudah
+  jadi bukan aksi: penonton melihat gambar diam yang berpindah (R16 4-6 dtk: timeline selesai dibangun di 4 dtk, lalu
+  kamera hanya menggesernya). Bangun bertahap mengikuti VO; diam hanya disengaja (jeda baca, punchline, dip) dan
+  ditulis di `tahan` peta beat.
+- **Kedalaman tiga lapis** bila adegannya memungkinkan: latar (paling lambat), subjek/UI, lapisan depan (teks,
+  coretan, elemen kabur) paling cepat, sehingga gerak kamera menghasilkan parallax (`kamera.md` §2 lapis 3D). Di
+  a-roll: teks besar di belakang subjek bila ada matte, di sampingnya bila tidak; tidak menutup wajah.
+- **Motif penjahit.** Pilih satu motif dan pakai dari awal sampai akhir: warna coretan (mis. biru + kuning), campuran
+  huruf yang tetap perannya, gaya kartu, dan satu bentuk transisi khas yang muncul lagi di titik penting. Motif inilah
+  yang membuat adegan berbeda terasa satu dunia. Bila sebagian video sudah dinilai paling hidup oleh pemilik, ambil
+  motifnya dari bagian itu.
+- **Lensa sebagai identitas.** Sapuan cepat di atas UI memakai lensa fisheye yang sama setiap kali (`kamera.md` §2b);
+  lensa digital yang sama dengan lensa footage membuat dunia UI dan dunia nyata terasa satu.
+
 ## 2. Tipografi, Coretan & Kamera
 - Gunakan `:root` dan CSS dari `taste/<slug>/index.html`. Huruf mengikuti matriks peran di `teks.md` (Display, Aksen, Subtitle, Mikroteks; satu keluarga per peran, peran tetap). Subtitle: y 86 % + bayangan lembut (KEPUTUSAN #4).
 - **Kontras latar terang vs gelap:** warna tinta teks di dinding terang harus punya kontras tinggi tanpa mengandalkan bayangan gelap raksasa/halo; warna cerah hanya di latar gelap atau di atas video/panel redup.
 - **Keseragaman tekstur coretan:** jika teks memakai tulisan tangan, coretan/panah/lingkaran wajib memakai goresan *hand-drawn* bertekstur sepadan — bukan garis vektor lurus tipis mekanis.
-- **Teks mengikuti elemen target:** highlight, garis bawah, atau coretan harus berada di dalam wadah elemen teksnya sendiri (CSS/transform relatif), bukan koordinat absolut terpisah.
+- **Teks mengikuti elemen target:** highlight, garis bawah, atau coretan harus berada di dalam wadah elemen teksnya sendiri (CSS/transform relatif), bukan koordinat absolut terpisah. Teks menempel dunia, skala mengikuti tekanan bicara, dan coretan yang menempel subjek: `teks.md` Posisi dan Ukuran.
 - **Kamera:** preset dan keyframe di `kamera.md` dan `spec/kamera-preset.json`.
 - **Kamera mengalir & terbaca di HP:** fokus UI/teks harus cukup besar di layar 360 px tanpa menyisakan bidang kosong `> 60%`; teks hero tidak boleh tertutup kepala atau bertabrakan dengan subtitle.
 

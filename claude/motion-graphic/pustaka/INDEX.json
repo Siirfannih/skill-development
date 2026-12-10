@@ -2027,7 +2027,8 @@
    "kapan": [
     "puncak cerita / kata vonis (sii 19,1 'THE LEAP')",
     "pembalikan masalah -> solusi ('bukan lagi')",
-    "maksimal 1-2x kilat putih penuh per video (X12)"
+    "maksimal 1-2x kilat putih penuh per video (X12)",
+    "kata vonis menjadi transisi (motif makna): kata raksasa + kilat invert menyapu layar, sii Dgq7 'THE LEAP'; visual-motion.md §1b"
    ],
    "jangan": [
     "kalimat biasa (R13 36,2 dtk: flash tanpa motivasi dan tanpa bunyi)",
@@ -2270,7 +2271,8 @@
    "kapan": [
     "lompat tempat atau waktu",
     "ganti topik dengan energi naik (buku-editor bab 6)",
-    "sambungan antar bukti cepat"
+    "sambungan antar bukti cepat",
+    "jembatan netral bila tidak ada objek/makna pembawa: whip/tilt ke langit lalu turun ke tempat baru (sii Dgq7 salju → candi); visual-motion.md §1b"
    ],
    "jangan": [
     "saat kata yang lewat adalah punchline (tak terbaca)",
@@ -2467,7 +2469,8 @@
    "kapan": [
     "masuk ke huruf, ikon, kartu, angka",
     "benda berima antar adegan",
-    "footage -> segmen motion graphic"
+    "footage -> segmen motion graphic",
+    "kembali ke pembicara: kartu UI mengecil/terbuka ke a-roll (match zoom), bukan geser kamera lagi"
    ],
    "jangan": [
     "zoom preset generik tanpa objek tujuan",
@@ -3226,7 +3229,8 @@
    "kategori": "transisi",
    "fungsi": "Merangkai adegan dengan transisi cut|whip|grid|flash tanpa frame hitam di sambungan.",
    "kapan": [
-    "merangkai banyak adegan pendek dengan ragam transisi (E8 >= 4 jenis / 35 dtk)"
+    "merangkai banyak adegan pendek dengan ragam transisi (E8 >= 4 jenis / 35 dtk)",
+    "jenis tiap sambungan diambil dari tabel transisi per kalimat (visual-motion.md §1b), bukan satu jenis berulang"
    ],
    "parameter": {},
    "events": [

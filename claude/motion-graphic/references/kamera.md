@@ -45,6 +45,12 @@ Aturan praktis:
   push in ke timeline sebagai satu napas). Contoh gagal: pembuka R15 Tuntunly, kamera berhenti total 1,42-1,79 dtk
   (beda frame < 1 level luma) di antara zoom out dan pan, lalu lagi 2,21-2,46 dtk. `scripts/gerbang/jeda_mati.py`
   menunjukkan rentang seperti itu dari MP4 (indera); bila beku itu memang beat, tulis di peta beat `tahan` beralasan.
+- **Kamera bergerak searah aksi, bukan pengganti transisi.** Kamera virtual di satu panggung UI membuat setiap
+  sambungan mudah menjadi "kamera pindah ke panel berikut"; hasilnya rapi per sambungan tetapi monoton sebagai deret
+  (R16 Tuntunly: 23 dari 38 transisi adalah geser kamera). Kamera mengikuti dan menegaskan aksi isi (kartu dilempar ke
+  kanan, kamera ikut ke kanan); sambungan antar-adegan tetap dipilih dari makna kalimat (`visual-motion.md` §1b,
+  `buku-editor.md` §6). Menggeser bidang yang sudah selesai dibangun juga bukan aksi: bingkai perlu sesuatu yang
+  sedang terjadi di dalamnya (`visual-motion.md` §1c).
 - **Tahan perlu alasan.** Frame yang sama lebih dari 2 dtk tanpa alasan di `tahan` peta beat
   (`references/peta-beat.md`) adalah titik bosan. `scripts/gerbang/frame_statis.py` mengukurnya dari MP4 dan memberi
   saran gerak per rentang.
@@ -80,6 +86,28 @@ Rig ini meniru kamera 3D After Effects supaya editor yang terbiasa AE bisa langs
 - **Lapis 3D.** Setiap lapis punya `z` (koordinat AE: + = menjauh), posisi, rotasi X/Y/Z, skala, dan anchor point.
   `kompensasi` membuat lapis jauh/dekat tampil 100 % di kamera bawaan (mudah disusun, parallax tetap benar). `penuh`
   dipakai untuk latar penutup frame, ditambah overscan supaya tepi tidak terlihat saat orbit.
+
+## 2b. Lensa fisheye sebagai identitas (sapuan cepat di atas UI)
+
+Di kiblat editorial (siirfannih Dgq7) fisheye muncul saat kamera menyapu UI kalender dengan cepat: tepi UI melengkung
+(barrel), pusat tetap tajam dan besar, teks di tepi kabur searah gerak; saat kamera berhenti, lengkungnya hilang.
+Kenapa bekerja: bidang UI yang datar terasa seperti ruang fisik yang dilihat lewat lensa, rasa cepat dan waktu
+berlalu bertambah, mata ditarik ke kartu di tengah. Footage-nya sendiri wide/action-cam, jadi lensa digital yang sama
+menyatukan dunia UI dan dunia nyata. Dipakai sebagai identitas: setiap sapuan cepat di UI memakai lensa yang sama,
+bukan efek sekali; tidak dipakai di a-roll.
+
+Mekanisme (HyperFrames):
+- UI tetap datar (§1); distorsi diterapkan pada KELUARAN kamera, yaitu pembungkus `.mg-kamera` adegan UI, bukan pada
+  lapis satu per satu. Lapis yang dilengkungkan sendiri-sendiri tidak sejajar lagi dan terbaca sebagai layar rusak.
+- Filter SVG `feDisplacementMap` dengan peta perpindahan radial (merah = x, hijau = y, 128 = diam, simpangan naik
+  dengan kuadrat jarak dari pusat; proyek Tuntunly menyimpannya sebagai `hf/assets/fisheye_map.png`), dipasang
+  `filter: url(#lensa)` di pembungkus.
+- Kekuatan (`scale` filter) mengikuti kecepatan kamera, bukan ditween sendiri: di tween proksi kamera hitung
+  kecepatan dari `kam.jalur.keadaan(t)` dan `keadaan(t - 1/fps)`, petakan ke 0 saat diam sampai maksimum di puncak
+  sapuan. Dengan begitu lengkung naik-turun bersama gerak dan hilang saat kamera mendarat. Tambahkan motion blur arah
+  gerak pada fase yang sama.
+- Footage `<video>` tidak diberi filter (kontrak §3 butir 4); karena itu lensa ini untuk adegan UI. Periksa di render
+  (strip 10 fps di sapuan), bukan di pratinjau.
 
 ## 3. Memakai rig
 

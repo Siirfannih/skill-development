@@ -239,6 +239,11 @@ Cara teknis (rig 2,5D, preset, kurva) ada di `kamera.md`, `spec/kamera-preset.js
 | B-roll berenergi | tile grid 5–7 f | vault 14 |
 | Makna "kelabu" atau babak gelap | desaturasi 9–11 f di kata pemicunya, pivot gelap→terang | `cookbook/_vault/04-tactile-textures-and-grading/76-meaning-triggered-desaturation.md`, `cookbook/_vault/04-tactile-textures-and-grading/58-single-hue-act-lighting.md` |
 
+**Dari mana motifnya.** Di kiblat editorial tidak ada transisi bawaan: tiap sambungan dibawa objek di bingkai (benda
+terakhir A menutup lensa, B muncul dari balik benda serupa), oleh makna kalimat yang menjadi tempat ("awal tahun" →
+kalender yang disapu), atau oleh jembatan netral (langit, dip hitam, sapuan kuas warna motif). Cara memilihnya per
+kalimat dan tabelnya: `visual-motion.md` §1b. Kamera boleh bergerak, searah aksi, tetapi tidak menggantikan pilihan ini.
+
 Lalu periksa empat hal:
 1. Dari mana transisi lahir: gerak tangan, arah kamera, atau kata?
 2. **Apakah seluruh frame ikut?** Satu footage hanya boleh punya satu lapisan. Matte yang transform-nya tidak identik dengan klip dasar menghasilkan "2 orang" (`FEEDBACK-2NOV-0605` #2).
@@ -260,6 +265,9 @@ Flash ini jatuh di puncak cerita dan disertai hit (E §2.3). Sebaliknya, R13 di 
 - Kilatan putih 4 f karena kartu opak sejak frame 0 (`steward/inbox`, 6 Des; satu kasus, contoh, bukan aturan).
 - Cahaya bertepi kotak kasar (`FEEDBACK-2NOV-0605` #1).
 - Zoom, glitch, atau light leak generik.
+- Kamera virtual sebagai transisi bawaan. Adegan yang dibangun di satu panggung kamera (kartu 63) mewarisi "kamera
+  pindah panel" di setiap sambungan; tiap sambungan tampak rapi, deretnya monoton (R16 Tuntunly: 23 geser kamera + 12
+  cut dari 38 transisi). Bacalah tabel transisi sebagai satu kalimat sebelum membangun.
 
 ---
 
@@ -362,6 +370,13 @@ R13: satu lagu rata −20 ±1 dB sampai 35 dtk. Ducking aktif 99 % waktu dan mix
 - Putar 0,5×. Cari lompatan, frame kosong, atau benda yang berhenti mendadak (`guide/gerak/GUIDE.md`).
 - Lihat frame rapat (setiap 1–2 f) di setiap pergantian kata dan setiap potongan. Efek 1–5 f lolos dari contact sheet per detik (RETRO 3 Nov; `Q03`).
 - Periksa tepi cutout di still 100 %.
+
+**Rasa keseluruhan (setiap putaran, sebelum menambal keluhan).** Tonton utuh dan jawab tiga pertanyaan dengan kata,
+bukan angka: **ragam** (apakah deret transisinya berbicara, atau satu jenis berulang?), **nyawa** (apakah selalu ada
+sesuatu yang terjadi di dalam bingkai, atau kamera hanya menggeser gambar yang sudah jadi?), **kedalaman** (latar,
+subjek, depan; apakah ada motif yang menjahit adegan?). Bandingkan dengan bagian video yang pemilik nilai paling hidup.
+Keluhan yang ditambal satu per satu tanpa pertanyaan ini menghasilkan video yang tiap titiknya lolos tetapi rasanya
+tetap sama.
 
 **Final.**
 - Tonton MP4 final penuh dari md5 render yang diserahkan.
