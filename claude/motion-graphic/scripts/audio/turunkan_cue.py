@@ -283,7 +283,7 @@ def turunkan(ev, kat, spec, variasi_pitch=False, peringatan=None):
             rn = pm.pilih(kk + ":" + bag, rc, basis, dur_z,
                           lambda n: kat["berkas"][n]["puncak_ms"] / 1000.0 - kat["berkas"][n]["durasi"])
             if not rn:
-                err.append(f"event {e['id']} ({kk}): semua {bag} sudah dipakai < 1 dtk"); continue
+                err.append(f"event {e['id']} ({kk}): semua berkas {bag} sudah dipakai pada frame yang sama (batas fisik)"); continue
             rm = kat["berkas"][rn]; t0 = basis - rm["durasi"]; d0 = 0.0
             if t0 < 0:
                 d0, t0 = -t0, 0.0
