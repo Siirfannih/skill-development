@@ -159,5 +159,43 @@ class LatarLint(Dasar):
         self.assertEqual(r.returncode, 0, r.stdout)
 
 
+
+class FilterFootage(Dasar):
+    """Laporan filter CSS pada <video>/pembungkus langsung di g11_lapisan_duplikat.py: dicetak, tidak pernah keluar 1."""
+    def g(self, body, css=""):
+        return self.jalan("g11_lapisan_duplikat.py", f"<html><head><style>{css}</style></head><body>{body}</body></html>")
+
+    def test_filter_inline_dan_css_dilaporkan_tanpa_exit_1(self):
+        r = self.g('<div id="w" style="filter: blur(6px)"><video id="a" src="a.mp4"></video></div>'
+                   '<video id="b" class="grade" src="b.mp4"></video>', css=".grade { filter: saturate(1.4) contrast(1.1); }")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("FILTER-FOOTAGE a", r.stdout); self.assertIn("pembungkus <div> #w", r.stdout)
+        self.assertIn("FILTER-FOOTAGE b", r.stdout); self.assertIn("saturate(1.4)", r.stdout)
+        self.assertIn("laporan filter CSS pada footage (tidak memengaruhi putusan): 2", r.stdout)
+
+    def test_backdrop_filter_pembungkus_dari_aturan_css(self):
+        r = self.g('<section class="kaca"><video src="a.mp4"></video></section>', css="section.kaca { backdrop-filter: blur(20px) }")
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("backdrop-filter: blur(20px)", r.stdout)
+
+    def test_none_dan_tanpa_filter_bersih(self):
+        r = self.g('<div style="filter: none"><video src="a.mp4" style="opacity:.9"></video></div>')
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertNotIn("FILTER-FOOTAGE", r.stdout)
+        self.assertIn("tidak memengaruhi putusan): 0", r.stdout)
+
+    def test_rig_kamera_dof_paksa_dikecualikan(self):
+        r = self.g('<div class="mg-lapis" data-z="0" data-dof="paksa" style="filter: blur(3px)"><video src="a.mp4"></video></div>')
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertNotIn("FILTER-FOOTAGE", r.stdout)
+        self.assertIn('rig kamera data-dof="paksa"', r.stdout)
+
+    def test_kakek_tidak_dihitung(self):
+        r = self.g('<div style="filter: url(#lensa)"><div><video src="a.mp4"></video></div></div>')
+        self.assertNotIn("FILTER-FOOTAGE", r.stdout)
+
+    def test_putusan_g11_tetap_dari_duplikat(self):
+        r = self.g('<div><video id="a" src="x.mp4" style="inset:0;filter:blur(8px)"></video>'
+                   '<video id="b" src="x_fish.mp4" style="inset:0;filter:blur(8px)"></video></div>')
+        self.assertEqual(r.returncode, 1, r.stdout); self.assertIn("DUPLIKAT", r.stdout); self.assertIn("FILTER-FOOTAGE", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

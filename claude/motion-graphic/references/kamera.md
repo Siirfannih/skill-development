@@ -112,8 +112,23 @@ Mekanisme (HyperFrames):
   kecepatan dari `kam.jalur.keadaan(t)` dan `keadaan(t - 1/fps)`, petakan ke 0 saat diam sampai maksimum di puncak
   sapuan. Dengan begitu lengkung naik-turun bersama gerak dan hilang saat kamera mendarat. Tambahkan motion blur arah
   gerak pada fase yang sama.
-- Footage `<video>` tidak diberi filter (kontrak §3 butir 4); karena itu lensa ini untuk adegan UI. Periksa di render
-  (strip 10 fps di sapuan), bukan di pratinjau.
+- Footage `<video>` tidak diberi filter CSS (lihat "Footage dan filter CSS" di bawah); karena itu lensa ini untuk
+  adegan UI. Periksa di render (strip 10 fps di sapuan), bukan di pratinjau.
+
+Footage dan filter CSS: `<video>` dan pembungkus langsungnya tidak diberi `filter`/`backdrop-filter` CSS.
+- Asal: aturan masuk di commit ed27d882 (10 Des 2026, v3 indera) sebagai "kontrak HyperFrames: tanpa CSS filter pada
+  footage", dengan rujukan "kontrak §3 butir 4" yang rusak: `kontrak-wajib.md` §3 membahas revisi dan sesi, dan riwayat
+  git berkas itu tidak pernah memuat aturan filter. Alasan aslinya tidak tertulis di repo. Alasan di bawah adalah
+  rekonstruksi, BELUM DIVERIFIKASI terhadap dokumentasi HyperFrames.
+- Warna footage diputuskan di satu tempat: pre-grade FFmpeg (`build-engines.md` §1) atau shader runtime Three.js
+  (`build-engines.md` §4). Filter CSS (`brightness`, `contrast`, `saturate`) meng-grade ulang di browser tanpa jejak di
+  pipeline warna, sehingga dua adegan dari footage yang sama bisa berbeda warna tanpa ada yang memutuskannya.
+- Tepi: `blur()` pada video atau pembungkusnya tidak punya piksel di luar bingkai, jadi tepi frame ikut memudar ke gelap
+  atau transparan.
+- Biaya render (dugaan): filter pada video layar penuh dihitung ulang tiap frame oleh Chrome headless; render melambat
+  dan hasilnya bisa berbeda dari pratinjau.
+- Kapan boleh: blur DOF lewat rig kamera (`data-dof="paksa"` pada lapis berisi video), dipilih sadar dan diperiksa di
+  render. Laporan sumber: `adaptor/hyperframes/lint/g11_lapisan_duplikat.py` mencetak `FILTER-FOOTAGE` (tidak memblokir).
 
 ## 3. Memakai rig
 
@@ -138,8 +153,8 @@ menghasilkan gambar yang sama di kedua engine.
    ```
    `pasang` memasang satu tween proksi sepanjang komposisi. Keadaan kamera adalah fungsi murni waktu, jadi seek acak
    tetap deterministik. Jangan men-tween dunia atau lapis dengan GSAP lain; animasikan anak di dalam lapis.
-4. Lapis berisi `<video>` tidak diberi blur DOF (kontrak HyperFrames: tanpa CSS filter pada footage) kecuali
-   `data-dof="paksa"`.
+4. Lapis berisi `<video>` tidak diberi blur DOF (tanpa CSS filter pada footage, alasan di §2b "Footage dan filter CSS")
+   kecuali `data-dof="paksa"`.
 
 **Remotion** (`adaptor/remotion/Kamera.tsx`): `<Kamera lensa={35} awal={...} gerak={[{ kode: "L01", mulai: 0.2, ... }]}>`
 berisi `<Lapis z={...} kompensasi>`. Propertinya sama dengan atribut HyperFrames.
