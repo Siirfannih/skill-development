@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "archetypes": [
+    "smooth-glow",
+    "editorial-light",
+    "dark-matte",
+    "dot-grid",
+    "line-grid",
+    "soft-mesh"
+  ],
+  "presets": {
+    "blue-sweep": {
+      "archetype": "smooth-glow",
+      "mode": "dark",
+      "source_ref": "BluegRadientbackground.jpg, Workflow3.jpg",
+      "use_for": "Tech product showcase, AI workflow, sleek dark editorial slide",
+      "params": {
+        "base": "#020612",
+        "ambient": "#0D358F",
+        "core": "#2563EB",
+        "core_x": 1.05,
+        "core_y": 0.92,
+        "core_radius": 1.10,
+        "core_intensity": 0.82,
+        "ambient_x": 0.72,
+        "ambient_y": 0.62,
+        "ambient_radius": 1.35,
+        "ambient_intensity": 0.58,
+        "angle": -24,
+        "grain": 0.018
+      }
+    },
+    "diagonal-wash": {
+      "archetype": "smooth-glow",
+      "mode": "dark",
+      "source_ref": "GlowText+Gradientbackground.jpg",
+      "use_for": "Hero statement, title card, glowing white headline",
+      "params": {
+        "base": "#061836",
+        "ambient": "#134785",
+        "core": "#4FA3E3",
+        "core_x": 1.02,
+        "core_y": -0.05,
+        "core_radius": 1.05,
+        "core_intensity": 0.78,
+        "ambient_x": 0.55,
+        "ambient_y": 0.35,
+        "ambient_radius": 1.45,
+        "ambient_intensity": 0.55,
+        "angle": 35,
+        "grain": 0.02
+      }
+    },
+    "horizon-glow": {
+      "archetype": "smooth-glow",
+      "mode": "dark",
+      "source_ref": "Gradientwithtextbackground.jpg, Userinteraction2.jpg",
+      "use_for": "Centered editorial sentence with quiet top reading space and glowing floor",
+      "params": {
+        "base": "#050509",
+        "ambient": "#12194F",
+        "core": "#283BB8",
+        "core_x": 0.50,
+        "core_y": 1.18,
+        "core_radius": 1.15,
+        "core_intensity": 0.80,
+        "ambient_x": 0.50,
+        "ambient_y": 0.95,
+        "ambient_radius": 1.40,
+        "ambient_intensity": 0.45,
+        "angle": 0,
+        "grain": 0.018
+      }
+    },
+    "clean-editorial-white": {
+      "archetype": "editorial-light",
+      "mode": "light",
+      "source_ref": "White+boldtext background.jpg, Focus effect BG.jpg, 10-thesoutline, 49-krea-2",
+      "use_for": "Clean tech, bold kinetic typography, UI product proof, maximum breathing room",
+      "params": {
+        "base": "#F7F7F5",
+        "tint": "#EFEFEA",
+        "tint_x": 1.05,
+        "tint_y": 0.0,
+        "tint_intensity": 0.35,
+        "grain": 0.01
+      }
+    },
+    "warm-paper": {
+      "archetype": "editorial-light",
+      "mode": "light",
+      "source_ref": "Maps visual - paper background.jpg, 18-arthur-brooks, 47-tipografi-3d",
+      "use_for": "Warm human editorial, handwritten accents, cutout collage, essays",
+      "params": {
+        "base": "#F2EFE9",
+        "tint": "#E4DDD0",
+        "tint_x": 0.0,
+        "tint_y": 1.05,
+        "tint_intensity": 0.45,
+        "grain": 0.02
+      }
+    },
+    "noir-matte": {
+      "archetype": "dark-matte",
+      "mode": "dark",
+      "source_ref": "Calender.jpg, Cardcategori.jpg, Datevisualise.jpg, 15-jefferson-fisher",
+      "use_for": "High-contrast widgets, calendars, data heatmaps, podcast punchline (H.264 8-bit safe lift)",
+      "params": {
+        "base": "#0B0D12",
+        "lift": "#262E42",
+        "lift_y": 1.05,
+        "lift_intensity": 0.58,
+        "grain": 0.022
+      }
+    },
+    "editorial-cobalt-glow": {
+      "archetype": "smooth-glow",
+      "mode": "dark",
+      "source_ref": "siirfannih_Dgq7, Relykystudio, BluegRadientbackground.jpg",
+      "use_for": "Dark editorial statement, AI workflow canvas, cobalt accent tech showcase",
+      "params": {
+        "base": "#080B14",
+        "ambient": "#13266B",
+        "core": "#1D4ED8",
+        "core_x": 1.06,
+        "core_y": 0.04,
+        "core_radius": 1.08,
+        "core_intensity": 0.72,
+        "ambient_x": 0.68,
+        "ambient_y": 0.42,
+        "ambient_radius": 1.38,
+        "ambient_intensity": 0.48,
+        "angle": -28,
+        "grain": 0.022
+      }
+    },
+    "editorial-burgundy": {
+      "archetype": "dark-matte",
+      "mode": "dark",
+      "source_ref": "Minimalist + text background.jpg",
+      "use_for": "Editorial serif statement, warm human narrative, brand manifesto",
+      "params": {
+        "base": "#261211",
+        "lift": "#4A221E",
+        "lift_y": -0.05,
+        "lift_intensity": 0.45,
+        "grain": 0.02
+      }
+    },
+    "editorial-sage": {
+      "archetype": "dark-matte",
+      "mode": "dark",
+      "source_ref": "Workspace background.jpg, 67-island-funding.jpg",
+      "use_for": "Tactile desk / workspace / portfolio showcase with paper cards",
+      "params": {
+        "base": "#254234",
+        "lift": "#38634E",
+        "lift_y": 0.0,
+        "lift_intensity": 0.40,
+        "grain": 0.02
+      }
+    },
+    "workflow-dots": {
+      "archetype": "dot-grid",
+      "mode": "dark",
+      "source_ref": "Black+workflowcreativebackground.jpg, Icon+Textbacground.jpg, Userinteraction.jpg, Workflow.jpg",
+      "use_for": "Node workflows, agent architecture, UI component stage, step-by-step systems",
+      "params": {
+        "base": "#0D0E12",
+        "dot_color": "#FFFFFF",
+        "dot_opacity": 0.11,
+        "dot_size": 1.25,
+        "spacing": 28,
+        "glow_color": "#584CE8",
+        "glow_x": 0.50,
+        "glow_y": 1.15,
+        "glow_intensity": 0.42,
+        "grain": 0.015
+      }
+    },
+    "light-dot-canvas": {
+      "archetype": "dot-grid",
+      "mode": "light",
+      "source_ref": "33-island-agent-control.jpg, 80-ig-De9apo4TnUi.jpg",
+      "use_for": "Clean light interactive canvas, Excalidraw/whiteboard explainer, product workflow",
+      "params": {
+        "base": "#F7F7F5",
+        "dot_color": "#111114",
+        "dot_opacity": 0.11,
+        "dot_size": 1.25,
+        "spacing": 26,
+        "glow_color": "#D9E4FF",
+        "glow_x": 1.10,
+        "glow_y": 0.05,
+        "glow_intensity": 0.35,
+        "grain": 0.008
+      }
+    },
+    "architect-beam-grid": {
+      "archetype": "line-grid",
+      "mode": "dark",
+      "source_ref": "Minimalistbackground.jpg, 17-ganimate",
+      "use_for": "Editorial quote over architectural grid, data narrative, bold contrast",
+      "params": {
+        "base": "#7A2506",
+        "beam_color": "#E05D14",
+        "beam_x": 1.05,
+        "beam_y": 0.10,
+        "beam_intensity": 0.72,
+        "line_color": "#FFFFFF",
+        "line_opacity": 0.11,
+        "spacing": 72,
+        "ruled_only": false,
+        "grain": 0.018
+      }
+    },
+    "swiss-paper-grid": {
+      "archetype": "line-grid",
+      "mode": "light",
+      "source_ref": "White+visual Background.jpg, 72-arpan-motions.jpg",
+      "use_for": "Clean editorial explainer, cutout collage, chart/comparison stage",
+      "params": {
+        "base": "#F3F2ED",
+        "beam_color": "#E5E2D8",
+        "beam_x": 1.10,
+        "beam_y": 0.95,
+        "beam_intensity": 0.30,
+        "line_color": "#161616",
+        "line_opacity": 0.06,
+        "spacing": 64,
+        "ruled_only": false,
+        "grain": 0.012
+      }
+    },
+    "ruled-notebook": {
+      "archetype": "line-grid",
+      "mode": "light",
+      "source_ref": "siirfannih-editorial, tuntunly-3-bulan-hf",
+      "use_for": "Handwritten notes, math/concept breakdown, personal storytelling",
+      "params": {
+        "base": "#EDE7D9",
+        "beam_color": "#DCD2BC",
+        "beam_x": 1.0,
+        "beam_y": 1.1,
+        "beam_intensity": 0.45,
+        "line_color": "#0C249E",
+        "line_opacity": 0.16,
+        "spacing": 64,
+        "ruled_only": true,
+        "margin_pct": 13,
+        "margin_color": "#B93A3A",
+        "grain": 0.016
+      }
+    },
+    "pastel-ui-mesh": {
+      "archetype": "soft-mesh",
+      "mode": "light",
+      "source_ref": "Code + Visual Background.jpg, 30-apple-style-gradient-marketing.jpg",
+      "use_for": "Crisp white UI card showcase, AI prompt/code demo, modern SaaS launch",
+      "params": {
+        "base": "#EFF4FF",
+        "corners": [
+          {"color": "#7CC6FE", "x": -0.08, "y": 0.10, "r": 0.85, "alpha": 0.72},
+          {"color": "#D49EFF", "x": 1.05, "y": 0.08, "r": 0.80, "alpha": 0.65},
+          {"color": "#FDE68A", "x": 0.92, "y": 0.98, "r": 0.75, "alpha": 0.55},
+          {"color": "#A7F3D0", "x": 0.05, "y": 1.02, "r": 0.75, "alpha": 0.50}
+        ],
+        "grain": 0.012
+      }
+    },
+    "violet-editorial-mesh": {
+      "archetype": "soft-mesh",
+      "mode": "dark",
+      "source_ref": "textcard.jpg, 06-sleeko-howdo.jpg",
+      "use_for": "High-contrast pill/kinetic word grid, product intro, energetic brand moment",
+      "params": {
+        "base": "#3B1B9E",
+        "corners": [
+          {"color": "#6E44FF", "x": -0.05, "y": 0.15, "r": 0.95, "alpha": 0.78},
+          {"color": "#8B5CF6", "x": 1.08, "y": 0.85, "r": 0.95, "alpha": 0.72},
+          {"color": "#240E66", "x": 0.50, "y": -0.15, "r": 0.85, "alpha": 0.65}
+        ],
+        "grain": 0.016
+      }
+    }
+  }
+}

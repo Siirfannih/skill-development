@@ -3,7 +3,7 @@
 batas waktu mematikan seluruh grup proses, kunci proyek menyerialkan, INT/TERM/SIGKILL pada render.sh mematikan grup, sisa Chrome milik proyek
 disapu (hanya path proyek itu), temp per job dihapus, dan `tunggu.sh hentikan` mematikan grup job. Bukti dengan Chrome nyata:
 steward/changes/2026-11-27-render-yatim-lanjutan.md."""
-import json, os, shutil, signal, subprocess, tempfile, time, unittest
+import json, os, shutil, signal, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
@@ -263,7 +263,7 @@ class GerbangFinalUkur(Dasar):
     qc/ukur_render.jsonl (bukan "informasi" yang hilang); satu-satunya pemblokir penyerahan = mode `serah` (serah_gate.py)."""
     def final(self, ketat):
         (self.p / "audio").mkdir(); (self.p / "audio/ORDER.json").write_text("{}")
-        env = {"PYTHON": os.sys.executable, "FINAL_MAKS_DTK": "30", **({"KETAT": "1"} if ketat else {})}
+        env = {"PYTHON": sys.executable, "FINAL_MAKS_DTK": "30", **({"KETAT": "1"} if ketat else {})}
         return self.render("final", "Komp", str(self.p / "out.mp4"), env=env, timeout=120)
 
     def test_audio_order_di_luar_target_dicatat_dan_belum_diserahkan(self):
@@ -305,7 +305,7 @@ class GerbangFinalUkur(Dasar):
         self.assertEqual(r.returncode, 1, out); self.assertIn("Render penuh ditolak (KETAT=1, pilihan editor)", out)
 
     def test_folder_audio_tidak_ada_tetap_keluar_keras(self):
-        r = self.render("final", "Komp", str(self.p / "out.mp4"), env={"PYTHON": os.sys.executable})
+        r = self.render("final", "Komp", str(self.p / "out.mp4"), env={"PYTHON": sys.executable})
         self.assertEqual(r.returncode, 1); self.assertIn("gerbang audio", r.stdout + r.stderr)
 
     def test_serah_tanpa_manifest_ditolak(self):
@@ -325,6 +325,7 @@ class Perkakas(unittest.TestCase):
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
         self.env = dict(os.environ, HOME=str(self.d / "home"), CLAUDE_CONFIG_DIR=str(self.d / "cfg"), CODEX_CONFIG_DIR=str(self.d / "codex"), ENTRY_DIR=str(self.d / "tidak-ada"))
         self.env.pop("CODEX", None); (self.d / "home").mkdir()
+        self.env["PC_HOST"] = "tidak-ada.invalid"  # probe cadangan server doctor.sh tidak pernah menyentuh server sungguhan
 
     def tearDown(self):
         self.t.cleanup()
@@ -362,6 +363,49 @@ class Perkakas(unittest.TestCase):
 
     def test_doctor_fetch_gagal_tidak_jadi_temuan(self):
         r = self.doctor(); self.assertNotIn("tidak bisa fetch", r.stdout)
+
+    def path_server_palsu(self, token):
+        """PATH minimal + `ssh` palsu (mencatat panggilan, mencetak token probe) + `uname` = Darwin: tanpa jaringan sungguhan."""
+        kecil = self.d / "kecil-pc"; kecil.mkdir()
+        for n in ("bash", "dirname", "basename", "ls", "wc", "tr", "date", "hostname", "mkdir", "git", "timeout", "readlink", "cat", "sed", "seq"):
+            w = shutil.which(n)
+            if w: (kecil / n).symlink_to(w)
+        (kecil / "uname").write_text("#!/bin/sh\necho Darwin\n")
+        log = self.d / "ssh.log"
+        if token is None:
+            badan = f'echo panggil >> {log}; exit 255\n'
+        else:
+            badan = f'echo panggil >> {log}\ncase "$*" in *"echo JALAN"*) printf "%s\\n" {token} ;; *) exit 1 ;; esac\n'
+        (kecil / "ssh").write_text("#!/bin/sh\n" + badan)
+        for n in ("uname", "ssh"): (kecil / n).chmod(0o755)
+        return str(kecil), log
+
+    def test_doctor_cadangan_server_satu_probe_bukan_kurang(self):
+        """Alat indera yang tidak ada lokal tetapi siap di server dicatat 'siap (<host>)', bukan KURANG; satu panggilan ssh."""
+        path, log = self.path_server_palsu("JALAN REPO PY EARSHOT CHROMIUM FFMPEG FFPROBE m:numpy m:PIL m:playwright m:soundfile m:faster_whisper m:demucs")
+        env_lama = dict(self.env); self.env["PC_HOST"] = "pc-uji"
+        try:
+            r = self.doctor(path=path)
+        finally:
+            self.env = env_lama
+        out = r.stdout + r.stderr
+        for kata in ("render frame", "analisa gerak", "dengar", "transkrip"):
+            self.assertNotIn(f"KURANG {kata}", out)
+        self.assertIn("siap di pc-uji", out); self.assertIn("faster_whisper di pc-uji", out)
+        self.assertIn("KURANG pemecah video", out)                     # ffmpeg lokal tetap kurang: cadangan hanya untuk alat yang ada di server
+        self.assertEqual(r.returncode, 1, out)
+        self.assertEqual(len(log.read_text().splitlines()), 1, "probe ssh harus satu kali per jalan")
+        alat = (self.d / "alat.md").read_text()
+        self.assertIn("siap (pc-uji)", alat); self.assertIn("earshot_aman.py", alat)
+
+    def test_doctor_cadangan_server_offline_dan_tak_terjangkau(self):
+        path, log = self.path_server_palsu(None)
+        r = self.doctor("--offline", path=path)
+        self.assertFalse(log.exists(), "--offline tidak boleh memanggil ssh")
+        self.assertIn("KURANG render frame", r.stdout)
+        r = self.doctor(path=path); out = r.stdout + r.stderr
+        self.assertTrue(log.exists()); self.assertIn("KURANG render frame", out); self.assertIn("KURANG dengar", out)
+        self.assertEqual(len(log.read_text().splitlines()), 1)
 
 
 class Tunggu(unittest.TestCase):

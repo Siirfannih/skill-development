@@ -10,6 +10,8 @@ Peta beat: `peta-beat.md`. Tulis tabel ringkas di `DECISIONS.md` / beat map proy
 2. **Makna visual & B-roll literal (`VIS-02`):** apa yang tampil di layar dan bagaimana ia langsung menjelaskan kalimat tersebut.
 3. **Sumber aset & mode tampilan:** apakah full-bleed, split-screen, UI produk asli, atau tipografi di atas wajah.
 
+Latar per babak (warna dan material, NEGATIF 2) diambil dari REF-SPEC. Untuk latar HTML/CSS/HyperFrames tanpa anatomi latar dari REF-SPEC, titik awalnya `toolkit/latar/LIBRARY.md` (6 arketipe) lewat `toolkit/latar/latar_gen.py generate`, bukan `radial-gradient` dari nol; Remotion: `LightWaveBg`.
+
 Aturan keras isi visual:
 - **Anti-kloning aset identik:** grid, wall, atau montase wajib memakai variasi isi/judul/klip nyata — dilarang mengulang satu kartu atau wajah pembicara `1→4→16` untuk menggambarkan produksi massal.
 - **Anti B-roll tempelan:** hindari kotak B-roll melayang kecil di atas talking head yang terasa seperti stiker tempelan; gunakan penuh layar, layar terbagi yang proporsional, atau menyatu dalam UI editor.
@@ -27,10 +29,11 @@ Aturan keras isi visual:
 Periksa langsung dari berkas sumber dan aset sebelum menjalankan render video penuh:
 1. **Audit Kontras Warna vs Latar:** cek nilai hex warna teks di kode terhadap warna piksel area latar pada 1 still sumber; tolak kombinasi kontras rendah sebelum render.
 2. **Audit Struktur B-Roll & Anchor Aksen:** pastikan nol B-roll kartu melayang tanpa alasan dan semua highlight/coretan menempel pada DOM/grup teks targetnya.
-3. **Audit Timeline Tween & Transisi ↔ SFX:** cek tidak ada dua animasi kamera/efek (misal fisheye vs zoom-out) yang durasinya bertabrakan di tengah jalan, serta cocokkan 100% timestamp transisi/flash visual dengan daftar cue di skrip mix audio.
+3. **Audit Timeline Tween & Transisi ↔ SFX:** cek tidak ada dua animasi kamera/efek (misal fisheye vs zoom-out) yang durasinya bertabrakan di tengah jalan, serta cocokkan 100% timestamp transisi/flash visual dengan daftar cue di skrip mix audio. HyperFrames: `adaptor/hyperframes/lint/tween_tabrakan.py <index.html>` (`--runtime` untuk waktu yang dihitung saat jalan) mencetak tabrakan per baris.
 4. **Audit FPS & Kualitas Klip Sumber (`ffprobe`):** pastikan tidak ada klip B-roll ber-FPS ganjil (misal `18 fps` dengan frame ganda tiap 4 frame) yang masuk mentah ke timeline (fps proyek dibaca dari media, mis. 24 untuk Tuntunly) tanpa dedup/interpolasi gerak.
-5. **Tonton di skala layar HP** (teks, subtitle, UI, komposisi; `scripts/gerbang/keterbacaan_hp.py` mengukur, mata memutuskan).
-6. **Audit tampilan HTML (`measure.mjs`):** jika memakai komponen berbasis HTML/CSS (`taste/` atau blok UI), jalankan `node tools/taste/measure.mjs` atau snapshot still awal untuk memastikan nol font gagal muat, nol kotak kosong, dan nol *edge clipping* saat kamera bergerak.
+5. **Lint latar sumber:** `toolkit/latar/latar_gen.py audit <berkas>` (= `adaptor/hyperframes/lint/latar_lint.py`) mencetak radial tengah, radial 2-3 stop, grid/grain terlalu tebal. Kedua lint ini membaca kode, bukan meteran dan bukan pemblokir: temuan dibereskan atau diberi izin tertulis, lalu hasilnya tetap ditonton di MP4.
+6. **Tonton di skala layar HP** (teks, subtitle, UI, komposisi; `scripts/gerbang/keterbacaan_hp.py` mengukur, mata memutuskan).
+7. **Audit tampilan HTML (`measure.mjs`):** jika memakai komponen berbasis HTML/CSS (`taste/` atau blok UI), jalankan `node tools/taste/measure.mjs` atau snapshot still awal untuk memastikan nol font gagal muat, nol kotak kosong, dan nol *edge clipping* saat kamera bergerak.
 
 ## 4. Kata gaya brief jadi keputusan yang bisa dilihat (NEGATIF 3)
 Dipakai tanpa referensi; dengan referensi, terjemahan dari ref-spec.

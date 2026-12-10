@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latar Studio · Editorial Background Generator</title>
+<style>
+  :root {
+    --ui-bg: #0c0d11;
+    --ui-panel: #14161d;
+    --ui-border: rgba(255, 255, 255, 0.09);
+    --ui-ink: #f4f4f6;
+    --ui-muted: #9398a6;
+    --ui-accent: #4f7cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ui-bg);
+    color: var(--ui-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    min-height: 100vh;
+  }
+  aside {
+    background: var(--ui-panel);
+    border-right: 1px solid var(--ui-border);
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    max-height: 100vh;
+  }
+  h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { margin: 4px 0 0; font-size: 12px; color: var(--ui-muted); line-height: 1.45; }
+  .group { display: grid; gap: 7px; }
+  .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ui-muted); }
+  select, input[type="text"], input[type="range"] {
+    width: 100%;
+    background: #0d0f14;
+    color: var(--ui-ink);
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  input[type="range"] { padding: 0; accent-color: var(--ui-accent); height: 26px; background: transparent; border: none; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .color-box { display: flex; align-items: center; gap: 8px; background: #0d0f14; border: 1px solid var(--ui-border); border-radius: 8px; padding: 4px 8px; }
+  .color-box input[type="color"] { width: 26px; height: 26px; border: none; background: transparent; padding: 0; cursor: pointer; }
+  .color-box input[type="text"] { border: none; padding: 4px 2px; font-family: ui-monospace, monospace; font-size: 12px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--ui-border);
+    background: #0d0f14;
+    color: var(--ui-muted);
+    cursor: pointer;
+  }
+  .pill.active { background: var(--ui-accent); color: #fff; border-color: var(--ui-accent); font-weight: 600; }
+  main {
+    padding: 26px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 12px;
+    font-family: ui-monospace, monospace;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #171a24;
+    border: 1px solid var(--ui-border);
+    color: #cfd5e6;
+  }
+  .stage-wrap {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #preview {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+    transition: width 0.25s ease, height 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+  }
+  #preview.r169 { width: 100%; aspect-ratio: 16 / 9; max-height: 540px; }
+  #preview.r916 { width: 320px; aspect-ratio: 9 / 16; padding: 28px; }
+  #preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    opacity: var(--grain-op, 0.018);
+    mix-blend-mode: var(--grain-blend, overlay);
+  }
+  .sample-content { position: relative; z-index: 2; max-width: 620px; text-align: center; }
+  .sample-tag {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    border: 1px solid currentColor;
+    opacity: 0.72;
+  }
+  .sample-title {
+    margin: 0;
+    font-size: clamp(28px, 4.2vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .sample-title em { font-family: Georgia, serif; font-weight: 400; font-style: italic; }
+  .code-panel {
+    width: 100%;
+    max-width: 960px;
+    background: #12141b;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .code-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .btn {
+    background: var(--ui-accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.ghost { background: #1d2130; color: #dbe2f4; }
+  pre {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.48;
+    color: #cfd8f3;
+    overflow-x: auto;
+    max-height: 165px;
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div>
+    <h1>Latar Studio</h1>
+    <p class="sub">Generator latar editorial anti-radial-slop (Gaussian 11-stop + grain &le; 0.025). Pilih preset atau rakit parameter.</p>
+  </div>
+
+  <div class="group">
+    <span class="label">Preset Terkurasi (dari 29 Referensi)</span>
+    <select id="presetSel"></select>
+  </div>
+
+  <div class="group">
+    <span class="label">Arketipe Terbatas</span>
+    <div class="pills" id="archPills"></div>
+  </div>
+
+  <div class="row2">
+    <div class="group">
+      <span class="label">Base</span>
+      <div class="color-box">
+        <input type="color" id="basePick" value="#020612">
+        <input type="text" id="baseHex" value="#020612">
+      </div>
+    </div>
+    <div class="group">
+      <span class="label">Accent / Glow</span>
+      <div class="color-box">
+        <input type="color" id="accPick" value="#2563EB">
+        <input type="text" id="accHex" value="#2563EB">
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="label">Arah Cahaya (Wajib Tepi/Luar Frame)</span>
+    <select id="cornerSel">
+      <option value="top-right">Top Right (1.06, -0.04)</option>
+      <option value="bottom-right">Bottom Right (1.06, 1.04)</option>
+      <option value="bottom-center">Bottom Horizon (0.50, 1.15)</option>
+      <option value="top-left">Top Left (-0.06, -0.04)</option>
+      <option value="bottom-left">Bottom Left (-0.06, 1.04)</option>
+      <option value="top-center">Top Horizon (0.50, -0.15)</option>
+      <option value="right-mid">Right Edge (1.12, 0.42)</option>
+      <option value="left-mid">Left Edge (-0.12, 0.42)</option>
+    </select>
+  </div>
+
+  <div class="row2">
+    <div class="group">
+      <span class="label">Intensity (<span id="intVal">0.80</span>)</span>
+      <input type="range" id="intRange" min="0.15" max="1.0" step="0.05" value="0.80">
+    </div>
+    <div class="group">
+      <span class="label">Grain (<span id="grnVal">0.018</span>)</span>
+      <input type="range" id="grnRange" min="0" max="0.025" step="0.002" value="0.018">
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="group">
+      <span class="label">Grid Spacing (<span id="spVal">28</span>px)</span>
+      <input type="range" id="spRange" min="20" max="96" step="4" value="28">
+    </div>
+    <div class="group">
+      <span class="label">Grid Opacity (<span id="gopVal">0.10</span>)</span>
+      <input type="range" id="gopRange" min="0.04" max="0.20" step="0.01" value="0.10">
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="label">Perintah CLI untuk Model</span>
+    <pre id="cliOut" style="background:#0d0f14;padding:8px 10px;border-radius:8px;border:1px solid var(--ui-border);"></pre>
+  </div>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span class="badge" id="contrastBadge">Ink: #F4F4F5</span>
+      <span class="badge" id="refBadge">Gaussian 11-stop</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="pill active" id="btn169">16:9</button>
+      <button class="pill" id="btn916">9:16</button>
+      <button class="pill active" id="btnSample">Teks Uji</button>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div id="preview" class="r169">
+      <div class="sample-content" id="sampleBox">
+        <div class="sample-tag">EDITORIAL MOTION SYSTEM</div>
+        <h2 class="sample-title">One focus, <em>zero</em> harsh radial banding.</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-panel">
+    <div class="code-head">
+      <span class="label">CSS Deterministik Siap Pakai</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn ghost" id="copyCliBtn">Copy CLI</button>
+        <button class="btn" id="copyCssBtn">Copy CSS</button>
+      </div>
+    </div>
+    <pre id="cssOut"></pre>
+  </div>
+</main>
+
+<script>
+const STOPS = [0, 0.08, 0.16, 0.25, 0.35, 0.46, 0.58, 0.70, 0.82, 0.92, 1.0];
+const CORNERS = {
+  "top-right": [1.06, -0.04],
+  "top-left": [-0.06, -0.04],
+  "bottom-right": [1.06, 1.04],
+  "bottom-left": [-0.06, 1.04],
+  "bottom-center": [0.50, 1.15],
+  "top-center": [0.50, -0.15],
+  "right-mid": [1.12, 0.42],
+  "left-mid": [-0.12, 0.42],
+};
+const ARCHETYPES = ["smooth-glow", "editorial-light", "dark-matte", "dot-grid", "line-grid", "soft-mesh"];
+const PRESETS = {
+  "blue-sweep": { arch: "smooth-glow", base: "#020612", accent: "#2563EB", corner: "bottom-right", intensity: 0.82, grain: 0.018 },
+  "diagonal-wash": { arch: "smooth-glow", base: "#061836", accent: "#4FA3E3", corner: "top-right", intensity: 0.78, grain: 0.020 },
+  "horizon-glow": { arch: "smooth-glow", base: "#050509", accent: "#283BB8", corner: "bottom-center", intensity: 0.80, grain: 0.018 },
+  "clean-editorial-white": { arch: "editorial-light", base: "#F7F7F5", accent: "#EFEFEA", corner: "top-right", intensity: 0.35, grain: 0.010 },
+  "warm-paper": { arch: "editorial-light", base: "#F2EFE9", accent: "#E4DDD0", corner: "bottom-left", intensity: 0.45, grain: 0.020 },
+  "noir-matte": { arch: "dark-matte", base: "#090A0D", accent: "#14171F", corner: "bottom-center", intensity: 0.35, grain: 0.015 },
+  "editorial-burgundy": { arch: "dark-matte", base: "#261211", accent: "#4A221E", corner: "top-center", intensity: 0.45, grain: 0.020 },
+  "editorial-sage": { arch: "dark-matte", base: "#254234", accent: "#38634E", corner: "top-right", intensity: 0.40, grain: 0.020 },
+  "workflow-dots": { arch: "dot-grid", base: "#0D0E12", accent: "#584CE8", corner: "bottom-center", intensity: 0.42, grain: 0.015, spacing: 28, gop: 0.11 },
+  "light-dot-canvas": { arch: "dot-grid", base: "#F7F7F5", accent: "#D9E4FF", corner: "top-right", intensity: 0.35, grain: 0.008, spacing: 26, gop: 0.11 },
+  "architect-beam-grid": { arch: "line-grid", base: "#7A2506", accent: "#E05D14", corner: "top-right", intensity: 0.72, grain: 0.018, spacing: 72, gop: 0.11 },
+  "swiss-paper-grid": { arch: "line-grid", base: "#F3F2ED", accent: "#E5E2D8", corner: "bottom-right", intensity: 0.30, grain: 0.012, spacing: 64, gop: 0.06 },
+  "pastel-ui-mesh": { arch: "soft-mesh", base: "#EFF4FF", accent: "#7CC6FE", corner: "top-left", intensity: 0.72, grain: 0.012 },
+  "violet-editorial-mesh": { arch: "soft-mesh", base: "#3B1B9E", accent: "#8B5CF6", corner: "bottom-right", intensity: 0.75, grain: 0.016 }
+};
+
+let state = { preset: "blue-sweep", ...PRESETS["blue-sweep"], spacing: 28, gop: 0.10 };
+const hexRgb = (h) => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const rgba = (h, a) => { const [r,g,b] = hexRgb(h); return `rgba(${r},${g},${b},${a.toFixed(4)})`; };
+const luma = (h) => {
+  const [r,g,b] = hexRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v/12.92 : ((v+0.055)/1.055)**2.4; });
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+};
+const mix = (c1, c2, t) => {
+  const a = hexRgb(c1), b = hexRgb(c2);
+  return "#" + [0,1,2].map(i => Math.round(a[i] + (b[i]-a[i])*t).toString(16).padStart(2,"0")).join("").toUpperCase();
+};
+const gaussGrad = (x, y, r, color, inten, falloff=2.4, ratio=0.78) => {
+  const tail = Math.exp(-falloff);
+  const stops = STOPS.map(s => {
+    const raw = (Math.exp(-falloff*s*s) - tail) / (1 - tail);
+    return `${rgba(color, Math.max(0, Math.min(1, inten*raw)))} ${(s*100).toFixed(1)}%`;
+  });
+  return `radial-gradient(${(r*100).toFixed(1)}% ${(r*ratio*100).toFixed(1)}% at ${(x*100).toFixed(1)}% ${(y*100).toFixed(1)}%, ${stops.join(", ")})`;
+};
+
+function render() {
+  const [cx, cy] = CORNERS[state.corner];
+  const isLight = luma(state.base) > 0.35;
+  const ink = isLight ? "#141417" : "#F4F4F5";
+  const ratio = ((Math.max(luma(state.base), luma(ink)) + 0.05) / (Math.min(luma(state.base), luma(ink)) + 0.05)).toFixed(2);
+  const layers = [];
+  let bgSize = "";
+  if (state.arch === "smooth-glow") {
+    const amb = mix(state.base, state.accent, 0.45);
+    layers.push(gaussGrad(cx, cy, 1.05, state.accent, state.intensity, 2.4, 0.78));
+    layers.push(gaussGrad(0.5 + (cx-0.5)*0.45, 0.5 + (cy-0.5)*0.45, 1.35, amb, state.intensity*0.68, 1.7, 0.70));
+  } else if (state.arch === "editorial-light" || state.arch === "dark-matte") {
+    layers.push(gaussGrad(cx, cy, 1.25, state.accent, state.intensity*0.55, 1.9, 0.75));
+  } else if (state.arch === "dot-grid") {
+    const dc = rgba(isLight ? "#111114" : "#FFFFFF", state.gop);
+    layers.push(`radial-gradient(circle, ${dc} 1.25px, transparent 1.65px)`);
+    layers.push(gaussGrad(cx, cy, 1.10, state.accent, state.intensity*0.55, 2.2, 0.65));
+    bgSize = `${state.spacing}px ${state.spacing}px, 100% 100%, 100% 100%`;
+  } else if (state.arch === "line-grid") {
+    const lc = rgba(isLight ? "#161616" : "#FFFFFF", state.gop);
+    layers.push(`repeating-linear-gradient(to right, ${lc} 0px, ${lc} 1px, transparent 1px, transparent ${state.spacing}px)`);
+    layers.push(`repeating-linear-gradient(to bottom, ${lc} 0px, ${lc} 1px, transparent 1px, transparent ${state.spacing}px)`);
+    layers.push(gaussGrad(cx, cy, 1.20, state.accent, state.intensity*0.75, 2.0, 0.72));
+  } else if (state.arch === "soft-mesh") {
+    layers.push(gaussGrad(cx, cy, 0.92, state.accent, state.intensity*0.8, 2.2, 0.82));
+    layers.push(gaussGrad(1-cx, 1-cy, 0.90, mix(state.accent, "#A855F7", 0.5), state.intensity*0.7, 2.2, 0.82));
+  }
+  layers.push(`linear-gradient(${state.base}, ${state.base})`);
+
+  const pv = document.getElementById("preview");
+  pv.style.background = layers.join(", ");
+  pv.style.backgroundSize = bgSize || "auto";
+  pv.style.color = ink;
+  pv.style.setProperty("--grain-op", state.grain);
+  pv.style.setProperty("--grain-blend", isLight ? "multiply" : "overlay");
+
+  document.getElementById("contrastBadge").textContent = `Ink: ${ink} (${ratio}:1) · ${isLight ? "LIGHT" : "DARK"}`;
+  document.getElementById("refBadge").textContent = `${state.arch} · grain ${state.grain}`;
+  document.getElementById("cssOut").textContent =
+    `.bg-stage {\n  position: relative;\n  overflow: hidden;\n  background:\n    ${layers.join(",\n    ")};${bgSize ? `\n  background-size: ${bgSize};` : ""}\n}`;
+
+  const cli = state.preset !== "custom"
+    ? `python3 latar_gen.py generate --preset ${state.preset} --base "${state.base}" --accent "${state.accent}" --corner ${state.corner} --grain ${state.grain}`
+    : `python3 latar_gen.py generate --archetype ${state.arch} --base "${state.base}" --accent "${state.accent}" --corner ${state.corner} --intensity ${state.intensity} --grain ${state.grain}`;
+  document.getElementById("cliOut").textContent = cli;
+}
+
+const pSel = document.getElementById("presetSel");
+Object.keys(PRESETS).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = `${k} (${PRESETS[k].arch})`; pSel.appendChild(o); });
+const pillsEl = document.getElementById("archPills");
+ARCHETYPES.forEach(a => {
+  const b = document.createElement("button");
+  b.className = "pill" + (a === state.arch ? " active" : "");
+  b.textContent = a;
+  b.onclick = () => { state.preset = "custom"; state.arch = a; syncUI(); render(); };
+  pillsEl.appendChild(b);
+});
+
+function syncUI() {
+  pSel.value = state.preset in PRESETS ? state.preset : "blue-sweep";
+  document.querySelectorAll("#archPills .pill").forEach(el => el.classList.toggle("active", el.textContent === state.arch));
+  ["basePick","baseHex"].forEach(id => document.getElementById(id).value = state.base);
+  ["accPick","accHex"].forEach(id => document.getElementById(id).value = state.accent);
+  document.getElementById("cornerSel").value = state.corner;
+  document.getElementById("intRange").value = state.intensity; document.getElementById("intVal").textContent = state.intensity.toFixed(2);
+  document.getElementById("grnRange").value = state.grain; document.getElementById("grnVal").textContent = state.grain.toFixed(3);
+  document.getElementById("spRange").value = state.spacing; document.getElementById("spVal").textContent = state.spacing;
+  document.getElementById("gopRange").value = state.gop; document.getElementById("gopVal").textContent = state.gop.toFixed(2);
+}
+
+pSel.onchange = (e) => { state = { preset: e.target.value, spacing: 28, gop: 0.10, ...PRESETS[e.target.value] }; syncUI(); render(); };
+["basePick","baseHex"].forEach(id => document.getElementById(id).oninput = (e) => { if (/^#[0-9a-f]{6}$/i.test(e.target.value)) { state.preset="custom"; state.base=e.target.value.toUpperCase(); syncUI(); render(); }});
+["accPick","accHex"].forEach(id => document.getElementById(id).oninput = (e) => { if (/^#[0-9a-f]{6}$/i.test(e.target.value)) { state.preset="custom"; state.accent=e.target.value.toUpperCase(); syncUI(); render(); }});
+document.getElementById("cornerSel").onchange = (e) => { state.corner = e.target.value; render(); };
+document.getElementById("intRange").oninput = (e) => { state.intensity = parseFloat(e.target.value); syncUI(); render(); };
+document.getElementById("grnRange").oninput = (e) => { state.grain = parseFloat(e.target.value); syncUI(); render(); };
+document.getElementById("spRange").oninput = (e) => { state.spacing = parseInt(e.target.value,10); syncUI(); render(); };
+document.getElementById("gopRange").oninput = (e) => { state.gop = parseFloat(e.target.value); syncUI(); render(); };
+document.getElementById("btn169").onclick = () => { document.getElementById("preview").className="r169"; btn169.classList.add("active"); btn916.classList.remove("active"); };
+document.getElementById("btn916").onclick = () => { document.getElementById("preview").className="r916"; btn916.classList.add("active"); btn169.classList.remove("active"); };
+document.getElementById("btnSample").onclick = (e) => { e.target.classList.toggle("active"); document.getElementById("sampleBox").style.display = e.target.classList.contains("active") ? "block" : "none"; };
+document.getElementById("copyCssBtn").onclick = () => navigator.clipboard.writeText(document.getElementById("cssOut").textContent);
+document.getElementById("copyCliBtn").onclick = () => navigator.clipboard.writeText(document.getElementById("cliOut").textContent);
+
+syncUI();
+render();
+</script>
+</body>
+</html>
