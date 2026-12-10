@@ -432,7 +432,17 @@ R13: satu lagu rata −20 ±1 dB sampai 35 dtk. Ducking aktif 99 % waktu dan mix
 
 **Indera yang tepat untuk tiap bahan (K#11).**
 - **Visual dinilai dengan mata.** Model melihat frame langsung: still, strip frame rapat, contact sheet di skala HP. Putusannya ditulis dari apa yang terlihat.
-- **Audio dinilai dengan perbandingan A/B terukur terhadap referensi.** Model mendengar lewat alat, jadi telinganya adalah alat. Bandingkan potongan setara dari render dan referensi: level relatif VO/BGM/SFX, waktu puncak bunyi terhadap frame event, keterdengaran per cue, dan busur BGM per babak. Selisih terhadap referensi menjadi bukti; skor tunggal dari alat dengar bukan putusan. earshot pernah menilai R13 "launch-grade 94 %", padahal video itu ditolak (C §3.8).
+- **Audio dinilai dari telinga owner, lalu dilihat lewat spektrogram (KEPUTUSAN #36, `audio-editor.md` §3b).** Model tidak bisa mendengar.
+  - Keluhan pendengar adalah kebenaran.
+  - Orkestrator membaca gambar spektrogram per stem dan mix, dibandingkan dengan referensi: instrumen di mana, ada groove atau tidak, tabrakan dengan VO di mana.
+  - Angka A/B (level, waktu puncak, keterdengaran per cue) dipakai pekerja untuk mengeksekusi dan memverifikasi. Angka bukan putusan.
+  - earshot pernah menilai R13 "launch-grade 94 %", padahal video itu ditolak (C §3.8).
+- **Efek dinilai dari frame render, bukan dari kode.** Kode filter yang ada tidak membuktikan efeknya terlihat.
+  - Untuk setiap efek, lihat frame penuh efek-mati vs efek-hidup berdampingan.
+  - Untuk lensa/fisheye: garis lurus (bilah, tepi tombol, baseline) harus tampak melengkung.
+  - Jangan menilai efek halus dari thumbnail kecil.
+  - Contoh Tuntunly R18: fisheye panel Google ada di kode (scale −48) tetapi bilah cari tetap lurus di render. Agen dan supervisor sama-sama meloloskannya karena memeriksa kode dan strip kecil.
+- **Mekanisme referensi yang menjadi isi tidak boleh hilang di brief.** Pada R18, halaman Google putih yang berganti ke hasil gelap ("tidak ada hasil") tercatat sebagai pengamatan, tetapi tidak masuk ke mekanisme brief, sehingga tidak dibuat. Setiap langkah yang membawa makna di referensi masuk ke mekanisme, atau dicoret dengan alasan.
 - Selera akhir tetap milik Irfan.
 
 **Rough cut: cerita dan ritme.**
