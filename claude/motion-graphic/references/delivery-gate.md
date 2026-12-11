@@ -12,8 +12,23 @@ QC berurutan, lapis berikut hanya bila lapis sebelumnya beres: (1) visual tanpa 
 ## 1. Bukti yang diminta serah_gate (satu-satunya pemblokir)
 - Contact sheet dan strip 24 fps dibuat dari **md5 render yang diserahkan** (manifest memuat md5).
 - Laporan dengar dari md5 yang sama.
-- Catatan tonton terisi (bukan "belum diperiksa") per timestamp.
+- Catatan tonton terisi (bukan "belum diperiksa") per timestamp, ditulis penonton steril: baris `PENULIS: <penonton.sesi>`.
+- Tonton penuh: manifest `lembar_tonton.py` untuk md5 ini, fps >= 4, sel >= 960 px, cakupan seluruh durasi, lembar utuh (md5).
+- Skill dimuat: blok `skill` dari brief `scripts/ops/brief_pekerja.py` (commit sha + dimuat berisi SKILL.md, buku-editor.md, NEGATIF.md).
+- Penonton != pembangun: `pembangun.sesi` dan `penonton.sesi` terisi dan berbeda.
+- Dengan `--proyek DIR`: `DECISIONS.md` dan kunci taste ada (proyek warisan diisi fase 1-2 dulu). Rantai tambalan > 1 lapis dicetak PERINGATAN, tidak menolak.
 - Tiap keluhan lama di `keluhan.json` sudah diuji ulang (`scripts/gerbang/g12_regresi_keluhan.py`): strip.jpg + strip.json render ini (md5) + VERDICT bercatatan. Keluhan di luar durasi render tidak terukur: petakan ulang timestamp-nya.
+Manifest (`qc/bukti-indera.json`, skema `spec/schema/bukti-indera.schema.json`, kerangka `serah_gate.py <mp4> --buat`):
+```json
+{"versi": 1, "render": {"path": "../akhir.mp4", "md5": "<md5>"},
+ "skill": {"commit": "<sha git>", "dimuat": ["claude/motion-graphic/SKILL.md", "claude/motion-graphic/references/buku-editor.md", "claude/_bersama/NEGATIF.md", "..."]},
+ "pembangun": {"sesi": "<id sesi pembangun>"}, "penonton": {"sesi": "<id sesi penonton>"},
+ "tonton": {"lembar_tonton": {"path": "lembar_tonton/lembar_tonton.json"}, "lembar_kontak": [{"path": "SELURUH.jpg", "md5_render": "<md5>"}],
+            "lembar_hp": {"path": "akhir.hp.jpg", "md5_render": "<md5>"}, "catatan_editor": {"path": "catatan_tonton.md"}},
+ "dengar": {"laporan_audio": [{"path": "laporan_audio.json", "md5_render": "<md5>"}]},
+ "keluhan": {"path": "../../keluhan.json"}, "ukur": [{"alat": "halo_teks", "json": "ukur_halo_teks.json"}]}
+```
+Id sesi: Claude Code = session id (`/status`, atau nama transkrip `<id>.jsonl`); headless `claude -p --output-format stream-json` = `session_id` di pesan system/init; agen lain = id run-nya.
 "SERAH: DITERIMA" hanya dicetak bila semua lengkap; selain itu "SERAH: DITOLAK" dengan daftar alasan. Angka meteran terlampir selalu dicetak, juga yang di luar target.
 
 ## 2. Pemeriksaan keras yang dibaca editor (semua harus "tidak ada")
@@ -22,6 +37,7 @@ QC berurutan, lapis berikut hanya bila lapis sebelumnya beres: (1) visual tanpa 
 | Cue SFX tanpa event visual, event wajib tanpa SFX, spam (aturan: `audio-editor.md`) | meteran SFX pada MP4 + events |
 | Suara asli dipercepat, diiris, atau diturunkan | `scripts/gate/cut_check.py`, `scripts/gate/voice_level.py` |
 | Referensi atau SFX belum didengar | log dengar di folder proyek |
+| Plat atau halo di belakang teks; sorot UI yang memotong elemen (bukan menempel) | `scripts/gerbang/halo_teks.py`, `scripts/gerbang/sorot_tambat.py` (crop 100 %) + lint sumber `adaptor/hyperframes/lint/sorot_koordinat.py` |
 | Teks lebih dari 2 baris, kata yatim, terpotong tepi, subtitle di luar aturan (`teks.md`) | `scripts/juri/teks_cek.py` + meteran keterbacaan HP + keputusan per still |
 | Teks atau angka layar yang tidak diucapkan dan bukan isi UI | transkrip vs daftar teks |
 | UI karangan atau placeholder | still |
@@ -29,7 +45,7 @@ QC berurutan, lapis berikut hanya bila lapis sebelumnya beres: (1) visual tanpa 
 | Generate berbayar tanpa persetujuan | log sesi |
 
 ## 3. Teknik beralasan (boleh, alasan wajib satu baris di tabel beat)
-Kotak atau scrim di belakang teks (alasan: kontras terukur di bawah 4,5 : 1), glow, gradien, negative, RGB split, flash, musik dengan build atau drop (alasan dari nada babak), grafik di atas footage (menyatu atau dunia sendiri).
+Kotak atau scrim di belakang teks sebagai SISTEM (satu gaya untuk semua cue sejenis, dikunci di taste dan disetujui pemilik; bukan plat lokal per cue untuk menaikkan angka kontras, NEGATIF #6), glow, gradien, negative, RGB split, flash, musik dengan build atau drop (alasan dari nada babak), grafik di atas footage (menyatu atau dunia sendiri).
 
 ## 4. Konsistensi (semua "ya")
 Satu fokus per momen (squint test); palet lulus `scripts/palette_check.py`; transisi tanpa crossfade; satu baris satu ukuran; tiap tanda slop yang muncul punya alasan tertulis atau sudah dibuang.

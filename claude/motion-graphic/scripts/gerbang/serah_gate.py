@@ -14,6 +14,15 @@ Render boleh diserahkan bila dua syarat terpenuhi untuk md5 render INI:
       (ditulis g12_regresi_keluhan.py) memuat render_md5 = md5 render ini dan strip_md5 = md5 strip.jpg. VERDICT tulisan
       tangan tanpa strip, atau strip render lama, ditolak (temuan A2/B2 F001 putaran 2).
       Putusan BELUM TERATASI tidak memblokir (itu keputusan editor) tetapi dicetak di depan.
+  (c) TONTON PENUH: tonton.lembar_tonton menunjuk manifest lembar_tonton.py untuk render ini: md5 render cocok, fps >= 4,
+      lebar sel >= 960 px, cakupan dari awal sampai akhir durasi render (toleransi 2 sampel), berkas lembar ada dan md5-nya
+      cocok. Lembar 2 fps di 480 px atau hanya rentang yang berubah = DITOLAK.
+  (d) SKILL DIMUAT: blok `skill: {commit, dimuat}` dari brief scripts/ops/brief_pekerja.py; commit = sha git, dimuat
+      memuat SKILL.md, buku-editor.md, NEGATIF.md.
+  (e) PENONTON != PEMBANGUN: `pembangun.sesi` dan `penonton.sesi` terisi dan berbeda, dan catatan tonton ditulis penonton
+      (baris `PENULIS: <id sesi penonton>`). Pembangun yang menonton karyanya sendiri bukan bukti tonton.
+  (f) PROYEK (dengan --proyek DIR): DECISIONS.md dan kunci taste ada (proyek warisan diisi fase 1-2 dulu). Rantai tambalan
+      skrip render > 1 lapis dicetak sebagai PERINGATAN (rantai_tambal.py), tidak menolak.
 Angka alat ukur (frame_statis termasuk jeda mati, kedip, gerak_sfx, sambung_sfx, G1-G12, keterbacaan_hp) TIDAK wajib dalam target; dilampirkan dari `ukur` manifest
 dan dicetak apa adanya, termasuk yang di luar target, supaya keputusan editor terlihat. Lampiran boleh JSON
 (`ukur_*.json`, keluaran --json alat ukur) atau JSON Lines (`ukur_*.jsonl`, catatan render.sh: satu butir per baris);
@@ -22,6 +31,7 @@ lampiran yang tidak terbaca dicetak "tidak terbaca" dan tidak memblokir.
 Manifest: spec/schema/bukti-indera.schema.json. Kerangka: `serah_gate.py render.mp4 --buat [--proyek dir]`.
 
 Pakai:  python3 serah_gate.py render.mp4 [--manifest qc/bukti-indera.json] [--buat] [--proyek dir]
+        (--proyek tanpa --buat = periksa syarat proyek (f); dengan --buat = folder yang dicari bukti)
 Keluar: 0 SERAH: DITERIMA · 1 SERAH: DITOLAK · 2 masukan tidak ada / manifest rusak.
 """
 import argparse, glob, json, os, re, sys
@@ -29,6 +39,8 @@ import argparse, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _indera_umum import md5  # noqa: E402
 from g12_regresi_keluhan import baca_keluhan, status_verdict  # noqa: E402
+from _proyek import cek_blok_skill, commit_skill, syarat_proyek  # noqa: E402
+from lembar_tonton import FPS_MIN, LEBAR_MIN  # noqa: E402
 
 RE_MD5 = re.compile(r"\b[0-9a-f]{32}\b")
 RE_TS = re.compile(r"\b\d{1,2}:\d{2}(?:[.,]\d+)?\b")
@@ -36,9 +48,10 @@ TEKS = (".md", ".txt", ".json", ".log", ".csv", ".yaml", ".yml")
 TEMPLAT_CATATAN = """# Catatan tonton editor
 MD5_RENDER: {md5}
 RENDER: {mp4}
+PENULIS: ISI-id-sesi-penonton
 
-Tonton render ini utuh sekali di layar besar dan sekali di HP (lembar skala HP sebagai panduan), dengan suara.
-Tulis dengan kata sendiri apa yang terlihat dan terdengar, sebut timestamp (m:ss). Hapus paragraf petunjuk ini.
+Ditulis PENONTON (bukan pembangun). Buka semua lembar_tonton.py (seluruh durasi, 4 fps, 960 px) + crop 100 %, lembar skala
+HP, dan dengarkan. Tulis dengan kata sendiri apa yang terlihat dan terdengar, sebut timestamp (m:ss). Hapus petunjuk ini.
 
 - 0:00 ...
 """
@@ -163,7 +176,7 @@ def cek_catatan(dasar, c, h, mp4):
         m.append(f"catatan_editor: baris MD5_RENDER {'tidak ada' if not mm else mm.group(1)} (render ini {h})")
     templat = set(l.strip() for l in TEMPLAT_CATATAN.format(md5=h, mp4=mp4).splitlines() if l.strip())
     isi = [l for l in teks.splitlines() if l.strip() and l.strip() not in templat
-           and not re.match(r"^(#|MD5_RENDER:|RENDER:)", l.strip())]
+           and not re.match(r"^(#|MD5_RENDER:|RENDER:|PENULIS:)", l.strip())]
     kata = len(" ".join(isi).split())
     ts = set(RE_TS.findall(" ".join(isi)))
     if kata < 30:
@@ -171,6 +184,105 @@ def cek_catatan(dasar, c, h, mp4):
     if len(ts) < 2:
         m.append(f"catatan_editor: {len(ts)} timestamp (minimal 2 momen yang ditonton, format m:ss)")
     return m, {"kata": kata, "timestamp": sorted(ts)}
+
+
+def durasi_render(mp4):
+    """Durasi render (dtk) dari ffprobe; None bila tidak terbaca (ffprobe tidak ada = pasang ffmpeg; bukan render)."""
+    import shutil, subprocess
+    if not shutil.which("ffprobe"):
+        return None
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", mp4],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return None
+
+
+def cek_lembar_tonton(dasar, ref, h, mp4):
+    """(c) tonton penuh: manifest lembar_tonton.py untuk render ini. -> (masalah, ringkasan)."""
+    saran = f"jalankan lembar_tonton.py {os.path.basename(mp4)} --out <qc>/lembar_tonton lalu tonton semua lembarnya"
+    if not isinstance(ref, dict) or not ref.get("path"):
+        return [f"tonton.lembar_tonton: tidak ada (definisi tonton penuh; {saran})"], {}
+    p = os.path.join(dasar, ref["path"])
+    if not os.path.isfile(p):
+        return [f"tonton.lembar_tonton: {ref['path']} tidak ada ({saran})"], {}
+    try:
+        j = json.load(open(p, encoding="utf-8"))
+        if not isinstance(j, dict):
+            raise ValueError("bukan objek")
+    except (ValueError, json.JSONDecodeError) as e:
+        return [f"tonton.lembar_tonton: {ref['path']} rusak ({e})"], {}
+    m = []
+    if (j.get("render") or {}).get("md5") != h:
+        m.append(f"tonton.lembar_tonton: dibuat dari md5 {(j.get('render') or {}).get('md5')}, render ini {h} ({saran})")
+    fps, lebar = j.get("fps"), j.get("lebar_sel")
+    if not isinstance(fps, (int, float)) or fps < FPS_MIN:
+        m.append(f"tonton.lembar_tonton: {fps} fps (minimal {FPS_MIN:g}; cacat 0,3 dtk lolos di sampel jarang)")
+    if not isinstance(lebar, (int, float)) or lebar < LEBAR_MIN:
+        m.append(f"tonton.lembar_tonton: sel {lebar} px (minimal {LEBAR_MIN}; sorot meleset beberapa piksel tidak terlihat)")
+    dur = durasi_render(mp4)
+    c = j.get("cakupan") or {}
+    awal, akhir, n = c.get("awal"), c.get("akhir"), c.get("frame")
+    if dur is None:
+        m.append("tonton.lembar_tonton: durasi render tidak terbaca (ffprobe tidak ada atau render bukan video), cakupan "
+                 "tidak bisa dibuktikan")
+    elif not all(isinstance(x, (int, float)) for x in (awal, akhir, n)) or not isinstance(fps, (int, float)) or fps <= 0:
+        m.append("tonton.lembar_tonton: cakupan awal/akhir/frame tidak ada")
+    else:
+        tol = 2.0 / fps
+        if awal > tol or akhir < dur - tol or n < int(dur * fps) - 2:
+            m.append(f"tonton.lembar_tonton: cakupan {awal:.2f}-{akhir:.2f} dtk, {n} frame; render {dur:.2f} dtk "
+                     f"(tonton penuh = seluruh durasi, bukan rentang yang berubah)")
+    ls = j.get("lembar") or []
+    if not ls:
+        m.append("tonton.lembar_tonton: daftar lembar kosong")
+    for x in ls:
+        q = os.path.join(os.path.dirname(p), str(x.get("path", "")))
+        if not os.path.isfile(q):
+            m.append(f"tonton.lembar_tonton: lembar {x.get('path')} tidak ada"); break
+        if x.get("md5") and md5(q) != x["md5"]:
+            m.append(f"tonton.lembar_tonton: lembar {x.get('path')} diganti sesudah dibuat (md5 tidak cocok)"); break
+    return m, {"fps": fps, "lebar": lebar, "lembar": len(ls), "crop": len(j.get("crop") or []), "cakupan": c}
+
+
+def cek_sesi(d, dasar):
+    """(e) penonton != pembangun, catatan ditulis penonton. -> daftar masalah."""
+    m = []
+    pb = str((d.get("pembangun") or {}).get("sesi") or "").strip()
+    pn = str((d.get("penonton") or {}).get("sesi") or "").strip()
+    isi = lambda v: v and not v.upper().startswith("ISI")
+    if not isi(pb):
+        m.append("pembangun.sesi: kosong (id sesi/agen yang membangun render ini)")
+    if not isi(pn):
+        m.append("penonton.sesi: kosong (id sesi/agen penonton steril yang menonton render ini)")
+    if isi(pb) and isi(pn) and pb == pn:
+        m.append(f"penonton.sesi = pembangun.sesi ({pn}): pembangun tidak menonton karyanya sendiri sebagai bukti; "
+                 "jalankan penonton steril di sesi lain")
+    c = (d.get("tonton") or {}).get("catatan_editor") or {}
+    p = os.path.join(dasar, c.get("path", "")) if c.get("path") else None
+    if p and os.path.isfile(p) and isi(pn):
+        mm = re.search(r"^PENULIS:\s*(\S+)", open(p, encoding="utf-8", errors="replace").read(), re.M)
+        if not mm or mm.group(1) != pn:
+            m.append(f"catatan tonton: PENULIS {mm.group(1) if mm else 'tidak ada'}, bukan penonton.sesi {pn} "
+                     "(catatan ditulis penonton steril)")
+    return m
+
+
+def cek_proyek(proyek):
+    """(f) -> (masalah, peringatan)."""
+    tolak = syarat_proyek(proyek)
+    warn = []
+    try:
+        from rantai_tambal import lapisan, skrip_render
+        for sk in skrip_render(proyek):
+            ls = lapisan(sk, proyek)
+            if len(ls) > 1:
+                warn.append(f"rantai tambalan {os.path.relpath(sk, proyek)}: {len(ls)} lapis "
+                            f"({' -> '.join(x for x, _ in ls)}); konsolidasikan ke sumber (revisi-orkestrasi.md §3)")
+    except Exception as e:  # meteran pendukung, tidak memblokir
+        warn.append(f"rantai_tambal tidak terbaca ({str(e)[:80]})")
+    return tolak, warn
 
 
 def buat(mp4, manifest, proyek, h):
@@ -182,6 +294,7 @@ def buat(mp4, manifest, proyek, h):
     audio_baru = [p for p in cari("*audio*.md") + cari("*audio*.json") + cari("*earshot*") if os.path.getmtime(p) >= os.path.getmtime(mp4)]
     audio = [p for p in audio_baru if ikatan_audio(p, h) is None]
     lepas = [(p, ikatan_audio(p, h)) for p in audio_baru if p not in audio]
+    lt = [p for p in cari("lembar_tonton.json") if os.path.getmtime(p) >= os.path.getmtime(mp4)]
     ukur = cari("ukur_*.json")
     ukur += [p for p in cari("ukur_*.jsonl") if p[:-1] not in ukur]  # catatan render.sh; .json sejenis didahulukan
     keluhan = (cari("keluhan.json") or [os.path.join(proyek, "keluhan.json")])[-1]
@@ -189,7 +302,10 @@ def buat(mp4, manifest, proyek, h):
     if not os.path.exists(catatan):
         open(catatan, "w", encoding="utf-8").write(TEMPLAT_CATATAN.format(md5=h, mp4=os.path.basename(mp4)))
     d = {"versi": 1, "render": {"path": rel(mp4), "md5": h},
-         "tonton": {"lembar_kontak": [{"path": rel(p), "md5_render": h} for p in kontak[-3:]],
+         "skill": {"commit": commit_skill() or "ISI: commit skill dari brief", "dimuat": ["ISI: salin dari brief pekerja"]},
+         "pembangun": {"sesi": "ISI: id sesi pembangun"}, "penonton": {"sesi": "ISI: id sesi penonton steril"},
+         "tonton": {"lembar_tonton": {"path": rel(lt[-1]) if lt else "ISI: jalankan lembar_tonton.py"},
+                    "lembar_kontak": [{"path": rel(p), "md5_render": h} for p in kontak[-3:]],
                     "lembar_hp": {"path": rel(hp[-1]) if hp else "ISI: jalankan keterbacaan_hp.py --lembar", "md5_render": h},
                     "catatan_editor": {"path": rel(catatan)}},
          "dengar": {"laporan_audio": [{"path": rel(p), "md5_render": h} for p in audio[-2:]]},
@@ -231,8 +347,15 @@ def main():
     except (ValueError, json.JSONDecodeError) as e:
         print(f"GAGAL: manifest {manifest} rusak: {e}"); sys.exit(2)
     dasar = os.path.dirname(os.path.abspath(manifest)); t_render = os.path.getmtime(a.mp4)
-    tolak, info = [], []
+    tolak, info, peringatan = [], [], []
     print(f"serah_gate {a.mp4}\n  md5 render {h}\n  manifest {manifest}")
+    # (d) skill dimuat, (e) penonton != pembangun
+    tolak += cek_blok_skill(d.get("skill"))
+    tolak += cek_sesi(d, dasar)
+    # (f) syarat proyek
+    if a.proyek:
+        tp, peringatan = cek_proyek(a.proyek)
+        tolak += tp
     # render yang dimaksud manifest = render ini?
     if d["render"].get("md5") != h:
         tolak.append(f"render: manifest untuk md5 {d['render'].get('md5')}, render ini {h} (bukti milik render lain)")
@@ -249,6 +372,8 @@ def main():
         tolak += cek_bukti(dasar, t["lembar_hp"], h, t_render, "tonton.lembar_hp")
     m, ci = cek_catatan(dasar, t.get("catatan_editor") or {}, h, os.path.basename(a.mp4))
     tolak += m
+    ml, lti = cek_lembar_tonton(dasar, t.get("lembar_tonton"), h, a.mp4)
+    tolak += ml
     la = (d["dengar"] or {}).get("laporan_audio") or []
     if not la:
         tolak.append("dengar.laporan_audio: kosong (laporan audio render ini)")
@@ -261,6 +386,11 @@ def main():
                 tolak.append(f"dengar.laporan_audio[{i}]: {b['path']} {ik}")
     print(f"  TONTON: lembar kontak {len(lk)} · lembar HP {'ada' if t.get('lembar_hp') else 'tidak ada'} · catatan "
           f"{ci.get('kata', 0)} kata, timestamp {', '.join(ci.get('timestamp', [])) or '-'}")
+    print(f"  TONTON PENUH: " + (f"{lti.get('lembar')} lembar @ {lti.get('fps')} fps, sel {lti.get('lebar')} px, "
+                                 f"{lti.get('crop')} crop, cakupan {(lti.get('cakupan') or {}).get('awal')}-"
+                                 f"{(lti.get('cakupan') or {}).get('akhir')} dtk" if lti else "tidak ada"))
+    print(f"  SESI: pembangun {(d.get('pembangun') or {}).get('sesi')} · penonton {(d.get('penonton') or {}).get('sesi')} · "
+          f"skill {str((d.get('skill') or {}).get('commit'))[:12]}")
     print(f"  DENGAR: laporan audio {len(la)}")
     # (b) KELUHAN
     kp = os.path.join(dasar, d["keluhan"].get("path", ""))
@@ -306,8 +436,11 @@ def main():
     luar = [x["alat"] for x in lampiran if not x["dalam_target"]]
     if luar:
         print(f"  angka di luar target yang diserahkan sebagai keputusan editor: {', '.join(luar)}")
+    for w in peringatan:
+        print(f"  PERINGATAN (tidak menolak): {w}")
     if a.json:
         json.dump({"mp4": a.mp4, "md5": h, "diterima": not tolak, "tolak": tolak, "belum_teratasi": belum,
+                   "peringatan": peringatan,
                    "ukur": lampiran, "catatan": ci}, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if tolak:
         print("Alasan ditolak:")

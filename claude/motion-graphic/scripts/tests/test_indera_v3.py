@@ -279,18 +279,34 @@ export const Scene = () => (<>
                 self.assertNotRegex(teks, r"html\.parser|HTMLParser|\.tsx|OffthreadVideo", f)
 
 
+def mp4_kecil(mp4, detik=2, ukuran="320x180"):
+    """MP4 kecil sungguhan (serah_gate membaca durasinya untuk memeriksa cakupan lembar_tonton)."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc=size={ukuran}:rate=24:duration={detik}",
+                        "-pix_fmt", "yuv420p", mp4], capture_output=True, text=True)
+    if r.returncode:
+        raise unittest.SkipTest("ffmpeg tidak bisa membuat video sintetis: " + r.stderr[:200])
+
+
 def bukti_sintetis(d, putusan="TERATASI"):
     """Proyek sintetis lengkap untuk serah_gate. Mengembalikan (mp4, manifest)."""
     sys.path.insert(0, G)
     from _indera_umum import md5
-    mp4 = os.path.join(d, "render", "akhir.mp4"); os.makedirs(os.path.dirname(mp4)); open(mp4, "wb").write(b"render-palsu" * 100)
+    mp4 = os.path.join(d, "render", "akhir.mp4"); os.makedirs(os.path.dirname(mp4))
+    mp4_kecil(mp4)
     h = md5(mp4); time.sleep(0.01)
     qc = os.path.join(d, "render", "qc"); os.makedirs(qc)
+    # tonton penuh (format lembar_tonton.py): seluruh 2 dtk, 4 fps, sel 960 px
+    lt = os.path.join(qc, "lembar_tonton"); os.makedirs(lt)
+    open(os.path.join(lt, "lembar_001.jpg"), "wb").write(b"\xff\xd8\xff\xe0" + b"\x01" * 64 + b"\xff\xd9")
+    json.dump({"alat": "lembar_tonton", "versi": 1, "render": {"md5": h, "durasi": 2.0}, "fps": 4, "lebar_sel": 960,
+               "cakupan": {"awal": 0.0, "akhir": 1.75, "frame": 8},
+               "lembar": [{"path": "lembar_001.jpg", "t0": 0.0, "t1": 1.75, "md5": md5(os.path.join(lt, "lembar_001.jpg"))}],
+               "crop": []}, open(os.path.join(lt, "lembar_tonton.json"), "w"))
     for n in ("SELURUH.jpg", "akhir.hp.jpg"):
         open(os.path.join(qc, n), "wb").write(b"\xff\xd8\xff\xe0" + b"\x00" * 64 + b"\xff\xd9")
     open(os.path.join(qc, "laporan_audio.md"), "w").write(f"# laporan audio\nrender {h}\nLUFS -14, puncak -1 dBTP\n")
     open(os.path.join(qc, "catatan_tonton.md"), "w").write(
-        f"# Catatan tonton editor\nMD5_RENDER: {h}\n\nDi 0:03 push-in terasa pas dengan kata kunci, teks terbaca di HP. "
+        f"# Catatan tonton editor\nMD5_RENDER: {h}\nPENULIS: sesi-penonton-b\n\nDi 0:03 push-in terasa pas dengan kata kunci, teks terbaca di HP. "
         f"Di 0:12 transisi whip sedikit cepat tapi suara whoosh menutupinya; saya biarkan karena energinya cocok dengan musik. "
         f"Akhir video tenang, logo tahan dua detik.\n")
     open(os.path.join(d, "keluhan.json"), "w").write(json.dumps({"versi": 1, "keluhan": [{"id": "K01", "t": 1.0, "teks": "flash"}]}))
@@ -301,7 +317,11 @@ def bukti_sintetis(d, putusan="TERATASI"):
     json.dump({"render_md5": h, "strip_md5": md5(sp), "frame": 24, "t0": 0.0, "t1": 2.0, "fps": 24}, open(os.path.join(vd, "strip.json"), "w"))
     open(os.path.join(qc, "ukur_frame_statis.json"), "w").write(json.dumps({"alat": "frame_statis", "dalam_target": False}))
     man = {"versi": 1, "render": {"path": "../akhir.mp4", "md5": h},
-           "tonton": {"lembar_kontak": [{"path": "SELURUH.jpg", "md5_render": h}], "lembar_hp": {"path": "akhir.hp.jpg", "md5_render": h},
+           "skill": {"commit": "c5d232d4d527003f08d52d824beeddbfda241d9e",
+                     "dimuat": ["claude/motion-graphic/SKILL.md", "claude/motion-graphic/references/buku-editor.md",
+                                "claude/_bersama/NEGATIF.md"]},
+           "pembangun": {"sesi": "sesi-pembangun-a"}, "penonton": {"sesi": "sesi-penonton-b"},
+           "tonton": {"lembar_tonton": {"path": "lembar_tonton/lembar_tonton.json"}, "lembar_kontak": [{"path": "SELURUH.jpg", "md5_render": h}], "lembar_hp": {"path": "akhir.hp.jpg", "md5_render": h},
                       "catatan_editor": {"path": "catatan_tonton.md"}},
            "dengar": {"laporan_audio": [{"path": "laporan_audio.md", "md5_render": h}]},
            "keluhan": {"path": "../../keluhan.json"}, "ukur": [{"alat": "frame_statis", "json": "ukur_frame_statis.json"}]}

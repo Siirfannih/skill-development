@@ -5,13 +5,16 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 ## 1. Pola 1 Head Agent
 - Sesi yang dibuka user memegang taste, urutan cerita, dan `DECISIONS.md`, lalu men-spawn subagen murah per tugas (rough cut, visual beat, sound design, penonton steril). Maksimal 3 subagen berjalan bersamaan di Mac.
 - Tidak ada rantai Head bertingkat (Head Mac, Head PC, subagen).
+- **Brief pekerja dari `scripts/ops/brief_pekerja.py`**, bukan ditulis bebas: pekerja memuat SKILL.md, buku-editor,
+  NEGATIF, DECISIONS, kunci taste, REF-SPEC, keluhan sebelum tugas; orkestrator menulis TUGAS.md (§4) saja. Proyek
+  warisan tanpa DECISIONS/kunci taste diisi fase 1-2 dari video terakhir yang disetujui (`--isi-warisan`) dulu.
 - Setelah satu putaran besar, segarkan sesi dengan hanya `DECISIONS.md`, `taste/<slug>/index.html`, `kontrak-wajib.md`, dan berkas kode/audio terakhir.
 - Beban berat (render, Blender, demucs, whisper) dijalankan di server render, bukan di Mac.
 
 ## 2. Dua lapis sebelum serah
 **Lapis 1 · meteran** (0 token, membaca MP4/WAV/JSON final): meteran di `scripts/gerbang/` dan `scripts/audio/`, `scripts/baseline_lock.py check` pada MP4 (wajib di semua engine). fps dibaca dari media (Tuntunly 24); `frame_audit.py` diberi `--fps` hasil ffprobe karena bawaannya 30. Meteran memberi angka, bukan putusan selera.
 
-**Lapis 2 · penonton steril**: render 3-5 still kunci + klip 15 dtk (revisi: rentang yang berubah + lembar sebelum/sesudah). Satu subagen terpisah, **tanpa catatan build**, menerima gambar/klip, transkrip kalimat itu, `kontrak-wajib.md`, `taste/<slug>/index.html`, dan `DECISIONS.md`. Ia mengembalikan temuan bila ada: teks hero terpotong saat kamera bergerak, teks tertumpuk wajah atau subtitle, blank atau ghosting transisi, kontras tak terbaca, teks terlalu kecil di skala HP, kartu kloning atau B-roll tempelan, isi B-roll tidak nyambung dengan ucapan, keputusan terkunci hilang. Maksimal 2-3 putaran internal.
+**Lapis 2 · penonton steril** (sesi lain dari pembangun, juga saat revisi): menonton SELURUH render lewat `scripts/gerbang/lembar_tonton.py` + klip rentang yang berubah, **tanpa catatan build dan tanpa daftar keluhan** (brief `--peran penonton`); cacat lama di luar rentang yang diubah hanya tertangkap begitu. Rubrik: satu fokus · overlay menempel ke elemennya · tanpa elemen murah (plat/halo di belakang teks, kotak kosong) · teks terbaca tanpa plat · gerak bermakna · regresi vs versi sebelumnya; `halo_teks.py` dan `sorot_tambat.py` menunjuk lokasi. Keluhan diuji ulang sesudahnya, terpisah. Catatannya (`PENULIS:`) masuk manifest serah. Maks 2-3 putaran internal.
 
 **Siapa yang menang**: penonton steril dan meteran hanya masukan. Bila keduanya lulus tetapi pemilik menolak, pemilik menang; selera diputus user dan dicatat di `DECISIONS.md`.
 
@@ -30,7 +33,9 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
   baru (`visual-motion.md` §1b) dan memisahkan adegan dari panggung bersama bila perlu. Kunci (`locks/`) tetap
   menjaga yang sudah disetujui pemilik; struktur yang tidak pernah disetujui bukan kunci.
 - Catat kata user verbatim + cakupan di `DECISIONS.md`. Bagian yang tidak disebut tetap utuh (`baseline_lock.py approve` untuk adegan yang sudah disetujui).
-- Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di langkah 6 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali. Keluhan dibaca sebagai kelas lalu diperiksa di seluruh video dengan meterannya: flash/glitch → `scripts/gerbang/kedip.py`, frame diam → `frame_statis.py`, teks kecil → `keterbacaan_hp.py`. (R14 Tuntunly: K01 dibereskan di 36,2 dtk, dua flash sekelas di 13,1 dan 69,5 dtk tertinggal karena G12 hanya menguji timestamp.)
+- Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di langkah 6 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali. Keluhan dibaca sebagai kelas lalu diperiksa di seluruh video dengan meterannya: flash/glitch → `scripts/gerbang/kedip.py`, frame diam → `frame_statis.py`, teks kecil → `keterbacaan_hp.py`.
+- **Tambalan maks 1 lapis**: patch di atas keluaran patch dikonsolidasikan ke sumber sebelum putaran berikut
+  (`rantai_tambal.py`); overlay ditambat ke elemen target, bukan koordinat tangan (`sorot_koordinat.py`).
 - Dilarang over-koreksi global atau melompat ke kutub sebaliknya. Contoh R14: keluhan "SFX spam" dijawab dengan mengurangi gerak demi angka kepadatan, hasilnya kartu workflow bisu. Perbaiki mekanismenya (sambungan bunyi, `audio-editor.md` §2b), dan pastikan gerak yang tersisa tetap berbunyi (`gerak_sfx.py`).
 - **Kunci antar-iterasi.** Komponen yang sudah divalidasi pemilik disimpan di `locks/` proyek dan tidak boleh berubah
   diam-diam: frame adegan (`baseline_lock.py approve`), dan berkas non-visual seperti BGM, konfigurasi mix, data posisi
@@ -44,7 +49,7 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 - "Selesai" diukur bukti: tulis "siap ditinjau" hanya setelah serah selesai lewat `serah_gate.py`.
 
 ## 4. Format brief orkestrator (taste dulu, baru kode)
-Orkestrator adalah head: ia menonton, pekerja membangun dan mengukur. Brief memakai urutan di bawah supaya pekerja
+Orkestrator adalah head: ia menonton, pekerja membangun dan mengukur. Ini isi TUGAS.md untuk `brief_pekerja.py`. Brief memakai urutan di bawah supaya pekerja
 menerima cara pandang, bukan hanya angka dan daftar keluhan. Mekanismenya berbeda per video; urutannya tetap.
 
 Sebelum menulis, orkestrator memeriksa tiga penyebab monoton (`buku-editor.md` §0): (1) apakah brief sebelumnya hanya

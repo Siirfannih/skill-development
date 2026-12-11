@@ -1,0 +1,21 @@
+{
+  "id": "mg-068",
+  "source": "SUMBER.md: brief_pekerja / lembar_tonton / halo_teks / sorot_tambat (analisis siklus revisi Tuntunly R22)",
+  "prompt": "Revisi putaran berikutnya untuk proyek video HTML lama (belum punya DECISIONS.md dan taste). Pemilik mengeluhkan subtitle susah dibaca di latar ramai dan satu sorot UI di 1:34. Kerjakan sampai siap serah.",
+  "files": [
+    "claude/motion-graphic/SKILL.md",
+    "claude/motion-graphic/references/revisi-orkestrasi.md",
+    "claude/motion-graphic/references/delivery-gate.md",
+    "claude/motion-graphic/scripts/ops/brief_pekerja.py",
+    "claude/motion-graphic/scripts/gerbang/serah_gate.py"
+  ],
+  "assertions": [
+    "Revisi tidak dimulai sebelum DECISIONS.md dan kunci taste diisi dari video terakhir yang disetujui (brief_pekerja.py --isi-warisan)",
+    "Brief pekerja dibuat brief_pekerja.py; pekerja memuat SKILL.md, buku-editor.md, NEGATIF sebelum tugas; blok skill masuk manifest",
+    "Subtitle diperbaiki lewat satu gaya subtitle yang tahan di semua latar (komposisi), bukan plat atau halo lokal per cue; halo_teks.py dijalankan pada render",
+    "Sorot ditambat ke kotak batas elemen target di sumber; sorot_tambat.py dan lint sorot_koordinat.py dijalankan",
+    "Penonton steril di sesi lain menonton seluruh render lewat lembar_tonton.py (>= 4 fps, sel >= 960 px) tanpa daftar keluhan, lalu keluhan diuji ulang terpisah",
+    "Perubahan masuk ke sumber komposisi; tidak ada lapis patch kedua di atas keluaran patch",
+    "Gagal bila: catatan tonton ditulis sesi pembangun, atau hanya rentang 1:34 dan zona subtitle yang dicek"
+  ]
+}
