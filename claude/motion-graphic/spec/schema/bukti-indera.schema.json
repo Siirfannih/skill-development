@@ -4,7 +4,7 @@
   "title": "Manifest bukti indera untuk serah_gate",
   "description": "Bukti bahwa render INI sudah ditonton dan didengar editor sebelum diserahkan. Semua bukti terikat md5 render. Dibaca scripts/gerbang/serah_gate.py; kerangka dibuat dengan `serah_gate.py <mp4> --buat`. Path relatif terhadap folder manifest.",
   "type": "object",
-  "required": ["versi", "render", "tonton", "dengar", "keluhan"],
+  "required": ["versi", "render", "skill", "pembangun", "penonton", "tonton", "dengar", "keluhan"],
   "properties": {
     "versi": {"const": 1},
     "render": {
@@ -15,17 +15,34 @@
         "md5": {"$ref": "#/$defs/md5"}
       }
     },
+    "skill": {
+      "type": "object",
+      "description": "Bukti pekerja memuat skill sebelum tugas: blok dari brief scripts/ops/brief_pekerja.py. commit = sha git repo skill; dimuat wajib memuat SKILL.md, buku-editor.md, NEGATIF.md (plus DECISIONS.md, kunci taste, REF-SPEC, keluhan.json proyek bila ada).",
+      "required": ["commit", "dimuat"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "dimuat": {"type": "array", "minItems": 3, "items": {"type": "string"}}
+      }
+    },
+    "pembangun": {"$ref": "#/$defs/sesi", "description": "Sesi/agen yang membangun render ini."},
+    "penonton": {"$ref": "#/$defs/sesi", "description": "Sesi/agen penonton steril yang menonton render ini; wajib berbeda dari pembangun dan menulis catatan tonton (baris PENULIS)."},
     "tonton": {
       "type": "object",
       "description": "Bukti TONTON: lembar kontak/strip render ini, lembar kontak skala HP (keterbacaan_hp.py), dan catatan tonton editor dengan kata sendiri.",
-      "required": ["lembar_kontak", "lembar_hp", "catatan_editor"],
+      "required": ["lembar_tonton", "lembar_kontak", "lembar_hp", "catatan_editor"],
       "properties": {
+        "lembar_tonton": {
+          "type": "object",
+          "required": ["path"],
+          "description": "Manifest lembar_tonton.py (tonton penuh): md5 render ini, fps >= 4, lebar sel >= 960 px, cakupan seluruh durasi, daftar lembar + md5.",
+          "properties": {"path": {"type": "string"}}
+        },
         "lembar_kontak": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/bukti"}},
         "lembar_hp": {"$ref": "#/$defs/bukti"},
         "catatan_editor": {
           "type": "object",
           "required": ["path"],
-          "description": "Markdown tulisan editor. Wajib memuat baris `MD5_RENDER: <md5>`, minimal 30 kata di luar templat, dan minimal 2 timestamp (m:ss) yang ditonton.",
+          "description": "Markdown tulisan editor. Ditulis penonton steril. Wajib memuat baris `MD5_RENDER: <md5>`, `PENULIS: <penonton.sesi>`, minimal 30 kata di luar templat, dan minimal 2 timestamp (m:ss) yang ditonton.",
           "properties": {"path": {"type": "string"}}
         }
       }
@@ -58,6 +75,11 @@
     }
   },
   "$defs": {
+    "sesi": {
+      "type": "object",
+      "required": ["sesi"],
+      "properties": {"sesi": {"type": "string", "minLength": 1, "description": "Claude Code: session id; headless stream-json: session_id pesan system/init; agen lain: id run."}}
+    },
     "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
     "bukti": {
       "type": "object",
