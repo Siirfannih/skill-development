@@ -173,3 +173,9 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 - Brief PR "satu putaran" (`~/work/BRIEF-PR-SATU-PUTARAN.md`): masukan sebagai cara pandang editor + contoh; serah_gate tetap satu-satunya pemblokir dan hanya memblokir bukti kerja indera yang kurang/palsu; detektor baru = meteran. Baris "kotak atau scrim di belakang teks (alasan: kontras < 4,5:1)" di delivery-gate §3 diselaraskan dengan NEGATIF #6 karena itulah alasan yang meloloskan plat R22.
 - Kalibrasi meteran (angka di docstring alat): pindai penuh R21/R22 4 fps; fixture crop di `scripts/tests/fixtures/satu_putaran/`.
 - Contoh yang dipindah dari `revisi-orkestrasi.md` §3 (ruang dipakai butir rantai tambalan): R14 Tuntunly, K01 dibereskan di 36,2 dtk, dua flash sekelas di 13,1 dan 69,5 dtk tertinggal karena G12 hanya menguji timestamp.
+
+
+## `claude/motion-graphic/references/visual-motion.md` §2-3 · `delivery-gate.md` §2
+
+- Audit & perbaikan `projects/siirfan-claude-edit` V4.2, Irfan 11 Des 2026: temuan tepi hitam pada sambungan transisi `0:40–0:41` akibat `WhipOut` menggeser frame tanpa tirai pembungkus + tumpukan `C07` ganda, pita hitam kanan pada `S03`, hilangnya lingkaran pembicara antar sub-adegan, ketidakhadiran UI asli Claude/Finder/CapCut (`0:29` zoom-out), puncak ganda SFX di `G5`, ketidakseimbangan `G3`/`G6` di pita `300–2500 Hz`, serta pergeseran `avg_frame_rate` ke `29.988 fps` pasca `ffmpeg concat` audio AAC yang ditolak oleh `g01_g10_audio.py`.
+- Prinsip transisi `WhipOut` ber-*overscan* + tirai kanvas tujuan, kontinuitas `AvatarPojokPersistent` di akar babak, rekonstruksi UI produk autentik, validasi preset kamera `kamera_inti.js` + strip 6-fps pra-render, pemangkasan transien tunggal SFX, dan pelepasan track audio dummy (`-an -c:v copy`) sebelum `ffmpeg concat` + `-shortest` saat mux agar `avg_frame_rate == 30/1` diturunkan dari perbaikan ini ke pedoman umum.

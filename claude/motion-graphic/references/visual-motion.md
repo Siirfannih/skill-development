@@ -56,6 +56,8 @@ Kolom fungsi atau kenapa-cocok kosong = efek dibuang. Efek kuat disimpan untuk m
 - **Teks mengikuti elemen target:** highlight, garis bawah, atau coretan harus berada di dalam wadah elemen teksnya sendiri (CSS/transform relatif), bukan koordinat absolut terpisah. Teks menempel dunia, skala mengikuti tekanan bicara, dan coretan yang menempel subjek: `teks.md` Posisi dan Ukuran.
 - **Kamera:** preset dan keyframe di `kamera.md` dan `spec/kamera-preset.json`.
 - **Kamera mengalir & terbaca di HP:** fokus UI/teks harus cukup besar di layar 360 px tanpa menyisakan bidang kosong `> 60%`; teks hero tidak boleh tertutup kepala atau bertabrakan dengan subtitle.
+- **Transisi keluar bebas tepi hitam & pemisahan `<Sequence>`:** transisi keluar horizontal/vertikal pada `<Sequence>` yang tidak tumpang-tindih wajib memakai gerak ber-*overscan* ditambah tirai warna kanvas tujuan sehingga frame tidak pernah membuka latar belakang kosong di tepi layar; hindari menumpuk preset `C07` di awal adegan jika dapat diganti komponen transisi terpisah agar terhindar dari lompatan ganda.
+- **Kontinuitas lingkaran pembicara & keaslian UI:** PiP lingkaran pembicara pojok kanan harus ditempatkan di komponen akar babak dengan rentang waktu kontinyu antar sub-adegan visual agar tidak berkedip atau menghilang di tengah visual; panel UI produk wajib direkonstruksi autentik mengikuti tampilan aplikasi aslinya (bukan jendela abstrak/bayangan).
 
 ## 3. Audit Kode Pra-Render (Wajib Sebelum Render Penuh)
 Periksa langsung dari berkas sumber dan aset sebelum menjalankan render video penuh:
@@ -66,6 +68,7 @@ Periksa langsung dari berkas sumber dan aset sebelum menjalankan render video pe
 5. **Lint latar sumber:** `toolkit/latar/latar_gen.py audit <berkas>` (= `adaptor/hyperframes/lint/latar_lint.py`) mencetak radial tengah, radial 2-3 stop, grid/grain terlalu tebal. Kedua lint ini membaca kode, bukan meteran dan bukan pemblokir: temuan dibereskan atau diberi izin tertulis, lalu hasilnya tetap ditonton di MP4.
 6. **Tonton di skala layar HP** (teks, subtitle, UI, komposisi; `scripts/gerbang/keterbacaan_hp.py` mengukur, mata memutuskan).
 7. **Audit tampilan HTML (`measure.mjs`):** jika memakai komponen berbasis HTML/CSS (`taste/` atau blok UI), jalankan `node tools/taste/measure.mjs` atau snapshot still awal untuk memastikan nol font gagal muat, nol kotak kosong, dan nol *edge clipping* saat kamera bergerak.
+8. **Validasi preset kamera & strip transisi 6-fps:** validasi seluruh array cue gerak terhadap batas durasi/parameter di `spec/kamera-preset.json` (`kamera_inti.js`) sebelum bundling, lalu periksa strip 6-fps di titik sambungan transisi untuk memastikan nol pita hitam sebelum render penuh.
 
 ## 4. Kata gaya brief jadi keputusan yang bisa dilihat (NEGATIF 3)
 Dipakai tanpa referensi; dengan referensi, terjemahan dari ref-spec.
