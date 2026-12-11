@@ -43,6 +43,7 @@ Id sesi: Claude Code = session id (`/status`, atau nama transkrip `<id>.jsonl`);
 | UI karangan atau placeholder | still |
 | Adegan terkunci berubah | `scripts/baseline_lock.py check` |
 | Generate berbayar tanpa persetujuan | log sesi |
+| *Drift* `avg_frame_rate` MP4 hasil `ffmpeg concat + mux` AAC atau pengolahan SFX yang merusak karakter suara | `ffprobe` (`avg_frame_rate == r_frame_rate` dengan melepas track audio dummy `-an -c:v copy` per babak sebelum `concat`) + pakai berkas murni `Asset/musik` & `Kenyset` berekor alami + *ease-out* sambungan 25 ms (tanpa `tanh`/EQ/pemotongan ekor) |
 
 ## 3. Teknik beralasan (boleh, alasan wajib satu baris di tabel beat)
 Kotak atau scrim di belakang teks sebagai SISTEM (satu gaya untuk semua cue sejenis, dikunci di taste dan disetujui pemilik; bukan plat lokal per cue untuk menaikkan angka kontras, NEGATIF #6), glow, gradien, negative, RGB split, flash, musik dengan build atau drop (alasan dari nada babak), grafik di atas footage (menyatu atau dunia sendiri).
