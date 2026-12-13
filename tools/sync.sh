@@ -5,10 +5,13 @@
 #   ./tools/sync.sh                                   # akun default (~/.claude)
 #   CLAUDE_CONFIG_DIR=~/.claude-2 ./tools/sync.sh     # akun lain
 #   ./tools/sync.sh --codex                           # sekaligus pasang ke ~/.codex/skills (atau CODEX=1); bawaan: tidak
+#   ./tools/sync.sh --gemini                          # sekaligus pasang ke ~/.gemini/config/skills (atau GEMINI=1); bawaan: tidak
 #
 # Yang dilakukan:
 #   1. claude/*                          -> <config>/skills/<nama>  (symlink)
 #      claude/*                          -> ~/.codex/skills/<nama> (symlink) HANYA dengan --codex / CODEX=1
+#      claude/* + gemini/*               -> ~/.gemini/config/skills/<nama> (symlink) HANYA dengan --gemini / GEMINI=1,
+#                                           plus rujukan ke GEMINI.md repo ini di ~/.gemini/GEMINI.md
 #   2. external/remotion-skills/skills/* -> <config>/skills/<nama>  (skill Remotion resmi, symlink)
 #   3. skill di archive/                 -> dicabut dari <config>/skills
 #   4. hook SessionStart: git pull repo ini setiap sesi baru
@@ -19,9 +22,12 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CFG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; DEST="$CFG/skills"
 BK="$CFG/skills-backup/$(date +%Y%m%d-%H%M%S)"
-CODEX="${CODEX:-0}"; for a in "$@"; do [ "$a" = "--codex" ] && CODEX=1; done
+CODEX="${CODEX:-0}"; GEMINI="${GEMINI:-0}"
+for a in "$@"; do [ "$a" = "--codex" ] && CODEX=1; [ "$a" = "--gemini" ] && GEMINI=1; done
 CODEX_CFG="${CODEX_CONFIG_DIR:-$HOME/.codex}"; CODEX_DEST="$CODEX_CFG/skills"
 CODEX_BK="$CODEX_CFG/skills-backup/$(date +%Y%m%d-%H%M%S)"
+GEMINI_CFG="${GEMINI_CONFIG_DIR:-$HOME/.gemini}"; GEMINI_DEST="$GEMINI_CFG/config/skills"
+GEMINI_BK="$GEMINI_CFG/config/skills-backup/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$DEST"
 git -C "$REPO" submodule update --init -q external/remotion-skills external/earshot || echo "PERINGATAN: submodule gagal di-init"
 
@@ -51,6 +57,41 @@ for d in "$REPO"/archive/*/; do n="$(basename "$d")"
     mkdir -p "$CODEX_BK"; mv "$CODEX_DEST/$n" "$CODEX_BK/"; echo "dicabut Codex  $n"
   fi
 done
+fi
+
+# Gemini / Antigravity (opsional). Sama seperti Codex, ditambah skill khusus Gemini di gemini/*.
+# gemini/* sengaja TIDAK dipasang ke Claude atau Codex.
+if [ "$GEMINI" = 1 ]; then
+mkdir -p "$GEMINI_DEST"
+for d in "$REPO"/claude/*/ "$REPO"/gemini/*/; do
+  [ -d "$d" ] || continue
+  n="$(basename "$d")"; src="${d%/}"
+  if [ -e "$GEMINI_DEST/$n" ] && [ ! -L "$GEMINI_DEST/$n" ]; then
+    mkdir -p "$GEMINI_BK"; mv "$GEMINI_DEST/$n" "$GEMINI_BK/"
+  fi
+  ln -sfn "$src" "$GEMINI_DEST/$n"; echo "symlink Gemini $n"
+done
+for d in "$REPO"/archive/*/; do n="$(basename "$d")"
+  [ "$n" = riwayat ] && continue
+  if [ -e "$GEMINI_DEST/$n" ] || [ -L "$GEMINI_DEST/$n" ]; then
+    mkdir -p "$GEMINI_BK"; mv "$GEMINI_DEST/$n" "$GEMINI_BK/"; echo "dicabut Gemini $n"
+  fi
+done
+# Antigravity membaca ~/.gemini/GEMINI.md di workspace mana pun; GEMINI.md repo hanya terbaca bila workspace = repo.
+python3 - "$GEMINI_CFG/GEMINI.md" "$REPO" <<'EOF'
+import os, sys
+p, repo = sys.argv[1], sys.argv[2]
+s = open(p).read() if os.path.exists(p) else "# Gemini\n"
+if f"{repo}/GEMINI.md" in s:
+    print("Gemini: rujukan GEMINI.md sudah ada"); sys.exit()
+block = f"""
+## Video, content, scripts or skills -> skill-development
+For this kind of task, run `cat {repo}/GEMINI.md` first and follow it. It overrides older skill routes in this file.
+"""
+i = s.index("\n") + 1 if s.startswith("#") else 0
+open(p, "w").write(s[:i] + block + s[i:])
+print(f"Gemini: rujukan GEMINI.md ditambahkan ke {p}")
+EOF
 fi
 
 python3 - "$CFG/settings.json" "$REPO" <<'EOF'
@@ -92,3 +133,4 @@ EOF
 fi
 echo "Selesai. Cadangan Claude (bila ada): $BK"
 [ "$CODEX" != 1 ] || echo "Cadangan Codex (bila ada): $CODEX_BK"
+[ "$GEMINI" != 1 ] || echo "Cadangan Gemini (bila ada): $GEMINI_BK"
