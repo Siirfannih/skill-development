@@ -47,6 +47,7 @@ Proyek video panjang: simpan di `projects/<proyek>/` (DECISIONS, INSIGHTS, HOOKS
 - [ ] Baca keras berurutan: ada perpindahan bagian yang putus/tiba-tiba? Tambah jembatan.
 - [ ] Fitur & penawaran sesuai `FAKTA.md` (merek lain: KONTEKS), termasuk penawaran gratis yang relevan? Tahap yang belum boleh menyebut produk: nol sebutan produk.
 - [ ] Kata haram & pola AI dari `guide/suara/` dan lane terkait?
+- [ ] Baca tiap kalimat atau slide sebagai penonton awam: kata kunci milik topik (bukan kata universal), tanpa aforisme bertitik atau titik dua di kalimat lisan, tiap kesimpulan punya sebab, penutup sesuai tujuan konten? (E23–E26)
 - [ ] Mengalir seperti Irfan ngobrol, bukan fragmen bertitik? Storytelling jadi satu cerita utuh?
 - [ ] Durasi: 2,5–3 kata/dtk VO Indonesia; durasi per bagian tertulis.
 - [ ] Kartu 5W1H terisi, dan dari hook saja pembaca tahu siapa yang disasar + value-nya? (E16)

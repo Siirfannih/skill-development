@@ -9,7 +9,17 @@ Hook (0–8 dtk) → masalah yang dikenali → bukti/data → cara/insight (inti
 - Satu pertanyaan dibongkar per bagian (pola Gawx) bila topiknya "kenapa".
 
 ## Carousel, 7–9 slide
-Pertanyaan penonton → 5–7 poin (1 slide 1 poin) → CTA. Jawaban bisa diterapkan sendiri, tidak berakhir di "pakai jasa".
+Pertanyaan penonton → 5–7 poin (1 slide 1 poin) → penutup. Jawaban bisa diterapkan sendiri, tidak berakhir di "pakai jasa".
+- Slide 1 menyebut topiknya langsung: dari slide itu saja pembaca tahu carousel ini membahas apa (E16).
+- Diagram selalu berlabel; pembaca tidak menebak arti titik atau garis.
+
+## Penutup (situasional)
+Tentukan dulu tujuan konten, lalu bentuk penutupnya; tulis keduanya di brief.
+- Menghibur → kiasan atau lelucon yang menyimpulkan, biarkan audiens bertindak sendiri.
+- Mengedukasi → makna utama dalam satu kalimat ucapan, bukan perintah.
+- Memancing komentar → pertanyaan terbuka yang spesifik ke topik.
+- Aksi → CTA sesuai tahap funnel.
+Perintah langsung ("tulis…", "simpan…") hanya untuk tujuan aksi, karena pembaca yang disuruh cenderung defensif.
 
 ## Jembatan antar bagian
 - Kalimat terakhir tiap bagian membuka pertanyaan yang dijawab bagian berikut ("Masalahnya, datanya di mana?").

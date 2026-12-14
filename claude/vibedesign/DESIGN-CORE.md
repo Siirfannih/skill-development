@@ -3,7 +3,7 @@
 Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECISIONS) → profil merek (folder data `merek/<slug>/BRAND.md` + `DESIGN.md` bila ada; `projects/<proyek>/DESIGN.md` menimpa) → kartu cookbook yang dipilih → `guide/` → file ini. `LANTAI.md` tidak dikalahkan kartu atau gaya.
 
 ## 1. Alur: tiga gerbang, lalu bangun
-1. **Pesan.** Isi `BRIEF.md` (dari `templates/BRIEF.md`): akar pesan carousel (satu kalimat), akar pesan per slide, copy persis, urutan baca 1→n, bukti visual (kenapa visual ini membuktikan pesan), aksi tiap karakter (kata kerja). Belum ada kode. Rujukan: `guide/pesan/GUIDE.md`.
+1. **Pesan.** Isi `BRIEF.md` (dari `templates/BRIEF.md`): akar pesan carousel (satu kalimat), akar pesan per slide, copy persis, urutan baca 1→n, bukti visual (kenapa visual ini membuktikan pesan), aksi tiap karakter (kata kerja). Belum ada kode. Rujukan: `guide/pesan/GUIDE.md`. Copy tidak ditulis di langkah desain: tulis lewat `../script-workshop/SKILL.md` (langkah 3–5, §4, `guide/hindari/`), lalu tulis di BRIEF baris `cek script-workshop:` berisi butir E yang sudah dicek; tanpa baris itu BRIEF belum terisi.
 2. **Racik.** Referensi baru dari aku dibedah dulu lewat `cookbook/BEDAH.md` sampai jadi kartu. Lalu per slide, cari 2–4 kartu lewat `cookbook/INDEX.md`; tulis tabel di `RESEP.md`:
    | Slide | Akar pesan | Fokus (urutan baca 1→n) | Kartu (ID.Tn) | Remix: dipertahankan → diganti | Peran huruf |
 3. **Sketsa.** Preview kasar tiap slide (`engine/` → `preview_slide`), lalu uji juling: perkecil ke lebar ±300 px atau blur; mata harus jatuh ke elemen urutan 1, lalu 2, lalu 3. Tulis di `TAHAP.md` urutan yang benar-benar terbaca dan pita kosong terlebar (px) beserta tugasnya (KMP-04).

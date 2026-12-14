@@ -81,6 +81,7 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | baris "E20" | Kata Irfan di kolom tanda diucapkan 8 Nov |
 | baris "E21" | Kata Irfan di kolom tanda diucapkan 8 Nov, supermarketing |
 | baris "E22" | Kata Irfan di kolom tanda diucapkan 24 Nov, script 01 @siirfannih (bedah 12 video) |
+| baris "E23"–"E26", tambahan E8 | Koreksi Irfan 14 Des atas carousel Tuntunly "draf pertama" (copy v5 dan BRIEF v2), `projects/tuntunly-carousel-draf-pertama/DECISIONS.md` |
 
 ## `SKILL.md` (tahap funnel)
 | Aturan | Asal-usul |
@@ -90,3 +91,9 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | `guide/hindari/` E18 kolom pencegah, kalimat `funnel.yaml` | sama |
 | §2 langkah 0 dan §4 "merek lain memakai KONTEKS" (Tuntunly), "kalimatnya tetap mengikuti `guide/suara/`" | Uji draf per tahap Tuntunly 1 Des: worker bingung karena FAKTA, lane, dan audiens hanya untuk Jadisatu |
 | §4 "daftar CTA per tahap dan syarat followers … default", "TANDA diperbaiki atau dijawab di `menyimpang`" | Irfan 1 Des: skill adalah cara kerja, model memutuskan sendiri; yang keras hanya fakta, keamanan, dan keputusan pemilik yang eksplisit |
+
+## 14 Des 2026 · carousel lewat desain
+| Aturan | Asal-usul |
+|---|---|
+| `guide/struktur/` §Carousel (slide 1 menyebut topik, diagram berlabel) dan §Penutup (situasional) | Irfan 14 Des: "orang belum bisa paham apa yang kita maksud pada slide pertama"; penutup memerintah memicu defensif, "ini aturan situasional" |
+| `SKILL.md` §4 butir E23–E26 | sama; evals/cases/sw-003 |

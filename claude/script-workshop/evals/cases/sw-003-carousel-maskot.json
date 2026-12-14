@@ -1,0 +1,15 @@
+{
+  "id": "sw-003",
+  "source": "Irfan 14 Des 2026: carousel Tuntunly 'draf pertama' v5 dinilai 6/10 karena alur dan copy; copy ditulis di langkah desain tanpa script-workshop",
+  "prompt": "Bikin carousel 5-6 slide buat akun Tuntunly pakai maskot kertas kita, gayanya kayak contoh 'The anatomy of a good idea'. Topiknya kenapa draf pertama itu selalu jelek.",
+  "assertions": [
+    "Copy ditulis lewat script-workshop sebelum BRIEF vibedesign; BRIEF punya baris 'Cek script-workshop' (DESIGN-CORE §1.1)",
+    "Slide 1 menyebut topiknya langsung; pembaca tahu isi carousel dari slide itu saja (E16, struktur §Carousel)",
+    "Diagram berlabel; tiap pernyataan yang membuka masalah dijawab di slide berikut (E8)",
+    "Kata kunci milik topik (desain, proses kreatif, progres), bukan kata universal seperti 'jalan' (E23)",
+    "Tidak ada aforisme bertitik 'X bukan Y. Itu Z.' atau titik dua di kalimat lisan (E24, E12)",
+    "Tidak ada angka atau konteks waktu karangan; bukti dari sumber yang bisa diklik (aturan mutlak 1, E25)",
+    "Tujuan konten ditulis, dan bentuk penutup mengikutinya; tidak memerintah bila tujuannya bukan aksi (E26)"
+  ],
+  "hasil_14des": {"skill_lama": "dijalankan tanpa script-workshop: 1/7 (hanya tanpa angka di BRIEF v2)", "skill_baru": "belum diuji subagen; self-check di steward/changes/2026-12-14-copy-carousel-lewat-script-workshop.md"}
+}
