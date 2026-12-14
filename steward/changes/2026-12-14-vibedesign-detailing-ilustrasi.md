@@ -33,3 +33,8 @@
 **Masalah.** Saat merencanakan slide 6 aku memperlakukan latar kertas sebagai aturan merek Tuntunly, padahal itu pilihan karya pertama; Irfan membangun keluarga desain.
 **Perubahan.** `guide/warna/`: profil merek mengunci DNA, bukan latar/layout per adegan; `engine/core/ilustrasi.js`: `volume` dan `pendar` (dipakai di slide 6 berlatar gelap); `guide/ilustrasi/` dan `engine/README.md` diperbarui; kartu 08 dicatat sudah diterapkan; merek: DESIGN.md keluarga desain + varian latar arang.
 **Cek.** Slide 6 dibangun dengan prototipe ini, lewat lintasan detail (dua temuan diperbaiki) dan uji juling.
+
+## Tambahan (D-009)
+**Masalah.** Di carousel, slide 4 tidak punya kata sambung pembuka padahal slide 2, 3, 5 punya; Irfan menambahkannya sendiri ("Masalahnya") dan menyebutnya detail penting.
+**Perubahan.** `script-workshop/guide/struktur/` §Carousel: tiap slide setelah slide 1 dibuka kata sambung lisan, dengan cara cek (baca semua kata sambung berurutan). `vibedesign/guide/hierarki/`: kata sambung = detail wajib, ukuran seragam, rapat dan sejajar dengan judul.
+**Cek.** Self-check pada carousel ini: slide 2–5 kini konsisten; slide 6 dicatat sebagai pertanyaan terbuka.

@@ -12,6 +12,7 @@ Hook (0–8 dtk) → masalah yang dikenali → bukti/data → cara/insight (inti
 Pertanyaan penonton → 5–7 poin (1 slide 1 poin) → penutup. Jawaban bisa diterapkan sendiri, tidak berakhir di "pakai jasa".
 - Slide 1 menyebut topiknya langsung: dari slide itu saja pembaca tahu carousel ini membahas apa (E16).
 - Diagram selalu berlabel; pembaca tidak menebak arti titik atau garis.
+- Tiap slide setelah slide 1 dibuka kata sambung lisan yang mengikat ke slide sebelumnya ("Padahal", "Masalahnya", "Pixar aja ngaku kalau", "Jadi"), ditulis kecil di atas judul. Tanpa sambungan ini, tiap slide terbaca sebagai pernyataan lepas dan pembaca kehilangan alur saat menggeser. Cek: baca kata sambung semua slide berurutan; hasilnya harus terdengar seperti satu cerita.
 
 ## Penutup (situasional)
 Tentukan dulu tujuan konten, lalu bentuk penutupnya; tulis keduanya di brief.

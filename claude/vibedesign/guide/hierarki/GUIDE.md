@@ -6,6 +6,7 @@
 - Tentukan urutan baca 1 → n di BRIEF sebelum menggambar. Elemen 1 biasanya kata kunci, bukan kalimat pengantar.
 - Pakai paling banyak 3 level ukuran teks per slide; beda antar level harus terlihat jelas (level kedua ≤ ±50 % level pertama, lihat `../../tokens/skala.tokens.json`).
 - Kalimat pengantar boleh kecil di atas; kata kunci besar di tengah; kalimat lanjutan di bawahnya. Posisi vertikal mengikuti urutan baca.
+- Di carousel, kata sambung pembuka slide ("Padahal", "Masalahnya") adalah detail wajib, bukan hiasan: ukurannya seragam di semua slide (±40 px), rapat di atas judul (jarak ≤ 0,5× tinggi baris judul), dan sejajar kiri dengan judul. Ia dibaca sepersekian detik sebelum judul dan menyambung cerita dari slide sebelumnya.
 - Petakan jalurnya sebelum menggambar: titik masuk (elemen 1), jalur yang dilewati mata, dan titik akhir (mis. pola Z dari kiri atas ke kanan bawah). Tiga elemen dengan bobot mirip, atau ruang kosong yang memisahkan mereka sama jauh, membuat mata ragu harus mulai dari mana; pembaca yang menanggung kerja itu.
 - Uji juling: perkecil slide ke lebar ±300 px atau blur 8–10 px. Yang masih terbaca = hierarki yang sebenarnya.
 

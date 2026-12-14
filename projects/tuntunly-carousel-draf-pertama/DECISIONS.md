@@ -65,3 +65,11 @@ Perubahan:
 - Merek: DESIGN.md menjelaskan Tuntunly sebagai keluarga desain + varian latar arang.
 - Universal: `guide/warna/` profil merek = keluarga desain, bukan satu template; `ilustrasi.js` + `volume` dan `pendar`.
 Masih terbuka: layout slide 3 (A/B/C), header tuntunly.com.
+
+## D-009 · 14 Des 2026 · edit Irfan di canvas: kata sambung slide 4, slide 6 lebih dekat
+Irfan menambahkan sendiri di canvas (disebut "1 bagian penting, berkaitan dengan detailing"):
+- Slide 4: kata sambung "Masalahnya" (40 px, kiri atas, rapat di atas judul); judul digeser sedikit (left 107, top 159). Kini slide 2–5 sama-sama dibuka kata sambung: "Padahal" → "Pixar aja ngaku kalau" → "Masalahnya" → "Jadi …".
+- Slide 6: maskot diperbesar ±15 % dan digeser (kamera lebih dekat, laptop dan badan lebih terpotong bingkai); pantulan desain di kedua lensa kacamata dihapus; teks kecil dinaikkan ke top 570 dan dipersempit (lebar 751).
+Pelajaran yang disimpan: kata sambung per slide sebagai detail cerita (script-workshop `guide/struktur/` §Carousel, vibedesign `guide/hierarki/`).
+Catatan untuk sesi berikutnya: slide 6 belum punya kata sambung; putuskan bersama Irfan apakah penutup butuh (mis. "Intinya") atau sengaja tanpa. Pantulan di lensa dihapus Irfan tanpa komentar; jangan dipasang lagi tanpa bertanya.
+Selesai di sesi ini; yang masih terbuka: layout slide 3 (A/B/C) + foto Ed Catmull, header tuntunly.com, kata sambung slide 6.
