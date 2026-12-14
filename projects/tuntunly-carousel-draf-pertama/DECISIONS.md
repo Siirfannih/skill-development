@@ -13,3 +13,9 @@ Keputusan: BRIEF v2 ditulis dulu dan disetujui sebelum visual dibangun ulang. Ma
 - Slide 5: "Jadi target draf pertama bukan desain yang ~~bagus~~." "Tapi ada halaman yang bisa kamu revisi" (menyelesaikan kalimat menggantung slide 4).
 - Slide 6: judul "Desain yang jelek adalah cikal bakal desain yang bagus dan perfect"; teks kecil "jadi mending kita buat yang jelek dulu terus dibagusin daripada bikin yang bagus tapi ga jadi jadi." Tujuan penutup: kiasan/lelucon, audiens dibiarkan bertindak (aturan situasional).
 - Catatan produksi: foto Ed Catmull tidak dibuat atau diambil oleh model; slide 3 diberi slot foto yang diisi Irfan dengan foto berlisensi.
+
+## D-003 · 14 Des 2026 · maskot situasional dan sudut kamera
+Kata Irfan (ringkas): maskot dipaksakan ada di semua slide, padahal karakter juga situasional. Slide 3 nanti berisi foto Ed Catmull, jadi cukup teks + foto; maskot di sana berebut perhatian dan gambarnya tidak punya dimensi. Slide 5 idealnya dilihat dari belakang maskot (wajah hanya sekilas) karena tangannya sedang mencoret "bagus"; wajah di depan membuat gambar flat.
+Layout dari Irfan di canvas dipertahankan: slide 2 (teks "Padahal" + headline di tengah, maskot di bawah), slide 3 (slot foto kanan, tanpa maskot).
+Perubahan: slide 2 maskot bersedekap + kacamata hitam; slide 3 sisa garis lipatan bola dihapus; slide 5 maskot dilihat dari belakang, lebih dekat ke kamera, mata hanya terlihat sekilas di tepi, bayangan lengan jatuh ke latar.
+Sebab di proses: aturan KRK-01 ("karakter tidak wajib ada di setiap slide") sudah ada di vibedesign `guide/karakter/`, tapi tidak dibuka saat produksi.
