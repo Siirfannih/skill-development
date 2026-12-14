@@ -16,6 +16,7 @@ Keluar `0` = lulus, `1` = gagal, `2` = argumen salah. Ringkasan dicetak ke stdou
 | `teks_cek.js` | (1) teks keluar dari tepi kanvas atau terpotong wadah `overflow`; (2) pita tinta dua teks bertumpuk > 8 % dari kotak terkecil (dan > 60 px²), baik di render asli maupun di versi tanpa transform, supaya kotak miring tidak memberi tabrakan palsu; (3) ukuran huruf < 24 px |
 | `kontras_cek.js` | Rasio kontras WCAG teks vs median latar di bawah pita tintanya < 4,5:1, atau < 3:1 untuk teks besar (≥ 24 px, atau ≥ 18,5 px dengan berat ≥ 700). Latar diambil dari potret ulang slide dengan semua teks dibuat transparan, sehingga gradien, gambar, dan tekstur ikut terhitung. Opasitas leluhur dikalikan ke warna teks |
 | `hierarki_cek.js` | Urutan baca `data-baca` tidak cocok dengan bobot visual. Bobot = Σ ukuran² × jumlah karakter × kontras; urutan ke-n tidak boleh > 1,1× urutan ke-(n−1). Pada `data-baca-pola="cerita"`: urutan harus turun ke bawah dan urutan terakhir (punchline) harus paling menonjol. PERINGATAN (tidak gagal) bila > 3 level ukuran teks atau slide tanpa `data-baca` |
+| `detail_zoom.js` | Tidak pernah gagal: memotret slide 2× dan memotong setiap ilustrasi jadi petak 200 % + strip tepi, lalu menulis kerangka `qc/detail/<slide>.md` berisi lima pertanyaan per petak (ILS-01…04). Bisa `--proyek` atau `--html <file> [--w --h]` untuk artboard di luar engine |
 | `aset_cek.js` | Ada `[data-cast]`, `<img>`, `url()` CSS, atau keluarga font yang belum tercatat di `assets/manifest.json`, atau entri manifest tanpa `sumber` / `izin` |
 
 ## Anotasi di slide

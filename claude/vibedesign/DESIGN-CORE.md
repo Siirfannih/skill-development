@@ -7,7 +7,8 @@ Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECIS
 2. **Racik.** Referensi baru dari aku dibedah dulu lewat `cookbook/BEDAH.md` sampai jadi kartu. Lalu per slide, cari 2–4 kartu lewat `cookbook/INDEX.md`; tulis tabel di `RESEP.md`:
    | Slide | Akar pesan | Fokus (urutan baca 1→n) | Kartu (ID.Tn) | Remix: dipertahankan → diganti | Peran huruf |
 3. **Sketsa.** Preview kasar tiap slide (`engine/` → `preview_slide`), lalu uji juling: perkecil ke lebar ±300 px atau blur; mata harus jatuh ke elemen urutan 1, lalu 2, lalu 3. Tulis di `TAHAP.md` urutan yang benar-benar terbaca dan pita kosong terlebar (px) beserta tugasnya (KMP-04).
-4. **Bangun.** Satu file per slide di `projects/<proyek>/slides/` (kontrak di `templates/proyek/README.md`). Subagen boleh paralel, satu slide per subagen, dengan brief yang menyebut rute ini.
+4. **Bangun.** Satu file per slide di `projects/<proyek>/slides/` (kontrak di `templates/proyek/README.md`). Subagen boleh paralel, satu slide per subagen, dengan brief yang menyebut rute ini. Figur dan adegan digambar dengan `engine/core/ilustrasi.js` (tabung, lipatan, bayangan dari satu arah cahaya yang ditulis di RESEP).
+4b. **Lintasan detail.** Render pertama baru setengah jalan: model cenderung berhenti begitu gambar "sudah kebaca". Untuk setiap slide berilustrasi, jalankan `juri/detail_zoom.js`, periksa setiap petak 200 % dengan lima pertanyaan di `guide/ilustrasi/GUIDE.md`, perbaiki, ulangi sampai `qc/detail/<slide>.md` bersih.
 5. **Juri, lalu export.** Semua gerbang §3 lulus, lalu export 2× (2160 × 2700 untuk 4:5).
 
 ## 2. Pertimbangan yang paling sering menentukan (P; isi lengkap di `guide/`)
@@ -17,12 +18,14 @@ Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECIS
 - **Ruang kosong punya tugas**: pita kosong tanpa tugas tertulis tidak lebih lebar dari 2× jarak antar-kelompok; margin atas konten seragam (KMP-04).
 - **Teks lurus** kecuali lengkungnya mengikuti objek yang memberi alasan (TIP-03).
 - **Pesan diperas sampai akar**; visual membuktikan akar itu (PSN-01). Tidak menambah copy di luar BRIEF, apalagi yang membocorkan punchline (PSN-02).
-- **Karakter hanya bila berfungsi**: muncul di slide yang butuh, dengan kata kerja yang terbaca; pose yang terbaca aneh diganti (KRK-01).
+- **Karakter hanya bila berfungsi**: muncul di slide yang butuh, dengan kata kerja yang terbaca; pose yang terbaca aneh diganti (KRK-01). Bila ada, ia berbagi panggung dengan teks utama (besar, terpotong tepi, terhubung ke kata kunci), tidak dikecilkan ke pojok (KRK-03, KMP-05).
+- **Detail selesai sebelum kirim**: satu arah cahaya per adegan, bayangan dari bentuk bendanya, tumpukan sewarna dipisah bayangan bukan kontur warna latar, wajah dan tangan utuh, sambungan tanpa patahan (ILS-01…04).
 
 ## 3. Gerbang sebelum kirim
 | Urut | Gerbang | Lulus bila |
 |---|---|---|
 | 0 | Uji juling per slide (perkecil ke lebar ±300 px + blur): titik masuk, jalur, dan titik akhir yang terbaca = urutan BRIEF | still juling tiap slide + urutan yang terbaca ditulis di `TAHAP.md`; slide tanpa catatan ini belum boleh dikirim |
+| 0b | Lintasan detail per slide berilustrasi (`juri/detail_zoom.js`, petak 200 % + strip tepi) | `qc/detail/<slide>.md` terisi, semua jawaban "tidak ada" atau berisi alasan; slide tanpa file ini belum boleh dikirim |
 | 1 | `juri/` teks (tabrakan, terpotong, ukuran minimum) | keluar 0 |
 | 2 | `juri/` kontras (TKS-01) | keluar 0 |
 | 3 | `juri/` hierarki (urutan baca vs BRIEF) | informasi: temuan dibaca lalu dinilai dengan mata (rumusnya hanya menghitung teks); tidak memblokir |

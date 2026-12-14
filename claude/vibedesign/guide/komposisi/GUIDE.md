@@ -37,3 +37,11 @@
   - Karena: mata membaca ruang kosong lebar sebagai akhir; konten sesudahnya terasa terpisah atau terlewat.
   - Boleh: ruang kosong sebagai jeda dramatis atau napas sebelum punchline, bila tugasnya ditulis satu kalimat di RESEP.
   - Gerbang: still + angka di TAHAP; lembar sanding.
+
+- **[KMP-05] Ruang mati di tengah ditutup dengan panggung, skala, atau tumpang, bukan dengan mengecilkan** · kelas P · cek: still 300 px + lembar sanding
+  - Pemicu: di uji juling, ada blok kosong di tengah kanvas yang dikelilingi elemen di tepi (teks di atas, objek di pojok bawah).
+  - Anti-pola: memperbaiki hierarki dengan mengecilkan atau menggeser objek ke pojok, sehingga blok kosong makin lebar; desain terasa sepi dan tidak "kelas editorial".
+  - Invarian: blok kosong tengah ≤ 2× jarak antar-kelompok (KMP-04); bila lebih, isi dengan salah satu: perbesar objek dan potong di tepi kanvas, pakai panggung (horizon, cincin, kata raksasa redup) yang menjangkau ruang itu, atau tumpang objek ke teks dengan hubungan yang jelas (KRK-03).
+  - Karena: mata membaca blok kosong di tengah sebagai jeda tanpa arah; dua kelompok di tepinya terasa terpisah dan desain kehilangan pusat.
+  - Boleh: kosong tengah yang sengaja menjadi subjek (satu kata kecil di tengah bidang luas), bila ditulis di RESEP.
+  - Gerbang: still juling + angka blok kosong (px) di TAHAP.

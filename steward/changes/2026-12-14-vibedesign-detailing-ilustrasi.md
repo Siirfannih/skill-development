@@ -1,0 +1,18 @@
+# Detailing ilustrasi: lintasan detail wajib, satu arah cahaya, dan maskot berbagi panggung
+
+**Masalah.** Di carousel Tuntunly "draf pertama", ilustrasi dikirim dengan cacat yang hanya terlihat saat diperbesar: lengan dipisah garis kontur putih, tangan terpotong tepi viewBox, mulut tertutup lengan, lipatan kertas patah, dan bayangan slide 4 tidak mengikuti arah cahaya. Irfan menilai sebabnya bias model menyelesaikan pekerjaan secepat mungkin. Di slide 6, "tiga elemen sama berat" aku perbaiki dengan mengecilkan maskot, padahal masalahnya ruang kosong di tengah. Bukti: `projects/tuntunly-carousel-draf-pertama/DECISIONS.md` D-006.
+
+**Perubahan.**
+- `vibedesign/guide/ilustrasi/GUIDE.md` (baru): ILS-01 satu arah cahaya, ILS-02 tumpukan sewarna dipisah bayangan bukan kontur, ILS-03 fitur tidak terpotong tanpa niat, ILS-04 sambungan mulus; bagian "Lintasan detail" yang membalik urutan kerja (render pertama = setengah jalan).
+- `vibedesign/engine/core/ilustrasi.js` (baru): prototipe kode untuk semua sesi: `tabung`, `lipatSudut`, `adegan({dari})` → `bayangan`, `oklusi`, `kontak`, `klip`. Dipakai langsung untuk membangun ulang slide 2, 4, 5, 6.
+- `vibedesign/juri/detail_zoom.js` (baru): potret 2×, petak 200 % per ilustrasi + strip tepi, kerangka `qc/detail/<slide>.md` berisi lima pertanyaan. Tidak menilai selera; memaksa melihat.
+- `vibedesign/DESIGN-CORE.md`: §1.4 pakai `ilustrasi.js`, §1.4b lintasan detail, §2 butir detail + KRK-03/KMP-05, §3 gerbang 0b.
+- `vibedesign/guide/karakter/`: cara memadukan karakter dengan teks utama (besar, terpotong tepi, terhubung ke kata kunci, panggung) dan ekspresi dari mata + pose; KRK-03.
+- `vibedesign/guide/komposisi/`: KMP-05 ruang mati di tengah ditutup panggung/skala/tumpang, bukan dengan mengecilkan.
+- `vibedesign/cookbook/04-karakter-interaksi/07-…` + INDEX: bedah tiga referensi Irfan.
+- `vibedesign/guide/README.md`, `juri/README.md`, `engine/README.md`: baris baru.
+- Merek: `tuntunly-brand/merek/tuntunly/DESIGN.md` (cahaya default, lipatan krem, garis lipatan) dan `aset/kode/riso.py` (`sheet_body` tanpa celah di lipatan).
+
+**Cek.** `detail_zoom.js` dijalankan pada slide 1, 2, 4, 5, 6 versi baru: 8–9 petak per slide; dua temuan tambahan (ikon diagram bergigi, mouse tertutup tangan) ketemu lewat petak dan diperbaiki. Sebelum vs sesudah dilihat berdampingan; uji juling slide 6 lama vs baru tercatat di D-006. Self-check, belum diuji subagen segar. `vd-012` ditambahkan sebagai kasus uji.
+
+**Dampak.** Setiap slide berilustrasi menambah satu langkah (lintasan detail) dan satu file `qc/detail/`. Disetujui: permintaan langsung Irfan 14 Des ("apakah ini bisa kita fix? termasuk buatkan prototype universal…").

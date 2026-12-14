@@ -47,3 +47,5 @@ Bukan instruksi. Jangan dibuka saat mengerjakan tugas: aturan yang berlaku ada d
 - 2026-12-14 [A] guide/karakter: sudut kamera ikut aksi; anti-pola KRK-01 + slide berfokus foto (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-003)
 - 2026-12-14 [A] guide/pesan: tanya "di mana penonton mengalami kalimat ini?" sebelum memilih metafora merek (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-004)
 - 2026-12-14 [A] DESIGN-CORE §3 gerbang 0 uji juling; guide/hierarki petakan jalur masuk-akhir; guide/pesan foto narasumber dan gambar asli produk; guide/komposisi motif benang merah + ritme (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-005)
+- 2026-12-14 [A] guide/ilustrasi ILS-01…04 + lintasan detail; engine/core/ilustrasi.js; juri/detail_zoom.js; DESIGN-CORE §1.4b + gerbang 0b (koreksi Irfan atas detailing carousel Tuntunly, projects/tuntunly-carousel-draf-pertama D-006; 2026-12-14-vibedesign-detailing-ilustrasi)
+- 2026-12-14 [A] guide/karakter KRK-03 + cara memadukan karakter dengan teks; guide/komposisi KMP-05; cookbook kartu 07 dari tiga referensi maskot yang dikirim Irfan (D-006)

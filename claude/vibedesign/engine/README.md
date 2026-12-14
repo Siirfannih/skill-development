@@ -8,6 +8,7 @@ Mesin render HTML/CSS/SVG → PNG yang deterministik. Mesin ini hanya berisi blo
 |---|---|
 | `core/frame.css` | Font lokal, token default netral, reset, kanvas `.slide` 1080×1350, tekstur (`.bg-dots`, `.bg-hair`, `.bg-mat`), paper grain |
 | `core/components.css` | Komponen workspace: `.chrome`, `.sel`, `.fcursor`, `.mbub`, `.label-tape`, `.tape`, `.win`, `.dock`, tipografi bersama |
+| `core/ilustrasi.js` | Primitif detailing figur: `telur`, `tabung` (lengan sebagai bidang), `lipatSudut` (sudut kertas terlipat dari geometri), `adegan({dari})` → `bayangan`, `oklusi`, `kontak`, `klip` dari satu arah cahaya (lihat `guide/ilustrasi/`) |
 | `core/ui.js` | Menempel `.fcursor[data-anchor]` ke pojok elemen, lalu memberi tanda `body[data-ready="1"]` |
 | `cast/cast.js` | Karakter SVG papercut (lihat `cast/README.md`) |
 | `fonts/` | Plus Jakarta Sans, Instrument Serif, Fredoka, JetBrains Mono (woff2, latin) + lisensi SIL OFL 1.1 |

@@ -16,10 +16,12 @@ Brand-specific rules only. How to design (reading path, composition, message, de
 Content looks printed: paper ground, two inks, big type that overprints a big mascot. The mascot is a living blank canvas sheet, so its emotions are things that happen to paper: crumpled (a rejected draft), folded into a plane (sending, uploading), rolled up (procrastinating), unfolded with crease marks (a draft that survived).
 
 ## Mascot
-- **Two versions.** On a coloured ground the mascot is cream paper with a cream-tone back for curls. On the paper ground it is printed in orange ink, white eyes, detail lines in paper colour.
+- **Two versions.** On a coloured ground the mascot is cream paper with a cream-tone back for curls. On the paper ground it is printed in orange ink with white eyes.
+- **Detail lines and overlaps.** Creases are a dark multiply valley line plus a light ridge on the side facing the light. Limbs in front of the body are separated with occlusion + a dark multiply shadow, never with a paper-colour outline (vibedesign ILS-02).
 - **Face.** Two white egg eyes with a dark pupil and a highlight, thick brows, thick mouth. On cream paper the eye whites get a thick ink ring. Default mood: cheerful, a bit cheeky. No sleepy or angry default.
 - **Limbs.** Chunky tubes in the body colour, round ends, no fingers. Never stick limbs.
-- **Signature.** The curled top-right corner, or the whole body in a paper state (crumpled, plane, roll).
+- **Signature.** The curled top-right corner, or the whole body in a paper state (crumpled, plane, roll). Front view: the body edge is the fold line and the corner is a cream flap (#F6F1E7) folded over the body with an orange rim and a small shadow; never paper-colour (it reads as a bite). Back view: the top-left corner folds as a light-orange (#FF8A5C) flap built with `lipatSudut`. Generator: `aset/kode/riso.py` `sheet_body`.
+- **Light.** Default scene light comes from the top left; shadows fall to the bottom right (vibedesign ILS-01).
 - **Approved pose:** crumpled ball (`contoh/bagus/maskot-diremas.png`). Pose files: `aset/maskot/kertas-*.svg`; regenerate or add poses with `aset/kode/sheet.py` (cream) and `aset/kode/riso.py` (ink).
 - **Rejected:** `contoh/ditolak/` (letter/cursor/canvas v1, six primitive shapes v2, heavy-lidded eyes v2, v5 carousel flow).
 

@@ -10,6 +10,7 @@ Isi `guide/` adalah kelas **P** (pertimbangan; `../../skill-steward/references/p
 | `komposisi/` | mengisi ruang kosong, menaruh elemen sekunder | KMP |
 | `warna/` | memilih palet dan aksen | WRN |
 | `karakter/` | memberi aksi dan pose pada maskot | KRK |
+| `ilustrasi/` | menggambar figur, adegan, bayangan, lipatan; lintasan detail sebelum kirim | ILS |
 | `hindari/` | cek akhir tanda "AI slop" | HND |
 
 Format butir: Pemicu → Anti-pola → Invarian → Karena → Boleh → Gerbang (`../../skill-steward/references/writing.md` §1). Butir baru diedit per ID, tidak ditulis ulang massal.

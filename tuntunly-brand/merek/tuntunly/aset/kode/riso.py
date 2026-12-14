@@ -6,6 +6,7 @@ PAPER = "#E8E3DA"   # warm paper ground
 INK1 = "#2747FF"    # cobalt: type + second figure
 INK2 = "#FF5A1F"    # orange: mascot ink
 GREY = "#B7B1A7"    # neutral for 'many' things
+FLAP = "#F6F1E7"   # back of the paper (cream) on the folded corner
 LINE = PAPER        # detail lines inside a figure are drawn in paper colour
 
 def tube(d, w, c):
@@ -32,7 +33,8 @@ def sheet_body(x, y, w, h, c, curl=True, cut=False):
                f"L{x+w-k*0.8} {y+k*0.22} L{x+w-k*0.55} {y+k*0.12} L{x+w-k*0.4} {y+k*0.42} L{x+w-k*0.18} {y+k*0.34} "
                f"L{x+w-k*0.12} {y+k*0.7} L{x+w+2} {y+k} ")
     elif curl:
-        top = f"M{x+18} {y+6} C{x+w*0.3} {y} {x+w*0.5} {y-2} {x+w-k} {y-2} C{x+w-k*0.4} {y+k*0.5} {x+w-k*0.2} {y+k*0.75} {x+w+2} {y+k} "
+        # body edge = the fold line (same curve as the flap's closing edge), so no sliver or seam (vibedesign ILS-04)
+        top = f"M{x+18} {y+6} C{x+w*0.3} {y} {x+w*0.5} {y-2} {x+w-k} {y-2} C{x+w-k*0.6} {y+k*0.4} {x+w-k*0.3} {y+k*0.7} {x+w+2} {y+k} "
     else:
         top = f"M{x+18} {y+6} C{x+w*0.35} {y} {x+w*0.7} {y-2} {x+w-14} {y+2} C{x+w-2} {y+6} {x+w+2} {y+14} {x+w+2} {y+30} "
     d = (top + f"C{x+w+6} {y+h*0.45} {x+w+10} {y+h*0.8} {x+w+6} {y+h} L{x-4} {y+h} "
@@ -41,7 +43,7 @@ def sheet_body(x, y, w, h, c, curl=True, cut=False):
     if curl and not cut:
         flap = (f"M{x+w-k} {y-2} C{x+w-k*0.82} {y+k*0.55} {x+w-k*0.4} {y+k*0.92} {x+w+2} {y+k} "
                 f"C{x+w-k*0.3} {y+k*0.7} {x+w-k*0.6} {y+k*0.4} {x+w-k} {y-2} Z")
-        out += f'<path d="{flap}" fill="{PAPER}"/>'
+        out += f'<path d="{flap}" fill="{FLAP}" stroke="{FLAP}" stroke-width="2"/>'  # back of the paper, folded over the body
         out += f'<path d="M{x+w-k} {y-2} C{x+w-k*0.82} {y+k*0.55} {x+w-k*0.4} {y+k*0.92} {x+w+2} {y+k}" fill="none" stroke="{c}" stroke-width="5"/>'
     return out
 
