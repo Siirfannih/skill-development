@@ -50,4 +50,4 @@
   - Boleh: gaya datar tanpa volume bila profil merek memang datar; lapis (1), (2), (4), (5) tetap bisa dipakai tanpa gradasi badan.
   - Gerbang: still + daftar lapis yang dipakai di RESEP.
 
-Prototipe kodenya: `engine/core/ilustrasi.js` (telur, tabung, lipatSudut, adegan → bayangan, oklusi, kontak, klip). Penerapan nyata: carousel Tuntunly "draf pertama" slide 2, 4, 5, 6 (`projects/tuntunly-carousel-draf-pertama/DECISIONS.md` D-006).
+Prototipe kodenya: `engine/core/ilustrasi.js` (telur, tabung, lipatSudut, adegan → bayangan, oklusi, kontak, klip, volume, pendar). Sumber cahaya di dalam adegan memakai `adegan({dari})` yang sama: cahaya dari layar di bawah wajah = `dari: [0, 1]`, sehingga bayangan kacamata dan lengan jatuh ke atas. Penerapan nyata: carousel Tuntunly "draf pertama" slide 2, 4, 5, 6 (`projects/tuntunly-carousel-draf-pertama/DECISIONS.md` D-006).

@@ -4,6 +4,7 @@
 - Kunci palet per proyek di profil merek (`BRAND.md`; `projects/<proyek>/DESIGN.md` bila menimpa, lihat `../../templates/merek/README.md`): satu latar, satu tinta, satu aksen utama, maksimal dua aksen pendukung.
 - Aksen utama dipakai untuk penekanan (kata kunci, seleksi, wadah), bukan dekorasi di mana-mana.
 - Warna penawaran/harga memakai hijau atau biru, bukan merah.
+- **Profil merek = keluarga desain, bukan satu template.** Yang dikunci adalah DNA (keluarga huruf, palet, karakter, margin, perangkat kata kunci). Latar, cahaya, dan layout boleh berganti per adegan selama DNA-nya sama. Jangan menjadikan pilihan satu karya (mis. latar kertas) sebagai aturan merek; bila ragu apakah sesuatu DNA atau pilihan adegan, tanya pemilik merek.
 
 ## Cara memutuskan
 - **[WRN-01] Palet terkunci dan berperan** · kelas P · cek: RESEP

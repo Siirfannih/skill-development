@@ -95,6 +95,7 @@ function adegan({ dari = [-0.6, -1], id = "a", warna = "#17161C" } = {}) {
   const L = Math.hypot(dari[0], dari[1]);
   const arah = [-dari[0] / L, -dari[1] / L];
   const blurs = new Set();
+  const tambahan = [];
   const api = {
     arah,
     // jarak (px) = seberapa jauh benda dari bidang yang menerima bayangan.
@@ -131,11 +132,26 @@ function adegan({ dari = [-0.6, -1], id = "a", warna = "#17161C" } = {}) {
       return `<g${clip}><ellipse cx="${f(cx + gx)}" cy="${f(cy + gy * 0.4)}" rx="${f(rx)}" ry="${f(ry)}" fill="${warna}" opacity="${opasitas}" ` +
         `filter="url(#${id}-blur-${String(b).replace(".", "_")})" style="mix-blend-mode:multiply"/></g>`;
     },
+    // Volume (ILS-05): sisi bentuk yang menghadap sumber cahaya diterangkan (screen), sisi jauh digelapkan (multiply).
+    // dari/ke = titik terang → titik gelap (koordinat layar). Hasil di-clip ke bentuk itu sendiri.
+    volume(nama, d, { dari, ke, terang = "#FFFFFF", kuatTerang = 0.35, kuatGelap = 0.35 }) {
+      const g = `${id}-vol-${nama}`;
+      const grad = (gid, c1, o1, c2, o2) => `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(dari[0])}" y1="${f(dari[1])}" x2="${f(ke[0])}" y2="${f(ke[1])}">` +
+        `<stop offset="0" stop-color="${c1}" stop-opacity="${o1}"/><stop offset="1" stop-color="${c2}" stop-opacity="${o2}"/></linearGradient>`;
+      tambahan.push(grad(g + "-t", terang, kuatTerang, terang, 0), grad(g + "-g", warna, 0, warna, kuatGelap));
+      return `<g clip-path="url(#${g}-klip)"><path d="${d}" fill="url(#${g}-t)" style="mix-blend-mode:screen"/>` +
+        `<path d="${d}" fill="url(#${g}-g)" style="mix-blend-mode:multiply"/></g>` + `<clipPath id="${g}-klip"><path d="${d}"/></clipPath>`;
+    },
+    // Pendar (bloom) di sekitar sumber cahaya: salinan bentuk sumber, diblur besar, di-screen ke latar.
+    pendar(d, { blur = 24, opasitas = 0.5, terang = "#FFFFFF" } = {}) {
+      blurs.add(blur);
+      return `<path d="${d}" fill="${terang}" opacity="${opasitas}" filter="url(#${id}-blur-${String(blur).replace(".", "_")})" style="mix-blend-mode:screen"/>`;
+    },
     // clipPath dari beberapa d (gabungan). Dipakai untuk menyatakan bidang penerima bayangan.
     klip(nama, ds) { return `<clipPath id="${nama}">${ds.map((d) => `<path d="${d}"/>`).join("")}</clipPath>`; },
     // Taruh di <defs> SETELAH semua bayangan dibuat (filter blur yang terpakai saja).
     defs() {
-      return [...blurs].map((b) => `<filter id="${id}-blur-${String(b).replace(".", "_")}" x="-30%" y="-30%" width="160%" height="160%">` +
+      return tambahan.join("") + [...blurs].map((b) => `<filter id="${id}-blur-${String(b).replace(".", "_")}" x="-30%" y="-30%" width="160%" height="160%">` +
         `<feGaussianBlur stdDeviation="${b}"/></filter>`).join("");
     },
   };

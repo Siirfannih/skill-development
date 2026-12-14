@@ -56,3 +56,12 @@ Pertanyaan terbuka untuk Irfan:
 - Latar gelap keluar dari sistem dua tinta di atas kertas. Pengecualian khusus slide penutup, atau tetap kertas dengan cahaya yang lebih halus?
 - Kacamata hitam sudah dipakai di slide 2. Diulang di slide 6 sebagai callback, atau slide 6 tanpa kacamata?
 - Slide 3: area kiri bawah ±400 × 700 px kosong (KMP-05). Opsi A foto diperbesar terpotong tepi (rekomendasi), B dipertahankan, C foto penuh separuh bawah.
+
+## D-008 · 14 Des 2026 · slide 6 dieksekusi: POV A, latar gelap, kacamata diulang
+Jawaban Irfan: (1) POV A. (2) Tidak pernah ada aturan bahwa desain harus selalu latar kertas; yang dibangun adalah design family (DNA sama, adegan boleh berbeda). (3) Kacamata boleh diulang karena pose dan desainnya berbeda.
+Sebab kesalahanku di (2): pilihan latar kertas pada karya pertama aku tulis sebagai aturan merek di DESIGN.md.
+Perubahan:
+- Slide 6: latar arang dengan gradasi cahaya; maskot di balik punggung laptop (terpotong bingkai), satu tangan memegang tepi atas laptop, tangan lain di gagang kacamata; layar satu-satunya cahaya (`adegan({dari:[0,1]})`): bayangan kacamata dan lengan jatuh ke atas, badan terang di dekat tepi layar dan gelap di bawahnya, pendar di tepi atas laptop, bayangan maskot besar di dinding; desain bagus terlihat sebagai pantulan kecil di kedua lensa; judul krem, "dan perfect" di bidang kobalt, teks kecil abu. Tanpa garis aksi. Lintasan detail: footer sempat tertimpa tepi laptop dan badan di bawah layar terlalu terang; keduanya diperbaiki.
+- Merek: DESIGN.md menjelaskan Tuntunly sebagai keluarga desain + varian latar arang.
+- Universal: `guide/warna/` profil merek = keluarga desain, bukan satu template; `ilustrasi.js` + `volume` dan `pendar`.
+Masih terbuka: layout slide 3 (A/B/C), header tuntunly.com.

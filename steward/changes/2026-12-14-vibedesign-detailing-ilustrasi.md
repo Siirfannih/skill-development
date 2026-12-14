@@ -28,3 +28,8 @@
 - `DESIGN-CORE.md` §2: butir emosi dari kedalaman + larangan garis aksi.
 - `evals/cases/vd-012.json`: satu assertion baru.
 **Cek.** Self-check; slide 6 di canvas sudah tanpa garis aksi. Penerapan kartu 08 belum dieksekusi (menunggu jawaban di D-007).
+
+## Tambahan (D-008)
+**Masalah.** Saat merencanakan slide 6 aku memperlakukan latar kertas sebagai aturan merek Tuntunly, padahal itu pilihan karya pertama; Irfan membangun keluarga desain.
+**Perubahan.** `guide/warna/`: profil merek mengunci DNA, bukan latar/layout per adegan; `engine/core/ilustrasi.js`: `volume` dan `pendar` (dipakai di slide 6 berlatar gelap); `guide/ilustrasi/` dan `engine/README.md` diperbarui; kartu 08 dicatat sudah diterapkan; merek: DESIGN.md keluarga desain + varian latar arang.
+**Cek.** Slide 6 dibangun dengan prototipe ini, lewat lintasan detail (dua temuan diperbaiki) dan uji juling.

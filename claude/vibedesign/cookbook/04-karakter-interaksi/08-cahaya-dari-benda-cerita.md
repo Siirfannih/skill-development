@@ -29,4 +29,4 @@ sumber: dua referensi yang dikirim pemilik, lihat SUMBER.md (still maskot burung
 - T5 Teks kecil di bidang warna terang dekat benda (mengikat teks ke sumber cahaya), bukan mengambang di latar gelap.
 
 **Remix wajib:** carousel Tuntunly "draf pertama" slide 6 (rencana D-007): maskot kertas dengan bekas remasan memegang/menghadap layar kanvas yang menampilkan desain yang sudah bagus; latar arang gelap dengan gradasi cahaya dari layar; pose bangga santai. Dipertahankan: M1–M5. Diganti: api → layar/kanvas desain; palet biru-hijau → dua tinta Tuntunly + cahaya.
-**Catatan pakai:** belum diterapkan; status di `projects/tuntunly-carousel-draf-pertama/DECISIONS.md` D-007.
+**Catatan pakai:** diterapkan di slide 6 (D-008): POV kamera di depan maskot, punggung laptop di depan terpotong bingkai, layar satu-satunya cahaya (bayangan kacamata jatuh ke atas, badan terang di dekat layar dan gelap di bawah tepinya), desain bagus terlihat sebagai pantulan di kacamata, bayangan maskot besar di dinding. Latar arang = varian keluarga desain merek.
