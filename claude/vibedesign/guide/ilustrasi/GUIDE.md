@@ -42,4 +42,12 @@
   - Boleh: patahan yang disengaja sebagai gaya (sobekan zigzag), bila ditulis di profil merek.
   - Gerbang: petak lintasan detail.
 
+- **[ILS-05] Emosi besar dibangun dari kedalaman, bukan dari tanda** · kelas P · cek: still + lembar sanding
+  - Pemicu: slide puncak atau penutup yang harus terasa megah, bangga, lega, atau euforia.
+  - Anti-pola: figur datar di latar datar, lalu "emosi" ditambahkan lewat garis aksi, bintang, atau konfeti (HND-02).
+  - Invarian: minimal tiga dari lima lapis kedalaman hadir dan saling cocok dengan satu cerita cahaya: (1) sumber cahaya di dalam adegan yang bermakna (layar, api, lampu) dan menyinari wajah karakter, (2) latar berkomitmen yang memberi ruang untuk cahaya (gelap dengan gradasi jatuh dari sumber), (3) bentuk bervolume: gradasi badan dari sisi terang ke sisi bayangan + garis tepi terang (rim light) di sisi yang menghadap cahaya, (4) lapisan jarak: latar kabur/redup, karakter tajam, benda depan paling dekat, (5) crop dekat yang membuat penonton berada di adegan. POV kamera dipilih dulu, karena POV menentukan bagian benda yang terlihat (contoh: kamera di depan karakter yang menatap layar = yang terlihat punggung monitor dan cahayanya di wajah).
+  - Karena: penonton merasakan emosi dari cahaya, skala, dan jarak; tanda hanya memberi tahu emosinya.
+  - Boleh: gaya datar tanpa volume bila profil merek memang datar; lapis (1), (2), (4), (5) tetap bisa dipakai tanpa gradasi badan.
+  - Gerbang: still + daftar lapis yang dipakai di RESEP.
+
 Prototipe kodenya: `engine/core/ilustrasi.js` (telur, tabung, lipatSudut, adegan → bayangan, oklusi, kontak, klip). Penerapan nyata: carousel Tuntunly "draf pertama" slide 2, 4, 5, 6 (`projects/tuntunly-carousel-draf-pertama/DECISIONS.md` D-006).

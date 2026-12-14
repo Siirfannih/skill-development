@@ -16,3 +16,15 @@
 **Cek.** `detail_zoom.js` dijalankan pada slide 1, 2, 4, 5, 6 versi baru: 8–9 petak per slide; dua temuan tambahan (ikon diagram bergigi, mouse tertutup tangan) ketemu lewat petak dan diperbaiki. Sebelum vs sesudah dilihat berdampingan; uji juling slide 6 lama vs baru tercatat di D-006. Self-check, belum diuji subagen segar. `vd-012` ditambahkan sebagai kasus uji.
 
 **Dampak.** Setiap slide berilustrasi menambah satu langkah (lintasan detail) dan satu file `qc/detail/`. Disetujui: permintaan langsung Irfan 14 Des ("apakah ini bisa kita fix? termasuk buatkan prototype universal…").
+
+## Tambahan (D-007)
+**Masalah.** Di slide 6 versi D-006 aku menambahkan tiga garis kecil di tangan maskot sebagai tanda gembira, dan pose bersorak menatap ke atas. Irfan: garis itu tanda AI slop dan noise; euforia harus dibangun dari kedalaman; pose kurang dekat ke pesan. Kartu 07 dan KRK-03 yang aku tulis sebelumnya bahkan menyarankan "tanda gerak" sebagai penghubung.
+**Perubahan.**
+- `guide/hindari/`: larangan eksplisit di cek cepat + HND-02 (garis aksi pendek dilarang; emosi dari kedalaman).
+- `guide/ilustrasi/`: ILS-05 lima lapis kedalaman (cahaya di dalam adegan, latar berkomitmen bergradasi, volume + rim light, lapisan jarak, crop) dan POV dipilih dulu.
+- `guide/karakter/`: pose memilih pesan, bukan template emosi; "tanda gerak" dihapus dari KRK-03.
+- `cookbook/07`: saran tanda gerak dihapus, catatan kritik ditambahkan; kartu 08 baru (benda cerita jadi sumber cahaya) dari dua referensi Irfan.
+- `guide/pesan/`: bila model tidak boleh memasang foto orang nyata, tetap desain slot seukuran final dan minta pemilik mengisinya di serah terima.
+- `DESIGN-CORE.md` §2: butir emosi dari kedalaman + larangan garis aksi.
+- `evals/cases/vd-012.json`: satu assertion baru.
+**Cek.** Self-check; slide 6 di canvas sudah tanpa garis aksi. Penerapan kartu 08 belum dieksekusi (menunggu jawaban di D-007).

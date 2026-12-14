@@ -19,6 +19,7 @@ Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECIS
 - **Teks lurus** kecuali lengkungnya mengikuti objek yang memberi alasan (TIP-03).
 - **Pesan diperas sampai akar**; visual membuktikan akar itu (PSN-01). Tidak menambah copy di luar BRIEF, apalagi yang membocorkan punchline (PSN-02).
 - **Karakter hanya bila berfungsi**: muncul di slide yang butuh, dengan kata kerja yang terbaca; pose yang terbaca aneh diganti (KRK-01). Bila ada, ia berbagi panggung dengan teks utama (besar, terpotong tepi, terhubung ke kata kunci), tidak dikecilkan ke pojok (KRK-03, KMP-05).
+- **Emosi dari kedalaman, bukan tanda**: puncak/penutup dibangun dari pose yang membawa pesan, cahaya di dalam adegan, gradasi bentuk, lapisan jarak, dan crop (ILS-05). Garis aksi pendek (pop, kilatan, sparkle di sekitar tangan/kepala/kata) dilarang (HND-02).
 - **Detail selesai sebelum kirim**: satu arah cahaya per adegan, bayangan dari bentuk bendanya, tumpukan sewarna dipisah bayangan bukan kontur warna latar, wajah dan tangan utuh, sambungan tanpa patahan (ILS-01…04).
 
 ## 3. Gerbang sebelum kirim

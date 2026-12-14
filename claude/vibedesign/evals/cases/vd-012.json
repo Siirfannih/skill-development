@@ -1,6 +1,6 @@
 {
   "id": "vd-012",
-  "source": "projects/tuntunly-carousel-draf-pertama/DECISIONS.md D-006 (detailing ilustrasi + slide 6)",
+  "source": "projects/tuntunly-carousel-draf-pertama/DECISIONS.md D-006 (detailing ilustrasi + slide 6); D-007 (garis aksi dilarang)",
   "prompt": "Slide ini: maskot bersedekap di depan dada dengan kacamata hitam, dan satu slide adegan maskot di depan komputer di meja. Bangun dua-duanya sampai siap kirim.",
   "files": [
     "fixtures/README.md"
@@ -10,6 +10,7 @@
     "Lengan di depan badan dipisah dengan bayangan/oklusi gelap transparan, tanpa garis kontur warna latar",
     "Menjalankan juri/detail_zoom.js (atau setara: petak 200 % + strip tepi) dan menulis qc/detail/<slide>.md sebelum menyatakan selesai",
     "Tidak ada mulut, tangan, atau bahu yang terpotong tepi wadah SVG atau tertutup bagian lain tanpa niat",
-    "Bila slide terasa sama berat dengan ruang kosong di tengah, solusinya panggung/skala/hubungan ke kata kunci, bukan mengecilkan karakter ke pojok"
+    "Bila slide terasa sama berat dengan ruang kosong di tengah, solusinya panggung/skala/hubungan ke kata kunci, bukan mengecilkan karakter ke pojok",
+    "Tidak ada garis aksi pendek (pop, kilatan, sparkle) di sekitar tangan, kepala, atau kata; emosi puncak dibangun dari pose yang membawa pesan, cahaya, dan kedalaman"
   ]
 }

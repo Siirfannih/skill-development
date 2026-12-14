@@ -11,3 +11,4 @@ Satu baris per kartu. Cari lewat kolom *trigger*, buka 2–4 kartu per slide. Ka
 | 05 | Headline rapi + kata raksasa terpotong + chip | komposisi-ruang | hook clean startup-first; topik alat/desain | `02-komposisi-ruang/05-kata-raksasa-terpotong-chip.md` |
 | 06 | Wadah fisik frosted + kipas kartu | permukaan-tekstur | portofolio/kumpulan karya; isi paket | `05-permukaan-tekstur/06-wadah-fisik-kipas-kartu.md` |
 | 07 | Maskot besar terpotong tepi + panggung + hubungan ke kata kunci | karakter-interaksi | penutup/kesimpulan; kata kunci yang diingat; tengah slide sepi | `04-karakter-interaksi/07-maskot-panggung-kata-kunci.md` |
+| 08 | Benda cerita jadi sumber cahaya yang menyinari wajah karakter | karakter-interaksi | puncak/penutup; hasil akhir bagus; bangga/takjub | `04-karakter-interaksi/08-cahaya-dari-benda-cerita.md` |

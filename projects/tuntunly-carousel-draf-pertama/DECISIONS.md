@@ -42,3 +42,17 @@ Perubahan:
 - Slide 6: judul terpusat, "dan perfect" di bidang kobalt miring −3°, teks kecil rapat di bawah; maskot besar masuk dari bawah dengan dua lengan terangkat membingkai teks, pupil menatap kata kunci, tanda gerak kobalt di kedua tangan, bekas remasan di badan (lembah gelap + punggung terang), tiga cincin tint kertas sebagai panggung, bayangan maskot jatuh ke panggung. Uji juling: judul → bidang "dan perfect" → teks kecil → maskot (pandangannya kembali ke kata kunci). Tidak ada pita kosong di tengah: jarak teks kecil → tangan ±40 px.
 - Universal: `vibedesign/guide/ilustrasi/` (ILS-01…04 + lintasan detail), `engine/core/ilustrasi.js`, `juri/detail_zoom.js`, DESIGN-CORE §1.4b + gerbang 0b, KRK-03, KMP-05, kartu cookbook 07. Merek: DESIGN.md (cahaya default kiri atas, lipatan krem, garis lipatan) dan `aset/kode/riso.py`.
 Lintasan detail sesi ini: petak 200 % slide 1, 2, 4, 5, 6 dibuka; temuan tambahan yang diperbaiki: ikon "Jadi" slide 2 masih bergigi di lipatan, mouse slide 4 hampir hilang di bawah tangan.
+
+## D-007 · 14 Des 2026 · garis aksi dilarang, slide 6 butuh kedalaman (rencana, belum dieksekusi)
+Kata Irfan (ringkas): tiga garis kecil di tangan maskot slide 6 adalah tanda AI slop dan cuma jadi noise; sebaiknya dilarang eksplisit karena sangat jarang desain butuh itu. Euforia dibangun dari kedalaman desain dan ilustrasi, bukan dari variabel noise. Pose maskot tersenyum menatap ke atas sambil mengangkat tangan kurang dekat ke pesan; pose santai berkacamata hitam dengan gestur tangan (referensi maskot burung hijau) lebih dekat. Untuk versi yang lebih dalam, ikuti poster maskot memegang api: apinya diganti komputer/kanvas yang menampilkan desain yang sudah bagus, atur POV-nya. Bila POV seperti sekarang (kamera di depan maskot), yang terlihat hanya punggung layar dan cahaya dari layar, jadi latar dibuat gelap dengan gradasi cahaya. Adegan ruangan seperti slide 4 kemungkinan terlalu sulit untuk slide ini.
+Juga dari sesi ini: foto narasumber tidak dipasang oleh Claude karena batasan di sisi model (tidak mengambil/menempel foto orang nyata ke file); foto diisi Irfan.
+Langsung dikerjakan: garis aksi di slide 6 dihapus dari canvas.
+Rencana slide 6 berikutnya (kartu cookbook 08):
+- Pose: bangga santai berkacamata hitam, satu tangan menunjuk/menahan layar; mata (di balik kacamata) ke arah layar.
+- Benda cerita: layar/kanvas yang menampilkan desain yang sudah bagus, sekaligus satu-satunya sumber cahaya.
+- POV dipilih sebelum gambar (dua opsi untuk Irfan): (A) kamera di depan maskot, terlihat punggung layar dan cahaya di wajah, latar arang gelap + gradasi dari layar; (B) kamera menyerong dari belakang-samping, desain bagus di layar terlihat, wajah sekilas tersinari.
+- Lapis kedalaman ILS-05: sumber cahaya di adegan, latar gelap bergradasi, volume badan + rim light, lapisan jarak, crop dekat.
+Pertanyaan terbuka untuk Irfan:
+- Latar gelap keluar dari sistem dua tinta di atas kertas. Pengecualian khusus slide penutup, atau tetap kertas dengan cahaya yang lebih halus?
+- Kacamata hitam sudah dipakai di slide 2. Diulang di slide 6 sebagai callback, atau slide 6 tanpa kacamata?
+- Slide 3: area kiri bawah ±400 × 700 px kosong (KMP-05). Opsi A foto diperbesar terpotong tepi (rekomendasi), B dipertahankan, C foto penuh separuh bawah.
