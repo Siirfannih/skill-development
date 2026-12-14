@@ -10,6 +10,7 @@ Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECIS
 4. **Bangun.** Satu file per slide di `projects/<proyek>/slides/` (kontrak di `templates/proyek/README.md`). Subagen boleh paralel, satu slide per subagen, dengan brief yang menyebut rute ini. Figur dan adegan digambar dengan `engine/core/ilustrasi.js` (tabung, lipatan, bayangan dari satu arah cahaya yang ditulis di RESEP).
 4b. **Lintasan detail.** Render pertama baru setengah jalan: model cenderung berhenti begitu gambar "sudah kebaca". Untuk setiap slide berilustrasi, jalankan `juri/detail_zoom.js`, periksa setiap petak 200 % dengan lima pertanyaan di `guide/ilustrasi/GUIDE.md`, perbaiki, ulangi sampai `qc/detail/<slide>.md` bersih.
 5. **Juri, lalu export.** Semua gerbang §3 lulus, lalu export 2× (2160 × 2700 untuk 4:5).
+6. **Simpan hasilnya ke repo.** Serah terima belum selesai sebelum kode final tiap slide, render PNG-nya, dan resep/skrip yang membangunnya di-commit ke `projects/<proyek>/` bersama DECISIONS. Bila desain dikerjakan atau diedit pemilik di canvas lain (Claude Design, Figma), baca versi terakhir dari sana dulu, lalu simpan apa adanya di `slides-<alat>/` dengan nomor versinya. Sesi lain belajar dari kode final, bukan hanya dari aturan.
 
 ## 2. Pertimbangan yang paling sering menentukan (P; isi lengkap di `guide/`)
 - **Satu fokus per slide**, urutan baca render = urutan BRIEF (HRK-01, HRK-02).

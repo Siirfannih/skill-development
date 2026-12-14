@@ -73,3 +73,8 @@ Irfan menambahkan sendiri di canvas (disebut "1 bagian penting, berkaitan dengan
 Pelajaran yang disimpan: kata sambung per slide sebagai detail cerita (script-workshop `guide/struktur/` §Carousel, vibedesign `guide/hierarki/`).
 Catatan untuk sesi berikutnya: slide 6 belum punya kata sambung; putuskan bersama Irfan apakah penutup butuh (mis. "Intinya") atau sengaja tanpa. Pantulan di lensa dihapus Irfan tanpa komentar; jangan dipasang lagi tanpa bertanya.
 Selesai di sesi ini; yang masih terbuka: layout slide 3 (A/B/C) + foto Ed Catmull, header tuntunly.com, kata sambung slide 6.
+
+## D-010 · 14 Des 2026 · kode final ikut di-commit
+Kata Irfan: kenapa kode dari gambar final tiap slide tidak di-commit juga? Itu bisa menguatkan konteks pembelajaran.
+Sebab: aku hanya meng-commit aturan, kartu, dan contoh gagal; kode final aku anggap cukup hidup di canvas, padahal sesi lain tidak bisa membuka canvas itu.
+Perubahan: `slides-claude-design/` (kode final 6 slide dari canvas versi 1797236049-71a4, termasuk edit Irfan), `output/` (render + lembar sanding), `src/` (resep build7/build8 + render.py), `README.md` folder ini. Universal: vibedesign DESIGN-CORE §1.6 dan `templates/proyek/README.md` (serah terima = kode final + render + resep di-commit, juga bila desain dikerjakan di canvas lain).

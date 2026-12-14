@@ -38,3 +38,8 @@
 **Masalah.** Di carousel, slide 4 tidak punya kata sambung pembuka padahal slide 2, 3, 5 punya; Irfan menambahkannya sendiri ("Masalahnya") dan menyebutnya detail penting.
 **Perubahan.** `script-workshop/guide/struktur/` §Carousel: tiap slide setelah slide 1 dibuka kata sambung lisan, dengan cara cek (baca semua kata sambung berurutan). `vibedesign/guide/hierarki/`: kata sambung = detail wajib, ukuran seragam, rapat dan sejajar dengan judul.
 **Cek.** Self-check pada carousel ini: slide 2–5 kini konsisten; slide 6 dicatat sebagai pertanyaan terbuka.
+
+## Tambahan (D-010)
+**Masalah.** Kode final slide tidak ikut di-commit; sesi lain hanya mewarisi aturan, tidak bisa melihat hasil yang disetujui.
+**Perubahan.** Proyek: `slides-claude-design/`, `output/`, `src/`, `README.md`. Universal: DESIGN-CORE §1.6, `templates/proyek/README.md`.
+**Cek.** Keenam `.dc.html` dirender ulang dari salinan repo dan dibandingkan dengan lembar sanding; resep `src/` memakai path relatif ke `engine/core/ilustrasi.js`.

@@ -6,8 +6,11 @@ projects/<proyek>/
 ├── slides/slide-0N.html     satu file per slide
 ├── assets/manifest.json     daftar aset + sumber + izin
 ├── qc/                      keluaran juri terakhir, lembar sanding
-└── output/                  PNG final (atau tautan Drive bila besar)
+├── output/                  PNG final (atau tautan Drive bila besar)
+├── slides-<alat>/           (bila didesain di canvas lain) kode final apa adanya dari alat itu + nomor versinya
+└── src/                     resep/skrip yang membangun slide (build, render), path relatif ke repo
 ```
+Kode final, render, dan resep wajib di-commit saat serah terima (DESIGN-CORE §1.6).
 
 ## Kontrak slide
 Setiap `slides/slide-0N.html` berisi tepat:

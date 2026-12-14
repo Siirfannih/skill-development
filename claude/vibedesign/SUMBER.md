@@ -52,3 +52,4 @@ Bukan instruksi. Jangan dibuka saat mengerjakan tugas: aturan yang berlaku ada d
 - 2026-12-14 [A] guide/hindari HND-02 garis aksi dilarang; guide/ilustrasi ILS-05 kedalaman; guide/karakter pose memilih pesan; guide/pesan slot foto bila model tidak boleh memasang foto orang nyata; cookbook kartu 08 dari dua referensi maskot (cahaya dari benda) yang dikirim Irfan (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-007)
 - 2026-12-14 [A] guide/warna profil merek = keluarga desain; engine/core/ilustrasi.js volume + pendar (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-008)
 - 2026-12-14 [A] guide/hierarki kata sambung pembuka slide carousel = detail wajib (edit Irfan di canvas, projects/tuntunly-carousel-draf-pertama D-009)
+- 2026-12-14 [A] DESIGN-CORE §1.6 + templates/proyek: kode final + render + resep di-commit saat serah terima (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-010)
