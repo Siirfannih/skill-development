@@ -10,6 +10,7 @@
 - `script-workshop/SKILL.md` §4: satu butir cek E23–E26.
 - `script-workshop/evals/cases/sw-003-carousel-maskot.json`.
 - `vibedesign/guide/karakter/`: sudut kamera ikut aksi (wajah frontal saat beraksi = datar); anti-pola KRK-01 diperluas ke slide yang fokusnya sudah foto atau bukti. Bukti: D-003.
+- `vibedesign/guide/pesan/`: setelah "artinya apa?", tanya "di mana penonton mengalami kalimat ini?"; situasi nyata digambar sebagai adegan berkedalaman, metafora merek hanya bila situasinya tak bisa digambar. Bukti: D-004.
 
 **Cek.** Self-check (lemah, karena aku yang menulis perubahannya): dengan teks lama, rute "desain statis" hanya membuka DESIGN-CORE, dan tidak ada yang menyuruh membuka script-workshop, sehingga copy v5 lolos tanpa evaluasi. Dengan teks baru, DESIGN-CORE §1.1 menahan BRIEF sampai baris cek script-workshop terisi, dan sw-003 menguji 7 butir. Belum diuji dengan subagen segar.
 

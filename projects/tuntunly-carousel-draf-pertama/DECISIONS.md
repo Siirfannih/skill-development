@@ -19,3 +19,8 @@ Kata Irfan (ringkas): maskot dipaksakan ada di semua slide, padahal karakter jug
 Layout dari Irfan di canvas dipertahankan: slide 2 (teks "Padahal" + headline di tengah, maskot di bawah), slide 3 (slot foto kanan, tanpa maskot).
 Perubahan: slide 2 maskot bersedekap + kacamata hitam; slide 3 sisa garis lipatan bola dihapus; slide 5 maskot dilihat dari belakang, lebih dekat ke kamera, mata hanya terlihat sekilas di tepi, bayangan lengan jatuh ke latar.
 Sebab di proses: aturan KRK-01 ("karakter tidak wajib ada di setiap slide") sudah ada di vibedesign `guide/karakter/`, tapi tidak dibuka saat produksi.
+
+## D-004 · 14 Des 2026 · slide 4 jadi situasi nyata
+Kata Irfan (ringkas): "Halaman kosong ga bisa direvisi" artinya kondisi saat kita membuka editor desain dan isinya halaman putih kosong; visualnya maskot di depan layar komputer yang menampilkan editor dengan satu halaman kosong, dengan kedalaman seperti di sebuah ruangan. Kesalahan ini sengaja tidak disebut di feedback sebelumnya untuk menguji apakah model menemukannya sendiri.
+Sebab: bukti visual diambil dari metafora bahan maskot (lembar kosong vs lembar coretan), bukan dari situasi penonton; pertanyaan "artinya apa?" (PSN-01) berhenti di jawaban pertama yang bisa digambar.
+Perubahan: slide 4 jadi adegan ruangan (dinding, meja berperspektif, monitor dengan bayangan, editor desain generik tanpa merek, satu halaman putih dengan kursor menunggu); maskot dilihat dari belakang di depan kamera, tangan di mouse, pensil menganggur di meja.
