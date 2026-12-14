@@ -5,6 +5,7 @@
 **Penonton & apa yang harus mereka rasakan di slide terakhir:** kreator, desainer, pelajar yang sering macet di draf pertama; lega dan tersenyum, lalu berani mulai dari versi jelek.
 **Tujuan konten (menghibur / mengedukasi / memancing komentar / aksi) → bentuk penutup:** mengedukasi sambil menghibur → kiasan, bukan perintah.
 **Cek script-workshop (§4 + butir E yang dicek):** E8, E12, E16, E23–E26, aturan mutlak 1 (bukti Pixar bersumber).
+**Profil merek:** `tuntunly-brand/merek/tuntunly/` (BRAND.md, DESIGN.md).
 **Dunia visual:** kertas + dua tinta (cobalt teks, oranye maskot); motif bola kertas remasan = draf.
 
 | Slide | Fungsi | Akar pesan | Copy persis | Urutan baca | Bukti visual | Aksi karakter |

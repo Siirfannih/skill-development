@@ -4,6 +4,7 @@
 - Teks utama dan fokus ditaruh dulu. Setelah itu baru isi ruang kosong yang terasa sepi dengan elemen sekunder.
 - Elemen sekunder (thumbnail, chip, stiker, teks blur foreground, label) diletakkan di tepi kanvas, dirotasi kecil berbeda, sebagian boleh keluar tepi; opasitas atau blur lebih rendah dari teks utama.
 - Kedalaman dibuat lewat lapisan: latar bertekstur → konten → foreground blur.
+- Di carousel, satu motif visual menjahit semua slide dan berganti peran mengikuti cerita; slide berat (figur besar) berselang dengan slide ringan (diagram, teks) supaya ada tempo.
 
 ## Cara memutuskan
 - **[KMP-01] Elemen sekunder mengisi tepi, tidak bersaing** · kelas P (kandidat H) · cek: sketsa + juri teks

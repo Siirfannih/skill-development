@@ -12,6 +12,9 @@
 - `vibedesign/guide/karakter/`: sudut kamera ikut aksi (wajah frontal saat beraksi = datar); anti-pola KRK-01 diperluas ke slide yang fokusnya sudah foto atau bukti. Bukti: D-003.
 - `vibedesign/guide/pesan/`: setelah "artinya apa?", tanya "di mana penonton mengalami kalimat ini?"; situasi nyata digambar sebagai adegan berkedalaman, metafora merek hanya bila situasinya tak bisa digambar. Bukti: D-004.
 
+- `vibedesign/DESIGN-CORE.md` §3 gerbang 0: uji juling per slide tercatat di TAHAP sebelum kirim; `guide/hierarki/` petakan titik masuk, jalur, titik akhir; `guide/pesan/` kutipan orang nyata wajib fotonya, produk/karakter nyata pakai gambar aslinya; `guide/komposisi/` motif benang merah + ritme berat–ringan. Bukti: D-005.
+- Nilai khusus Tuntunly dipisah dari vibedesign ke profil merek `tuntunly-brand/merek/tuntunly/` (BRAND, DESIGN, EDITING draf, logo, pose maskot SVG, kode generator, contoh bagus/ditolak). `profil_cek.py`: lulus kecuali EDITING (arah video belum dipilih Irfan).
+
 **Cek.** Self-check (lemah, karena aku yang menulis perubahannya): dengan teks lama, rute "desain statis" hanya membuka DESIGN-CORE, dan tidak ada yang menyuruh membuka script-workshop, sehingga copy v5 lolos tanpa evaluasi. Dengan teks baru, DESIGN-CORE §1.1 menahan BRIEF sampai baris cek script-workshop terisi, dan sw-003 menguji 7 butir. Belum diuji dengan subagen segar.
 
 **Dampak.** Sesi desain statis membuka satu file tambahan (script-workshop) sebelum BRIEF. Disetujui: permintaan langsung Irfan ("bagaimana kamu bisa memperbaiki pola ini") pada 14 Des.

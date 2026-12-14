@@ -22,6 +22,7 @@ Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECIS
 ## 3. Gerbang sebelum kirim
 | Urut | Gerbang | Lulus bila |
 |---|---|---|
+| 0 | Uji juling per slide (perkecil ke lebar ±300 px + blur): titik masuk, jalur, dan titik akhir yang terbaca = urutan BRIEF | still juling tiap slide + urutan yang terbaca ditulis di `TAHAP.md`; slide tanpa catatan ini belum boleh dikirim |
 | 1 | `juri/` teks (tabrakan, terpotong, ukuran minimum) | keluar 0 |
 | 2 | `juri/` kontras (TKS-01) | keluar 0 |
 | 3 | `juri/` hierarki (urutan baca vs BRIEF) | informasi: temuan dibaca lalu dinilai dengan mata (rumusnya hanya menghitung teks); tidak memblokir |

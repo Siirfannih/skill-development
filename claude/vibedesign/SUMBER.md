@@ -46,3 +46,4 @@ Bukan instruksi. Jangan dibuka saat mengerjakan tugas: aturan yang berlaku ada d
 - 2026-12-14 [A] DESIGN-CORE §1.1 copy lewat script-workshop + baris cek di BRIEF; templates/BRIEF tujuan konten (2026-12-14-copy-carousel-lewat-script-workshop)
 - 2026-12-14 [A] guide/karakter: sudut kamera ikut aksi; anti-pola KRK-01 + slide berfokus foto (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-003)
 - 2026-12-14 [A] guide/pesan: tanya "di mana penonton mengalami kalimat ini?" sebelum memilih metafora merek (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-004)
+- 2026-12-14 [A] DESIGN-CORE §3 gerbang 0 uji juling; guide/hierarki petakan jalur masuk-akhir; guide/pesan foto narasumber dan gambar asli produk; guide/komposisi motif benang merah + ritme (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-005)

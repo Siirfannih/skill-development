@@ -24,3 +24,9 @@ Sebab di proses: aturan KRK-01 ("karakter tidak wajib ada di setiap slide") suda
 Kata Irfan (ringkas): "Halaman kosong ga bisa direvisi" artinya kondisi saat kita membuka editor desain dan isinya halaman putih kosong; visualnya maskot di depan layar komputer yang menampilkan editor dengan satu halaman kosong, dengan kedalaman seperti di sebuah ruangan. Kesalahan ini sengaja tidak disebut di feedback sebelumnya untuk menguji apakah model menemukannya sendiri.
 Sebab: bukti visual diambil dari metafora bahan maskot (lembar kosong vs lembar coretan), bukan dari situasi penonton; pertanyaan "artinya apa?" (PSN-01) berhenti di jawaban pertama yang bisa digambar.
 Perubahan: slide 4 jadi adegan ruangan (dinding, meja berperspektif, monitor dengan bayangan, editor desain generik tanpa merek, satu halaman putih dengan kursor menunggu); maskot dilihat dari belakang di depan kamera, tangan di mouse, pensil menganggur di meja.
+
+## D-005 · 14 Des 2026 · pemisahan universal vs Tuntunly, foto narasumber, hierarki slide 6
+- Vibedesign tetap universal (komposisi, cara memutuskan, layout, kerangka berpikir). Nilai khusus Tuntunly (maskot, warna, sistem dua tinta, motif) dipindah ke profil merek `tuntunly-brand/merek/tuntunly/` (BRAND.md + DESIGN.md + aset + contoh), mekanisme profil merek yang sudah dibaca DESIGN-CORE.
+- Slide 3: kutipan narasumber wajib disertai fotonya; tanpa foto itu justru salah. Foto belum dipasang model pada sesi ini; slot foto diisi Irfan (catat sumber dan izin di manifest).
+- Slide 6: kepala, teks kecil, dan maskot terlihat sama berat dengan ruang kosong di tengah, sehingga mata ragu mulai dari mana. Perubahan: headline 108 px jadi titik masuk, teks kecil rapat di bawahnya, maskot lebih kecil di kanan bawah sebagai titik akhir pola Z; lolos uji juling 300 px + blur.
+- Irfan menghapus header (tuntunly.com + nomor halaman) di slide 3, 4, 6 lewat canvas; status header untuk merek belum diputuskan.

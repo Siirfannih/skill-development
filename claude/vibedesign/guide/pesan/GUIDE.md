@@ -6,6 +6,7 @@
 - Tulis akar pesan carousel dalam satu kalimat, lalu akar per slide. Bila akar satu slide butuh "dan", pecah jadi dua slide atau buang satu.
 - Tanya "artinya apa?" sampai ketemu hal yang bisa digambar. Contoh pola: "AI gak bisa X" → AI bingung / hasilnya generik → tunjukkan contoh hasil AI yang ngawur di samping pesan.
 - Lalu tanya "di mana penonton mengalami kalimat ini?". Bila jawabannya situasi nyata (membuka editor dan ketemu halaman putih, menunggu balasan klien), gambar situasi itu sebagai adegan dengan ruang dan kedalaman; metafora bahan maskot atau motif merek dipakai hanya bila situasinya tidak bisa digambar.
+- Bila slide mengutip orang nyata, pasang foto orang itu di slide yang sama; bila membahas produk atau karakter nyata, pakai gambar aslinya. Tanpa wajah, pembaca tidak tahu siapa yang bicara dan kutipannya terasa karangan. Sumber dan izin gambar dicatat di `assets/manifest.json` (KRK-02).
 - Copy diambil persis dari BRIEF. Anotasi UI kecil (label tool, timestamp, nama file) boleh sebagai dekorasi dunia, asal tidak menambah klaim.
 
 ## Cara memutuskan
