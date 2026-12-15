@@ -107,7 +107,6 @@
               "teks": {"type": "string"},
               "dari": {"type": "string"},
               "atribut": {"type": "string", "description": "opsional: font, warna, grade, layout, gerak, audio, ..."},
-              "tafsir": {"type": "string", "description": "opsional: satu kalimat, apa yang ingin pemilik lihat/dengar (revisi-orkestrasi.md §3)"},
               "acuan": {"type": "string", "description": "opsional: sumber atribut ini + kutipan pemilik; tanpa kutipan diawali 'dugaan'"},
               "rentang_dtk": {"type": "number", "exclusiveMinimum": 0, "default": 0.5}
             }

@@ -19,18 +19,15 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 **Siapa yang menang**: penonton steril dan meteran hanya masukan. Bila keduanya lulus tetapi pemilik menolak, pemilik menang; selera diputus user dan dicatat di `DECISIONS.md`.
 
 ## 3. Revisi = diff terarah (toward the middle)
-- **Cek tafsir sebelum memperbaiki, juga saat merasa yakin.** Salah tafsir tidak terasa seperti ragu: keluhan terbaca
-  jelas, lalu properti yang salah disetel supaya mirip versi lama. Versi lama hanya menjawab "apa yang berubah", bukan
-  "apa yang pemilik mau". Per keluhan, sebelum brief dan kode:
-  1. Tulis tafsirnya satu kalimat: atribut apa, apa yang ingin pemilik lihat atau dengar (`atribut`, `tafsir`, `acuan`
-     di `keluhan.json`; tanpa timestamp: di `DECISIONS.md`).
-  2. Bandingkan tiga sumber, urut: kata pemilik sejak pesan **pertama**, referensi (dibuka sekarang, bukan diingat),
-     baru versi lama; mulai dari versi lama mengunci tafsir. Kunci gaya dan QC buatan agen bukan kata pemilik.
-  3. Sejalan, atau keluhan teknis yang jelas (salah ketik, flash): langsung kerjakan. Bertentangan dan kata pemilik
-     sudah menjawab: pakai itu tanpa bertanya. Belum terjawab: satu pertanyaan dengan frame (atau potongan bunyi)
-     berdampingan per tafsir.
-- **Keluhan berulang pada atribut yang sama = tafsirnya yang diduga salah**, bukan kurang presisi. Buka ulang kata
-  pemilik dan referensi; menyetel lagi properti terhadap versi lama hanya mengulang salahnya.
+- **Keluhan soal selera: tanya pemilik dulu, selalu, juga saat merasa yakin.** Hanya pemilik yang tahu maksudnya, dan
+  salah tafsir tidak terasa seperti ragu: begitu versi lama terlihat, model mencari beda teknis dengan draft.
+  - **Selera** = font, warna, grade, layout, gerak, musik. Satu pertanyaan per atribut dengan pilihan tetap, satu frame
+    (atau potongan bunyi) per pilihan di samping draft: **A** referensi · **B** konsep awal · **C** versi sebelumnya ·
+    **D** bukan semuanya. Buka dulu bahan A dan B, lalu sebut dengan kata biasa apa yang terlihat di tiap frame. Pilihan
+    tanpa bahan dilewati. Pilihan yang hanya varian versi lama membuat pemilik memilih di antara yang sama-sama salah.
+  - **Teknis** = benar-salahnya jelas tanpa selera (subtitle telat, salah ketik, kedip): langsung kerjakan.
+  - Pemilik sudah memilih acuan atribut itu (tabel di bawah): ikuti. Mengeluh lagi soal atribut yang sama: tanya lagi.
+  - Pertanyaan satu ronde digabung satu pesan; sambil menunggu, kerjakan yang teknis.
 - **Acuan dicatat per atribut, bukan per versi**: tabel `atribut | acuan | kutipan pemilik` di `DECISIONS.md` (font,
   warna, grade, layout, gerak, audio, ...), termasuk "versi yang diterima". Tanpa kutipan = "dugaan": titik awal, bukan
   kunci. Bagian yang tidak disebut tidak ikut diubah, tetapi diam bukan persetujuan. "Kembalikan/lanjutkan kode X"
@@ -66,7 +63,7 @@ Ragam transisi · nyawa (aksi di bingkai) · kedalaman (latar/subjek/depan) · m
 paling hidup dan dijadikan standar.
 
 ## 2. Temuan (akar, bukan gejala)
-| # | Keluhan pemilik / temuan | Atribut · tafsir · acuan (§3) | Apa yang terjadi di render | Akar (mekanisme di kode atau alur) |
+| # | Keluhan pemilik / temuan | Atribut · acuan (§3) | Apa yang terjadi di render | Akar (mekanisme di kode atau alur) |
 
 ## 3. Bedah referensi (hanya bila ada referensi; video tidak diberikan ke pekerja)
 Per momen kunci: apa yang terjadi → fungsi → kenapa cocok di referensi → mekanisme (blok REF-SPEC §5a).

@@ -481,7 +481,7 @@ tetap sama.
 **Menguji ulang keluhan lama.**
 - Setiap keluhan masuk `keluhan.json`. Setiap render baru dibuatkan strip di timestamp ±1 dtk dan dinilai terhadap acuan atributnya; render sebelumnya hanya menunjukkan apa yang berubah.
 - Perbaiki **mekanismenya**: cari semua kemunculan mekanisme itu, tidak hanya timestamp yang dikeluhkan (`#a-fish`, E §3.5).
-- Area yang dikeluhkan 2×: periksa tafsirnya dulu (`revisi-orkestrasi.md` §3), baru pendekatannya; susun ulang dari prinsip di sesi segar (RETRO 2 Nov).
+- Area yang dikeluhkan 2×: tanya lagi acuannya (`revisi-orkestrasi.md` §3), baru ganti pendekatan; susun ulang dari prinsip di sesi segar (RETRO 2 Nov).
 - R12→R13 hanya mengubah 14 % frame (C §3.1). Itu tanda revisi berputar di tempat.
 - Diff terarah: `revisi-orkestrasi.md`, `Q05`.
 

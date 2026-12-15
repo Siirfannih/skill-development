@@ -16,7 +16,7 @@ Cara kerja video, desain, dan naskah; satu model sudah cukup. File ini hanya pin
 | Cara bekerja dengan pemilik repo (bila skillnya tersedia) | `claude/working-with-irfan/SKILL.md` |
 | Video end-to-end (dari brief & taste sampai render & revisi) | `claude/motion-graphic/SKILL.md`, `claude/motion-graphic/references/kontrak-wajib.md`, lalu `projects/<proyek>/` |
 | Taste proyek (sebelum storyboard/desain/animasi) | `claude/motion-graphic/references/taste-workflow.md` + `taste/<proyek>/index.html` |
-| Keluhan atas video yang sudah dirender, sekecil apa pun | **Sebelum membuka versi lama**: baca ulang pesan pemilik sejak yang pertama dan buka frame referensinya. Tulis untuk atribut yang dikeluhkan: kata pemilik · yang terlihat di referensi · versi lama. Kunci gaya dan QC buatan agen tanpa kutipan pemilik = dugaan, bukan keputusan. Lalu `claude/motion-graphic/references/revisi-orkestrasi.md` §3 |
+| Keluhan atas video yang sudah dirender, sekecil apa pun | **Soal selera (font, warna, grade, layout, gerak, musik): tanya pemilik dulu, selalu, juga saat kamu yakin.** Satu pertanyaan per atribut, satu frame per pilihan di samping draft: A referensi · B konsep awal · C versi sebelumnya · D bukan semuanya. Soal teknis (telat, salah ketik, kedip): langsung perbaiki. Rincian: `claude/motion-graphic/references/revisi-orkestrasi.md` §3 |
 | Naskah, konten, hook | `claude/script-workshop/SKILL.md`; naskah final → `claude/motion-graphic/references/visual-motion.md` |
 | Desain statis | `claude/vibedesign/DESIGN-CORE.md` |
 | Rencana tertulis (PRD) | `claude/autopilot-prd/SKILL.md` |

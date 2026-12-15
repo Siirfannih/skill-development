@@ -6,7 +6,7 @@ Kasus sintetis (tanpa data PC): MP4 testsrc 3 dtk + keluhan.json. Alur editor su
 Kontrol di sekitar kasus positif (supaya "dalam target" bukan karena alat selalu lolos):
   PUTUSAN: BELUM TERATASI -> exit 1; TERATASI tanpa catatan tonton -> exit 1; render berubah (md5 lain) -> VERDICT basi -> exit 1;
   0 keluhan tertulis -> exit 0.
-  tafsir/acuan opsional -> tampil di VERDICT, tidak dihitung sebagai catatan tonton, kode keluar sama.
+  acuan opsional -> tampil di VERDICT, tidak dihitung sebagai catatan tonton, kode keluar sama.
 g12_regresi_keluhan.py tidak diubah oleh tes ini.
 
 Jalankan (PC): python scripts/tests/test_g12_positif.py -v
@@ -93,16 +93,16 @@ class G12Positif(unittest.TestCase):
         self.assertIn("VERDICT BASI", r.stdout)
         self.assertTrue(os.path.exists(os.path.join(os.path.dirname(self.verdict()), "VERDICT.prev.md")))
 
-    def test_tafsir_acuan_tampil_tanpa_mengubah_putusan(self):
-        self.g12(); self.assertNotIn("TAFSIR/ACUAN", open(self.verdict(), encoding="utf-8").read())  # opsional
+    def test_acuan_tampil_tanpa_mengubah_putusan(self):
+        self.g12(); self.assertNotIn("ACUAN", open(self.verdict(), encoding="utf-8").read())  # opsional
         shutil.rmtree(self.keluar)
-        k = json.load(open(self.kel)); k["keluhan"][0].update(atribut="audio", tafsir="musiknya kembali\nke mix yang diterima",
+        k = json.load(open(self.kel)); k["keluhan"][0].update(atribut="audio",
                                                               acuan="mix R22; dugaan")
         json.dump(k, open(self.kel, "w"))
         self.assertEqual(self.g12().returncode, 1)
-        baris = [l for l in open(self.verdict(), encoding="utf-8").read().splitlines() if l.startswith("TAFSIR/ACUAN")]
+        baris = [l for l in open(self.verdict(), encoding="utf-8").read().splitlines() if l.startswith("ACUAN")]
         self.assertEqual(len(baris), 1)
-        self.assertIn("atribut: audio · tafsir: musiknya kembali ke mix yang diterima · acuan: mix R22; dugaan", baris[0])
+        self.assertIn("atribut: audio · acuan: mix R22; dugaan", baris[0])
         self.putus("TERATASI", catatan=baris[0])            # acuan saja bukan catatan tonton
         r = self.g12(); self.assertEqual(r.returncode, 1, r.stdout); self.assertIn("tanpa catatan tonton", r.stdout)
         self.putus("TERATASI"); self.assertEqual(self.g12().returncode, 0)
