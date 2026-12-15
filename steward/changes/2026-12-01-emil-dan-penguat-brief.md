@@ -1,0 +1,8 @@
+# Unit fitur board Canvas: subset skill Emil Kowalski + penguat-brief
+Masalah: fitur `board` Tuntunly Canvas (desain bebas / UI di papan) belum punya skill untuk disuntikkan, dan dua skill Irfan (`irfan-creative-workflow`, `script-workshop`) tidak bisa dipakai utuh untuk pengguna luar karena isinya persona, merek, dan aturan kredit Irfan. Suntikan juga harus kecil dan tiap unit punya ukuran token serta `requires` yang tertulis, agar tidak terulang R11 (worker hanya membaca 2 file wajib).
+Perubahan: baru `external/emilkowalski-skills/` (salinan subset MIT dari emilkowalski/skills `cdc447ac`: animate, animation-vocabulary, review-animations, choreograph, apple-design, ui-cheatsheet, performance-cheatsheet; LICENSE, SOURCE.md berisi alasan simpan/buang dan 2 patch rujukan, UNITS.md berisi tabel unit/fitur/token/requires sebagai bibit `units.yaml`). Baru `claude/_bersama/penguat-brief.md` (398 kata): aturan mempertajam brief kasar sebelum kerja, digeneralisasi hanya dari IC §3 dan SW §3–§4, tiap butir menyebut sumbernya. Satu baris baru di tabel `external/README.md`.
+Bukti: permintaan langsung (sesi peer-qc-router 1 Des 2026, Irfan memilih skill Emil untuk board).
+Hasil cek: lihat deskripsi PR (steward_check, cek tautan, cek rahasia, ukur token).
+Dampak: belum ada rute di AGENTS.md/PETA atau router Canvas yang menunjuk file baru ini, jadi perilaku agen saat ini tidak berubah. Perilaku berubah setelah router Canvas memakai UNITS.md. Risiko: unit Emil berbahasa Inggris dan membuka dengan bagian "Initial Response" (sapaan bila dipanggil tanpa pertanyaan); dicatat di UNITS.md.
+Level: Behavior (belum aktif)
+Persetujuan: permintaan langsung
