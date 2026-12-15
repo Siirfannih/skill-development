@@ -11,3 +11,5 @@ D-03 · Catat penggunaan sejak perencanaan hingga versi diterima, termasuk selur
 - Proyek asal di ~/work/skill-development/projects/siirfan-claude-edit. Video presenter remotion/public/assets/speaker_v3.mp4, media/audio/v3/stem_vo.wav, words_v3.json, peta_beat_v4.json dan timemap_v2_v3.json. Timeline awal 10.920 frame, 30 fps. Waktu dapat bergeser jika potongan suara dikoreksi.
 - media/footage/raw_0645.mp4 adalah bahan mentah. Pembanding di /mnt/storage/render/siirfan_v4/siirfan_claude_edit_v4_final.mp4, MD5 5035ff32d99bcb8fc2b63e6ec6957362.
 - Materi kerja di /mnt/storage/Linux-Storage/siirfan-claude-edit/v5/ dengan contoh feedback/hasil/B.png dan cut/hasil/B.png di bawah acuan/. Berkas besar berada di luar Git.
+
+D-04 · Mulai dengan mengevaluasi V4.3 dari detik pertama sampai terakhir. Catat masalah beserta waktu, dampak, prioritas dan bukti, lalu susun rencana perubahan terkecil serta tugas pekerja. Lanjutkan proyek Remotion yang ada. Jangan memulai dari bahan mentah, memindahkan engine, atau mengganti audio dan visual yang sudah baik. Rekaman asli hanya untuk memeriksa atau memperbaiki bagian yang terbukti bermasalah.
