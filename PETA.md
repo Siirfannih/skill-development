@@ -287,6 +287,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `projects/kegagalan-eps01/` | Kegagalan eps. 01 · status · mulai dari STATUS.md |
 | `projects/pengganti-kita-sendiri/` | STATUS: Pengganti Kita Sendiri (@siirfannih) · mulai dari STATUS.md |
 | `projects/personal-brand-day-02/` | Ledger · Personal branding, konten kedua challenge |
+| `projects/siirfan-claude-edit-v5/` | Siirfan · Editing video dengan Claude · V5 |
 | `projects/skill-development-journey-20261116/` | STATUS · Skill Development journey (siirfan) · titik lanjut sesi baru · mulai dari STATUS.md |
 | `projects/tuntunly-canvas-remake/` |  |
 | `projects/tuntunly-carousel-draf-pertama/` | DECISIONS · tuntunly-carousel-draf-pertama |

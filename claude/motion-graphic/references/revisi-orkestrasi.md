@@ -70,6 +70,7 @@ paling hidup dan dijadikan standar.
 Per momen kunci: apa yang terjadi → fungsi → kenapa cocok di referensi → mekanisme (blok REF-SPEC §5a).
 
 ## 4. Terjemahan ke proyek ini
+Untuk adegan yang berubah, tulis apa yang harus dipahami penonton tanpa suara, bukti visual dari bahan proyek, dan apa yang tetap. Cek dengan mematikan suara. Bila perbedaannya hanya terbaca dari penjelasan editor, ubah aksi atau komposisinya.
 Objek pembawa transisi kita, makna yang bisa menjadi tempat, jembatan netral, efek yang dipakai dan kenapa cocok di
 video ini (`visual-motion.md` §1b, §1d), perlakuan teks (tekanan, nada, world-locked), motif penjahit.
 
