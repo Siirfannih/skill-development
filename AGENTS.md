@@ -9,7 +9,7 @@
 
 Cara kerja video, desain, dan naskah; satu model sudah cukup. File ini hanya pintu: buka file yang dirutekan tabel, saat langkahnya tiba.
 
-**Urutan otoritas** (yang awal menang): kata user di sesi ini → NEGATIF butir [mutlak] (4, 5, 9) → `taste/<proyek>/index.html` → brief dan `projects/<proyek>/` → `references/kontrak-wajib.md` → tema dan kartu cookbook → `references/`, `guide/`. Instruksi user tidak ditolak dengan alasan aturan repo: risiko disebut satu kalimat, dikerjakan, dicatat di `DECISIONS.md`. Folder proyek lain bukan aturan dan tidak disalin.
+**Urutan otoritas** (yang awal menang): kata user di sesi ini → NEGATIF butir [mutlak] (4, 5, 9) → `taste/<proyek>/index.html` → brief, referensi pilihan user, dan `projects/<proyek>/` → `references/kontrak-wajib.md` → tema dan kartu cookbook → `references/`, `guide/`; versi lama hanya mengikat untuk atribut yang disetujui user dengan kutipan (`references/revisi-orkestrasi.md` §3). Instruksi user tidak ditolak dengan alasan aturan repo: risiko disebut satu kalimat, dikerjakan, dicatat di `DECISIONS.md`. Folder proyek lain bukan aturan dan tidak disalin.
 
 | Pekerjaan | Buka |
 |---|---|

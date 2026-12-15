@@ -18,7 +18,7 @@ Pagar yang berlaku di semua engine dan **disertakan ke setiap brief pekerja bers
 - **Audit Kode Pra-Render** sebelum render penuh: `visual-motion.md` §3. fps sumber dan fps proyek dibaca dari media; tidak ada klip fps ganjil masuk mentah.
 
 ## 3. Revisi, delegasi, sesi
-- Revisi = diff terarah (`revisi-orkestrasi.md`): bagian tak dikeluhkan tetap utuh (kunci adegan di MP4 dengan `scripts/baseline_lock.py`), tidak ada gimmick global untuk keluhan lokal, keputusan di `DECISIONS.md` tetap hidup.
+- Revisi = diff terarah dengan tafsir dicek dan acuan per atribut (`revisi-orkestrasi.md` §3): bagian tak dikeluhkan tidak ikut diubah (kunci adegan di MP4 dengan `scripts/baseline_lock.py`), tidak ada gimmick global untuk keluhan lokal, keputusan di `DECISIONS.md` tetap hidup.
 - 1 Head + subagen murah; setelah putaran besar, sesi baru hanya membawa `DECISIONS.md`, `taste/<slug>/index.html`, dan kontrak ini.
 - Cek disk sebelum render; tidak ada symlink berantai `node_modules`.
 

@@ -96,7 +96,8 @@ def main():
     for i, (lbl, p) in enumerate(muat, 1):
         L.append(f"{i}. {lbl}: `{rel(p)}` (md5 {md5_8(p)})")
     L += ["", "Baca utuh. Butir NEGATIF [mutlak] dan keputusan di DECISIONS.md menang atas isi tugas; bila tugas "
-          "bertentangan, tulis pertentangannya di laporan, jangan diam-diam memilih.", ""]
+          "bertentangan, tulis pertentangannya di laporan, jangan diam-diam memilih. Baris \"dugaan\" di DECISIONS.md "
+          "bukan keputusan; keluhan dikerjakan menurut `tafsir` dan `acuan`-nya (revisi-orkestrasi.md §3).", ""]
     dimuat = [rel(p) for _, p in muat]
     blok = {"skill": {"commit": commit, "dimuat": dimuat}}
     blok["penonton" if a.peran == "penonton" else "pembangun"] = {"sesi": "ISI: id sesi/agen kamu"}

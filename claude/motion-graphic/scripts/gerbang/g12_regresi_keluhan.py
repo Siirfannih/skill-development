@@ -8,6 +8,8 @@ bisa diukur adalah apakah tiap keluhan SUDAH ditonton ulang dan diputus untuk re
 
 Masukan `keluhan.json` di folder proyek (format: spec/schema/bukti-indera.schema.json#/$defs/berkasKeluhan):
   {"versi": 1, "keluhan": [{"id": "K01", "t": 36.2, "teks": "flash putih tiba-tiba", "dari": "Irfan", "rentang_dtk": 0.5}]}
+Opsional per keluhan: "atribut", "tafsir", "acuan" (references/revisi-orkestrasi.md §3); bila ada, ditulis di VERDICT
+supaya putusan dinilai terhadap acuan itu. Tidak mengubah status maupun kode keluar.
 Tidak ada keluhan = tulis {"versi": 1, "keluhan": []} (berkas tetap wajib, supaya "tidak ada" adalah keputusan).
 
 Per keluhan alat ini menulis `<keluar>/<id>_<t>s/`:
@@ -35,7 +37,7 @@ from _indera_umum import baca_frame, fmt_t, md5, probe, putusan, tulis_lembar, w
 TEMPLAT = """# VERDICT keluhan {id} @ {tt}
 MD5_RENDER: {md5}
 KELUHAN: {teks}
-STRIP: {strip}
+{acuan}STRIP: {strip}
 
 (belum diperiksa)
 
@@ -44,6 +46,7 @@ apakah yang dikeluhkan masih ada, berubah bentuk, atau pindah ke frame lain. Lal
 PUTUSAN: TERATASI
 PUTUSAN: BELUM TERATASI
 """
+ACUAN = "TAFSIR/ACUAN (nilai putusan terhadap ini, bukan terhadap versi lama): "
 RE_PUTUSAN = re.compile(r"^PUTUSAN:\s*(TERATASI|BELUM TERATASI)\s*$", re.M)
 
 
@@ -57,8 +60,15 @@ def baca_keluhan(path):
         if "t" not in k:
             raise ValueError(f"keluhan #{i + 1} tanpa t (dtk)")
         out.append({"id": str(k.get("id") or f"K{i + 1:02d}"), "t": float(k["t"]), "teks": str(k.get("teks", "")).strip(),
-                    "dari": k.get("dari"), "rentang": float(k.get("rentang_dtk", 0.5))})
+                    "dari": k.get("dari"), "rentang": float(k.get("rentang_dtk", 0.5)),
+                    **{f: " ".join(str(k[f]).split()) for f in ("atribut", "tafsir", "acuan") if k.get(f)}})
     return out
+
+
+def baris_acuan(k):
+    """Satu baris tafsir + acuan untuk VERDICT; kosong bila keluhan.json tidak memuatnya."""
+    isi = [f"{f}: {k[f]}" for f in ("atribut", "tafsir", "acuan") if k.get(f)]
+    return ACUAN + " · ".join(isi) + "\n" if isi else ""
 
 
 def status_verdict(vp, h):
@@ -73,7 +83,7 @@ def status_verdict(vp, h):
     # catatan editor = baris di luar templat
     templat = set(l.strip() for l in TEMPLAT.splitlines())
     catatan = [l for l in teks.splitlines() if l.strip() and l.strip() not in templat
-               and not re.match(r"^(# VERDICT|MD5_RENDER:|KELUHAN:|STRIP:|PUTUSAN:)", l.strip())]
+               and not re.match(r"^(# VERDICT|MD5_RENDER:|KELUHAN:|STRIP:|PUTUSAN:|TAFSIR/ACUAN \()", l.strip())]
     if "(belum diperiksa)" in teks or len(ps) != 1:
         return "kosong", None, " ".join(catatan)
     return "diputus", ps[0], " ".join(catatan)
@@ -158,7 +168,7 @@ def main():
         if st == "basi":
             os.replace(vp, os.path.join(d, "VERDICT.prev.md"))
         if st in ("basi",) or not os.path.exists(vp):
-            open(vp, "w", encoding="utf-8").write(TEMPLAT.format(id=k["id"], tt=fmt_t(k["t"]), md5=h, teks=k["teks"], strip=sp))
+            open(vp, "w", encoding="utf-8").write(TEMPLAT.format(id=k["id"], tt=fmt_t(k["t"]), md5=h, teks=k["teks"], acuan=baris_acuan(k), strip=sp))
         x = {**k, "status": st, "putusan": pt, "catatan": cat, "strip": sp, "frame_strip": n, "verdict": vp}
         if a.frame_audit:
             x["frame_audit"] = potongan_frame_audit(a.frame_audit, k["t"])

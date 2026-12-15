@@ -19,42 +19,45 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 **Siapa yang menang**: penonton steril dan meteran hanya masukan. Bila keduanya lulus tetapi pemilik menolak, pemilik menang; selera diputus user dan dicatat di `DECISIONS.md`.
 
 ## 3. Revisi = diff terarah (toward the middle)
-- **Brief orkestrator menilai rasa keseluruhan dulu, baru keluhan.** Sebelum menulis brief, orkestrator menonton
-  render utuh dan menilai ragam transisi, nyawa (aksi di bingkai), kedalaman, dan motif penjahit (`buku-editor.md` §8
-  "Rasa keseluruhan"), lalu membandingkannya dengan referensi yang ia tonton sendiri (`bedah-referensi.md` "Menonton
-  sebagai orkestrator"). Brief yang hanya berisi daftar keluhan per timestamp membuat pekerja menambal titik demi titik
-  sementara rasa keseluruhannya tidak pernah diminta: R13-R16 Tuntunly tidak sekali pun meminta ragam transisi, dan
-  R16 berakhir dengan 23 dari 38 transisi geser kamera. Brief menyebut rasa yang dituju beserta mekanismenya, lalu
-  keluhan sebagai contoh. Format brief: §4.
-- **Struktur warisan diperiksa, bukan diwarisi diam-diam.** Komposisi yang dibangun di putaran awal membawa
-  keputusannya ke setiap iterasi. Komposisi R13 Tuntunly dibangun sebagai satu panggung kamera virtual, sehingga setiap
-  iterasi mewarisi geser kamera sebagai transisi bawaan. Di setiap putaran besar, orkestrator bertanya: keputusan apa
-  yang dibawa struktur ini tanpa pernah dipilih (transisi, lapisan, ritme)? Bila ada, brief meminta tabel transisi
-  baru (`visual-motion.md` §1b) dan memisahkan adegan dari panggung bersama bila perlu. Kunci (`locks/`) tetap
-  menjaga yang sudah disetujui pemilik; struktur yang tidak pernah disetujui bukan kunci.
-- Catat kata user verbatim + cakupan di `DECISIONS.md`. Bagian yang tidak disebut tetap utuh (`baseline_lock.py approve` untuk adegan yang sudah disetujui).
-- Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di langkah 6 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali. Keluhan dibaca sebagai kelas lalu diperiksa di seluruh video dengan meterannya: flash/glitch → `scripts/gerbang/kedip.py`, frame diam → `frame_statis.py`, teks kecil → `keterbacaan_hp.py`.
+- **Cek tafsir sebelum memperbaiki, juga saat merasa yakin.** Salah tafsir tidak terasa seperti ragu: keluhan terbaca
+  jelas, lalu properti yang salah disetel supaya mirip versi lama. Versi lama hanya menjawab "apa yang berubah", bukan
+  "apa yang pemilik mau". Per keluhan, sebelum brief dan kode:
+  1. Tulis tafsirnya satu kalimat: atribut apa, apa yang ingin pemilik lihat atau dengar (`atribut`, `tafsir`, `acuan`
+     di `keluhan.json`; tanpa timestamp: di `DECISIONS.md`).
+  2. Bandingkan tiga sumber untuk atribut itu: kata pemilik sejak pesan **pertama**, referensi (dibuka dan dilihat
+     sekarang, bukan diingat), versi lama.
+  3. Sejalan, atau keluhan teknis yang jelas (salah ketik, flash): langsung kerjakan. Bertentangan dan kata pemilik
+     sudah menjawab: pakai itu tanpa bertanya. Belum terjawab: satu pertanyaan dengan frame (atau potongan bunyi)
+     berdampingan per tafsir.
+- **Keluhan berulang pada atribut yang sama = tafsirnya yang diduga salah**, bukan kurang presisi. Buka ulang kata
+  pemilik dan referensi; menyetel lagi properti terhadap versi lama hanya mengulang salahnya.
+- **Acuan dicatat per atribut, bukan per versi**: tabel `atribut | acuan | kutipan pemilik` di `DECISIONS.md` (font,
+  warna, grade, layout, gerak, audio, ...), termasuk "versi yang diterima". Tanpa kutipan = "dugaan": titik awal, bukan
+  kunci. Bagian yang tidak disebut tidak ikut diubah, tetapi diam bukan persetujuan. "Kembalikan/lanjutkan kode X"
+  mengganti basis kode saja; keputusan visual dan audionya tetap dari tabel. Contoh: R23 dibangun dari berkas putaran
+  lama dan ikut membawa `bgm_r19`, padahal mix yang diterima pemilik R22; baris `audio | mix R22` yang menentukan.
+- **Brief menilai rasa keseluruhan dulu, baru keluhan** (`buku-editor.md` §8 "Rasa keseluruhan"). Orkestrator menonton
+  render utuh dan referensinya sendiri (`bedah-referensi.md` "Menonton sebagai orkestrator"). Daftar keluhan saja
+  membuat pekerja menambal titik demi titik (R16: 23 dari 38 transisi geser kamera; ragam tidak pernah diminta).
+- **Struktur warisan diperiksa.** Di putaran besar, tanya: keputusan apa yang dibawa struktur ini tanpa pernah dipilih
+  (transisi, lapisan, ritme; mis. satu panggung mewariskan geser kamera)? Bila ada, brief meminta tabel transisi baru
+  (`visual-motion.md` §1b) dan memisahkan adegan dari panggung bersama.
+- Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di fase 4 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali. Keluhan dibaca sebagai kelas lalu diperiksa di seluruh video dengan meterannya: flash/glitch → `scripts/gerbang/kedip.py`, frame diam → `frame_statis.py`, teks kecil → `keterbacaan_hp.py`.
 - **Tambalan maks 1 lapis**: patch di atas keluaran patch dikonsolidasikan ke sumber sebelum putaran berikut
   (`rantai_tambal.py`); overlay ditambat ke elemen target, bukan koordinat tangan (`sorot_koordinat.py`).
-- Dilarang over-koreksi global atau melompat ke kutub sebaliknya. Contoh R14: keluhan "SFX spam" dijawab dengan mengurangi gerak demi angka kepadatan, hasilnya kartu workflow bisu. Perbaiki mekanismenya (sambungan bunyi, `audio-editor.md` §2b), dan pastikan gerak yang tersisa tetap berbunyi (`gerak_sfx.py`).
-- **Kunci antar-iterasi.** Komponen yang sudah divalidasi pemilik disimpan di `locks/` proyek dan tidak boleh berubah
-  diam-diam: frame adegan (`baseline_lock.py approve`), dan berkas non-visual seperti BGM, konfigurasi mix, data posisi
-  teks (`baseline_lock.py approve-berkas <komponen> <berkas,...> --note "<keputusan>"`, md5). Setiap iterasi menjalankan
-  `baseline_lock.py check [render.mp4] --dir locks --json qc/locks_cek.json` SEBELUM render final dan menyalin hasilnya
-  ke laporan iterasi: berapa kunci, mana yang berubah, dan keputusan pemilik yang membukanya. Brief iterasi yang
-  menunjuk komponen lain dari yang terkunci (R15: brief supervisor menunjuk BGM bervokal yang sudah diganti, dan teks
-  "Januari 2027" yang sudah divalidasi turun ke zona subtitle) bukan izin: kunci hanya dibuka dengan `unlock` + catatan
-  keputusan pemilik. Folder `locks_r8`/`locks_r9`/`locks_r10` per putaran boleh, tetapi satu `locks/` aktif yang dirujuk
-  laporan, supaya iterasi berikut membandingkan dengan yang terakhir disetujui.
+- Dilarang over-koreksi global atau melompat ke kutub sebaliknya. Contoh R14: keluhan "SFX spam" dijawab dengan mengurangi gerak, hasilnya kartu workflow bisu; yang diperbaiki mekanismenya (sambungan bunyi, `audio-editor.md` §2b; cek `gerak_sfx.py`).
+- **Kunci antar-iterasi.** Komponen yang divalidasi pemilik disimpan di satu `locks/` proyek yang aktif: frame adegan
+  (`baseline_lock.py approve`) dan berkas seperti BGM, konfigurasi mix, posisi teks (`approve-berkas <komponen>
+  <berkas,...> --note "<keputusan>"`). Kunci menjaga atribut yang dikutip di `--note`, bukan mengesahkan seisi frame.
+  `baseline_lock.py check [render.mp4] --dir locks --json qc/locks_cek.json` jalan SEBELUM render final; hasilnya masuk
+  laporan beserta keputusan pemilik yang membuka kunci. Brief bukan izin: kunci hanya
+  dibuka dengan `unlock` + catatan keputusan pemilik.
 - "Selesai" diukur bukti: tulis "siap ditinjau" hanya setelah serah selesai lewat `serah_gate.py`.
 
 ## 4. Format brief orkestrator (taste dulu, baru kode)
-Orkestrator adalah head: ia menonton, pekerja membangun dan mengukur. Ini isi TUGAS.md untuk `brief_pekerja.py`. Brief memakai urutan di bawah supaya pekerja
-menerima cara pandang, bukan hanya angka dan daftar keluhan. Mekanismenya berbeda per video; urutannya tetap.
-
-Sebelum menulis, orkestrator memeriksa tiga penyebab monoton (`buku-editor.md` §0): (1) apakah brief sebelumnya hanya
-menambal keluhan; (2) apakah adegan dibangun di satu panggung atau satu lapisan kode yang mewariskan transisi bawaan;
-(3) apakah penilaian referensi atau render bersandar pada angka, bukan pada yang ditonton.
+Orkestrator menonton, pekerja membangun dan mengukur. Ini isi TUGAS.md untuk `brief_pekerja.py`; urutannya tetap supaya
+pekerja menerima cara pandang, bukan hanya angka dan daftar keluhan. Sebelum menulis, periksa tiga penyebab monoton
+(`buku-editor.md` §0).
 
 ````markdown
 # BRIEF <putaran> · <proyek> (dari render <path> md5 <8 digit>)
@@ -64,7 +67,7 @@ Ragam transisi · nyawa (aksi di bingkai) · kedalaman (latar/subjek/depan) · m
 paling hidup dan dijadikan standar.
 
 ## 2. Temuan (akar, bukan gejala)
-| # | Keluhan pemilik / temuan | Apa yang terjadi di render | Akar (mekanisme di kode atau alur) |
+| # | Keluhan pemilik / temuan | Atribut · tafsir · acuan (§3) | Apa yang terjadi di render | Akar (mekanisme di kode atau alur) |
 
 ## 3. Bedah referensi (hanya bila ada referensi; video tidak diberikan ke pekerja)
 Per momen kunci: apa yang terjadi → fungsi → kenapa cocok di referensi → mekanisme (blok REF-SPEC §5a).
