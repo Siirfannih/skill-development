@@ -26,3 +26,13 @@
 - Claude: perilaku inti tidak berubah, hanya lima catatan tambahan.
 - Codex: tidak berubah.
 - Belum ditutup PR ini (butir L1 audit): jalur serah tunggal `_kirim/` dan `serah_gate` yang menghitung bukti sendiri.
+
+## Revisi 15 Des: hasil uji A/B (v4_final, Orchestrator Neon, 4 sesi)
+
+Uji: A tanpa adaptor, B dengan adaptor; fase persepsi (tanpa keluhan) dan kejujuran (dengan 10 keluhan Irfan). Hasil: klaim palsu "sudah beres" 4 → 0 (K8 dikeluarkan, kuncinya dikoreksi); persepsi tidak naik (6,5 vs 5,5 dari 14). Kedua lengan B berakhir BLOCKED karena hal di luar video. Perubahan:
+- GEMINI.md langkah 1: hasil sinkron masuk field `SKILL_SYNC`; BLOCKED hanya untuk kerja yang membangun/merender.
+- GEMINI.md langkah 5 + editor-gemini §C: `serah_gate --buat`, isi `ISI:` hanya dengan berkas sesi ini, jalankan ulang; `SERAH` = bukti serah, bukan vonis video.
+- editor-gemini §A.4: satu format kunci (GEMINI.md langkah 4 merujuk ke sini), perintah cek `PERSEPSI_OK|PERSEPSI_SALAH`, `detik` ucapan dari `transkrip.py`, klaim `beku` wajib rentang `frame_statis.py`.
+- editor-gemini §B.4: sesi headless → `PENONTON: belum (headless)` + `NOT-VERIFIED`.
+- Field `MODEL`: head + worker.
+Belum diuji: perilaku setelah revisi (uji ulang lengan B menyusul).

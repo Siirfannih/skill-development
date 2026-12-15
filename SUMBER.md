@@ -191,3 +191,8 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | CLAUDE.md "Meters are aids" | BGM ditekan ke −35,7 LUFS demi syarat "≥16 dB" karangan; plat subtitle demi meteran kontras (Tuntunly R22) |
 | CLAUDE.md "rebuild, not patch" | R22 = R20 + 5 lapis tambalan, 14 skrip `patch_*.py` |
 | CLAUDE.md "sensing tools" | "tidak bisa mendengar" padahal earshot terpasang; `audio_phone` LULUS walau 92/205 SFX tak terdengar |
+| GEMINI.md langkah 1 (`SKILL_SYNC`, BLOCKED hanya untuk build/render) | Uji A/B 14 Des (v4_final, B1/B2): repo tertinggal 1 commit membuat sesi tinjau berhenti BLOCKED padahal videonya sudah diperiksa |
+| GEMINI.md langkah 5, editor-gemini §C (`--buat`, isi `ISI:`, `SERAH` bukan vonis video) | Uji A/B 14 Des: `serah_gate` selalu DITOLAK karena `qc/bukti-indera.json` tidak ada; adaptor tidak menyebut cara membuatnya |
+| editor-gemini §A.4 (perintah cek `PERSEPSI_OK`, satu format kunci) | Uji A/B 14 Des: B1 menulis `persepsi-gemini.json` dengan kunci salah; GEMINI.md langkah 4 dan §A.4 memberi format berbeda |
+| editor-gemini §A.4 (`detik` ucapan dari transkrip per kata; klaim `beku` wajib angka frame_statis) | Uji A/B 14 Des: B2 menaruh salah ucap 4,5 dtk meleset dari whisper; B1 menyebut layar beku 16 dtk di 5:03 padahal pose berubah |
+| editor-gemini §B.4, field `MODEL` head + worker | Uji A/B 14 Des: sesi headless tidak bisa membuka percakapan penonton; B2 hanya mencatat Neon |
