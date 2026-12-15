@@ -25,9 +25,9 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
     (atau potongan bunyi) per pilihan di samping draft: **A** referensi · **B** konsep awal · **C** versi sebelumnya ·
     **D** bukan semuanya. Buka dulu bahan A dan B, lalu sebut dengan kata biasa apa yang terlihat di tiap frame. Satu
     sumber sering memuat lebih dari satu gaya: tiap gaya jadi pilihan sendiri (A1, A2) dengan frame-nya. Pilihan tanpa
-    bahan dilewati. Jangan memberi rekomendasi: saranmu condong ke versi lama dan ikut mengarahkan pemilik.
+    bahan dilewati. Jangan memberi rekomendasi: saranmu condong ke versi lama.
   - **Teknis** = benar-salahnya jelas tanpa selera (subtitle telat, salah ketik, kedip): langsung kerjakan.
-  - Jawaban dicatat di tabel acuan sebagai **frame + gaya yang terlihat**, bukan "referensi" saja, lalu diikuti. Mengeluh lagi soal atribut yang sama: tanya lagi.
+  - Jawaban dicatat di tabel acuan: **frame + gaya yang terlihat**, hanya untuk atribut itu (memilih font ≠ mengganti warna). Mengeluh lagi soal atribut yang sama: tanya lagi.
   - Pertanyaan satu ronde digabung satu pesan; sambil menunggu, kerjakan yang teknis.
 - **Acuan dicatat per atribut, bukan per versi**: tabel `atribut | acuan | kutipan pemilik` di `DECISIONS.md` (font,
   warna, grade, layout, gerak, audio, ...), termasuk "versi yang diterima". Tanpa kutipan = "dugaan": titik awal, bukan
