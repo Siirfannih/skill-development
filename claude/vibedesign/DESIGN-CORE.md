@@ -20,6 +20,8 @@ Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECIS
 - **Karakter hanya bila berfungsi**: muncul di slide yang butuh, dengan kata kerja yang terbaca; pose yang terbaca aneh diganti (KRK-01).
 
 ## 3. Gerbang sebelum kirim
+Pada ekspor akhir, bandingkan copy dan urutan baca dengan BRIEF. Periksa tepi setelah rotasi pada ukuran pakai. Catat nomor slide serta bukti yang paling mungkin membantah penilaian awal di TAHAP. Uji ulang slide yang berubah sebelum menutup keluhan.
+
 | Urut | Gerbang | Lulus bila |
 |---|---|---|
 | 1 | `juri/` teks (tabrakan, terpotong, ukuran minimum) | keluar 0 |

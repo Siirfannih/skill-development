@@ -1,4 +1,4 @@
-"""Teks orkestrasi tidak boleh saling bentrok: tanpa polling berkala, penilaian frame ≤ ±20 gambar/ronde, satu batas konteks."""
+"""Teks orkestrasi tidak boleh saling bentrok: tanpa polling berkala, penilaian frame ≤ ±20 gambar/ronde, satu pemicu penyegaran konteks."""
 import os, re, unittest
 
 MG = os.path.join(os.path.dirname(__file__), "..", "..")
@@ -20,12 +20,12 @@ class OrkestrasiKonsisten(unittest.TestCase):
         self.assertIn("≤ ±20", t)
 
     def test_tanpa_pemantauan_berkala(self):
-        self.assertNotRegex(baca("references/orkestrasi.md"), r"tiap ±10 menit")
+        self.assertNotRegex(baca("references/revisi-orkestrasi.md"), r"tiap ±10 menit")
 
-    def test_batas_konteks_satu_angka(self):
-        for p in ("references/roles.md", "references/orkestrasi.md"):
-            self.assertNotIn("200 ribu", baca(p), p)
-            self.assertRegex(baca(p), r"150 ribu", p)
+    def test_penyegaran_setelah_putaran_besar(self):
+        for p in ("references/kontrak-wajib.md", "references/revisi-orkestrasi.md"):
+            self.assertNotRegex(baca(p), r"(?:150|200) ribu", p)
+            self.assertRegex(baca(p), r"(?i)(?:segarkan|reset).*satu putaran besar|satu putaran besar.*(?:segarkan|reset)", p)
 
 
 if __name__ == "__main__":

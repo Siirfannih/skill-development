@@ -11,6 +11,8 @@ Cara kerja video, desain, dan naskah; satu model sudah cukup. File ini hanya pin
 
 **Urutan otoritas** (yang awal menang): kata user di sesi ini → NEGATIF butir [mutlak] (4, 5, 9) → `taste/<proyek>/index.html` → brief dan `projects/<proyek>/` → `references/kontrak-wajib.md` → tema dan kartu cookbook → `references/`, `guide/`. Instruksi user tidak ditolak dengan alasan aturan repo: risiko disebut satu kalimat, dikerjakan, dicatat di `DECISIONS.md`. Folder proyek lain bukan aturan dan tidak disalin.
 
+Untuk hasil multi-langkah, bila tersedia jalankan `ops-report qc skill-development <rute>` sekali (motion untuk video, design untuk desain statis, orchestrate untuk koordinasi, general untuk lainnya). Petakan brief ke ID sebelum bekerja. Saat serah, cocokkan bukti per ID dengan ekspor terbaru dan gunakan `ops-report add … --qc qc.json` sesuai `~/.ops-report/tools/QC.md`. Tanpa CLI, simpan bukti di evaluasi proyek.
+
 | Pekerjaan | Buka |
 |---|---|
 | Cara bekerja dengan pemilik repo (bila skillnya tersedia) | `claude/working-with-irfan/SKILL.md` |
