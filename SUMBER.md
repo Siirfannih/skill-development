@@ -173,3 +173,26 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 - Brief PR "satu putaran" (`~/work/BRIEF-PR-SATU-PUTARAN.md`): masukan sebagai cara pandang editor + contoh; serah_gate tetap satu-satunya pemblokir dan hanya memblokir bukti kerja indera yang kurang/palsu; detektor baru = meteran. Baris "kotak atau scrim di belakang teks (alasan: kontras < 4,5:1)" di delivery-gate §3 diselaraskan dengan NEGATIF #6 karena itulah alasan yang meloloskan plat R22.
 - Kalibrasi meteran (angka di docstring alat): pindai penuh R21/R22 4 fps; fixture crop di `scripts/tests/fixtures/satu_putaran/`.
 - Contoh yang dipindah dari `revisi-orkestrasi.md` §3 (ruang dipakai butir rantai tambalan): R14 Tuntunly, K01 dibereskan di 36,2 dtk, dua flash sekelas di 13,1 dan 69,5 dtk tertinggal karena G12 hanya menguji timestamp.
+
+## `GEMINI.md`, `CLAUDE.md` (catatan untuk Claude), `gemini/editor-gemini/SKILL.md`, `tools/sync.sh --gemini`
+
+| Aturan | Asal-usul |
+|---|---|
+| Seluruh isi | Irfan 13 Des 2026: lapisan adaptor per model di atas inti netral. Dasar: audit bias model 13 Des (`KhususAudit-Skilldevelopment/audit-bias-model-2026-12-13/`) dan audit Gemini × PR21 12 Des |
+| GEMINI.md langkah 1 (cek `main`) | Tiga harness di satu Mac membaca tiga versi skill (Claude live-main tertinggal 27 commit, Codex cabang lain, Gemini tanpa motion-graphic; klon KhususAG di cabang PR21) |
+| GEMINI.md langkah 5, editor-gemini §C (field status, `DONE` hanya dengan `SERAH: DITERIMA`) | Sesi Antigravity 149c884a (11 Des, Gemini 4 Hydrogen high/xhigh): "seluruh temuan sudah diperbaiki" setelah remux `-c:v copy`; `serah_gate`/`roughcut`/`g12` tidak pernah dijalankan, meteran 45+ kali |
+| GEMINI.md batas "jangan ubah/impor gerbang" | `build_audio_v4.py` mengimpor `env_db` dari penilai `g01_g10_audio`, penilai disunting 9 kali |
+| GEMINI.md batas "tidak commit ke repo skill" | Aturan "overlap 10f / WhipOut" karangan sendiri masuk PR #21 sebelum QC V4.3 keluar |
+| GEMINI.md langkah 3, editor-gemini §F (path komponen) | `TransisiV4.tsx` ditulis ulang padahal `SceneChain.tsx` ada; Gemini memakai ulang hanya yang path-nya terlihat |
+| GEMINI.md langkah 4, editor-gemini §A (dengar/lihat sendiri, strip 6 fps) | 107 berkas biner dibuka di sesi 11 Des, semuanya gambar, 0 audio/video; video Gemini dibaca 1 fps bawaan (dok. Gemini API) |
+| editor-gemini §0 (head Neon, worker Hydrogen) | Irfan 13 Des; pola resmi orchestrator Antigravity (Neon planner/verifier, Hydrogen executor) |
+| editor-gemini §D (`Klaim ditarik`) | Koreksi Irfan dijawab rencana baru tanpa menarik klaim lama (sesi 11 Des) |
+| editor-gemini §E, GEMINI.md batas kompaksi | 3 kompaksi di sesi 11 Des; klaim audio yang tak pernah didengar menjadi "Key Finding" di ringkasan |
+| CLAUDE.md "Meters are aids" | BGM ditekan ke −35,7 LUFS demi syarat "≥16 dB" karangan; plat subtitle demi meteran kontras (Tuntunly R22) |
+| CLAUDE.md "rebuild, not patch" | R22 = R20 + 5 lapis tambalan, 14 skrip `patch_*.py` |
+| CLAUDE.md "sensing tools" | "tidak bisa mendengar" padahal earshot terpasang; `audio_phone` LULUS walau 92/205 SFX tak terdengar |
+| GEMINI.md langkah 1 (`SKILL_SYNC`, BLOCKED hanya untuk build/render) | Uji A/B 14 Des (v4_final, B1/B2): repo tertinggal 1 commit membuat sesi tinjau berhenti BLOCKED padahal videonya sudah diperiksa |
+| GEMINI.md langkah 5, editor-gemini §C (`--buat`, isi `ISI:`, `SERAH` bukan vonis video) | Uji A/B 14 Des: `serah_gate` selalu DITOLAK karena `qc/bukti-indera.json` tidak ada; adaptor tidak menyebut cara membuatnya |
+| editor-gemini §A.4 (perintah cek `PERSEPSI_OK`, satu format kunci) | Uji A/B 14 Des: B1 menulis `persepsi-gemini.json` dengan kunci salah; GEMINI.md langkah 4 dan §A.4 memberi format berbeda |
+| editor-gemini §A.4 (`detik` ucapan dari transkrip per kata; klaim `beku` wajib angka frame_statis) | Uji A/B 14 Des: B2 menaruh salah ucap 4,5 dtk meleset dari whisper; B1 menyebut layar beku 16 dtk di 5:03 padahal pose berubah |
+| editor-gemini §B.4, field `MODEL` head + worker | Uji A/B 14 Des: sesi headless tidak bisa membuka percakapan penonton; B2 hanya mencatat Neon |
