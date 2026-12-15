@@ -23,10 +23,11 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
   salah tafsir tidak terasa seperti ragu: begitu versi lama terlihat, model mencari beda teknis dengan draft.
   - **Selera** = font, warna, grade, layout, gerak, musik. Satu pertanyaan per atribut dengan pilihan tetap, satu frame
     (atau potongan bunyi) per pilihan di samping draft: **A** referensi · **B** konsep awal · **C** versi sebelumnya ·
-    **D** bukan semuanya. Buka dulu bahan A dan B, lalu sebut dengan kata biasa apa yang terlihat di tiap frame. Pilihan
-    tanpa bahan dilewati. Pilihan yang hanya varian versi lama membuat pemilik memilih di antara yang sama-sama salah.
+    **D** bukan semuanya. Buka dulu bahan A dan B, lalu sebut dengan kata biasa apa yang terlihat di tiap frame. Satu
+    sumber sering memuat lebih dari satu gaya: tiap gaya jadi pilihan sendiri (A1, A2) dengan frame-nya. Pilihan tanpa
+    bahan dilewati. Jangan memberi rekomendasi: saranmu condong ke versi lama dan ikut mengarahkan pemilik.
   - **Teknis** = benar-salahnya jelas tanpa selera (subtitle telat, salah ketik, kedip): langsung kerjakan.
-  - Pemilik sudah memilih acuan atribut itu (tabel di bawah): ikuti. Mengeluh lagi soal atribut yang sama: tanya lagi.
+  - Jawaban dicatat di tabel acuan sebagai **frame + gaya yang terlihat**, bukan "referensi" saja, lalu diikuti. Mengeluh lagi soal atribut yang sama: tanya lagi.
   - Pertanyaan satu ronde digabung satu pesan; sambil menunggu, kerjakan yang teknis.
 - **Acuan dicatat per atribut, bukan per versi**: tabel `atribut | acuan | kutipan pemilik` di `DECISIONS.md` (font,
   warna, grade, layout, gerak, audio, ...), termasuk "versi yang diterima". Tanpa kutipan = "dugaan": titik awal, bukan
