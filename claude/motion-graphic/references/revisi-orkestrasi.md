@@ -24,8 +24,8 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
   "apa yang pemilik mau". Per keluhan, sebelum brief dan kode:
   1. Tulis tafsirnya satu kalimat: atribut apa, apa yang ingin pemilik lihat atau dengar (`atribut`, `tafsir`, `acuan`
      di `keluhan.json`; tanpa timestamp: di `DECISIONS.md`).
-  2. Bandingkan tiga sumber untuk atribut itu: kata pemilik sejak pesan **pertama**, referensi (dibuka dan dilihat
-     sekarang, bukan diingat), versi lama.
+  2. Bandingkan tiga sumber, urut: kata pemilik sejak pesan **pertama**, referensi (dibuka sekarang, bukan diingat),
+     baru versi lama; mulai dari versi lama mengunci tafsir. Kunci gaya dan QC buatan agen bukan kata pemilik.
   3. Sejalan, atau keluhan teknis yang jelas (salah ketik, flash): langsung kerjakan. Bertentangan dan kata pemilik
      sudah menjawab: pakai itu tanpa bertanya. Belum terjawab: satu pertanyaan dengan frame (atau potongan bunyi)
      berdampingan per tafsir.
@@ -39,7 +39,7 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 - **Brief menilai rasa keseluruhan dulu, baru keluhan** (`buku-editor.md` §8 "Rasa keseluruhan"). Orkestrator menonton
   render utuh dan referensinya sendiri (`bedah-referensi.md` "Menonton sebagai orkestrator"). Daftar keluhan saja
   membuat pekerja menambal titik demi titik (R16: 23 dari 38 transisi geser kamera; ragam tidak pernah diminta).
-- **Struktur warisan diperiksa.** Di putaran besar, tanya: keputusan apa yang dibawa struktur ini tanpa pernah dipilih
+- **Struktur warisan diperiksa.** Di putaran besar: keputusan apa yang ikut tanpa pernah dipilih
   (transisi, lapisan, ritme; mis. satu panggung mewariskan geser kamera)? Bila ada, brief meminta tabel transisi baru
   (`visual-motion.md` §1b) dan memisahkan adegan dari panggung bersama.
 - Tiap keluhan dengan timestamp masuk `keluhan.json` dan diuji ulang di fase 4 (strip + catatan tonton); perbaikan per **mekanisme**, bukan per timestamp, supaya bug tidak kembali. Keluhan dibaca sebagai kelas lalu diperiksa di seluruh video dengan meterannya: flash/glitch → `scripts/gerbang/kedip.py`, frame diam → `frame_statis.py`, teks kecil → `keterbacaan_hp.py`.
@@ -50,8 +50,7 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
   (`baseline_lock.py approve`) dan berkas seperti BGM, konfigurasi mix, posisi teks (`approve-berkas <komponen>
   <berkas,...> --note "<keputusan>"`). Kunci menjaga atribut yang dikutip di `--note`, bukan mengesahkan seisi frame.
   `baseline_lock.py check [render.mp4] --dir locks --json qc/locks_cek.json` jalan SEBELUM render final; hasilnya masuk
-  laporan beserta keputusan pemilik yang membuka kunci. Brief bukan izin: kunci hanya
-  dibuka dengan `unlock` + catatan keputusan pemilik.
+  laporan. Brief bukan izin: kunci hanya dibuka dengan `unlock` + catatan keputusan pemilik.
 - "Selesai" diukur bukti: tulis "siap ditinjau" hanya setelah serah selesai lewat `serah_gate.py`.
 
 ## 4. Format brief orkestrator (taste dulu, baru kode)
