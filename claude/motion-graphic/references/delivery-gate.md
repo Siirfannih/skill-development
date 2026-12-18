@@ -14,7 +14,7 @@ QC berurutan, lapis berikut hanya bila lapis sebelumnya beres: (1) visual tanpa 
 - Laporan dengar dari md5 yang sama.
 - Catatan tonton terisi (bukan "belum diperiksa") per timestamp, ditulis penonton steril: baris `PENULIS: <penonton.sesi>`.
 - Tonton penuh: manifest `lembar_tonton.py` untuk md5 ini, fps >= 4, sel >= 960 px, cakupan seluruh durasi, lembar utuh (md5).
-- Skill dimuat: blok `skill` dari brief `scripts/ops/brief_pekerja.py` (commit sha + dimuat berisi SKILL.md, buku-editor.md, NEGATIF.md).
+- Skill dimuat: blok `skill` dari brief `scripts/ops/brief_pekerja.py` (gunakan blok aktual dan konfirmasi bacaan yang benar-benar dibuka. Mode focused-v1 mencatat hash SKILL.md, worker.md dan NEGATIF.md. Contoh berikut memakai format lama).
 - Penonton != pembangun: `pembangun.sesi` dan `penonton.sesi` terisi dan berbeda.
 - Dengan `--proyek DIR`: `DECISIONS.md` dan kunci taste ada (proyek warisan diisi fase 1-2 dulu). Rantai tambalan > 1 lapis dicetak PERINGATAN, tidak menolak.
 - Tiap keluhan lama di `keluhan.json` sudah diuji ulang (`scripts/gerbang/g12_regresi_keluhan.py`): strip.jpg + strip.json render ini (md5) + VERDICT bercatatan. Keluhan di luar durasi render tidak terukur: petakan ulang timestamp-nya.

@@ -247,6 +247,14 @@ class BriefPekerja(unittest.TestCase):
             out = os.path.join(d, "BRIEF.md")
             r = jalan(BRIEF, "--proyek", pr, "--tugas", tugas, "-o", out)
             self.assertEqual(r.returncode, 0, r.stdout)
+            from pathlib import Path
+            focused = json.loads(Path(out).read_text().split("```json\n", 1)[1].split("```",1)[0])["skill"]
+            self.assertEqual(focused["mode"], "focused-v1")
+            self.assertEqual(cek_blok_skill(focused), [])
+            focused["sha256"].clear()
+            self.assertTrue(cek_blok_skill(focused))
+            r = jalan(BRIEF, "--proyek", pr, "--tugas", tugas, "--full", "-o", out)
+            self.assertEqual(r.returncode, 0, r.stdout)
             t = open(out).read()
             urut = [t.index(x) for x in ("SKILL.md", "buku-editor.md", "NEGATIF.md", "DECISIONS.md", "kunci taste",
                                          "keluhan.json", "perbaiki transisi 0:12")]

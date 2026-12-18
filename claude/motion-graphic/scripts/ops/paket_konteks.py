@@ -5,7 +5,7 @@
         [--kutip PESAN_V3.md ...] [--bagian 5,7] [--refspec P] [--tema P] [--peta P] [--aset DIR] [-o paket.md] [--maks 6144]
 
 Isi: blok ```gerbang REF-SPEC (+ bagian `--bagian` bila diminta), ringkasan token tema.ts (MEREK, NETRAL, STATUS, HURUF,
-RADIUS, AVATAR, GERAK), beat/cue/fokus peta_beat.json di rentang, bagian `--kutip` yang judulnya memuat rentang waktu yang
+RADIUS, AVATAR, GERAK), beat/cue/fokus peta_beat.json di rentang, konteks global dan bagian `--kutip` dengan rentang waktu yang
 beririsan (mis. "### b2b · 53.34–66.68"), path aset `assets/ui/` yang namanya disebut di isi itu, dan brief tugas utuh.
 Melebihi --maks = keluar 1 dengan ukuran per bagian; tidak ada yang dipotong diam-diam. Pekerja hanya membaca paket ini.
 Path relatif dibaca dari folder proyek. Stdlib saja.
@@ -122,12 +122,21 @@ def peta(path, t0, t1):
 
 
 def kutip(path, t0, t1):
-    out = []
-    for lv, judul, isi in bagian_md(_baca(path)):
-        m = RENTANG_JUDUL.search(judul)
-        if m and _iris(float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", ".")), t0, t1):
-            out.append(isi)
-    return "\n\n".join(out)
+    # Keep untimed context once. A subheading inherits the nearest timed parent.
+    text = _baca(path)
+    headings = list(JUDUL.finditer(text))
+    out = [text[:headings[0].start()] if headings else text]
+    stack = {}
+    for index, heading in enumerate(headings):
+        level = len(heading.group(1))
+        stack = {k:v for k,v in stack.items() if k < level}
+        match = RENTANG_JUDUL.search(heading.group(2))
+        if match:
+            stack[level] = _iris(*(float(x.replace(",", ".")) for x in match.groups()), t0, t1)
+        if not stack or stack[max(stack)]:
+            end = headings[index+1].start() if index+1 < len(headings) else len(text)
+            out.append(text[heading.start():end])
+    return "".join(out)
 
 
 def aset(akar, proyek, teks):

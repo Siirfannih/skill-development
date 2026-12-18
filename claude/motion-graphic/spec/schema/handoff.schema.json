@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed scene packet",
+  "type":"object",
+  "required":["shared","local","original","head","scene","source_hash","basis","spec","approval","code","project"],
+  "properties":{
+    "scene":{"type":"string","pattern":"^Scene_[0-9]+$"},
+    "shared":{"type":"string","minLength":1},
+    "local":{"type":"string","minLength":1},
+    "original":{"type":"array","minItems":1,"items":{"type":"object","required":["start","end","text"],"properties":{"start":{"type":"integer","minimum":0},"end":{"type":"integer","minimum":1},"text":{"type":"string","minLength":1}}}},
+    "head":{"type":"object","required":["strategy","preserve","expected","risk","decision"]},
+    "source_hash":{"$ref":"#/$defs/hash"},
+    "code":{"$ref":"#/$defs/hash"},
+    "basis":{"$ref":"#/$defs/hash"},
+    "spec":{"type":"object","required":["frames","archetype"]},
+    "approval":{"type":"string","minLength":1},
+    "project":{"type":"object","required":["version","fps","width","height"]}
+  },
+  "$defs":{"hash":{"type":"string","pattern":"^[a-f0-9]{64}$"}}
+}

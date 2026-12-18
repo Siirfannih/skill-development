@@ -1,26 +1,11 @@
 #!/usr/bin/env python3
-"""Brief pekerja lahir dari skill: kerangka brief yang mewajibkan pekerja memuat skill dan keputusan proyek SEBELUM tugas.
-
-Orkestrator tidak menulis brief pekerja bebas (`references/revisi-orkestrasi.md` §4). Brief yang hanya menunjuk laporan
-putaran lalu dan skrip gerbang membuat pekerja tidak pernah membaca SKILL.md, buku-editor, atau NEGATIF; aturan yang
-tidak dibaca tidak bisa ditaati. Alat ini menulis bagian wajib brief; orkestrator hanya mengisi berkas --tugas (rasa
-keseluruhan, temuan, prinsip, pembagian kerja: format §4) yang disalin utuh ke bagian akhir.
-
-Isi brief, urut:
-  0. Identitas: proyek, peran (pembangun | penonton), commit skill (git HEAD repo ini), render sumber bila ada.
-  1. Muat dulu, urut: SKILL.md, references/buku-editor.md, NEGATIF (_bersama/NEGATIF.md), DECISIONS.md proyek,
-     kunci taste, REF-SPEC proyek (bila ada), keluhan.json (pembangun; penonton menerimanya SESUDAH berburu cacat).
-     Tiap berkas dengan md5 8 digit supaya pekerja dan gerbang merujuk versi yang sama.
-  2. Bukti muat: blok `skill` + `pembangun`/`penonton` yang disalin ke manifest bukti-indera (serah_gate memeriksanya).
-  3. Peran penonton: tonton penuh lewat lembar_tonton.py (semua lembar + crop), rubrik editor, catatan ber-PENULIS.
-  4. Tugas: isi --tugas apa adanya.
-Proyek tanpa DECISIONS.md atau kunci taste = proyek warisan: brief revisi DITOLAK (keluar 1); jalankan dengan
---isi-warisan untuk brief backfill fase 1-2 dari video terakhir yang disetujui.
+"""Build a focused worker brief or the existing full viewer/legacy brief.
 
 Pakai:  python3 scripts/ops/brief_pekerja.py --proyek DIR --tugas TUGAS.md [--peran pembangun|penonton]
             [--render R.mp4] [--refspec P] [--keluhan P] [--putaran R23] [-o BRIEF.md] [--isi-warisan]
 Keluar: 0 brief ditulis · 1 proyek warisan belum diisi · 2 masukan tidak ada.
 """
+from pathlib import Path
 import argparse, hashlib, json, os, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gerbang"))
@@ -56,6 +41,7 @@ def main():
     ap.add_argument("--proyek", required=True)
     ap.add_argument("--tugas", required=True, help="markdown tugas dari orkestrator (format revisi-orkestrasi.md §4)")
     ap.add_argument("--peran", choices=("pembangun", "penonton"), default="pembangun")
+    ap.add_argument("--full", action="store_true", help="compatibility with full reading manifests")
     ap.add_argument("--render", help="render yang menjadi dasar putaran ini / yang ditonton penonton")
     ap.add_argument("--refspec"); ap.add_argument("--keluhan"); ap.add_argument("--putaran", default="")
     ap.add_argument("--isi-warisan", action="store_true", help="brief backfill fase 1-2 untuk proyek warisan")
@@ -89,6 +75,9 @@ def main():
     kel = a.keluhan or (os.path.join(proyek, "keluhan.json") if os.path.isfile(os.path.join(proyek, "keluhan.json")) else None)
     if kel and a.peran == "pembangun":
         muat.append(("keluhan.json", kel))
+    focused = a.peran == "pembangun" and not (a.full or a.isi_warisan)
+    if focused:
+        muat = [muat[0], ("worker.md", os.path.join(MG,"references","routes","worker.md")), muat[2]]
     rel = lambda p: os.path.relpath(p, REPO) if os.path.abspath(p).startswith(REPO + os.sep) else p
     L = [f"# BRIEF {a.putaran or ''} · {nama} · peran {a.peran}".replace("  ", " "),
          f"Dibuat scripts/ops/brief_pekerja.py · skill commit `{commit}`" + (f" · render `{a.render}`" if a.render else ""),
@@ -98,8 +87,16 @@ def main():
     L += ["", "Baca utuh. Butir NEGATIF [mutlak] dan keputusan di DECISIONS.md menang atas isi tugas; bila tugas "
           "bertentangan, tulis pertentangannya di laporan, jangan diam-diam memilih. Baris \"dugaan\" di DECISIONS.md "
           "bukan keputusan; keluhan dikerjakan menurut `acuan`-nya (revisi-orkestrasi.md §3).", ""]
+    if focused:
+        L += ["Buka hanya bagian yang relevan bila perlu. Sumber sesuai tugas (bukan daftar wajib)"]
+        for ref in (d,t,rs,kel,os.path.join(MG, "references", "buku-editor.md")):
+            if ref:
+                L.append("- " + rel(ref))
     dimuat = [rel(p) for _, p in muat]
     blok = {"skill": {"commit": commit, "dimuat": dimuat}}
+    if focused:
+        blok["skill"].update(mode="focused-v1", sha256={
+            os.path.basename(p): hashlib.sha256(Path(p).read_bytes()).hexdigest() for _,p in muat})
     blok["penonton" if a.peran == "penonton" else "pembangun"] = {"sesi": "ISI: id sesi/agen kamu"}
     L += ["## 2. Bukti muat (salin ke manifest bukti-indera)", "",
           "serah_gate menolak manifest tanpa blok `skill` (commit + daftar dimuat) dan tanpa id sesi pembangun dan penonton "

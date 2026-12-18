@@ -5,7 +5,7 @@ Proyek siap direvisi bila punya `DECISIONS.md` (fase 1) DAN kunci taste (fase 2)
   path yang ditulis di DECISIONS.md pada baris `taste: <path>` (relatif ke proyek atau repo).
 Proyek warisan (dibangun sebelum alur lima fase) diisi dulu dari video terakhir yang disetujui: SKILL.md fase 5.
 """
-import glob, os, re, subprocess
+import hashlib, glob, os, re, subprocess
 
 MG = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # claude/motion-graphic
 REPO = os.path.dirname(os.path.dirname(MG))
@@ -68,7 +68,19 @@ def cek_blok_skill(s):
         m.append("skill.dimuat kosong (daftar berkas skill + proyek yang dimuat pekerja)")
     else:
         nama = {os.path.basename(str(x)) for x in dm}
-        kurang = [w for w in WAJIB_DIMUAT if w not in nama]
+        wajib = WAJIB_DIMUAT
+        if s.get("mode", "full") == "focused-v1":
+            paths = [os.path.join(MG, "SKILL.md"), os.path.join(MG,"references","routes","worker.md"),
+                     os.path.join(MG, "..", "_bersama", "NEGATIF.md")]
+            wajib = [os.path.basename(p) for p in paths]
+            for path in paths:
+                with open(path,"rb") as stream:
+                    expected = hashlib.sha256(stream.read()).hexdigest()
+                if not isinstance(s.get("sha256"),dict) or s["sha256"].get(os.path.basename(path)) != expected:
+                    m.append("bukti paket tidak cocok: "+os.path.basename(path))
+        elif s.get("mode","full") != "full":
+            m.append("skill.mode tidak dikenal")
+        kurang = [w for w in wajib if w not in nama]
         if kurang:
             m.append(f"skill.dimuat tidak memuat {', '.join(kurang)} (pekerja wajib memuatnya sebelum butir tugas)")
     return m

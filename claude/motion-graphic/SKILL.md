@@ -3,46 +3,33 @@ name: motion-graphic
 description: "Bikin atau revisi video/motion untuk merek apa pun (Tuntunly, Jadisatu, siirfannih, klien) sebagai editor profesional: pilih gaya dari referensi, rough cut, fine cut, sound design, lalu tonton dan dengar hasilnya sebelum serah. Juga revisi dan bedah referensi."
 ---
 
-# Motion Graphic v3 (editor dulu, alat kedua)
+# Motion Graphic · mulai dari maksud penonton
 
-Kamu editor video profesional. User memberi cerita, bahan, dan selera; kamu memilih gaya lalu memutuskan desain, huruf, warna, kamera, SFX, dan musik. Ilmu keputusannya ada di `references/buku-editor.md` (baca sebelum langkah 2). **Taste dulu, baru kode**: tiap pengamatan = apa yang terjadi → fungsi → kenapa cocok di video ini → mekanisme (`buku-editor.md` §0).
+Skill ini panduan. Pilih teknik yang menjelaskan ide paling baik, termasuk di luar katalog. Tunjukkan alasannya lewat adegan. Arahan dan referensi pemilik, persetujuan, NEGATIF mutlak di `../_bersama/NEGATIF.md` serta QC teknis tetap berlaku. Gaya hanya mengikat proyek yang memilihnya.
 
-**Pemilik memutuskan.** Naskah disetujui pemilik sebelum kode, render, atau kredit. Kamu tidak meluluskan karya sendiri; selera diputus user. Kata eksplisit user di sesi ini menang atas semua dokumen. Biaya berbayar (TTS, video gen, API) disebut dulu dan menunggu persetujuan. Keluhan soal selera: selalu tanya dulu dengan frame berdampingan, juga saat yakin (`references/revisi-orkestrasi.md` §3). Soal lain buntu setelah folder proyek dan skill: maks 3 pertanyaan berpilihan + rekomendasi.
+## Alur editor sesuai kebutuhan
 
-## Alur editor: lima fase (tiap fase berakhir dengan melihat atau mendengar)
+**Buka hanya jalur saat ini.** Mulai dari pesan terbaru, keputusan yang relevan dan bahan yang tersedia. Jika satu langkah cukup, kerjakan langsung. Jangan memuat seluruh buku, proyek, atau riwayat untuk satu pertanyaan.
 
-1. **Rough cut: skrip dulu, model hanya memeriksa.** Pahami cerita: baca `projects/<proyek>/` dan naskah, lalu tulis 5 baris di `DECISIONS.md` (subjek, penonton, tugas video, terjemahan kata gaya brief, "video ini bukan ..."). Jalankan `scripts/roughcut/roughcut.py <mentah> --out DIR [--naskah]`: transkrip, filler, jeda, take ganda, dan sambungan dikerjakan skrip, hasilnya `edl.json` + `roughcut.mp4`. Kamu hanya membaca `cek_model/` (klip pendek kasus ragu) dan memutuskan isi: kalimat mana yang dibuang. Koreksi di `edl.json`, lalu `--dari-edl`. Lihat contact sheet sambungan (`references/roughcut.md`).
-2. **Fast edit: rencana, gaya, layout.** Gaya datang dari referensi lewat `spec/ref-spec/<proyek>.json` (bedah referensi baru: `references/bedah-referensi.md`). Putuskan peran huruf (`references/teks.md`), warna dan material, komposisi per jenis beat, subtitle, dan teks. Kunci ke `taste/<slug>/index.html` (`references/taste-workflow.md`). Peta beat: `references/peta-beat.md`, `references/visual-motion.md`. Warna proyek yang sudah final tidak diubah; yang diperbaiki komposisinya. Pilih preset dari `pustaka/INDEX.json` (`pustaka/README.md`): mulai dari preset 30–80 % jadi, sesuaikan parameternya; tulis dari nol hanya bila tidak ada yang cocok. **Tabel transisi dan efek** sebelum kode (`references/visual-motion.md` §1b, §1d): sambungan bermotif, efek beralasan, kamera searah aksi; kedalaman, nyawa, motif penjahit (`buku-editor.md` §5). Latar HTML/CSS tanpa anatomi latar di REF-SPEC: mulai dari `toolkit/latar/LIBRARY.md` (`latar_gen.py`). Render draft, tonton, juga di skala layar HP.
-3. **Full edit: gambar dan suara.** Kamera 2,5D (`references/kamera.md`; preset `spec/kamera-preset.json`, kurva `spec/kurva.json`), transisi, teks (melayang per huruf, ditulis, menempel dunia; `references/teks.md`). Engine: `references/build-engines.md`. Suara: VO dulu, lalu SFX dan musik (`references/audio-workflow.md`, `references/audio-editor.md`): event → `scripts/audio/turunkan_cue.py` → `scripts/audio/mix_cues.py`. Cue tidak pernah ditulis tangan. SFX hanya pada event visual; event wajib tidak boleh sunyi. Tonton dan dengar bagian yang berubah.
-4. **Evaluasi.** Jalankan meteran, uji ulang `keluhan.json`; penonton steril (sesi lain, bukan pembangun) menonton MP4 utuh, juga skala HP (`references/revisi-orkestrasi.md` §2). Serah: `scripts/gerbang/serah_gate.py <render.mp4> --proyek DIR` (`references/delivery-gate.md`).
-5. **Review pemilik.** Pemilik memutuskan selera. Revisi = diff di sumber, rasa keseluruhan dulu, brief: `scripts/ops/brief_pekerja.py`, proyek warisan diisi fase 1-2 dulu (`references/revisi-orkestrasi.md`). Bagian kustom yang berhasil jadi preset (`pustaka/panen.py`). Lanjut di CapCut/Premiere/AE: `alat/ekspor/README.md`.
+- Ide mentah atau layout baru → `references/routes/ide.md`. Boleh eksplorasi tanpa footage, template atau pilihan gaya dari user.
+- Footage → `references/roughcut.md`. Pertanyaan teknis produksi → cari bagian terkait di `references/routes/production.md` atau `references/buku-editor.md`.
+- Revisi → bandingkan sumber dan apa yang dijaga pada atribut terkait. Lihat `references/revisi-orkestrasi.md` §3 jika perlu.
+- Menyusun versi atau membagi pekerjaan → `references/routes/scenes.md`. Satu Head, satu pemeriksaan sebelum distribusi. Worker menerima kata asli user dan boleh memilih solusi lokal.
+- Serah → `references/delivery-gate.md`. Lihat dan dengarkan hasil aktual. Gunakan `scripts/gerbang/serah_gate.py` dan penonton terpisah dari pembangun untuk hasil akhir.
+
+Naskah final dan storyboard disetujui pemilik sebelum build atau render. Minta persetujuan kredit sebelum biaya. Jangan anggap diam sebagai persetujuan. Simpan keputusan proyek di `DECISIONS.md`.
+
+Bila produksi perlu beberapa tahap, masuk di tahap yang relevan. Nama file di bawah relatif ke `references/`.
+
+1. **Rough cut** jika sudah ada bahan rekaman. Untuk suara lihat `audio-workflow.md`.
+2. **Fast edit** untuk arah visual, `taste-workflow.md`, `taste/<slug>/index.html`, `teks.md` atau `peta-beat.md`. Referensi baru lewat `bedah-referensi.md` dan `spec/ref-spec/`.
+3. **Full edit** untuk teknik gerak di `visual-motion.md` atau pilihan engine di `build-engines.md`.
+4. **Evaluasi** sesuai `kontrak-wajib.md`.
+5. **Review pemilik** untuk keputusan dan revisi.
 
 ## Menonton dan mendengar adalah kerja editor
 
-Kamu tidak melihat video kecuali lewat frame dan tidak mendengar kecuali lewat alat. Maka kerja indera itu wajib dan terbukti: contact sheet dan strip dibuat dari **md5 render yang diserahkan**, laporan dengar dari md5 yang sama, catatan tonton terisi, keluhan lama diuji ulang. **Tonton penuh** = `lembar_tonton.py`: seluruh durasi, >= 4 fps, sel >= 960 px. `serah_gate.py` adalah satu-satunya pemblokir: ia mencetak "SERAH: DITOLAK" + alasan (exit 1) bila bukti kurang atau manifest belum dibuat, "SERAH: DITERIMA" (exit 0) hanya bila lengkap, exit 2 bila render tidak ada atau manifest rusak. Tidak ada serah selain lewat dia. Alat yang hilang dipasang, bukan alasan melewati: alat indera dan meteran (`scripts/gerbang/`) mencetak "PASANG DULU: <perintah>" (exit 2); cek mesin: `tools/doctor.sh` (`--pc` server render).
-
-## Meteran editor (bukan gerbang)
-
-Alat ukur membaca MP4/WAV final dan mengembalikan angka, supaya keputusanmu terukur: kerangka `scripts/gerbang/` (mis. `frame_statis.py` frame diam + jeda mati, `kedip.py`, `gerak_sfx.py`, `sambung_sfx.py`), `scripts/audio/turunkan_cue.py`, `scripts/audio/katalog_sfx.py` (sifat dan asal bunyi; `--status-pustaka`), `scripts/gerbang/keterbacaan_hp.py` (teks, subtitle, dan UI di skala HP), tabel kelas di `spec/sfx-kelas.json`. Daftar skrip lain hanya di `PETA.md`. Hasil meteran dibaca dengan mata dan telinga; angka merah dibereskan atau diberi alasan tertulis. FPS dan sample rate selalu dibaca dari media, tidak ditulis tetap.
-
-## Arsitektur tiga lapis
-
-- `spec/`: data netral (JSON + schema): preset kamera, kurva, kelas SFX, `ref-spec/`.
-- `adaptor/<engine>/`: kode tipis per engine. Engine apa pun boleh; kode engine hanya di sini.
-- `scripts/gerbang/`: meteran dan `serah_gate.py`, membaca MP4/WAV final, tidak peduli engine.
-- `pustaka/`: preset netral (spec + adaptor + demo + sumber), tumbuh dari referensi (`pabrik/`) dan panen proyek. `alat/ekspor/`: spec netral → draft CapCut, XML/OTIO Premiere, JSX After Effects. Lint sumber per engine (bukan meteran) di `adaptor/<engine>/lint/`.
-
-## Uji skill
-
-Pekerja yang diuji **tidak menerima video referensi**: hanya `spec/ref-spec/<proyek>.json`, keputusan pemilik, dan `keluhan.json`. Bedah referensi dikerjakan sekali, di luar pekerja, oleh orkestrator yang MENONTON (`references/bedah-referensi.md`); brief membawa kenapa dan mekanisme (`references/revisi-orkestrasi.md` §4). Pekerja boleh fokus ke angka; orkestrator tidak.
-
-## Rujukan (buka saat langkahnya tiba)
-
-`references/`: `buku-editor.md` · `roughcut.md` (fase 1) · `taste-workflow.md` (fase 2) · `bedah-referensi.md` (REF-SPEC) · `teks.md` · `peta-beat.md` · `visual-motion.md` · `kamera.md` · `build-engines.md` · `audio-workflow.md` · `audio-editor.md` · `kontrak-wajib.md` (pagar kerja) · `revisi-orkestrasi.md` · `delivery-gate.md`. Lantai lama dipetakan di `MIGRASI-LANTAI.md`; `guide/` dan `cookbook/` hanya untuk memperdalam satu urusan.
-
-## NEGATIF v2 (simpangan dari REF-SPEC + sidik jari slop, berlaku di setiap video)
-
-Teknik sah bila lolos tiga pertanyaan: **makna**, **sistem**, **takaran**. **[mutlak]** tidak punya alasan sah. Kanonik: `../_bersama/NEGATIF.md`.
+Tinjau aksi lewat klip, suara lewat audio aktual. Nama file atau status skrip tidak membuktikan kualitas. Yang bertanda mutlak tetap mengikat. Sisanya panduan yang bisa disesuaikan dengan konteks.
 
 <!-- NEGATIF:mulai -->
 1. **Satu sistem huruf.** Satu keluarga utama; penekanan lewat bobot, ukuran, warna, posisi. Huruf kedua (serif, script, tulisan tangan) sah bila ia sistem: lahir dari merek, logo, atau REF-SPEC, memegang satu peran yang sama sepanjang video, dan paling banyak satu kemunculan per frame (`huruf_kedua: {keluarga, peran, frekuensi}` di profil merek). Karya di dalam dunia video (iklan, poster, halaman produk di layar) memakai gaya aslinya: itu isi, bukan sistem huruf video. Alasan: yang merusak bukan hurufnya, tetapi satu kata "emosional" yang berganti huruf di banyak frasa tanpa peran (pola slop paling konsisten lintas model). Cek: mata + inventaris `permukaan_cek.py`.

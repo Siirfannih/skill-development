@@ -18,7 +18,7 @@ Render boleh diserahkan bila dua syarat terpenuhi untuk md5 render INI:
       lebar sel >= 960 px, cakupan dari awal sampai akhir durasi render (toleransi 2 sampel), berkas lembar ada dan md5-nya
       cocok. Lembar 2 fps di 480 px atau hanya rentang yang berubah = DITOLAK.
   (d) SKILL DIMUAT: blok `skill: {commit, dimuat}` dari brief scripts/ops/brief_pekerja.py; commit = sha git, dimuat
-      memuat SKILL.md, buku-editor.md, NEGATIF.md.
+      memuat bacaan sesuai mode full atau focused-v1.
   (e) PENONTON != PEMBANGUN: `pembangun.sesi` dan `penonton.sesi` terisi dan berbeda, dan catatan tonton ditulis penonton
       (baris `PENULIS: <id sesi penonton>`). Pembangun yang menonton karyanya sendiri bukan bukti tonton.
   (f) PROYEK (dengan --proyek DIR): DECISIONS.md dan kunci taste ada (proyek warisan diisi fase 1-2 dulu). Rantai tambalan

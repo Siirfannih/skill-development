@@ -3,11 +3,8 @@
 Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan mendasar yang seharusnya tertangkap di sesi produksi.
 
 ## 1. Pola 1 Head Agent
-- Sesi yang dibuka user memegang taste, urutan cerita, dan `DECISIONS.md`, lalu men-spawn subagen murah per tugas (rough cut, visual beat, sound design, penonton steril). Maksimal 3 subagen berjalan bersamaan di Mac.
-- Tidak ada rantai Head bertingkat (Head Mac, Head PC, subagen).
-- **Brief pekerja dari `scripts/ops/brief_pekerja.py`**, bukan ditulis bebas: pekerja memuat SKILL.md, buku-editor,
-  NEGATIF, DECISIONS, kunci taste, REF-SPEC, keluhan sebelum tugas; orkestrator menulis TUGAS.md (§4) saja. Proyek
-  warisan tanpa DECISIONS/kunci taste diisi fase 1-2 dari video terakhir yang disetujui (`--isi-warisan`) dulu.
+- Satu Head memilih arah. Bekerja sendiri boleh. Sebelum delegasi, periksa sekali dampak instruksi jika diikuti harfiah, sumber kewajiban, dan hal yang berisiko hilang. Pisahkan usulan dari kata pemilik.
+- Paket per adegan dan revisi terarah mengikuti `references/routes/scenes.md`. Brief umum atau penonton memakai `scripts/ops/brief_pekerja.py`. Gunakan §4 sebagai panduan sesuai kebutuhan.
 - Setelah satu putaran besar, segarkan sesi dengan hanya `DECISIONS.md`, `taste/<slug>/index.html`, `kontrak-wajib.md`, dan berkas kode/audio terakhir.
 - Beban berat (render, Blender, demucs, whisper) dijalankan di server render, bukan di Mac.
 
@@ -52,7 +49,7 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 - "Selesai" diukur bukti: tulis "siap ditinjau" hanya setelah serah selesai lewat `serah_gate.py`.
 
 ## 4. Format brief orkestrator (taste dulu, baru kode)
-Orkestrator menonton, pekerja membangun dan mengukur. Ini isi TUGAS.md untuk `brief_pekerja.py`; urutannya tetap supaya
+Orkestrator menonton, pekerja membangun dan mengukur. Ini isi TUGAS.md untuk `brief_pekerja.py`; urutannya bisa disesuaikan supaya
 pekerja menerima cara pandang, bukan hanya angka dan daftar keluhan. Sebelum menulis, periksa tiga penyebab monoton
 (`buku-editor.md` §0).
 

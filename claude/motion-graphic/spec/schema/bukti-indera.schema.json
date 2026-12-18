@@ -17,10 +17,14 @@
     },
     "skill": {
       "type": "object",
-      "description": "Bukti pekerja memuat skill sebelum tugas: blok dari brief scripts/ops/brief_pekerja.py. commit = sha git repo skill; dimuat wajib memuat SKILL.md, buku-editor.md, NEGATIF.md (plus DECISIONS.md, kunci taste, REF-SPEC, keluhan.json proyek bila ada).",
+      "description": "Bacaan sesuai brief. Tanpa mode memakai format lengkap lama.",
+      "if": {"required":["mode"],"properties":{"mode":{"const":"focused-v1"}}},
+      "then": {"required":["sha256"]},
       "required": ["commit", "dimuat"],
       "properties": {
         "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "mode": {"enum":["full","focused-v1"]},
+        "sha256": {"type":"object","required":["SKILL.md","worker.md","NEGATIF.md"],"additionalProperties":{"type":"string","pattern":"^[a-f0-9]{64}$"}},
         "dimuat": {"type": "array", "minItems": 3, "items": {"type": "string"}}
       }
     },
