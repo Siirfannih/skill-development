@@ -5,6 +5,8 @@ description: "Bikin atau revisi video/motion untuk merek apa pun (Tuntunly, Jadi
 
 # Motion Graphic · mulai dari maksud penonton
 
+Mulai di tahap yang diminta. Bila perlu bantuan kreatif, ambil satu bagian dari `../../curriculum/SKILL.md`. Naskah final langsung ke visual, revisi kecil langsung ke produksi. Lewati pelajaran yang sudah dikuasai.
+
 Skill ini panduan. Pilih teknik yang menjelaskan ide paling baik, termasuk di luar katalog. Tunjukkan alasannya lewat adegan. Arahan dan referensi pemilik, persetujuan, NEGATIF mutlak di `../_bersama/NEGATIF.md` serta QC teknis tetap berlaku. Gaya hanya mengikat proyek yang memilihnya.
 
 ## Alur editor sesuai kebutuhan

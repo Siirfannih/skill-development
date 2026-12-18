@@ -1,0 +1,8 @@
+{
+  "understanding": ["Audience or claim unclear", "Who faces what situation? Demonstrate one benefit and label uncertain claims.", "Audience, payoff and evidence status are clear."],
+  "creative": ["The angle feels generic", "Which opening raises a question the material can answer?", "One angle and its visible proof fit."],
+  "narrative": ["A script is requested or a link is missing", "Which event causes the next line to follow?", "A listener can reconstruct the story."],
+  "visual": ["The words lack a visible action", "Where does the eye land, and what changes there?", "The action reads muted."],
+  "storyboard": ["Panels, timing or continuity needed", "What happens before and after the cue?", "The owner can judge the sequence and its timing."],
+  "production": ["Approved build or targeted revision", "Which version, change and protected behavior apply?", "Scope, approvals and evidence are clear."]
+}

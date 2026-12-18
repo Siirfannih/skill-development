@@ -5,6 +5,8 @@ description: "Menulis konten Irfan dari ide sampai naskah siap take: script reel
 
 # Script workshop (Irfan)
 
+Untuk teknik lintas merek yang belum jelas, pilih satu bagian di `../../curriculum/SKILL.md`. Jika sudah jelas, lewati materi belajar. Segmentasi, 5W1H, Trojan Horse, demo satu hal dan uji hipotesis dapat dipakai lintas proyek. Suara, pengalaman dan penawaran di bawah khusus konteks merek terkait.
+
 Satu skill untuk semua tulisan konten Irfan. File ini alur kerja + aturan mutlak. Rasa dan contoh ada di `guide/` (buka folder urusan yang sedang dikerjakan saja). Naskah video yang sudah final diteruskan ke `motion-graphic`.
 
 Menggantikan `irfan-content-engine`. Pola kesalahan yang dihindari ada di `guide/hindari/`.

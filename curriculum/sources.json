@@ -1,0 +1,129 @@
+{
+  "understanding": [
+    {
+      "path": "claude/script-workshop/guide/audiens/GUIDE.md",
+      "use": "mixed",
+      "section": "5W1H, Trojan horse"
+    },
+    {
+      "path": "claude/script-workshop/guide/riset/GUIDE.md",
+      "use": "mixed",
+      "section": "Membingkai sesuai kekuatan bukti"
+    },
+    {
+      "path": "claude/script-workshop/evals/cases/sw-001-umkm-reels.json",
+      "use": "held_out"
+    },
+    {
+      "path": "claude/script-workshop/guide/produk/FAKTA.md",
+      "use": "brand_only"
+    }
+  ],
+  "creative": [
+    {
+      "path": "claude/motion-graphic/references/routes/ide.md",
+      "use": "reference"
+    },
+    {
+      "path": "claude/script-workshop/guide/hook/GUIDE.md",
+      "use": "mixed"
+    },
+    {
+      "path": "claude/motion-graphic/references/bedah-referensi.md",
+      "use": "reference"
+    },
+    {
+      "path": "claude/motion-graphic/cookbook/03-documentary-story-narrative/M14-contrarian-reframe-and-debate-scripts.md",
+      "use": "reference"
+    },
+    {
+      "path": "claude/motion-graphic/cookbook/03-documentary-story-narrative/M17-tutorial-proof-loop-and-tip-ladders.md",
+      "use": "reference"
+    }
+  ],
+  "narrative": [
+    {
+      "path": "claude/script-workshop/guide/struktur/GUIDE.md",
+      "use": "mixed",
+      "section": "Jembatan antar bagian"
+    },
+    {
+      "path": "claude/script-workshop/guide/suara/GUIDE.md",
+      "use": "brand_only"
+    },
+    {
+      "path": "claude/script-workshop/guide/hindari/GUIDE.md",
+      "use": "mixed"
+    },
+    {
+      "path": "claude/script-workshop/evals/cases/sw-002-referensi-inggris.json",
+      "use": "held_out"
+    }
+  ],
+  "visual": [
+    {
+      "path": "claude/motion-graphic/references/visual-motion.md",
+      "use": "reference",
+      "section": "1–2"
+    },
+    {
+      "path": "claude/motion-graphic/references/buku-editor.md",
+      "use": "reference",
+      "section": "3–6"
+    },
+    {
+      "path": "claude/motion-graphic/references/taste-workflow.md",
+      "use": "reference"
+    },
+    {
+      "path": "claude/motion-graphic/cookbook/03-documentary-story-narrative/18-sentence-role-scene-matching.md",
+      "use": "reference"
+    }
+  ],
+  "storyboard": [
+    {
+      "path": "claude/motion-graphic/references/peta-beat.md",
+      "use": "reference",
+      "section": "1–4"
+    },
+    {
+      "path": "claude/motion-graphic/references/visual-motion.md",
+      "use": "reference",
+      "section": "1–2"
+    },
+    {
+      "path": "claude/motion-graphic/templates/storyboard/beats.json",
+      "use": "reference"
+    },
+    {
+      "path": "claude/motion-graphic/scripts/storyboard/board.py",
+      "use": "tool"
+    },
+    {
+      "path": "claude/motion-graphic/evals/cases/mg-048-storyboard-visual.json",
+      "use": "held_out"
+    },
+    {
+      "path": "claude/motion-graphic/templates/peta_beat.json",
+      "use": "reference"
+    }
+  ],
+  "production": [
+    {
+      "path": "claude/motion-graphic/references/routes/scenes.md",
+      "use": "reference"
+    },
+    {
+      "path": "claude/motion-graphic/references/routes/worker.md",
+      "use": "reference"
+    },
+    {
+      "path": "claude/motion-graphic/scripts/ops/SCENES.md",
+      "use": "reference"
+    },
+    {
+      "path": "claude/motion-graphic/evals/cases/mg-057-revisi-cakupan.json",
+      "use": "held_out"
+    }
+  ]
+}
