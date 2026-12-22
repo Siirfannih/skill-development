@@ -35,7 +35,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/SKILL.md` | Bikin atau revisi video/motion untuk merek apa pun (Tuntunly, Jadisatu, siirfannih, klien) sebagai editor profesional: pilih gaya dari referensi, rough cut, fine cut, sound design, lalu tonton dan dengar hasilnya sebelum |
 | `claude/script-workshop/SKILL.md` | Menulis konten Irfan dari ide sampai naskah siap take: script reels/video, carousel, caption, thread, ideasi, dan hook, untuk Jadisatu maupun akun pribadinya. Pakai setiap kali Irfan minta ide konten, hook, naskah, carou |
 | `claude/skill-steward/SKILL.md` | Use when changing the skill-development repo itself: adding, changing, deleting, cleaning up, translating or auditing a skill, rule, reference, guide lesson, cookbook card, preset entry, AGENTS.md or PETA route, or turni |
-| `claude/vibedesign/SKILL.md` | Mendesain konten statis (carousel Instagram, poster, slide sosial, cover) 100% lewat kode HTML/CSS/SVG lalu export PNG deterministik, dengan urutan baca yang jelas dan karakter yang beraksi. Pakai setiap kali ada permint |
+| `claude/vibedesign/SKILL.md` | Desain statis untuk carousel Instagram, poster dan cover. Pilih foto, tipografi, ilustrasi atau kombinasinya sesuai pesan. Komposisi HTML/CSS/SVG dan ekspor PNG. Untuk revisi desain statis juga. |
 | `claude/working-with-irfan/SKILL.md` | Preferensi komunikasi dan kolaborasi Irfan saat perlu memahami arah, memberi pertimbangan atau menyerahkan hasil. |
 
 ## motion-graphic · pintu produksi
@@ -262,9 +262,15 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | File | Isi / kapan dibuka |
 |---|---|
 | `tools/AFTER-EFFECTS.md` | After Effects bukan jalur bawaan. |
+| `tools/ASSET-RESOLVER.md` | Pakai bila foto membantu pembaca melihat situasi atau bukti. |
+| `tools/CREATIVE-REVIEW.md` | Open this when a draft feels generic, disconnected or visually crowded. |
 | `tools/ELEVENLABS.md` | Kunci API tidak pernah ada di repo ini, di chat, atau di memori. |
 | `tools/QC-RECOVERY.md` | Tentukan dulu apa yang diklaim. |
+| `tools/asset_editor.html` | <!doctype html> <html lang="id"> <head> <meta charset="utf-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsaf |
+| `tools/asset_editor.py` | Turn a static, self-contained carousel into a local photo-slot editor. |
+| `tools/asset_resolver.py` | Local still-image catalogue and replaceable slots for trusted static HTML. |
 | `tools/cookbook.py` | Alat cookbook motion-graphic (Two-Tier Domain Packs): CATALOG/POLA/SFX, resolver kartu, validasi token & skema. |
+| `tools/creative_review.py` | Optional, local, read-only draft comparisons. Project cases require explicit curation. |
 | `tools/doctor.sh` | Periksa alat yang dipakai model untuk melihat, mendengar, dan membangun video. |
 | `tools/engineering-stack.sh` | Pasang tumpukan skill engineering terkurasi (idempoten). |
 | `tools/peta.py` | Tulis PETA.md: peta repo supaya model membuka hanya file yang dibutuhkan. |
