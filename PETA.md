@@ -263,7 +263,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 |---|---|
 | `tools/AFTER-EFFECTS.md` | After Effects bukan jalur bawaan. |
 | `tools/ASSET-RESOLVER.md` | Pakai bila foto membantu pembaca melihat situasi atau bukti. |
-| `tools/CREATIVE-REVIEW.md` | Open this when a draft feels generic, disconnected or visually crowded. |
+| `tools/CREATIVE-REVIEW.md` | Open this when choosing between editorial approaches or when a draft feels generic, disconnected or visually crowded. |
 | `tools/ELEVENLABS.md` | Kunci API tidak pernah ada di repo ini, di chat, atau di memori. |
 | `tools/QC-RECOVERY.md` | Tentukan dulu apa yang diklaim. |
 | `tools/asset_editor.html` | Editor foto lokal untuk carousel, dibuat lewat asset_editor.py. |
