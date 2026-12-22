@@ -266,7 +266,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `tools/CREATIVE-REVIEW.md` | Open this when a draft feels generic, disconnected or visually crowded. |
 | `tools/ELEVENLABS.md` | Kunci API tidak pernah ada di repo ini, di chat, atau di memori. |
 | `tools/QC-RECOVERY.md` | Tentukan dulu apa yang diklaim. |
-| `tools/asset_editor.html` | <!doctype html> <html lang="id"> <head> <meta charset="utf-8"> <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsaf |
+| `tools/asset_editor.html` | Editor foto lokal untuk carousel, dibuat lewat asset_editor.py. |
 | `tools/asset_editor.py` | Turn a static, self-contained carousel into a local photo-slot editor. |
 | `tools/asset_resolver.py` | Local still-image catalogue and replaceable slots for trusted static HTML. |
 | `tools/cookbook.py` | Alat cookbook motion-graphic (Two-Tier Domain Packs): CATALOG/POLA/SFX, resolver kartu, validasi token & skema. |
