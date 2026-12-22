@@ -455,8 +455,17 @@ class SerahGate(unittest.TestCase):
             r = jalan(os.path.join(G, "serah_gate.py"), mp4, "--manifest", mp)
             self.assertEqual(r.returncode, 1, r.stdout)
             self.assertIn("hasil pengukuran audio kosong", r.stdout)
+            # After two failed attempts the owner of the original claim cannot self-clear.
             json.dump({"video": "akhir.mp4", "fps": 24, "render_md5": h,
                        "hasil": {"G1": {"angka": "-14 LUFS"}}}, open(p, "w"))
+            r = jalan(os.path.join(G, "serah_gate.py"), mp4, "--manifest", mp, "--json", mp+".result")
+            self.assertEqual(r.returncode, 1, r.stdout)
+            event = json.load(open(mp+".result"))["recovery"]
+            self.assertEqual(event["state"], "independent")
+            tool = os.path.join(AKAR, "..", "..", "tools", "qc_recovery.py")
+            subprocess.run([PY, tool, "--root", event["root"], "decide", str(event["id"]),
+                            "--decision", "recheck", "--by", "peer", "--basis", "Rerun after measuring audio",
+                            "--evidence", p], check=True, capture_output=True)
             r = jalan(os.path.join(G, "serah_gate.py"), mp4, "--manifest", mp)
             self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("SERAH: DITERIMA", r.stdout)
             json.dump({"video": "akhir.mp4", "fps": 24, "render_md5": "0" * 32}, open(p, "w"))

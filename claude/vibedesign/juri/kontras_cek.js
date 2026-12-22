@@ -19,9 +19,9 @@ const { E, openProject, texts, backgrounds, contrast, threshold, report } = requ
       if (!c) { tidakTerukur.push({ teks: t.text, sebab: t.clipText ? "teks gradien (background-clip:text)" : "warna tidak terbaca" }); return; }
       if (c.median < threshold(t)) gagal.push({ el: t.el, teks: t.text, rasio: c.median, ambang: threshold(t), px: t.fontSize, latar: bgs[i].median });
     });
-    if (gagal.length) ok = false;
+    if (gagal.length || tidakTerukur.length) ok = false;
     out.slide[n] = { diperiksa: items.length, gagal, tidakTerukur };
-    console.log(`slide ${n}: ${gagal.length ? "GAGAL" : "lulus"} · diperiksa ${items.length} · gagal ${gagal.length}${tidakTerukur.length ? ` · tidak terukur ${tidakTerukur.length}` : ""}`);
+    console.log(`slide ${n}: ${gagal.length ? "GAGAL" : tidakTerukur.length ? "belum terukur" : "lulus"} · diperiksa ${items.length} · gagal ${gagal.length}${tidakTerukur.length ? ` · tidak terukur ${tidakTerukur.length}` : ""}`);
     for (const x of gagal) console.log(`   ${x.rasio}:1 < ${x.ambang}:1  "${x.teks}" (${x.px}px, latar rgb(${x.latar}))`);
   }
   await b.close();

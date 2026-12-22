@@ -36,6 +36,13 @@ Pakai:  python3 serah_gate.py render.mp4 [--manifest qc/bukti-indera.json] [--bu
 Keluar: 0 SERAH: DITERIMA · 1 SERAH: DITOLAK · 2 masukan tidak ada / manifest rusak.
 """
 import argparse, glob, json, os, re, sys
+import io
+import sqlite3
+from contextlib import redirect_stdout
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools"))
+from qc_recovery import record, follow
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _bukti_media import gambar, media, cek_audio, cek_sel
@@ -348,32 +355,11 @@ def buat(mp4, manifest, proyek, h):
     print(f"  Tulis catatan tonton di {catatan}, lalu jalankan serah_gate tanpa --buat.")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("mp4")
-    ap.add_argument("--manifest", help="bawaan: <folder mp4>/qc/bukti-indera.json")
-    ap.add_argument("--buat", action="store_true", help="tulis kerangka manifest + templat catatan tonton")
-    ap.add_argument("--proyek", help="folder proyek untuk --buat (bawaan: folder induk mp4)")
-    ap.add_argument("--json", help="tulis hasil serah_gate (termasuk angka ukur terlampir)")
-    a = ap.parse_args()
-    if not os.path.exists(a.mp4):
-        print(f"GAGAL: {a.mp4} tidak ada"); sys.exit(2)
-    manifest = a.manifest or os.path.join(os.path.dirname(os.path.abspath(a.mp4)), "qc", "bukti-indera.json")
-    h = md5(a.mp4)
-    if a.buat:
-        os.makedirs(os.path.dirname(os.path.abspath(manifest)), exist_ok=True)
-        buat(a.mp4, manifest, a.proyek or os.path.dirname(os.path.dirname(os.path.abspath(a.mp4))), h)
-        sys.exit(0)
-    if not os.path.exists(manifest):
-        print(f"SERAH: DITOLAK  manifest {manifest} tidak ada. Buat kerangkanya: serah_gate.py {a.mp4} --buat")
-        sys.exit(1)
-    try:
-        d = json.load(open(manifest, encoding="utf-8"))
-        for k in ("render", "tonton", "dengar", "keluhan"):
-            if k not in d:
-                raise ValueError(f"kunci {k} tidak ada (lihat spec/schema/bukti-indera.schema.json)")
-    except (ValueError, json.JSONDecodeError) as e:
-        print(f"GAGAL: manifest {manifest} rusak: {e}"); sys.exit(2)
+def check(a, manifest, raw, h):
+    d = json.loads(raw)
+    for k in ("render", "tonton", "dengar", "keluhan"):
+        if not isinstance(d.get(k), dict):
+            raise ValueError(f"kunci {k} salah (lihat spec/schema/bukti-indera.schema.json)")
     dasar = os.path.dirname(os.path.abspath(manifest)); t_render = os.path.getmtime(a.mp4)
     tolak, info, peringatan = [], [], []
     print(f"serah_gate {a.mp4}\n  md5 render {h}\n  manifest {manifest}")
@@ -467,19 +453,112 @@ def main():
         print(f"  angka di luar target yang diserahkan sebagai keputusan editor: {', '.join(luar)}")
     for w in peringatan:
         print(f"  PERINGATAN (tidak menolak): {w}")
+    return dict(tolak=tolak, belum_teratasi=belum, peringatan=peringatan, ukur=lampiran, catatan=ci)
+
+
+def assess(a, manifest, raw, h):
+    if not h:
+        return {"tolak": [f"render {a.mp4} tidak ada"]}, 2
+    if raw is None:
+        return {"tolak": [f"manifest {manifest} tidak ada. Buat kerangkanya dengan --buat"]}, 1
+    try:
+        result = check(a, str(manifest), raw, h)
+        if md5(a.mp4) != h or manifest.read_bytes() != raw:
+            result["tolak"].append("berkas berubah selama pemeriksaan")
+        return result, int(bool(result["tolak"]))
+    except (ValueError, TypeError, AttributeError, KeyError, IndexError, OSError, OverflowError) as exc:
+        return {"tolak": [f"manifest atau bukti tidak dapat diperiksa: {exc}"]}, 2
+
+
+def kind_of(reasons):
+    # Triage evidence conflicts. This label is never an inference of intent.
+    conflict = ("bukan md5", "render lain", "berubah selama", "lebih tua dari render",
+                "diganti sesudah", "bukan penonton", "penonton.sesi = pembangun.sesi",
+                "tidak cocok", "dibuat dari md5", "di luar durasi", "bukan gambar",
+                "bukti milik render lain", "gambar gagal didekode")
+    if any(word in reason for word in conflict for reason in reasons):
+        return "integrity"
+    return "missing"
+
+
+def archive(a, manifest, raw, h, result):
+    from _pulih import recover, _eligible
+    root = Path(a.mp4).absolute().parent / "qc" / ".qc-recovery"
+    key = "video:" + Path(a.mp4).name
+    reasons = result["tolak"]
+    reviewers = []
+    try:
+        obj = json.loads(raw or b"{}")
+        for role in ("pembangun", "penonton"):
+            name = obj.get(role, {}).get("sesi")
+            if isinstance(name, str) and name.strip():
+                reviewers.append(name.strip())
+    except (ValueError, AttributeError, TypeError):
+        pass
+    event = record(root, key, kind_of(reasons), list(reasons), raw, h, passed=not reasons,
+                   meta={"reviewers": reviewers, "case_file": str(Path(a.mp4).absolute())})
+    if not event:
+        return
+    if event["state"] == "verify" and _eligible(reasons):
+        attempt = recover(Path(a.mp4), manifest, root, reasons)
+        candidate = attempt["manifest"]
+        if candidate:
+            new = Path(candidate)
+            # A candidate is never a new reviewer attestation.
+            with redirect_stdout(io.StringIO()):
+                retry, rc = assess(a, new, new.read_bytes(), h)
+            attempt.update(recheck=retry, technical_ok=rc == 0)
+        event = follow(root, event, "rebuild", "independent" if candidate else "verify",
+                       recovery=attempt, reasons=reasons)
+        if candidate:
+            print("Kandidat:", candidate, "· cek teknis:", "sesuai" if rc == 0 else "gagal")
+        print(*attempt["actions"])
+    result["recovery"] = dict(event, root=str(root))
+    print(f"Arsip {root} · #{event['id']} · {event['state']} · {event['action']}")
+    if event["state"] in ("independent","owner") and not reasons:
+        result["tolak"].append("Sengketa bukti masih terbuka. Tinjau secara independen sebelum uji ulang.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("mp4")
+    ap.add_argument("--manifest", help="bawaan: <folder mp4>/qc/bukti-indera.json")
+    ap.add_argument("--buat", action="store_true", help="tulis kerangka manifest + templat catatan tonton")
+    ap.add_argument("--proyek", help="folder proyek untuk --buat (bawaan: folder induk mp4)")
+    ap.add_argument("--json", help="tulis hasil serah_gate (termasuk angka ukur terlampir)")
+    a = ap.parse_args()
+    manifest = Path(a.manifest) if a.manifest else Path(a.mp4).absolute().parent / "qc/bukti-indera.json"
+    h = md5(a.mp4) if Path(a.mp4).is_file() else None
+    if a.buat:
+        if not h:
+            ap.error("render tidak ada")
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        buat(a.mp4, str(manifest), a.proyek or str(Path(a.mp4).absolute().parent.parent), h)
+        return
+    if a.json and Path(a.json).resolve() in (Path(a.mp4).resolve(), manifest.resolve()):
+        ap.error("tujuan laporan menimpa sumber")
+    try:
+        raw = manifest.read_bytes() if manifest.is_file() else None
+        result, rc = assess(a, manifest, raw, h)
+    except OSError as exc:
+        raw = None
+        result, rc = {"tolak": [f"manifest tidak dapat dibaca: {exc}"]}, 2
+    try:
+        archive(a, manifest, raw, h, result)
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        result["tolak"].append(f"Arsip pemulihan belum tersimpan: {exc}")
+        rc = 2
+    result.update(mp4=a.mp4, md5=h, diterima=not result["tolak"], cakupan="bukti_teknis",
+                  review_independen="tidak_diverifikasi", persetujuan_pemilik="tidak_diverifikasi")
     if a.json:
-        json.dump({"mp4": a.mp4, "md5": h, "diterima": not tolak, "cakupan": "bukti_teknis",
-                   "review_independen": "tidak_diverifikasi", "persetujuan_pemilik": "tidak_diverifikasi", "tolak": tolak, "belum_teratasi": belum,
-                   "peringatan": peringatan,
-                   "ukur": lampiran, "catatan": ci}, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    if tolak:
+        Path(a.json).write_text(json.dumps(result, ensure_ascii=False, indent=1))
+    if result["tolak"]:
         print("Alasan ditolak:")
-        for x in tolak:
+        for x in result["tolak"]:
             print(f"  - {x}")
         print("SERAH: DITOLAK")
-        sys.exit(1)
+        sys.exit(rc or 1)
     print("SERAH: DITERIMA (bukti teknis saja). Review independen dan izin pemilik tidak diverifikasi.")
-    sys.exit(0)
 
 
 if __name__ == "__main__":

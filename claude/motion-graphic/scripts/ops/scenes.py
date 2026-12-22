@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from hashlib import sha256
 from pathlib import Path
@@ -13,7 +14,12 @@ from tempfile import TemporaryDirectory
 from cek_handoff import digest, packet, require
 
 MG = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(MG.parents[1] / 'tools'))
+from qc_recovery import machine
+from qc_journal import latest
+
 STORE = Path('manifests')
+JOURNAL = Path('qc/.qc-recovery')
 PENDING = 'export default function Pending(): never { throw Error("Pending scene") }'
 
 
@@ -166,7 +172,106 @@ def candidate(a):
     print('Candidate', folder, digest(m))
 
 
+def decode_video(path):
+    """Check for a timed video stream and decode one frame. This is not editorial review."""
+    args = ['ffprobe', '-v', 'error', '-protocol_whitelist', 'file', '-select_streams', 'V:0', '-show_entries',
+            'stream=duration', '-of', 'json', str(path)]
+    result = subprocess.run(args, check=True, capture_output=True, timeout=20)
+    streams = json.loads(result.stdout)['streams']
+    if not streams or float(streams[0].get('duration', 0)) <= 0:
+        return False
+    result = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-threads', '1',
+                             '-filter_threads', '1', '-protocol_whitelist', 'file', '-i', str(path), '-map', '0:V:0',
+                             '-frames:v', '1', '-vf', 'scale=1:1', '-pix_fmt', 'rgb24',
+                             '-threads', '1', '-f', 'rawvideo', '-'],
+                            check=True, capture_output=True, timeout=20)
+    return len(result.stdout) == 3
+
+
+def review(a, expected):
+    """Return proof and decision. A disputed or incomplete review leaves the candidate intact."""
+    final = a.action == 'publish'
+    key = 'scene:' + a.version + ':' + ('final' if final else a.scene)
+    field = 'render' if final else 'clip'
+    raw = b''
+    artifact = digest(expected)
+
+    def reject(kind, reason):
+        result = machine(JOURNAL, key, kind, [reason], raw, artifact, passed=False)
+        state = result['state']
+        print('QC', key, state, result['id'])
+        if not final and kind == 'production' and state == 'repair':
+            return proof, False
+        raise ValueError(f'{key} {state}: {reason}')
+
+    try:
+        if not a.input or not Path(a.input).is_file():
+            return reject('missing', 'missing review')
+        raw = Path(a.input).read_bytes()
+        proof = json.loads(raw)
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return reject('missing', 'review unavailable or invalid JSON')
+    if not isinstance(proof, dict) or not isinstance(proof.get('file'), str) or not proof['file']:
+        return reject('missing', 'missing media path')
+    path = Path(proof['file']).absolute()
+    try:
+        if not path.is_file():
+            return reject('missing', 'media unavailable')
+        artifact = checksum(path)
+    except OSError:
+        return reject('missing', 'media unreadable')
+    for name, value in {**expected, field:artifact}.items():
+        if not proof.get(name):
+            return reject('missing', 'missing '+name)
+        if proof[name] != value:
+            return reject('integrity', 'mismatch in '+name)
+    try:
+        decoded = decode_video(path)
+    except (OSError, subprocess.TimeoutExpired):
+        return reject('missing', 'decoder unavailable or timed out')
+    except (subprocess.CalledProcessError, KeyError, ValueError):
+        decoded = False
+    if not decoded:
+        return reject('integrity', 'cannot verify timed video and decode sample')
+    if type(proof.get('passed')) is not bool:
+        return reject('missing', 'passed must be a boolean')
+    def text(field):
+        value = proof.get(field)
+        return value.strip() if isinstance(value, str) else ''
+    if proof['passed'] is False:
+        if proof.get('kind') == 'production' and text('impact') and text('observed') and text('basis'):
+            return reject('production', text('observed')+' / '+text('basis')+' / '+text('impact'))
+        return reject('dispute', text('observed') or 'unsubstantiated rejection')
+    if not text('observed'):
+        return reject('missing', 'missing observation')
+    prior = latest(JOURNAL, key)
+    if prior and prior['state'] == 'repair' and prior['artifact'] == artifact:
+        return reject('dispute', 'unchanged media after requested repair')
+    result = machine(JOURNAL, key, 'production', [], raw, artifact, passed=True)
+    if result is not None:
+        require(result['state'] in ('closed', 'recovered'), key+' unresolved: '+result['state'])
+    return proof, True
+
+
 def execute(a):
+    # A failed precondition before review (stale source, missing acceptance)
+    # must not consume the ticket or replace a previous approval.
+    if a.action not in ('checkpoint','publish'):
+        return _execute(a)
+    key = 'scene:' + a.version + ':' + ('final' if a.action == 'publish' else str(a.scene))
+    prior = latest(JOURNAL, key)
+    try:
+        return _execute(a)
+    except (ValueError, KeyError, OSError, TypeError, AttributeError) as exc:
+        if latest(JOURNAL, key) == prior and a.input and Path(a.input).is_file():
+            raw = Path(a.input).read_bytes()
+            kind = 'missing' if isinstance(exc, FileNotFoundError) or str(exc) in (
+                'pending scenes', 'previous checkpoint required') else 'integrity'
+            machine(JOURNAL, key, kind, [str(exc)], raw, sha256(raw).hexdigest(), passed=False)
+        raise
+
+
+def _execute(a):
     if a.action == 'create':
         return candidate(a)
     folder = version(a.version)
@@ -219,9 +324,8 @@ def execute(a):
             expected_files['scenes/'+pending+'.tsx'] = read(accepted)
     require(inventory(src)==expected_files,'outside assigned change')
     if a.action=='publish':
-        require(not todo and a.input, 'pending scenes or missing final QC')
-        qc = read(a.input)
-        require(qc['passed'] is True and qc['src']==digest(inventory(src)) and qc['render']==checksum(Path(qc['file'])), 'final QC')
+        require(not todo, 'pending scenes')
+        qc, _ = review(a, {'src': digest(inventory(src))})
         write(folder/'seal.json',dict(src=inventory(src),assets=run['assets'],manifest=checksum(folder/'manifest.json'),qc=qc))
         return switch(a.version)
     if a.action=='status':
@@ -265,12 +369,11 @@ def execute(a):
         write(folder/(key+'.accepted'),sha256(data).hexdigest())
         scene.write_bytes(data)
         return
-    proof = read(a.input)
-    expected = record['inventory']
+    expected = record['inventory'].copy()
     expected['scenes/'+scene.name] = read(folder/(key+'.accepted'))
-    require(expected==inventory(src) and proof['code']==checksum(scene) and proof['packet']==record['hash'], 'stale result')
-    require(proof['clip']==checksum(Path(proof['file'])) and proof['observed'].strip(), 'clip evidence')
-    if proof['passed'] is True:
+    require(expected == inventory(src), 'stale result')
+    proof, passed = review(a, {'code': checksum(scene), 'packet': record['hash']})
+    if passed:
         write(folder/(key+'.done'),proof)
     else:
         # Preserve the failed attempt. Invalidate the ticket before any resubmission.
@@ -285,6 +388,7 @@ def execute(a):
             scene.write_text(PENDING)
         sent.rename(history/sent.name)
         (folder/(key+'.accepted')).rename(history/(key+'.accepted'))
+        raise ValueError('production repair required: '+key)
 
 
 def switch(name):

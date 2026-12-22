@@ -44,7 +44,18 @@ Dispatch emits a packet once. The caller delivers it. If a requirement changes, 
 
 ## Checkpoint and promotion
 
-Use SHA-256 of actual files. Checkpoint JSON includes `packet` (review hash), `code` (assigned TSX hash), `file` (clip path), `clip` (clip hash), `observed` (concrete result), and boolean `passed`. A failed checkpoint archives the attempt and reopens that scene. Keep evidence paths immutable. Status prints pending scenes and the source digest. Final QC JSON contains `src` (that digest), `file` (final path), `render` (final hash), and `passed` from actual delivery review. These are attestations from the Head, not automatic visual judgments. Publish only selects the local snapshot. Nothing is uploaded.
+Use SHA-256 of actual files. Checkpoint JSON includes `packet` (review hash), `code` (assigned TSX hash), `file` (clip path), `clip` (clip hash), `observed` (concrete result), and boolean `passed`. Status prints pending scenes and the source digest. Final QC JSON contains `src` (that digest), `file` (final path), `render` (final hash), `observed` and boolean `passed` from actual delivery review. Use a timed video stream readable by ffprobe and ffmpeg. Decoding one frame checks media, not the editorial decision. Keep evidence paths immutable. Publish only selects a local snapshot, without upload or owner approval.
+
+A confirmed production defect needs `passed: false`, `kind: "production"`, `basis` (actual source of the goal), `observed` and `impact` (what the audience cannot do). For example, an overlay hides the table during a lesson, preventing students from reading the values. This archives the failed checkpoint and reopens only that scene. Preview and approve a fresh dispatch. If the complete cut needs new source edits, retire the unpublished candidate and prepare a fresh one. The active version stays intact.
+
+A disputed finding or a metric alone leaves the scene and ticket intact. Never change a working shot just to meet a proxy. Missing evidence calls for completing the review. Conflicting hashes or invalid media require independent verification. The local journal under `qc/.qc-recovery` retains submitted reviews. Use the event ID shown by the queue and inspect the actual material before issuing a decision. Example from the project directory with QC pointing to the repo's tools/qc_recovery.py:
+
+```sh
+python3 "$QC" queue
+python3 "$QC" decide "$ID" --by "$REVIEWER" --decision recheck --basis "The price is readable on the intended screen" --evidence clip.mp4
+```
+
+Run checkpoint or publish again with a fresh observation. Flipping a failed decision to true cannot resolve an open dispute. Escalate only real preference conflicts or permission questions to the owner.
 
 ```sh
 python3 "$FLOW" checkpoint v1 --scene Scene_01 --input checkpoint.json

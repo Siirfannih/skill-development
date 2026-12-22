@@ -16,5 +16,7 @@ Cari satu bagian di `guide/` untuk riset, suara, audiens, hook, struktur atau po
 ## 3. Keputusan
 Tanyakan hanya pilihan penting yang tidak tersedia dari sumber. Bila pemilik memberi koreksi, pertahankan maksud dan batasnya.
 
+Saat laporan editorial ditolak, gunakan `../../tools/QC-RECOVERY.md` untuk menyimpan temuan dan menguji sanggahan sebelum menulis ulang.
+
 ## 4. Sebelum mengirim
 Baca sebagai penerima. Pastikan janji pembuka terjawab, peralihan masuk akal dan salinan sesuai brief. Untuk VO, coba ucapkan dan periksa durasi. Untuk seri, periksa kesinambungan. Lihat `PENDALAMAN.md` §4 bila perlu. Kirim naskah, sertakan sumber dan ketidakpastian yang berpengaruh.

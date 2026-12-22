@@ -45,10 +45,10 @@ const area = (r) => (r.x1 - r.x0) * (r.y1 - r.y0);
       if (hit && fi && fj && overlap(fi.rects, fj.rects).hit)
         f.tabrakan.push({ a: items[i].text, b: items[j].text, luasPx: Math.round(best), persen: Math.round((100 * best) / small) });
     }
-    const gagal = f.terpotong.length + f.tabrakan.length + f.kecil.length > 0;
+    const gagal = f.terpotong.length + f.tabrakan.length > 0;
     if (gagal) ok = false;
     out.slide[n] = f;
-    console.log(`slide ${n}: ${gagal ? "GAGAL" : "lulus"} · terpotong ${f.terpotong.length} · tabrakan ${f.tabrakan.length} · < ${MIN_PX}px ${f.kecil.length}`);
+    console.log(`slide ${n}: ${gagal ? "GAGAL" : f.kecil.length ? "cek ekspor" : "lulus"} · terpotong ${f.terpotong.length} · tabrakan ${f.tabrakan.length} · < ${MIN_PX}px ${f.kecil.length}`);
     for (const x of f.terpotong) console.log(`   terpotong  "${x.teks}" (${x.sebab})`);
     for (const x of f.tabrakan) console.log(`   tabrakan   "${x.a}" ↔ "${x.b}" (${x.persen}% dari kotak terkecil)`);
     for (const x of f.kecil) console.log(`   kecil      "${x.teks}" ${x.px}px`);

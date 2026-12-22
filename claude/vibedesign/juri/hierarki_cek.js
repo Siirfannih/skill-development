@@ -8,8 +8,8 @@
 // bukan bobot. Di pola ini CATATAN bila urutan ke-n tidak berada di bawah urutan ke-(n−1), atau bila urutan
 // terakhir (punchline) bukan yang paling menonjol.
 // Pakai: node juri/hierarki_cek.js --proyek projects/<p> [--ketat]
-const fs = require("fs"), path = require("path");
-const { E, openProject, texts, backgrounds, contrast } = require("./lib");
+const path = require("path");
+const { E, openProject, texts, backgrounds, contrast, saveReport } = require("./lib");
 const TOLERANSI = 1.1;
 
 // kelompokkan ukuran huruf: ukuran yang selisihnya ≤ 15 % dianggap satu level
@@ -68,8 +68,12 @@ function levels(sizes) {
   }
   await b.close();
   const dir = path.join(a.proyek, "qc");
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "hierarki_cek.json"), JSON.stringify({ juri: "hierarki_cek", informasi: true, temuan, ...out }, null, 2));
+  if (!saveReport(a.proyek, "hierarki_cek", { informasi: true, temuan, ...out })) return;
+  if (errors?.length) {
+    console.error("BELUM TERUKUR · periksa kesalahan halaman");
+    process.exitCode = 2;
+    return;
+  }
   console.log(`${temuan ? "CATATAN" : "tanpa catatan"} · hierarki_cek · ${temuan} temuan (informasi) · laporan: ${path.relative(process.cwd(), path.join(dir, "hierarki_cek.json"))}`);
   process.exitCode = ketat && temuan ? 1 : 0;
 })();

@@ -31,4 +31,6 @@ Mulai dari hasil yang diminta. Kerjakan langsung saat arahnya jelas.
 
 Periksa hasil akhir terhadap permintaan dan bahan asli. Untuk tutorial, coba ikuti tindakannya dari layar. Untuk desain, baca ekspor di ukuran penggunaan. Jika alat lulus tetapi pesan gagal, perbaiki hasilnya. Bedakan pengukuran teknis, peninjauan aktual dan persetujuan pemilik. Laporkan keterbatasan secara spesifik. Serah video tetap melalui `serah_gate.py` dan tinjauan independen.
 
+Bila QC menolak, cek dampaknya terhadap tujuan. Jika hanya indikator, pertahankan kandidat dan uji sanggahan. Untuk pemulihan lihat `tools/QC-RECOVERY.md`.
+
 Catat koreksi di `projects/<proyek>/DECISIONS.md`. Untuk alat yang diperlukan lihat `~/.config/skill-development/alat.md`. Pakai versi proyek yang dituju, abaikan `archive/`. Saat mengubah skill, cek main terbaru, jaga perubahan pihak lain, gunakan skill-steward, dan integrasikan sesudah diuji.

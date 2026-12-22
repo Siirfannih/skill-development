@@ -27,3 +27,6 @@ Asset/audio/**/*.wav
 Asset/audio/**/*.m4a
 Asset/audio/**/*.flac
 Asset/audio/**/*.ogg
+
+# Local report snapshots and bounded recovery attempts
+.qc-recovery/

@@ -176,6 +176,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gerbang/_bukti_media.py` | Check decodability and sample consistency. Never infer editorial review. |
 | `claude/motion-graphic/scripts/gerbang/_indera_umum.py` | Bantuan bersama alat ukur indera paket I2 (frame_statis, kedip, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py). |
 | `claude/motion-graphic/scripts/gerbang/_proyek.py` | Bantuan bersama serah_gate.py dan scripts/ops/brief_pekerja.py: syarat proyek (DECISIONS + kunci taste) dan blok skill. |
+| `claude/motion-graphic/scripts/gerbang/_pulih.py` | Regenerate only missing viewing sheets in a private staging area. |
 | `claude/motion-graphic/scripts/gerbang/frame_statis.py` | Alat ukur frame diam: bingkai sama lebih dari N dtk, dan jeda mati (kamera beku sebentar di tengah gerak), tanpa alasan di peta beat. |
 | `claude/motion-graphic/scripts/gerbang/g01_g10_audio.py` | g01_g10_audio.py: meteran audio G1-G10 untuk editor (seperti loudness meter). Membaca MP4 final (+ stem WAV + events.json). |
 | `claude/motion-graphic/scripts/gerbang/g11_lapisan_duplikat.py` | PINDAH: G11 lapisan duplikat sekarang lint adaptor HyperFrames: adaptor/hyperframes/lint/g11_lapisan_duplikat.py. |
@@ -262,10 +263,13 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 |---|---|
 | `tools/AFTER-EFFECTS.md` | After Effects bukan jalur bawaan. |
 | `tools/ELEVENLABS.md` | Kunci API tidak pernah ada di repo ini, di chat, atau di memori. |
+| `tools/QC-RECOVERY.md` | Tentukan dulu apa yang diklaim. |
 | `tools/cookbook.py` | Alat cookbook motion-graphic (Two-Tier Domain Packs): CATALOG/POLA/SFX, resolver kartu, validasi token & skema. |
 | `tools/doctor.sh` | Periksa alat yang dipakai model untuk melihat, mendengar, dan membangun video. |
 | `tools/engineering-stack.sh` | Pasang tumpukan skill engineering terkurasi (idempoten). |
 | `tools/peta.py` | Tulis PETA.md: peta repo supaya model membuka hanya file yang dibutuhkan. |
+| `tools/qc_journal.py` | Append-only local recovery events and optional exact report copies (SQLite). |
+| `tools/qc_recovery.py` | Local review queue. No scores, release permissions or external calls. |
 | `tools/sumber_cek.py` | Tolak tanda sumber dan cerita kegagalan di file instruksi (`claude/skill-steward/references/writing.md` §3, SKILL.md §5). |
 | `tools/sync.sh` | Pasang skill aktif dari repo ke akun Claude Code sebagai SYMLINK, supaya selalu ikut `git pull` |
 | `tools/sync_lantai.py` | Cek MIGRASI-LANTAI.md terhadap LANTAI.md. |

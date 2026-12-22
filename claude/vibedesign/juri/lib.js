@@ -193,12 +193,43 @@ function contrast(it, bg) {
 const isLarge = (it) => it.fontSize >= 24 || (it.fontSize >= 18.5 && it.weight >= 700);
 const threshold = (it) => (isLarge(it) ? 3 : 4.5);
 
-function report(proyek, name, data, ok) {
-  const dir = path.join(proyek, "qc");
+// Kirim snapshot yang sama ke arsip dan laporan terbaru. Jangan membaca ulang
+// nama laporan bersama karena pekerja lain bisa menulis pada saat yang sama.
+function saveReport(proyek, name, data) {
+  const dir = path.resolve(proyek, "qc");
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, `${name}.json`), JSON.stringify({ juri: name, lulus: ok, ...data }, null, 2));
-  console.log(`${ok ? "LULUS" : "GAGAL"} · ${name} · laporan: ${path.relative(process.cwd(), path.join(dir, name + ".json"))}`);
+  const file = path.join(dir, name + ".json");
+  const bytes = JSON.stringify({ ...data, juri: name }, null, 2);
+  const recovery = require("child_process").spawnSync("python3", [
+    path.resolve(__dirname, "../../../tools/qc_recovery.py"),
+    "--root", path.join(dir, ".qc-recovery"), "design", name, "-"
+  ], { input: bytes, encoding: "utf8" });
+  const tmp = path.join(dir, "." + name + "." + require("crypto").randomUUID() + ".json");
+  fs.writeFileSync(tmp, bytes, { flag: "wx", mode: 0o600 });
+  if (recovery.stdout) process.stdout.write(recovery.stdout);
+  if (recovery.stderr) process.stderr.write(recovery.stderr);
+  if (recovery.status !== 0) {
+    console.error("Arsip QC belum tersimpan. Laporan sebelumnya tetap utuh. Salinan baru:", tmp,
+                  recovery.error?.message || "");
+    process.exitCode = 2;
+    return false;
+  }
+  fs.renameSync(tmp, file);
+  return true;
+}
+
+function report(proyek, name, data, ok) {
+  const incomplete = Boolean(data.errorsHalaman?.length) ||
+    Object.values(data.slide || {}).some(x => x.tidakTerukur?.length);
+  const signal = name === "teks_cek" && Object.values(data.slide || {}).some(x => x.kecil?.length);
+  if (!saveReport(proyek, name, { ...data, lulus: incomplete ? null : ok })) return;
+  if (incomplete) {
+    console.error("BELUM TERUKUR · periksa bukti yang belum tersedia", name);
+    process.exitCode = 2;
+    return;
+  }
+  console.log(`${ok ? (signal ? "CATATAN" : "LULUS") : "GAGAL"} · ${name} · laporan: ${path.relative(process.cwd(), path.join(proyek, "qc", name + ".json"))}`);
   process.exitCode = ok ? 0 : 1;
 }
 
-module.exports = { E, openProject, texts, backgrounds, contrast, threshold, isLarge, report };
+module.exports = { E, openProject, texts, backgrounds, contrast, threshold, isLarge, report, saveReport };

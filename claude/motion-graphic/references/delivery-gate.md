@@ -4,6 +4,8 @@ Langkah 6. Laporan dikirim **bersama** video, tiap baris dengan bukti (angka met
 
 **Batas pemeriksaan.** Status DITERIMA hanya menyatakan bukti teknis memenuhi pemeriksaan. Sebutkan terpisah apa yang benar-benar ditinjau, oleh siapa, dan apakah pemilik sudah menyetujui. Nama sesi berbeda tidak membuktikan independensi. Gate mendekode gambar, mencocokkan sampel awal lembar dengan render dan memeriksa dua waktu berbeda dalam durasi. Nilai isi catatan lewat adegan yang dirujuk, tanpa kuota kata.
 
+Saat ada penolakan, periksa tindakan dan lokasi arsip yang dicetak. Lihat `../../../tools/QC-RECOVERY.md`. Lembar yang dibuat ulang perlu ditinjau. Klaim tertahan tidak otomatis berarti karya harus diubah.
+
 ## 0. Preview dulu, render penuh terakhir
 1. **Still per beat**: satu still di frame terpenting tiap beat (Remotion `npx remotion still`; HyperFrames snapshot). Visual dinilai dari sini, juga di skala layar HP.
 2. **Audio saja**: render mix WAV; dengarkan.

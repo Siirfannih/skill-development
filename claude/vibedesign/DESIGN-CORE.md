@@ -27,6 +27,8 @@ Untuk proyek berseri yang perlu catatan dan contoh perintah tambahan, lihat `PRO
 
 Untuk ekspor final, cek teks, kontras, aset, dan tepi potongan pada gambar sebenarnya (`juri/README.md`, `LANTAI.md`). Baca ulang tanpa judul internal atau penjelasan pembuat. Periksa detail ilustrasi dengan zoom bila perlu. Sandingkan halaman jika berurutan. Catat cacat yang memengaruhi pemakaian dan periksa ulang setelah diperbaiki. Jika alat tidak tersedia, laporkan apa yang benar-benar diperiksa dan apa yang belum. Untuk ide atau kritik, jawab pada tahap itu.
 
+Bila juri menandai masalah, periksa ekspor dan dampaknya bagi pembaca sebelum mengubah desain. Lihat `../../tools/QC-RECOVERY.md` untuk membuka arsip atau menyanggah putusan.
+
 ## 4. Batas mutlak
 - Mengaku ekspor siap pakai sebelum melihat hasilnya.
 - Memakai maskot, logo, atau karakter milik pihak lain, termasuk "versi mirip" (KRK-02).
