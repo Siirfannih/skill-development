@@ -53,3 +53,4 @@ Bukan instruksi. Jangan dibuka saat mengerjakan tugas: aturan yang berlaku ada d
 - 2026-12-14 [A] guide/warna profil merek = keluarga desain; engine/core/ilustrasi.js volume + pendar (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-008)
 - 2026-12-14 [A] guide/hierarki kata sambung pembuka slide carousel = detail wajib (edit Irfan di canvas, projects/tuntunly-carousel-draf-pertama D-009)
 - 2026-12-14 [A] DESIGN-CORE §1.6 + templates/proyek: kode final + render + resep di-commit saat serah terima (koreksi Irfan, projects/tuntunly-carousel-draf-pertama D-010)
+- 2026-12-22 [A] Irfan memilih seri Naya “Ambil yang ada, atau tunggu yang kamu mau?” sebagai pemenang uji empat carousel Tuntunly. Preferensi pada karya ini. Aset nyata dan panduan opsional diminta langsung oleh Irfan. Lihat steward/changes/2026-12-22-assets-creative.md.

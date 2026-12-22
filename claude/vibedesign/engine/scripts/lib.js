@@ -1,6 +1,7 @@
 // Pustaka bersama engine + juri: argumen, rakit index.html, buka browser, tunggu halaman siap.
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 
 const ENGINE = path.resolve(__dirname, "..");
 
@@ -39,13 +40,18 @@ function slideNums(proyek) {
 // absolut file:// bila outFile di tempat lain (preview paralel di /tmp).
 function build(proyek, nums, outFile) {
   const outDir = path.dirname(path.resolve(outFile));
-  const ref = (abs) => (outDir === proyek ? path.relative(outDir, abs).split(path.sep).join("/") : "file://" + abs);
+  const portable = outDir === path.resolve(proyek);
+  const ref = (abs) => portable
+    ? path.relative(outDir, abs).split(path.sep).map(encodeURIComponent).join("/")
+    : pathToFileURL(abs).href;
+  const base = portable ? "" : `<base href="${pathToFileURL(path.resolve(proyek) + path.sep).href}">`;
   const parts = nums.map((n) => fs.readFileSync(path.join(proyek, "slides", `slide-${String(n).padStart(2, "0")}.html`), "utf8"));
   const theme = path.join(proyek, "assets", "theme.css");
   const html = `<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
+${base}
 <title>${path.basename(proyek)}</title>
 <link rel="stylesheet" href="${ref(path.join(ENGINE, "core", "frame.css"))}">
 <link rel="stylesheet" href="${ref(path.join(ENGINE, "core", "components.css"))}">
@@ -82,13 +88,16 @@ async function browser() {
 async function openPage(b, file, scale = 1) {
   const page = await b.newPage({ viewport: { width: 1200, height: 1500 }, deviceScaleFactor: scale });
   const errors = [];
-  page.on("requestfailed", (r) => errors.push("FAILED " + r.url()));
+  page.on("requestfailed", (r) => errors.push("FAILED " + (/^data:/i.test(r.url()) ? "[data URI]" : r.url())));
   page.on("pageerror", (e) => errors.push("JS " + e.message));
-  await page.goto("file://" + path.resolve(file), { waitUntil: "load" });
+  await page.goto(pathToFileURL(path.resolve(file)).href, { waitUntil: "load" });
   await page.waitForSelector('body[data-ready="1"]', { timeout: 20000 });
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))));
+    await Promise.all([...document.images].map((i) => {
+      i.loading = "eager";
+      return i.complete ? null : new Promise((r) => (i.onload = i.onerror = r));
+    }));
   });
   return { page, errors };
 }

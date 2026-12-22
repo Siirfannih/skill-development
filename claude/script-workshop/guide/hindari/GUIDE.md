@@ -1,4 +1,6 @@
-# Kesalahan berulang (cek sebelum kirim)
+# Kesalahan berulang
+
+Arsip kasus dari tugas tertentu. Ambil yang sesuai saja. Pertahankan keputusan yang bekerja untuk pembaca, termasuk bila contoh terdahulu memakai cara lain.
 
 
 
@@ -8,7 +10,7 @@
 | E2 | Tidak riset sama sekali; hanya mengandalkan cerita Irfan | "Kayaknya kamu dari tadi nggak ada nyari riset sama sekali" | Langkah 1 alur; link per klaim |
 | E3 | Menutup draft dengan memuji diri ("udah dapet banget ngga sih?", "Kenapa skrip ini lebih masuk akal?") | — | Evaluasi diri §4 SKILL.md, tanpa pujian |
 | E4 | Menunggu Irfan menunjuk kekurangan | "coba kamu evaluasi sendiri … gimana cara kamu memperbaikinya?" | Aturan mutlak 4 |
-| E5 | Lupa aturan di tengah sesi | "Kamu lupa sama aturannya?" | Baca ulang file ini + §4 sebelum setiap draft, bukan hanya draft pertama |
+| E5 | Lupa aturan di tengah sesi | "Kamu lupa sama aturannya?" | Bila ada keputusan yang terlupakan, kembali ke koreksi pemilik yang relevan |
 | E6 | Hook topik populer (UMKM tutup tahun pertama) | "kerasa AI slop karena banyak orang yang ngomongin ini" | `../hook/` cek "sudah sering dengar?" |
 | E7 | Hook hanya ke pemilik bisnis | "enggak masuk ke audiens … non-followers dan followers" | `../audiens/` |
 | E8 | Perpindahan bagian putus/tiba-tiba, atau pernyataan yang menggantung tanpa diselesaikan bagian berikut ("Halaman kosong ga bisa direvisi." lalu slide berikut pindah topik) | "rasanya kayak putus atau tiba-tiba"; "slide selanjutnya perlu menyelesaikan maksud dari halaman yang menggantung ini" | `../struktur/` jembatan: tiap pernyataan yang membuka masalah dijawab tuntas di bagian berikut |

@@ -13,6 +13,8 @@ Jangan mengarang pengalaman, angka, fitur, penawaran atau persetujuan. Gunakan s
 ## 2. Pilih bantuan jika perlu
 Cari satu bagian di `guide/` untuk riset, suara, audiens, hook, struktur atau pola yang ingin dihindari. Untuk kampanye dengan funnel atau pilihan banyak ide, lihat alur dan contoh di `PENDALAMAN.md` §2. Untuk kebuntuan lintas merek ada `../../curriculum/SKILL.md`.
 
+Setelah ada draf, bila terasa generik atau cerita terputus, coba `python3 tools/creative_review.py find "narasi putus"` dari root repo. Bandingkan dampaknya. Abaikan saran yang melemahkan karya. Lihat `../../tools/CREATIVE-REVIEW.md` hanya bila perlu.
+
 ## 3. Keputusan
 Tanyakan hanya pilihan penting yang tidak tersedia dari sumber. Bila pemilik memberi koreksi, pertahankan maksud dan batasnya.
 

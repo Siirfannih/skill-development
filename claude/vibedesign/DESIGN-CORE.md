@@ -12,11 +12,13 @@ Buka hasil ekspor pada ukuran pemakaian. Apa yang terbaca dulu? Dapatkah penonto
 
 Untuk proyek berseri yang perlu catatan dan contoh perintah tambahan, lihat `PRODUKSI-SERI.md`.
 
+Bila gambar hanya mengulang judul, coba tunjukkan hal yang mengubah keputusan pembaca. Pilih medium yang paling jelas. Untuk foto, cari di koleksi proyek atau gunakan unggahan. Cek hasil potongan, konteks dan izin. Lihat `../../tools/ASSET-RESOLVER.md` bila perlu.
+
 ## 2. Pertimbangan yang paling sering menentukan (P; isi lengkap di `guide/`)
 - **Satu fokus per slide**, urutan baca render = urutan BRIEF (HRK-01, HRK-02).
 - **Maksimal 2 keluarga huruf**, masing-masing punya peran tertulis di RESEP; serif tidak diselipkan di antara sans tebal tanpa peran (TIP-01).
-- **Elemen sekunder** (thumbnail, chip, teks blur, stiker) mengisi ruang kosong di tepi dan tidak bersaing dengan teks utama (KMP-01). Blok yang dibaca berurutan berjarak rapat dan seragam (KMP-02).
-- **Ruang kosong punya tugas**: pita kosong tanpa tugas tertulis tidak lebih lebar dari 2× jarak antar-kelompok; margin atas konten seragam (KMP-04).
+- **Elemen sekunder** berguna bila memberi konteks tanpa bersaing dengan pesan. Coba hilangkan label atau panel yang hanya mengulangnya (KMP-01, KMP-02).
+- **Ruang kosong** dapat mengatur tempo dan arah baca. Pertahankan bila membuat objek atau jeda lebih terasa (KMP-04).
 - **Teks lurus** kecuali lengkungnya mengikuti objek yang memberi alasan (TIP-03).
 - **Pesan diperas sampai akar**; visual membuktikan akar itu (PSN-01). Tidak menambah copy di luar BRIEF, apalagi yang membocorkan punchline (PSN-02).
 - **Karakter hanya bila berfungsi**: muncul di slide yang butuh, dengan kata kerja yang terbaca; pose yang terbaca aneh diganti (KRK-01). Bila ada, ia berbagi panggung dengan teks utama (besar, terpotong tepi, terhubung ke kata kunci), tidak dikecilkan ke pojok (KRK-03, KMP-05).
@@ -31,6 +33,6 @@ Bila juri menandai masalah, periksa ekspor dan dampaknya bagi pembaca sebelum me
 
 ## 4. Batas mutlak
 - Mengaku ekspor siap pakai sebelum melihat hasilnya.
-- Memakai maskot, logo, atau karakter milik pihak lain, termasuk "versi mirip" (KRK-02).
+- Meniru maskot atau logo pihak lain, atau menggunakan aset di luar izinnya (KRK-02).
 - Font emoji berwarna di render headless (tidak ter-render); ikon emoji digambar sebagai SVG.
 - Menulis ulang slide dari nol saat aku hanya merevisi sebagian.

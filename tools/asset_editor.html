@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsafe-inline'; frame-src 'self'; font-src data:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang foto · Draf lokal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#18352e;font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1120px;margin:auto;padding:18px 24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #bfc9ba}h1{font:32px Georgia;margin:0}small{font:12px monospace;letter-spacing:.07em}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:32px}
+button,select,.drop{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #bccabd;border-radius:8px;padding:9px 14px}
+select,#alt{width:100%;margin-top:4px}#alt{padding:9px;border:1px solid #bccabd;border-radius:8px;font:inherit;color:inherit}button:hover,.drop:hover,.drag{background:#dcefae}button:disabled{opacity:.4;cursor:default}
+#save{background:#174338;color:#fff}
+#stage{position:relative;margin:auto;background:white;overflow:hidden;box-shadow:0 4px 24px #29353115}
+iframe{position:absolute;inset:0;border:0;transform-origin:0 0;pointer-events:none}
+nav{margin:12px 0;justify-content:center}
+.drop{display:block;text-align:center;border:2px dashed #577565;padding:26px 10px;margin:18px 0}
+.drop strong{display:block}.drop input{max-width:100%;margin-top:12px}
+label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#174338}output{float:right}
+aside{background:#e1ebd4;padding:12px 16px;border-radius:8px;font-size:14px}
+#info{overflow-wrap:anywhere;min-height:22px}
+@media(max-width:720px){main{display:block;padding:12px}header{padding:12px}h1{font-size:24px}.drop{padding:12px}}
+</style>
+</head>
+<body>
+<header><h1>Ruang foto</h1><small>DRAF LOKAL · TANPA UNGGAH</small></header>
+<main>
+<div id="preview"><div id="stage"><iframe title="Pratinjau" sandbox="allow-same-origin" tabindex="-1"></iframe></div>
+<nav><button id="prev">←</button><span id="page"></span><button id="next">→</button></nav></div>
+<div>
+<label>Foto yang ingin diubah<select id="slots"></select></label>
+<label id="drop" class="drop"><strong>Letakkan foto di sini atau pilih berkas</strong>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="pick"></label>
+<label>Teks alternatif foto<input id="alt" type="text" placeholder="Jelaskan foto atau kosongkan jika dekoratif"></label>
+<label>Penempatan<select id="fit"><option value="cover">Penuhi bidang</option><option value="contain">Tampilkan seluruh foto</option></select></label>
+<label>Perbesar <output id="oz"></output><input id="z" type="range" min="100" max="300"></label>
+<label>Fokus horizontal <output id="ox"></output><input id="x" type="range" min="0" max="100"></label>
+<label>Fokus vertikal <output id="oy"></output><input id="y" type="range" min="0" max="100"></label>
+<div class="row"><button id="reset">Pulihkan foto</button><button id="save">Simpan editor</button>
+<button id="draft">Unduh draf HTML</button></div>
+<p id="info" role="status"></p>
+<aside>Simpan editor untuk melanjutkan di lain waktu. File editor menyertakan foto asli dan penggantinya, termasuk metadata yang mungkin memuat lokasi. Draf HTML hanya memuat tampilan terkini. Sebelum terbit, periksa ulang sumber, izin, teks alternatif, dan potongan foto. Perubahan di sini tidak memperbarui izin atau katalog proyek.</aside>
+</div></main>
+<script type="application/json" id="source">"__CAROUSEL__"</script>
+<script type="application/json" id="changes">{}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const shell='<!doctype html>'+document.documentElement.outerHTML;
+const edits=JSON.parse($('changes').textContent);
+function decode(encoded){
+ const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new TextDecoder().decode(bytes);
+}
+const raw=decode(JSON.parse($('source').textContent));
+Object.setPrototypeOf(edits,null);
+const frame=document.querySelector('iframe');
+const guard='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; font-src data:; form-action \'none\'; base-uri \'none\'">';
+let doc,pages,slots,initial,page=0,current,busy=false;
+const originalAlt=new WeakMap();
+const controls=['z','x','y','fit'];
+const notice=msg=>$('info').textContent=msg;
+function resize(){
+  if(!pages)return;
+  const el=pages[page],w=el.offsetWidth||1080,h=el.offsetHeight||1350;
+  const s=Math.min($('preview').clientWidth/w,innerHeight*.77/h,1);
+  Object.assign($('stage').style,{width:w*s+'px',height:h*s+'px'});
+  frame.style.transform='scale('+s+')';
+  frame.contentWindow.scrollTo({left:el.offsetLeft,top:el.offsetTop,behavior:'instant'});
+}
+function show(index){
+ page=index;
+ $('page').textContent='Halaman '+(page+1)+' / '+pages.length;
+ $('prev').disabled=page===0;$('next').disabled=page===pages.length-1;
+ resize();
+}
+function navigate(index){
+ const img=pages[index].querySelector('img[data-asset-slot]');
+ if(img){
+  $('slots').value=img.dataset.assetSlot;
+  select($('slots').value,index);
+ }else{
+  show(index);
+  current=null;
+  $('slots').selectedIndex=-1;
+  for(const key of [...controls,'alt','pick','reset'])$(key).disabled=true;
+  notice('Halaman ini tidak memiliki slot foto.');
+ }
+}
+function select(id,index){
+ for(const key of [...controls,'alt','pick','reset'])$(key).disabled=false;
+ $('z').disabled=!CSS.supports('object-view-box','inset(10%)');
+ current=id;
+ const cfg=edits[id]||initial.get(id);
+ for(const key of controls)$(key).value=cfg[key];
+ $('alt').value=cfg.alt??originalAlt.get(slots.get(id)[0])??'';
+ labels();
+ show(index??cfg.page);
+ notice(edits[id]?'Draf berubah. Periksa kembali izin dan potongan.':'');
+}
+function labels(){
+ for(const key of ['z','x','y'])$('o'+key).textContent=$(key).value+'%';
+}
+function apply(id){
+ const cfg=edits[id]||initial.get(id);
+ for(const img of slots.get(id)){
+  const alt=cfg.alt??originalAlt.get(img);
+  if(alt===null)img.removeAttribute('alt');else img.alt=alt;
+  if(img.getAttribute('src')!==cfg.src)img.src=cfg.src;
+  img.style.setProperty('object-fit',cfg.fit,'important');
+  img.style.setProperty('object-position',cfg.x+'% '+cfg.y+'%','important');
+  if(cfg.z>100){
+   const crop=100-10000/cfg.z,l=crop*cfg.x/100,t=crop*cfg.y/100;
+   img.style.setProperty('object-view-box','inset('+t+'% '+(crop-l)+'% '+(crop-t)+'% '+l+'%)','important');
+  }else img.style.removeProperty('object-view-box');
+  for(const key of ['data-asset-id','data-asset-sha256']){
+   if(cfg[key])img.setAttribute(key,cfg[key]);else img.removeAttribute(key);
+  }
+ }
+}
+function change(src,editAlt=false){
+ const cfg={...(edits[current]||initial.get(current))};
+ if(editAlt)cfg.alt=$('alt').value;
+ if(src){cfg.alt=$('alt').value='';cfg.src=src;delete cfg['data-asset-id'];delete cfg['data-asset-sha256']}
+ for(const key of controls)cfg[key]=$(key).value;
+ Object.defineProperty(edits,current,{value:cfg,configurable:true,enumerable:true});
+ apply(current);labels();notice('Draf berubah. Simpan editor untuk melanjutkan.');
+}
+async function swap(file){
+ if(!file||busy||!current)return;
+ const target=current;
+ busy=true; $('draft').disabled=$('save').disabled=true;
+ try{
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>24*1024*1024)throw Error('Gunakan JPG, PNG, atau WebP hingga 24 MB.');
+  const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+  const sig=String.fromCharCode(...bytes);
+  if(!(sig.startsWith('\xff\xd8\xff')||sig.startsWith('\x89PNG\r\n\x1a\n')||sig.startsWith('RIFF')&&sig.slice(8)==='WEBP'))throw Error('Isi berkas bukan foto yang didukung.');
+  const img=await createImageBitmap(file);
+  if(img.width*img.height>32000000){img.close();throw Error('Gunakan foto hingga 32 megapiksel.')}
+  img.close();
+  const src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+  if(current===target)change(src);
+ }catch(e){notice('Foto tidak diganti. '+e.message)}
+ finally{busy=false;$('draft').disabled=$('save').disabled=false;$('pick').value=''}
+}
+function download(name,text){
+ const a=document.createElement('a');
+ a.download=name;a.href=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+frame.onload=()=>{
+ doc=frame.contentDocument;
+ pages=[...doc.querySelectorAll('section')];
+ if(!pages.length)pages=[doc.body];
+ slots=new Map();initial=new Map();
+ for(const img of doc.querySelectorAll('img[data-asset-slot]')){
+  const id=img.dataset.assetSlot;
+  originalAlt.set(img,img.getAttribute('alt'));
+  if(!slots.has(id)){
+   slots.set(id,[]);
+   const page=Math.max(0,pages.indexOf(img.closest('section')));
+   const style=frame.contentWindow.getComputedStyle(img);
+   const [x,y]=style.objectPosition.split(' ').map(v=>v.endsWith('%')?parseFloat(v):50);
+   initial.set(id,{page,src:img.getAttribute('src')||'',x:isFinite(x)?x:50,y:isFinite(y)?y:50,z:100,
+    fit:style.objectFit==='contain'?'contain':'cover','data-asset-id':img.getAttribute('data-asset-id'),'data-asset-sha256':img.getAttribute('data-asset-sha256')});
+   $('slots').add(new Option((page+1)+' · '+id,id));
+  }
+  slots.get(id).push(img);
+ }
+ for(const id of Object.keys(edits))apply(id);
+ select($('slots').value);
+ if(!CSS.supports('object-view-box','inset(10%)')){$('z').disabled=true;notice('Gunakan Chromium terbaru untuk memperbesar.')}
+};
+frame.width=1080;frame.height=1350;
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>e.preventDefault());
+frame.srcdoc='<!doctype html><html><head><meta charset="utf-8">'+guard+raw.replace(/^\s*<!doctype html>/i,'');
+$('slots').onchange=e=>select(e.target.value);
+$('prev').onclick=()=>navigate(page-1);$('next').onclick=()=>navigate(page+1);
+$('pick').onchange=e=>swap(e.target.files[0]);
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};
+$('drop').ondragleave=()=>$('drop').classList.remove('drag');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');swap(e.dataTransfer.files[0])};
+$('alt').oninput=()=>change(null,true);
+for(const key of controls)$(key).oninput=()=>change();
+$('reset').onclick=()=>{delete edits[current];apply(current);select(current,page)};
+$('save').onclick=()=>{
+ const clean=JSON.stringify(edits).replace(/</g,'\\u003c');
+ download('editor-draf.html',shell.replace(/(<script type="application\/json" id="changes">)[^<]*/,(_,tag)=>tag+clean));
+};
+$('draft').onclick=()=>{
+ doc.documentElement.setAttribute('data-asset-review','draft');
+ download('carousel-draf.html','<!doctype html>'+doc.documentElement.outerHTML);
+};
+window.addEventListener('resize',resize);
+</script>
+</body></html>

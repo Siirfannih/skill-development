@@ -19,6 +19,8 @@ Mulai dari hasil yang diminta. Kerjakan langsung saat arahnya jelas.
 | Kebuntuan kreatif lintas merek | `curriculum/SKILL.md` hanya saat perlu. Ambil satu domain atau lewati bila sudah jelas. |
 | Video atau revisi | `claude/motion-graphic/SKILL.md`. Rujuk bagian kontrak terkait saat produksi. |
 | Selera revisi video belum jelas | `claude/motion-graphic/references/revisi-orkestrasi.md` §3 |
+| Foto, unggahan, penggantian aset | `tools/ASSET-RESOLVER.md` |
+| Draf generik atau visual penuh | `tools/CREATIVE-REVIEW.md` bila butuh pembanding |
 | Naskah, konten, hook | `claude/script-workshop/SKILL.md`; naskah final → `claude/motion-graphic/references/visual-motion.md` |
 | Desain statis | `claude/vibedesign/DESIGN-CORE.md` |
 | Rencana tertulis (PRD) | `claude/autopilot-prd/SKILL.md` |

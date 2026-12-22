@@ -30,3 +30,6 @@ Asset/audio/**/*.ogg
 
 # Local report snapshots and bounded recovery attempts
 .qc-recovery/
+
+# Kasus editorial privat per proyek
+.creative-cases/

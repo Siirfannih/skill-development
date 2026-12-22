@@ -1,0 +1,301 @@
+[
+  {
+    "id": "W01",
+    "tags": [
+      "hook",
+      "generik",
+      "slop",
+      "pembuka",
+      "motivasi",
+      "nasihat",
+      "empati",
+      "basi"
+    ],
+    "cues": [
+      "takut salah pilih",
+      "bimbang itu wajar",
+      "mulai di sini"
+    ],
+    "symptom": "Kalimat yang bisa ditempel di banyak topik",
+    "evidence": "Uji GF dibuka dengan “Takut salah pilih? Mulai di sini.”",
+    "impact": "Pembaca belum tahu apa yang dipertaruhkan.",
+    "try": "Cari satu momen ganjil dalam bahan. Misalnya di GA, mengapa seseorang kecewa saat tawarannya menang 16–15?",
+    "keep": "pembaca memang mencari petunjuk cepat dan gambar sudah menunjukkan masalahnya."
+  },
+  {
+    "id": "W03",
+    "tags": [
+      "metafora",
+      "klise",
+      "analogi",
+      "kiasan",
+      "kompas",
+      "pintu"
+    ],
+    "cues": [
+      "pintu dua arah",
+      "pintu satu arah",
+      "kompas kehidupan"
+    ],
+    "symptom": "Kiasan menggantikan akibat nyata",
+    "evidence": "Enam seri memakai pintu dua arah, termasuk GJ.",
+    "impact": "Pembaca dapat membayangkan pintu, tetapi belum tahu biaya pindah jalur.",
+    "try": "Telusuri hal yang tidak kembali setelah batal, misalnya waktu, uang muka atau kursi yang sudah diberikan kepada orang lain.",
+    "keep": "kiasan benar-benar membedakan dua tindakan, misalnya tenggat pembatalan dan pengembalian dana."
+  },
+  {
+    "id": "W06",
+    "tags": [
+      "storytelling",
+      "alur",
+      "narasi",
+      "konsekuensi",
+      "cerita",
+      "langkah",
+      "daftar",
+      "putus",
+      "nyambung"
+    ],
+    "cues": [
+      "cek jadwal",
+      "periksa jadwal",
+      "tetapkan tenggat",
+      "tentukan langkah"
+    ],
+    "symptom": "Pertanyaan yang hilang sebelum keputusan",
+    "evidence": "GG meminta pembaca memeriksa jadwal magang lalu memilih skripsi tanpa memperlihatkan hasil pemeriksaan.",
+    "impact": "Keputusan terasa ditempel di akhir.",
+    "try": "Ikuti satu pertanyaan sampai jawaban mengubah pilihan. Bila jawaban belum ada, tawarkan dua kemungkinan atau akhiri pada pertanyaannya.",
+    "keep": "tujuan tulisan memang daftar tindakan yang berdiri sendiri."
+  },
+  {
+    "id": "W07",
+    "tags": [
+      "empati",
+      "emosi",
+      "pengalaman",
+      "konflik",
+      "ragu",
+      "manusiawi"
+    ],
+    "cues": [
+      "tidak apa apa kalau",
+      "kamu tidak sendiri",
+      "nggak apa apa kalau"
+    ],
+    "symptom": "Perasaan diberi nama tanpa diperlihatkan",
+    "evidence": "Dalam GM, tab pencarian yang menumpuk memperlihatkan kebimbangan dengan jelas.",
+    "impact": "Ucapan penenang yang menggantikan detail semacam ini bisa membuat pengalaman terasa seragam.",
+    "try": "Cari jejak tindakan yang sudah tersedia, seperti berkas yang disunting berkali-kali. Jangan mengarang kesaksian.",
+    "keep": "pembaca memang membutuhkan dukungan langsung dan sudah memberi konteks."
+  },
+  {
+    "id": "W09",
+    "tags": [
+      "transisi",
+      "formula",
+      "bahasa",
+      "kaku",
+      "terjemahan",
+      "template"
+    ],
+    "cues": [
+      "nah sekarang",
+      "makanya langkah pertama",
+      "jadi yang paling penting"
+    ],
+    "symptom": "Penanda urutan menyamarkan lompatan",
+    "evidence": "GK bergerak dari “Soalnya” ke “Padahal” dan “Masalahnya”.",
+    "impact": "Kata pengantar bisa terasa mengisi ruang tanpa menjelaskan hubungan dua halaman.",
+    "try": "Baca sambil menutup kata sambung. Adakah pertanyaan di halaman sebelumnya yang benar-benar dijawab?",
+    "keep": "penanda itu menjaga suara penutur atau memperjelas perubahan arah."
+  },
+  {
+    "id": "W11",
+    "tags": [
+      "angka",
+      "statistik",
+      "klaim",
+      "presisi",
+      "bukti",
+      "fakta",
+      "sumber"
+    ],
+    "cues": [
+      "pilihan di masa kuliah",
+      "kesungguhanmu menjalaninya",
+      "250 milliseconds"
+    ],
+    "symptom": "Angka lebih meyakinkan daripada buktinya",
+    "evidence": "GH memberi persentase 80 dan 70 tanpa dasar yang tampak.",
+    "impact": "Pembaca bisa mengira perkiraan tersebut hasil penelitian.",
+    "try": "Periksa sumber dan cakupannya. Jika angka hanya ilustrasi, beri konteks simulasi atau tunjukkan satu kejadian.",
+    "keep": "ada data yang cocok atau simulasi yang jelas bagi pembaca."
+  },
+  {
+    "id": "W15",
+    "tags": [
+      "sudut",
+      "pandang",
+      "unik",
+      "ide",
+      "generik",
+      "slop",
+      "klise",
+      "magang"
+    ],
+    "cues": [
+      "tawaran magang",
+      "magang atau",
+      "ambil magang"
+    ],
+    "symptom": "Pilihan pertama semua penulis",
+    "evidence": "Dua belas seri uji tentang keputusan menyebut magang meski brief tidak menyebutnya.",
+    "impact": "Ide yang masuk akal bisa membuat semua seri terdengar sama.",
+    "try": "Cari keputusan kecil yang khas dari bahan pemilik. Apa yang baru ia sadari ketika melihat hasilnya?",
+    "keep": "magang memang persoalan pembaca dan contoh menawarkan detail yang tidak mudah ditebak."
+  },
+  {
+    "id": "W16",
+    "tags": [
+      "revisi",
+      "detail",
+      "mengarang",
+      "biaya",
+      "asumsi",
+      "fakta"
+    ],
+    "cues": [
+      "biaya daftar"
+    ],
+    "symptom": "Usulan yang lebih konkret menyisipkan fakta baru",
+    "evidence": "Saat meninjau GJ slide 5, editor menambahkan biaya daftar yang hangus. Draf hanya menyebut waktu beberapa bulan.",
+    "impact": "Pembaca bisa mengambil keputusan berdasarkan biaya yang belum tentu ada.",
+    "try": "Telusuri asal detail baru. Untuk GJ, coba “Kalau berhenti setelah tiga bulan, apa yang sudah kukorbankan selama itu?”",
+    "keep": "biaya itu terdokumentasi atau jelas menjadi asumsi dalam contoh fiksi."
+  },
+  {
+    "id": "V01",
+    "tags": [
+      "visual",
+      "editorial",
+      "desain",
+      "panel",
+      "dashboard",
+      "layout",
+      "padat",
+      "penuh",
+      "kartu",
+      "slop",
+      "ramai",
+      "tabel"
+    ],
+    "cues": [
+      "tiga pertanyaan",
+      "daftar langkah"
+    ],
+    "symptom": "Halaman menjadi kumpulan panel",
+    "evidence": "GD mengikuti satu kasus sampai akhir, tetapi paruh kedua didominasi teks dan tabel.",
+    "impact": "Mata perlu membaca semua panel sebelum tahu bagian terpenting.",
+    "try": "Bayangkan halaman hanya memperlihatkan satu bukti, seperti tanggal pencairan pada surat tawaran. Apa yang bisa dipahami tanpa judul?",
+    "keep": "tugas pembaca memang membandingkan beberapa nilai sejajar, seperti tabel biaya bersih."
+  },
+  {
+    "id": "V03",
+    "tags": [
+      "visual",
+      "ilustrasi",
+      "foto",
+      "gambar",
+      "aset",
+      "editorial",
+      "svg",
+      "vektor",
+      "harfiah",
+      "metafora"
+    ],
+    "cues": [
+      "pegang kompas"
+    ],
+    "symptom": "Gambar mengulang tulisan",
+    "evidence": "Tokoh GJ memegang kompas di akhir, tetapi tindakan memilih belum terlihat.",
+    "impact": "Mengganti ikon dengan foto stok serupa juga bisa meninggalkan celah yang sama.",
+    "try": "Cari perubahan yang bisa dilihat, seperti dua jadwal yang bertabrakan. Coba sembunyikan penjelasannya.",
+    "keep": "gambar berfungsi sebagai penanda navigasi atau sudah memberi informasi seperti ilusi vas dan wajah pada RM."
+  },
+  {
+    "id": "V04",
+    "tags": [
+      "repetisi",
+      "variasi",
+      "visual",
+      "ritme",
+      "monoton",
+      "komposisi",
+      "slide"
+    ],
+    "cues": [],
+    "symptom": "Contoh terasa seperti halaman yang sama",
+    "evidence": "RD dan RE memakai pola titik serta judul pembuka yang sama. RM berganti dari ilusi bentuk ke efek warna.",
+    "impact": "Mengulang mekanisme untuk gagasan berbeda dapat mengurangi alasan menggeser halaman.",
+    "try": "Ganti fungsi gambar sesuai persoalan. Untuk konteks warna, pertahankan objek lalu ubah latarnya.",
+    "keep": "tujuannya menguji satu perbedaan atau memperlihatkan urutan pada objek yang sama."
+  },
+  {
+    "id": "V11",
+    "tags": [
+      "grafik",
+      "diagram",
+      "kurva",
+      "angka",
+      "data",
+      "bukti"
+    ],
+    "cues": [
+      "zona overthinking",
+      "titik cukup buat mutusin"
+    ],
+    "symptom": "Grafik tampak seperti pengukuran",
+    "evidence": "GJ menggambar kurva kejernihan dan batas waktu.",
+    "impact": "Pembaca bisa mengira titik keputusan berlaku untuk setiap orang.",
+    "try": "Jelaskan bahwa hubungan itu ilustrasi atau tunjukkan perubahan pilihan pada satu kasus.",
+    "keep": "sumbu, sumber dan keterbatasan datanya tersedia atau sifat sketsa sudah jelas."
+  },
+  {
+    "id": "V12",
+    "tags": [
+      "hierarki",
+      "keterbacaan",
+      "tumpang",
+      "tindih",
+      "terpotong",
+      "kontras",
+      "footer"
+    ],
+    "cues": [],
+    "symptom": "Gambar kuat menutupi informasi kecil",
+    "evidence": "Ilustrasi mata RG menutupi ujung kata INTERPRET. Pada RD sebagian teks putih jatuh di bentuk limau.",
+    "impact": "Batas halaman tetap utuh sehingga cek ukuran tidak menangkap masalah.",
+    "try": "Periksa ekspor pada layar tujuan. Coba pindahkan label atau sisihkan ruang pada area potong.",
+    "keep": "tumpang tindih disengaja dan informasi tetap terbaca pada ukuran penggunaan."
+  },
+  {
+    "id": "V15",
+    "tags": [
+      "perbandingan",
+      "contoh",
+      "demonstrasi",
+      "hierarki",
+      "integritas"
+    ],
+    "cues": [
+      "same words",
+      "same information"
+    ],
+    "symptom": "Contoh sesudah menghilangkan informasi",
+    "evidence": "RH kehilangan jam acara saat menata ulang poster. RJ mengubah ajakan tetapi menyebut kata-katanya sama.",
+    "impact": "Penyederhanaan bisa tampak lebih berhasil karena tugasnya berubah.",
+    "try": "Bandingkan informasi yang dibutuhkan pembaca untuk bertindak pada kedua versi.",
+    "keep": "penghapusan memang bagian dari penyuntingan dan jenis perubahan dijelaskan."
+  }
+]

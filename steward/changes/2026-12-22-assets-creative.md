@@ -1,0 +1,7 @@
+# Foto dan tinjauan editorial
+
+Irfan meminta akses foto asli dan pembelajaran dari kesalahan bahasa Indonesia tanpa menambah kewajiban estetis. Sebelumnya KRK-02 menyempitkan pilihan aset dan E5 mendorong pembacaan berulang. Sekarang foto, ilustrasi dan tipografi dapat dipilih sesuai konteks. Lihat tools/ASSET-RESOLVER.md untuk katalog, editor HTML lokal dan pemeriksaan manifes. Lihat tools/CREATIVE-REVIEW.md untuk perbandingan opsional setelah draf. Tidak ada pemuatan seluruh kartu dalam prompt awal, skor atau veto. Tidak ada perubahan layanan Canvas atau Seira.
+
+Uji PC melawan 72bfdbc2 menggunakan dua CLI, dua kondisi panduan dan lima foto sama. Resolver mengisi kedua kondisi. Keempat keluaran berisi 33 slide dan 14 pemakaian foto yang cocok dengan byte sumber. Pemilik memilih seri D dari Opus 5.6 dengan panduan baru, tentang Naya yang harus menjawab tawaran hari Jumat. Pembacaan QC saya adalah jarak dua bulan tabungan dengan tiga bulan penantian membuat pilihan terasa nyata. Alasan ini hipotesis, bukan kutipan pengguna. Pada Codex versi sebelumnya, foto perjalanan lebih relevan dengan ongkos dan jarak kerja. Satu sampel per kondisi belum membuktikan unggul secara umum.
+
+Uji W03 pada GJ mempertahankan kiasan yang telah dijelaskan. Editor mengusulkan biaya yang tidak terdapat pada bahan. W16 merekam risiko itu. Uji ulang dengan unittest discover di steward/evals/creative. Tes integrasi memerlukan Pillow, Chromium Playwright dan dependensi Node juri.
