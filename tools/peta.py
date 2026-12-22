@@ -18,7 +18,7 @@ RUTE = f"""## Cara membaca (ringkas; pintunya `AGENTS.md`)
 
 - Urutan otoritas: kalimat di `AGENTS.md` (kata Irfan → NEGATIF [mutlak] → `DECISIONS.md` & `taste/<slug>/index.html` → `{MG}/references/kontrak-wajib.md`).
 - Satu skill end-to-end video: panggil `{MG}/SKILL.md` (alur editor 5 fase: rough cut oleh skrip, fast edit, full edit, evaluasi, review pemilik).
-- Worker cukup memuat `taste/<slug>/index.html` + `{MG}/references/kontrak-wajib.md` + task beat-nya (`~15–20k` token).
+- Worker memakai paket focused-v2 dan sumber terkait. Buka bagian yang diperlukan saat ada keputusan yang belum jelas.
 
 ## Rute: pekerjaan → buka ini (urut, berhenti bila cukup)
 

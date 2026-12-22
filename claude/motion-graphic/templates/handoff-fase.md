@@ -1,15 +1,15 @@
 # Handoff fase <n> · <proyek> · <tanggal>
 
-Kamu subagen untuk **satu fase saja**. Kamu tidak melihat percakapanku dengan sutradara; semua yang perlu ada di file ini dan file yang dirujuknya. Jangan bertanya "lanjut?": kerjakan sampai gerbang fase ini PASS, lalu berhenti dan laporkan.
+Mulai dari kutipan permintaan pemilik dan bagian yang harus tetap utuh. Kerjakan fase yang ditugaskan. Nilai hasil sesuai tujuan meski pemeriksaan teknis sudah berhasil. Laporkan bukti yang dilihat serta kekurangan yang masih ada.
 
-## Baca dulu (urut, hanya ini)
-1. Paket konteks `handoff/PAKET-<n>.md` (`scripts/ops/paket_konteks.py`, ≤ 6 KB) dan `SERAH.md` proyek bila ada (`scripts/ops/serah_terima.py baca`); dokumen pesan/arah proyek tidak dibaca utuh.
-2. `claude/_bersama/NEGATIF.md` dan cabang fase ini: <mis. `references/audio-workflow.md` atau `references/build-engines.md`>
-   Fase 3 (visual): `projects/<proyek>/RESEP.md`, `qc/kondisi/KONDISI.md`, `qc/spine/SPINE.md`, lalu **Brief bergambar** di bawah: buka semua gambar yang disebutnya. Kartu penuh tidak perlu dibaca; blok teknik yang dipakai sudah disalin Sutradara.
-3. `contract.json`, `audio/ORDER.json`
+## Sumber sesuai tugas
+1. Paket `handoff/PAKET-<n>.md` dan `SERAH.md` bila ada. Bila batas penting tidak ikut, periksa kutipan asli sebelum memilih.
+2. Blok NEGATIF di `SKILL.md` cukup sekali. Buka cabang terkait bila perlu, misalnya `references/audio-workflow.md`.
+   Fase visual dapat memakai acuan gambar yang relevan di bawah.
+3. Jika relevan, buka `contract.json` dan `audio/ORDER.json`.
 
-## Brief bergambar (ditulis Sutradara; wajib untuk fase visual)
-Sutradara sudah membedah kartu yang dipakai dan mencocokkan syarat tekniknya dengan footage kita. Brief ini gambar dan syarat, bukan tabel angka. Satu blok per beat:
+## Contoh brief bergambar untuk teknik yang dipinjam
+Bila memakai kartu, pilih bagian yang menunjukkan mengapa teknik cocok dengan bahan proyek.
 
 ### <beat · detik>
 - **Maksud adegan:** <satu kalimat: apa yang harus dirasakan penonton di sini>

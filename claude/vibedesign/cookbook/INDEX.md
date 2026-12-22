@@ -1,6 +1,6 @@
 # INDEX kartu desain statis
 
-Satu baris per kartu. Cari lewat kolom *trigger*, buka 2–4 kartu per slide. Kartu baru lahir dari `BEDAH.md`.
+Satu baris per kartu. Cari lewat kolom *trigger*, buka kartu yang membantu bila perlu. Kartu baru lahir dari `BEDAH.md`.
 
 | ID | Pola | Kategori | Trigger | Path |
 |---|---|---|---|---|

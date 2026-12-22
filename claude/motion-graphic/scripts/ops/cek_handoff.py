@@ -13,7 +13,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def packet(source, plan, target):
+def packet(source, plan, target, *, elsewhere=None):
     raw = source.encode()
     require(raw and sha256(raw).hexdigest() == plan['source_hash'], 'stale message')
     tasks = plan['tasks']
@@ -27,7 +27,9 @@ def packet(source, plan, target):
         if to == '*':
             to = list(tasks)
         require(isinstance(to, list) and set(to) <= tasks.keys(), 'unknown recipient')
-        require(to or span.get('exclude_reason', '').strip(), 'unassigned source')
+        require(to, 'unassigned source: use * for shared limits or omit spans for intact delivery')
+        if elsewhere is not None and target not in to:
+            elsewhere.append(dict(start=cursor, end=end, text=excerpt, to=to))
         for key in set(to):
             selections[key].append(dict(start=cursor, end=end, text=excerpt))
         cursor = end

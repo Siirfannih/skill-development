@@ -52,6 +52,32 @@ class SceneFlow(unittest.TestCase):
         with self.assertRaises(ValueError):
             packet(self.msg,self.plan,self.ids[0])
 
+    def test_keep_owner_limits(self):
+        first = 'Ganti judul jadi merah. '
+        msg = first + 'Jangan ubah harga.'
+        plan = dict(self.plan,source_hash=sha256(msg.encode()).hexdigest())
+        self.assertEqual(packet(msg,plan,self.ids[0])['original'][0]['text'],msg)
+        plan['spans'] = [dict(end=len(first),to='*'),dict(end=len(msg),to=[],exclude_reason='x')]
+        with self.assertRaisesRegex(ValueError,'unassigned source'):
+            packet(msg,plan,self.ids[0])
+        plan['spans'][1]['to'] = [self.ids[1]]
+        other = []
+        packet(msg,plan,self.ids[0],elsewhere=other)
+        self.assertEqual(other[0]['text'],'Jangan ubah harga.')
+        self.assertEqual(other[0]['to'],[self.ids[1]])
+
+    def test_preview_reveals_nonlocal_text_before_dispatch(self):
+        self.run_action('create',self.m)
+        key = self.ids[0]
+        self.plan['spans'] = [dict(end=8,to='*'),dict(end=len(self.msg),to=self.ids[1:])]
+        with contextlib.redirect_stderr(io.StringIO()) as notice:
+            preview = self.run_action('preview',self.plan,key)
+        self.assertIn('Potong 2 detik.', notice.getvalue())
+        self.plan['review'][key] = preview.split()[-1]
+        self.plan['spans'][1]['to'] = '*'
+        with self.assertRaisesRegex(ValueError,'review'):
+            self.run_action('dispatch',self.plan,key)
+
     def test_scope(self):
         for path,value in [('/scenes/Scene_01/frames',15),('/scenes/Scene_02/frames',30)]:
             with self.assertRaises(ValueError):

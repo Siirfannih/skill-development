@@ -24,7 +24,7 @@ The candidate is `manifests/<version>/manifest.json`. The generated entry is `ma
 
 ## Review and dispatch
 
-Save the original message as UTF-8 in `message.txt`. Use a local `plan.json` with the following shape. For v1 include each scene ID in tasks. For revisions include only the target. Use the basis hash printed by create. Compute the source hash with `shasum -a 256 message.txt`. Omit spans for intact delivery. Optional spans partition the entire raw message at exclusive UTF-8 byte ends, e.g. `[{"end":20,"to":"*"},{"end":34,"to":["Scene_02"]}]`. Use an empty recipient list only with an explicit exclude_reason. Put global decisions in shared. Include all needed source excerpts and the relevant worker guidance. The decision ID must point to the actual project decision.
+Save the original message as UTF-8 in `message.txt`. Use a local `plan.json` with the following shape. For v1 include each scene ID in tasks. For revisions include only the target. Use the basis hash printed by create. Compute the source hash with `shasum -a 256 message.txt`. Omit spans for intact delivery. Optional spans partition the entire raw message at exclusive UTF-8 byte ends, e.g. `[{"end":20,"to":"*"},{"end":34,"to":["Scene_02"]}]`. Every span needs a recipient. Send shared limits to `*`. Check preview stderr for excerpts sent only to other scenes. If in doubt, omit spans to send the whole message. Include all needed source excerpts and the relevant worker guidance. The decision ID must point to the actual project decision.
 
 ```json
 {"approval":"D2","basis":"MANIFEST_HASH","shared":"Approved direction and constraints",

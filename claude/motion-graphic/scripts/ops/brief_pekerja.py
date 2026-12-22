@@ -77,33 +77,35 @@ def main():
         muat.append(("keluhan.json", kel))
     focused = a.peran == "pembangun" and not (a.full or a.isi_warisan)
     if focused:
-        muat = [muat[0], ("worker.md", os.path.join(MG,"references","routes","worker.md")), muat[2]]
+        muat = [muat[0], ("worker.md", os.path.join(MG,"references","routes","worker.md"))]
     rel = lambda p: os.path.relpath(p, REPO) if os.path.abspath(p).startswith(REPO + os.sep) else p
     L = [f"# BRIEF {a.putaran or ''} · {nama} · peran {a.peran}".replace("  ", " "),
          f"Dibuat scripts/ops/brief_pekerja.py · skill commit `{commit}`" + (f" · render `{a.render}`" if a.render else ""),
-         "", "## 1. Muat dulu, urut (sebelum membaca tugas)", ""]
+         "", "## 1. Tugas dari orkestrator", "", Path(a.tugas).read_text(encoding="utf-8").strip(), "",
+         "Dahulukan pesan asli pemilik yang terbaru pada atribut terkait. Jaga keputusan lain dan NEGATIF [mutlak]. "
+         "Dugaan atau strategi orkestrator bukan keputusan pemilik. Jika sumber bertentangan, minta kutipan yang menentukan.",
+         "", "## 2. Sumber paket", ""]
     for i, (lbl, p) in enumerate(muat, 1):
         L.append(f"{i}. {lbl}: `{rel(p)}` (md5 {md5_8(p)})")
-    L += ["", "Baca utuh. Butir NEGATIF [mutlak] dan keputusan di DECISIONS.md menang atas isi tugas; bila tugas "
-          "bertentangan, tulis pertentangannya di laporan, jangan diam-diam memilih. Baris \"dugaan\" di DECISIONS.md "
-          "bukan keputusan; keluhan dikerjakan menurut `acuan`-nya (revisi-orkestrasi.md §3).", ""]
     if focused:
         L += ["Buka hanya bagian yang relevan bila perlu. Sumber sesuai tugas (bukan daftar wajib)"]
-        for ref in (d,t,rs,kel,os.path.join(MG, "references", "buku-editor.md")):
+        for ref in (d,t,rs,kel,os.path.join(MG,"references","kontrak-wajib.md"),
+                    os.path.join(MG,"references","buku-editor.md")):
             if ref:
                 L.append("- " + rel(ref))
     dimuat = [rel(p) for _, p in muat]
     blok = {"skill": {"commit": commit, "dimuat": dimuat}}
     if focused:
-        blok["skill"].update(mode="focused-v1", sha256={
-            os.path.basename(p): hashlib.sha256(Path(p).read_bytes()).hexdigest() for _,p in muat})
+        blok["skill"]["mode"] = "focused-v2"
+    blok["skill"]["sha256"] = {
+        os.path.basename(p): hashlib.sha256(Path(p).read_bytes()).hexdigest() for _,p in muat[:3]}
     blok["penonton" if a.peran == "penonton" else "pembangun"] = {"sesi": "ISI: id sesi/agen kamu"}
-    L += ["## 2. Bukti muat (salin ke manifest bukti-indera)", "",
+    L += ["", "## 3. Versi paket untuk manifest", "", "Catat hanya berkas yang benar-benar dibaca. Hash paket tidak membuktikan peninjauan.", "",
           "serah_gate menolak manifest tanpa blok `skill` (commit + daftar dimuat) dan tanpa id sesi pembangun dan penonton "
           "yang berbeda. Id sesi: Claude Code = session id (`/status`, atau nama berkas transkrip di "
           "`~/.claude*/projects/<proyek>/<id>.jsonl`); headless `claude -p --output-format stream-json` = `session_id` di "
           "pesan pertama (type system/init); agen lain = id run-nya.", "", "```json", json.dumps(blok, ensure_ascii=False, indent=1), "```", ""]
-    n = 3
+    n = 4
     if a.isi_warisan:
         L += [f"## {n}. Proyek warisan: isi fase 1-2 dulu", "",
               f"Proyek ini belum lengkap: {'; '.join(warisan) or '-'}.",
@@ -118,13 +120,11 @@ def main():
               "Kamu tidak ikut membangun. Tonton SELURUH render, bukan hanya rentang yang berubah:",
               f"1. `python3 claude/motion-graphic/scripts/gerbang/lembar_tonton.py {a.render or '<render.mp4>'} --out <qc>/lembar_tonton` "
               "lalu buka SEMUA lembar berurutan dan semua crop 100 %. Tambahkan klip rentang yang berubah bila ada.",
-              "2. Berburu cacat dengan rubrik di bawah, TANPA daftar keluhan. Daftar keluhan diuji ulang sesudahnya, terpisah.",
+              "2. Tinjau video dan suara sebagai penonton TANPA daftar keluhan. Cocokkan yang tampak dan terdengar dengan maksud sumber. Gunakan rubrik jika perlu, lalu uji ulang keluhan terpisah.",
               "3. Jalankan meteran pendukung (angka + lokasi untuk dilihat, bukan putusan): `halo_teks.py`, `sorot_tambat.py`, "
               "`kedip.py`, `keterbacaan_hp.py`.",
               "4. Tulis catatan tonton: baris `MD5_RENDER: <md5>` dan `PENULIS: <id sesi kamu>`, temuan per timestamp.", "", RUBRIK, ""]
         n += 1
-    L += [f"## {n}. Tugas (dari orkestrator)", "",
-          open(a.tugas, encoding="utf-8").read().strip(), ""]
     teks = "\n".join(L)
     if a.out:
         open(a.out, "w", encoding="utf-8").write(teks)

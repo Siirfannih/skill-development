@@ -279,45 +279,53 @@ export const Scene = () => (<>
                 self.assertNotRegex(teks, r"html\.parser|HTMLParser|\.tsx|OffthreadVideo", f)
 
 
-def mp4_kecil(mp4, detik=2, ukuran="320x180"):
+def mp4_kecil(mp4, detik=2, ukuran="320x180", audio=True):
     """MP4 kecil sungguhan (serah_gate membaca durasinya untuk memeriksa cakupan lembar_tonton)."""
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc=size={ukuran}:rate=24:duration={detik}",
-                        "-pix_fmt", "yuv420p", mp4], capture_output=True, text=True)
+    suara = ["-f", "lavfi", "-i", f"sine=duration={detik}"] if audio else []
+    r = subprocess.run(["ffmpeg", "-nostdin", "-filter_threads", "1", "-v", "error", "-y", "-f", "lavfi",
+                        "-i", f"testsrc=size={ukuran}:rate=24:duration={detik}", *suara,
+                        "-threads", "1", "-pix_fmt", "yuv420p", mp4], capture_output=True, text=True)
     if r.returncode:
         raise unittest.SkipTest("ffmpeg tidak bisa membuat video sintetis: " + r.stderr[:200])
 
 
-def bukti_sintetis(d, putusan="TERATASI"):
+def bukti_sintetis(d, putusan="TERATASI", audio=True):
     """Proyek sintetis lengkap untuk serah_gate. Mengembalikan (mp4, manifest)."""
     sys.path.insert(0, G)
     from _indera_umum import md5
     mp4 = os.path.join(d, "render", "akhir.mp4"); os.makedirs(os.path.dirname(mp4))
-    mp4_kecil(mp4)
+    mp4_kecil(mp4, audio=audio)
     h = md5(mp4); time.sleep(0.01)
     qc = os.path.join(d, "render", "qc"); os.makedirs(qc)
     # tonton penuh (format lembar_tonton.py): seluruh 2 dtk, 4 fps, sel 960 px
     lt = os.path.join(qc, "lembar_tonton"); os.makedirs(lt)
-    open(os.path.join(lt, "lembar_001.jpg"), "wb").write(b"\xff\xd8\xff\xe0" + b"\x01" * 64 + b"\xff\xd9")
+    from _proyek import commit_skill
+    from PIL import Image
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-filter_threads", "1", "-threads", "1",
+                    "-i", mp4, "-vf", "fps=4,scale=960:540,tile=2x4", "-frames:v", "1", "-threads", "1",
+                    os.path.join(lt, "lembar_001.jpg")], check=True)
     json.dump({"alat": "lembar_tonton", "versi": 1, "render": {"md5": h, "durasi": 2.0}, "fps": 4, "lebar_sel": 960,
                "cakupan": {"awal": 0.0, "akhir": 1.75, "frame": 8},
-               "lembar": [{"path": "lembar_001.jpg", "t0": 0.0, "t1": 1.75, "md5": md5(os.path.join(lt, "lembar_001.jpg"))}],
+               "lembar": [{"path": "lembar_001.jpg", "t0": 0.0, "t1": 1.75, "sel": 8, "md5": md5(os.path.join(lt, "lembar_001.jpg"))}],
                "crop": []}, open(os.path.join(lt, "lembar_tonton.json"), "w"))
     for n in ("SELURUH.jpg", "akhir.hp.jpg"):
-        open(os.path.join(qc, n), "wb").write(b"\xff\xd8\xff\xe0" + b"\x00" * 64 + b"\xff\xd9")
+        with Image.open(os.path.join(lt, "lembar_001.jpg")) as img:
+            img.thumbnail((300, 400) if "hp" in n else (600, 800))
+            img.save(os.path.join(qc, n))
     open(os.path.join(qc, "laporan_audio.md"), "w").write(f"# laporan audio\nrender {h}\nLUFS -14, puncak -1 dBTP\n")
     open(os.path.join(qc, "catatan_tonton.md"), "w").write(
-        f"# Catatan tonton editor\nMD5_RENDER: {h}\nPENULIS: sesi-penonton-b\n\nDi 0:03 push-in terasa pas dengan kata kunci, teks terbaca di HP. "
-        f"Di 0:12 transisi whip sedikit cepat tapi suara whoosh menutupinya; saya biarkan karena energinya cocok dengan musik. "
+        f"# Catatan tonton editor\nMD5_RENDER: {h}\nPENULIS: sesi-penonton-b\n\nDi 0:00 push-in terasa pas dengan kata kunci, teks terbaca di HP. "
+        f"Di 0:01 transisi whip sedikit cepat tapi suara whoosh menutupinya; saya biarkan karena energinya cocok dengan musik. "
         f"Akhir video tenang, logo tahan dua detik.\n")
     open(os.path.join(d, "keluhan.json"), "w").write(json.dumps({"versi": 1, "keluhan": [{"id": "K01", "t": 1.0, "teks": "flash"}]}))
     vd = os.path.join(d, "qc", "keluhan", "K01_0001.00s"); os.makedirs(vd)
     open(os.path.join(vd, "VERDICT.md"), "w").write(f"# VERDICT keluhan K01\nMD5_RENDER: {h}\n\nStrip 24 frame: tidak ada frame putih lagi, potong bersih di f24.\nPUTUSAN: {putusan}\n")
     # strip keluhan + ikatan md5 (format g12_regresi_keluhan.py; temuan A2/B2 F001 putaran 2: serah_gate mewajibkannya)
-    sp = os.path.join(vd, "strip.jpg"); open(sp, "wb").write(b"\xff\xd8\xff\xe0" + b"\x00" * 64 + b"\xff\xd9")
+    sp = os.path.join(vd, "strip.jpg"); shutil.copyfile(os.path.join(qc, "SELURUH.jpg"), sp)
     json.dump({"render_md5": h, "strip_md5": md5(sp), "frame": 24, "t0": 0.0, "t1": 2.0, "fps": 24}, open(os.path.join(vd, "strip.json"), "w"))
     open(os.path.join(qc, "ukur_frame_statis.json"), "w").write(json.dumps({"alat": "frame_statis", "dalam_target": False}))
     man = {"versi": 1, "render": {"path": "../akhir.mp4", "md5": h},
-           "skill": {"commit": "c5d232d4d527003f08d52d824beeddbfda241d9e",
+           "skill": {"commit": commit_skill(),
                      "dimuat": ["claude/motion-graphic/SKILL.md", "claude/motion-graphic/references/buku-editor.md",
                                 "claude/_bersama/NEGATIF.md"]},
            "pembangun": {"sesi": "sesi-pembangun-a"}, "penonton": {"sesi": "sesi-penonton-b"},
@@ -330,6 +338,52 @@ def bukti_sintetis(d, putusan="TERATASI"):
 
 
 class SerahGate(unittest.TestCase):
+    def test_hening_sesuai_brief(self):
+        with tempfile.TemporaryDirectory() as d:
+            mp4, mp = bukti_sintetis(d, audio=False)
+            gate = os.path.join(G, "serah_gate.py")
+            r = jalan(gate, mp4, "--manifest", mp)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("tanpa trek audio", r.stdout)
+            man = json.load(open(mp))
+            man["dengar"] = {"laporan_audio": [], "tanpa_trek": "brief meminta video tanpa trek"}
+            json.dump(man, open(mp, "w"))
+            out = mp + ".result"
+            r = jalan(gate, mp4, "--manifest", mp, "--json", out)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            result = json.load(open(out))
+            self.assertEqual(result["review_independen"], "tidak_diverifikasi")
+            self.assertEqual(result["persetujuan_pemilik"], "tidak_diverifikasi")
+
+    def test_waktu_dan_gambar(self):
+        from PIL import Image
+        from pathlib import Path
+        from hashlib import md5
+        with tempfile.TemporaryDirectory() as d:
+            mp4, mp = bukti_sintetis(d)
+            gate = os.path.join(G, "serah_gate.py")
+            qc = Path(mp).parent
+            cat = qc/"catatan_tonton.md"
+            text = cat.read_text()
+            cat.write_text(text.replace("0:01", "98:00"))
+            r = jalan(gate, mp4, "--manifest", mp)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("di luar durasi", r.stdout)
+            cat.write_text(text)
+            (qc/"akhir.hp.jpg").write_bytes(b"fake")
+            sheet = qc/"lembar_tonton"/"lembar_001.jpg"
+            with Image.open(sheet) as img:
+                black = Image.new("RGB", img.size)
+            black.save(sheet)
+            p = sheet.with_name("lembar_tonton.json")
+            j = json.loads(p.read_text())
+            j["lembar"][0]["md5"] = md5(sheet.read_bytes()).hexdigest()
+            p.write_text(json.dumps(j))
+            r = jalan(gate, mp4, "--manifest", mp)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("tonton.lembar_hp", r.stdout)
+            self.assertIn("sampel awal lembar tidak cocok", r.stdout)
+
     def test_bukti_lengkap_diterima_walau_angka_di_luar_target(self):
         with tempfile.TemporaryDirectory() as d:
             mp4, mp = bukti_sintetis(d)
@@ -357,7 +411,7 @@ class SerahGate(unittest.TestCase):
             open(cat, "w").write(f"# Catatan tonton editor\nMD5_RENDER: {h}\n\n- 0:00 ...\n")
             r = jalan(os.path.join(G, "serah_gate.py"), mp4, "--manifest", mp)
             self.assertEqual(r.returncode, 1)
-            self.assertIn("tonton.lembar_hp", r.stdout); self.assertIn("kata di luar templat", r.stdout)
+            self.assertIn("tonton.lembar_hp", r.stdout); self.assertIn("observasi tidak ada", r.stdout)
 
     def test_keluhan_tanpa_verdict_ditolak(self):
         with tempfile.TemporaryDirectory() as d:
@@ -393,7 +447,16 @@ class SerahGate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             mp4, mp, h = self._laporan_audio(d, {"video": "akhir.mp4", "fps": 24, "render_md5": None})
             p = os.path.join(os.path.dirname(mp), "laporan_audio.json")
-            json.dump({"video": "akhir.mp4", "fps": 24, "render_md5": h}, open(p, "w"))
+            json.dump({"render_md5": h}, open(p, "w"))
+            r = jalan(os.path.join(G, "serah_gate.py"), mp4, "--manifest", mp)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("hasil pengukuran audio kosong", r.stdout)
+            json.dump({"render_md5": h, "hasil": {"G1": {"saran": ["NOT RUN"]}}}, open(p, "w"))
+            r = jalan(os.path.join(G, "serah_gate.py"), mp4, "--manifest", mp)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("hasil pengukuran audio kosong", r.stdout)
+            json.dump({"video": "akhir.mp4", "fps": 24, "render_md5": h,
+                       "hasil": {"G1": {"angka": "-14 LUFS"}}}, open(p, "w"))
             r = jalan(os.path.join(G, "serah_gate.py"), mp4, "--manifest", mp)
             self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("SERAH: DITERIMA", r.stdout)
             json.dump({"video": "akhir.mp4", "fps": 24, "render_md5": "0" * 32}, open(p, "w"))

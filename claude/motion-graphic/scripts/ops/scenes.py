@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import sys
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -234,7 +235,11 @@ def execute(a):
     if a.action in ('preview','dispatch'):
         plan = read(a.input)
         require(set(plan['tasks'])==set(run['queue']) and plan['basis']==run['manifest'], 'wrong assignment')
-        info = packet(Path(a.message).read_bytes().decode(),plan,key)
+        elsewhere = [] if a.action == 'preview' else None
+        info = packet(Path(a.message).read_bytes().decode(),plan,key,elsewhere=elsewhere)
+        if elsewhere:
+            print('Other scenes only. Check for shared limits before review.',
+                  json.dumps(elsewhere,ensure_ascii=False), file=sys.stderr)
         info['spec'] = m['scenes'][key]
         info['approval'] = run['approval']
         info['code'] = checksum(scene)

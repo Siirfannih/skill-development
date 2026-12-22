@@ -2,7 +2,7 @@
 
 > **Kartu = bedah referensi.** Teknik di kartu dipakai bila alasannya berlaku di proyek ini dan lolos makna, sistem, takaran (NEGATIF v2); salin alasan dan sistemnya, bukan bentuk.
 
-> **Protokol:** Cari kartu per beat dengan `pilih_kartu.py` (`CATALOG.md`) dan buka hanya 2–4 kartu untuk seluruh video. `00-core-invariants.md` opsional. Pack utuh tidak dimuat; tabel §2 hanya memberi filter `--pack`. Detail bedahan penuh di `_vault/` dibuka hanya setelah tabel racikan disetujui.
+> Cari contoh lewat `pilih_kartu.py` (`CATALOG.md`) bila perlu. Pilih per fungsi cerita, tanpa kuota. Untuk detail tertentu, buka hanya kartu atau sumber `_vault/` terkait.
 
 ## 1. Domain Packs
 

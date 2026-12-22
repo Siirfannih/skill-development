@@ -232,7 +232,7 @@ class LintDanRantai(unittest.TestCase):
 
 
 class BriefPekerja(unittest.TestCase):
-    def test_warisan_ditolak_lengkap_memuat_skill_dulu(self):
+    def test_warisan_ditolak_lengkap_memuat_tugas_dulu(self):
         from _proyek import cek_blok_skill
         with tempfile.TemporaryDirectory() as d:
             tugas = os.path.join(d, "TUGAS.md"); open(tugas, "w").write("# Tugas\n- perbaiki transisi 0:12\n")
@@ -249,23 +249,33 @@ class BriefPekerja(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout)
             from pathlib import Path
             focused = json.loads(Path(out).read_text().split("```json\n", 1)[1].split("```",1)[0])["skill"]
-            self.assertEqual(focused["mode"], "focused-v1")
+            self.assertEqual(focused["mode"], "focused-v2")
+            self.assertEqual(set(focused["sha256"]), {"SKILL.md", "worker.md"})
+            self.assertNotIn("NEGATIF.md", Path(out).read_text())
+            self.assertTrue(cek_blok_skill(dict(focused, commit="0000000")))
+            self.assertTrue(cek_blok_skill(dict(focused, dimuat=["other/SKILL.md", "worker.md"])))
+            from _proyek import MG
+            import hashlib
+            legacy = dict(focused, mode="focused-v1", dimuat=focused["dimuat"]+["NEGATIF.md"])
+            legacy["sha256"] = {**focused["sha256"], "NEGATIF.md":
+                hashlib.sha256((Path(MG).parent/"_bersama/NEGATIF.md").read_bytes()).hexdigest()}
+            self.assertEqual(cek_blok_skill(legacy), [])
             self.assertEqual(cek_blok_skill(focused), [])
             focused["sha256"].clear()
             self.assertTrue(cek_blok_skill(focused))
             r = jalan(BRIEF, "--proyek", pr, "--tugas", tugas, "--full", "-o", out)
             self.assertEqual(r.returncode, 0, r.stdout)
             t = open(out).read()
-            urut = [t.index(x) for x in ("SKILL.md", "buku-editor.md", "NEGATIF.md", "DECISIONS.md", "kunci taste",
-                                         "keluhan.json", "perbaiki transisi 0:12")]
-            self.assertEqual(urut, sorted(urut), "skill dan keputusan proyek dimuat sebelum tugas")
+            urut = [t.index(x) for x in ("perbaiki transisi 0:12", "SKILL.md", "buku-editor.md", "NEGATIF.md", "DECISIONS.md", "kunci taste",
+                                         "keluhan.json")]
+            self.assertEqual(urut, sorted(urut), "tugas sebelum daftar sumber")
             blok = json.loads(t.split("```json\n", 1)[1].split("```", 1)[0])
             self.assertEqual(cek_blok_skill(blok["skill"]), [])
             self.assertIn("pembangun", blok)
             r = jalan(BRIEF, "--proyek", pr, "--tugas", tugas, "--peran", "penonton", "--render", "akhir.mp4")
             self.assertIn("TANPA daftar keluhan", r.stdout); self.assertIn("Overlay menempel", r.stdout)
             self.assertIn("lembar_tonton.py akhir.mp4", r.stdout)
-            self.assertNotIn("keluhan.json`", r.stdout.split("## 2.")[0])  # penonton tidak dipandu keluhan
+            self.assertNotIn("keluhan.json`", r.stdout.split("## 3.")[0])  # penonton tidak dipandu keluhan
 
 
 if __name__ == "__main__":

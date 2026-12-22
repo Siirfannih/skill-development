@@ -31,7 +31,7 @@ Disalin ke `projects/<proyek>/TAHAP.md` di awal video. Judul `## Tahap N` dibaca
 - [ ] Mata luar: Devil's Advocate dari subagen/model lain bila ada; bila tidak, satu putaran kritik sendiri dari brief steril (brief user verbatim + frame tahan + kiblat + contoh gagal) **sebelum** membaca catatan desainmu; usulnya diputus · baca: `templates/roles/devils-advocate.md` · bukti: `qc/da/USUL.md` + putusan di `qc/JURI.md` →
 
 ## Tahap 7 · Deliver
-- [ ] Render 1 utuh dikirim ke user · baca: `references/kontrak-wajib.md`, `references/build-engines.md` · bukti: path MP4 + keluaran `scripts/gerbang/serah_gate.py` `SERAH: DITERIMA` →
+- [ ] Render 1 utuh dikirim ke user · baca: `references/kontrak-wajib.md`, `references/build-engines.md` · bukti: path MP4 + keluaran `scripts/gerbang/serah_gate.py` `SERAH: DITERIMA (bukti teknis saja)` + hasil tinjauan ekspor →
 - [ ] Semua masukan user dikumpulkan jadi satu ronde · baca: `references/revisi-orkestrasi.md` · bukti: ID baris `DECISIONS.md` →
 - [ ] Masukan dikerjakan, hanya atribut yang diminta · baca: `references/revisi-orkestrasi.md` · bukti: `revisi_cek.py cek` LULUS →
 - [ ] Render 2 dikirim · bukti: path MP4 →

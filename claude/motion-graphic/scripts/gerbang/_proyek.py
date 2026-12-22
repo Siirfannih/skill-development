@@ -61,25 +61,42 @@ def cek_blok_skill(s):
                 "manifest)"]
     m = []
     c = str(s.get("commit") or "")
-    if not RE_COMMIT.match(c):
+    actual = commit_skill()
+    if not RE_COMMIT.fullmatch(c):
         m.append(f"skill.commit {c!r} bukan sha git (7-40 heksadesimal huruf kecil)")
+    elif not actual or not actual.startswith(c):
+        m.append("skill.commit tidak cocok dengan checkout pemeriksa. Periksa kembali pada versi pembuat paket.")
     dm = s.get("dimuat")
     if not isinstance(dm, list) or not dm:
         m.append("skill.dimuat kosong (daftar berkas skill + proyek yang dimuat pekerja)")
     else:
         nama = {os.path.basename(str(x)) for x in dm}
         wajib = WAJIB_DIMUAT
-        if s.get("mode", "full") == "focused-v1":
-            paths = [os.path.join(MG, "SKILL.md"), os.path.join(MG,"references","routes","worker.md"),
-                     os.path.join(MG, "..", "_bersama", "NEGATIF.md")]
+        mode = s.get("mode", "full")
+        if mode in ("focused-v1", "focused-v2"):
+            paths = [os.path.join(MG, "SKILL.md"), os.path.join(MG, "references", "routes", "worker.md")]
+            if mode == "focused-v1":
+                paths.append(os.path.join(MG, "..", "_bersama", "NEGATIF.md"))
+            else:
+                required = {os.path.relpath(p, REPO) for p in paths}
+                if not required.issubset(str(p) for p in dm):
+                    m.append("jalur paket focused-v2 tidak cocok")
             wajib = [os.path.basename(p) for p in paths]
-            for path in paths:
+        elif mode == "full":
+            paths = [os.path.join(MG, "SKILL.md"), os.path.join(MG, "references", "buku-editor.md"),
+                     os.path.join(MG, "..", "_bersama", "NEGATIF.md")] if "sha256" in s else []
+        else:
+            paths = []
+            m.append("skill.mode tidak dikenal")
+        for path in paths:
+            try:
                 with open(path,"rb") as stream:
                     expected = hashlib.sha256(stream.read()).hexdigest()
-                if not isinstance(s.get("sha256"),dict) or s["sha256"].get(os.path.basename(path)) != expected:
-                    m.append("bukti paket tidak cocok: "+os.path.basename(path))
-        elif s.get("mode","full") != "full":
-            m.append("skill.mode tidak dikenal")
+            except OSError:
+                m.append("sumber paket tidak tersedia: " + os.path.basename(path))
+                continue
+            if not isinstance(s.get("sha256"),dict) or s["sha256"].get(os.path.basename(path)) != expected:
+                m.append("bukti paket tidak cocok: "+os.path.basename(path))
         kurang = [w for w in wajib if w not in nama]
         if kurang:
             m.append(f"skill.dimuat tidak memuat {', '.join(kurang)} (pekerja wajib memuatnya sebelum butir tugas)")

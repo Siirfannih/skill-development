@@ -2,6 +2,8 @@
 
 Langkah 6. Laporan dikirim **bersama** video, tiap baris dengan bukti (angka meteran, timestamp, nama still). Keluaran meteran adalah informasi untuk editor: lihat sendiri, perbaiki yang memang masalah, tulis alasan untuk sisanya. Yang memblokir serah hanya `scripts/gerbang/serah_gate.py <render.mp4>`: "SERAH: DITOLAK" + alasan (exit 1) bila bukti kurang, "SERAH: DITERIMA" (exit 0) bila lengkap, exit 2 bila render tidak ada atau manifest rusak (manifest belum dibuat = DITOLAK). "PASANG DULU: <perintah>" (exit 2) datang dari alat indera dan meteran yang menghasilkan bukti itu. Keputusan terima ada di pemilik. Alat yang tidak bisa dijalankan dilaporkan **NOT RUN** dengan alasan dan perintah pasangnya; ia tidak pernah jadi alasan melewati langkah.
 
+**Batas pemeriksaan.** Status DITERIMA hanya menyatakan bukti teknis memenuhi pemeriksaan. Sebutkan terpisah apa yang benar-benar ditinjau, oleh siapa, dan apakah pemilik sudah menyetujui. Nama sesi berbeda tidak membuktikan independensi. Gate mendekode gambar, mencocokkan sampel awal lembar dengan render dan memeriksa dua waktu berbeda dalam durasi. Nilai isi catatan lewat adegan yang dirujuk, tanpa kuota kata.
+
 ## 0. Preview dulu, render penuh terakhir
 1. **Still per beat**: satu still di frame terpenting tiap beat (Remotion `npx remotion still`; HyperFrames snapshot). Visual dinilai dari sini, juga di skala layar HP.
 2. **Audio saja**: render mix WAV; dengarkan.
@@ -11,10 +13,10 @@ QC berurutan, lapis berikut hanya bila lapis sebelumnya beres: (1) visual tanpa 
 
 ## 1. Bukti yang diminta serah_gate (satu-satunya pemblokir)
 - Contact sheet dan strip 24 fps dibuat dari **md5 render yang diserahkan** (manifest memuat md5).
-- Laporan dengar dari md5 yang sama.
+- Bila ada trek audio, sertakan hasil ukur JSON g01_g10_audio atau catatan dengar .md yang menyebut md5 dan isi yang terdengar. Gate mencoba mendekode sampel audio. Bila brief meminta video tanpa trek, isi `"dengar": {"laporan_audio": [], "tanpa_trek": "acuan brief" }` dengan kutipan sebenarnya.
 - Catatan tonton terisi (bukan "belum diperiksa") per timestamp, ditulis penonton steril: baris `PENULIS: <penonton.sesi>`.
 - Tonton penuh: manifest `lembar_tonton.py` untuk md5 ini, fps >= 4, sel >= 960 px, cakupan seluruh durasi, lembar utuh (md5).
-- Skill dimuat: blok `skill` dari brief `scripts/ops/brief_pekerja.py` (gunakan blok aktual dan konfirmasi bacaan yang benar-benar dibuka. Mode focused-v1 mencatat hash SKILL.md, worker.md dan NEGATIF.md. Contoh berikut memakai format lama).
+- Skill dimuat: blok `skill` dari brief `scripts/ops/brief_pekerja.py` (gunakan blok aktual dan konfirmasi bacaan yang benar-benar dibuka. Mode focused-v2 mencatat hash SKILL.md dan worker.md. Mode focused-v1 mencatat hash SKILL.md, worker.md dan NEGATIF.md. Contoh berikut memakai format lama).
 - Penonton != pembangun: `pembangun.sesi` dan `penonton.sesi` terisi dan berbeda.
 - Dengan `--proyek DIR`: `DECISIONS.md` dan kunci taste ada (proyek warisan diisi fase 1-2 dulu). Rantai tambalan > 1 lapis dicetak PERINGATAN, tidak menolak.
 - Tiap keluhan lama di `keluhan.json` sudah diuji ulang (`scripts/gerbang/g12_regresi_keluhan.py`): strip.jpg + strip.json render ini (md5) + VERDICT bercatatan. Keluhan di luar durasi render tidak terukur: petakan ulang timestamp-nya.

@@ -1,5 +1,5 @@
 # Working on one scene
 
-Use the original words, shared decisions and local material in your packet. The Head's strategy is a suggestion. Choose a better local solution if it preserves the request and scope. If they conflict, state the exact conflict and one safe option. Request only the missing excerpt by ID. Do not infer a new acceptance criterion.
+Start from the owner's words. A new instruction replaces only the decision it changes. Preserve other approved content and timing. A coordinator's suggestion cannot override the owner. Request a missing excerpt if it changes the outcome.
 
-Use the project design and source assets. You may invent a more effective composition. Protect approved behavior and timing outside the change. Return only the assigned scene or a proposed data change. Show the action in motion and name any remaining uncertainty. Report only material actually opened.
+Use the local assets and choose the clearest technique, even outside the catalogue. Return only the assigned scene or proposed data change. Show the action in motion. Separate what you actually checked from what remains unknown.

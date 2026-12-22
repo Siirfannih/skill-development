@@ -6,7 +6,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 
 - Urutan otoritas: kalimat di `AGENTS.md` (kata Irfan → NEGATIF [mutlak] → `DECISIONS.md` & `taste/<slug>/index.html` → `claude/motion-graphic/references/kontrak-wajib.md`).
 - Satu skill end-to-end video: panggil `claude/motion-graphic/SKILL.md` (alur editor 5 fase: rough cut oleh skrip, fast edit, full edit, evaluasi, review pemilik).
-- Worker cukup memuat `taste/<slug>/index.html` + `claude/motion-graphic/references/kontrak-wajib.md` + task beat-nya (`~15–20k` token).
+- Worker memakai paket focused-v2 dan sumber terkait. Buka bagian yang diperlukan saat ada keputusan yang belum jelas.
 
 ## Rute: pekerjaan → buka ini (urut, berhenti bila cukup)
 
@@ -29,20 +29,20 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | Skill | Pakai saat |
 |---|---|
 | `claude/autopilot-prd/SKILL.md` | Pakai setiap kali mengerjakan proyek Irfan yang sudah punya PRD, QUEUE, atau rencana tertulis (Pandu/Tuntunly, Hermes, Jadisatu). Eksekusi sampai antrean habis tanpa menunggu "lanjutkan"; berhenti hanya di Tier 2. Mengal |
-| `claude/cinedance-block-library/SKILL.md` | CINEDANCE — BLOCK LIBRARY v1. Assembles a full video-generation prompt from a short brief (TRICK, FORMAT, ASSETS, MAIN, FAIL, COUNT, TASK, ACTING) plus a list of block codes (FACE, BODY, MODEST, TASK, CAM-HANDHELD, CAM-L |
+| `claude/cinedance-block-library/SKILL.md` | Assemble Seedance or Higgsfield prompts from CINEDANCE block codes, TRICK/FORMAT/ASSETS/BLOCKS briefs, or Karima face lock requests, including Russian briefs. |
 | `claude/jadisatu-canvas/SKILL.md` | Use when an AI client connects to, reads, edits, or resumes a shared Jadisatu Canvas board, including uploaded references, room resets and stale-context conflicts. |
 | `claude/jadisatu-narrator-vo/SKILL.md` | Pengaturan VO narator Inggris Jadisatu yang sudah disetujui Irfan (suara, model, cara baca, cara merakit). Pakai setiap kali membuat voiceover marketing/promo Jadisatu dalam bahasa Inggris. |
 | `claude/motion-graphic/SKILL.md` | Bikin atau revisi video/motion untuk merek apa pun (Tuntunly, Jadisatu, siirfannih, klien) sebagai editor profesional: pilih gaya dari referensi, rough cut, fine cut, sound design, lalu tonton dan dengar hasilnya sebelum |
 | `claude/script-workshop/SKILL.md` | Menulis konten Irfan dari ide sampai naskah siap take: script reels/video, carousel, caption, thread, ideasi, dan hook, untuk Jadisatu maupun akun pribadinya. Pakai setiap kali Irfan minta ide konten, hook, naskah, carou |
 | `claude/skill-steward/SKILL.md` | Use when changing the skill-development repo itself: adding, changing, deleting, cleaning up, translating or auditing a skill, rule, reference, guide lesson, cookbook card, preset entry, AGENTS.md or PETA route, or turni |
 | `claude/vibedesign/SKILL.md` | Mendesain konten statis (carousel Instagram, poster, slide sosial, cover) 100% lewat kode HTML/CSS/SVG lalu export PNG deterministik, dengan urutan baca yang jelas dan karakter yang beraksi. Pakai setiap kali ada permint |
-| `claude/working-with-irfan/SKILL.md` | Cara bekerja dengan Irfan — cara memahami permintaannya, bertanya, meneliti bahan, membuat skill/prompt, dan menyampaikan hasil. Pakai di setiap tugas dari Irfan sebelum menghasilkan output. |
+| `claude/working-with-irfan/SKILL.md` | Preferensi komunikasi dan kolaborasi Irfan saat perlu memahami arah, memberi pertimbangan atau menyerahkan hasil. |
 
 ## motion-graphic · pintu produksi
 
 | File | Isi / kapan dibuka |
 |---|---|
-| `claude/motion-graphic/SKILL.md` | **Motion Graphic v3 (editor dulu, alat kedua)** — Kamu editor video profesional. |
+| `claude/motion-graphic/SKILL.md` | **Motion Graphic · mulai dari maksud penonton** — Mulai di tahap yang diminta. |
 | `claude/motion-graphic/MIGRASI-LANTAI.md` | **MIGRASI-LANTAI: ke mana tiap butir Lantai pindah** — LANTAI.md dan MOTION-CORE.md sudah dipindah ke archive/riwayat/; pintu aktif adalah SKILL.md (gerbang render & engine kini di references/build-engines.md + references/kontrak-wajib.md). |
 | `claude/_bersama/NEGATIF.md` | **NEGATIF: batas keras anti-slop (dipakai motion-graphic dan vibedesign)** — Daftar ini kanonik. claude/motion-graphic/SKILL.md memuat salinan yang sama persis di antara penanda di bawah (dicek tools/sync_negatif.py). |
 
@@ -66,7 +66,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/references/buku-editor.md` | **Buku editor: cara memutuskan** — Buku ini mengajarkan cara berpikir seorang editor. |
 | `claude/motion-graphic/references/delivery-gate.md` | **Serah: laporan yang dikirim bersama video** — Langkah 6. Laporan dikirim bersama video, tiap baris dengan bukti (angka meteran, timestamp, nama still). |
 | `claude/motion-graphic/references/kamera.md` | **Kamera: panduan editor** — Kamera adalah mata penonton. |
-| `claude/motion-graphic/references/kontrak-wajib.md` | **Kontrak kerja (1 lembar, bebas engine)** — Pagar yang berlaku di semua engine dan disertakan ke setiap brief pekerja bersama taste/<slug>/index.html. |
+| `claude/motion-graphic/references/kontrak-wajib.md` | **Kontrak kerja (1 lembar, bebas engine)** — Pilih bagian yang berlaku untuk tugas. |
 | `claude/motion-graphic/references/peta-beat.md` | **Peta beat: kapan UI dibuat, bergerak, diam, dan musik naik atau turun** — Satu peta_beat.json per video (templat templates/peta_beat.json) melayani visual dan musik. |
 | `claude/motion-graphic/references/revisi-orkestrasi.md` | **Revisi, QC dua lapis, dan pola delegasi** — Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan mendasar yang seharusnya tertangkap di sesi produksi. |
 | `claude/motion-graphic/references/roughcut.md` | **Rough cut: fase 1 dari lima fase editing** — Keputusan Irfan #14 (10 Des 2026) membagi editing menjadi lima fase: (1) rough cut, (2) fast edit (peta beat, layout, gaya, subtitle, teks), (3) full edit, (4) evaluasi, (5) review Irfan. |
@@ -103,7 +103,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 |---|---|
 | `claude/motion-graphic/templates/TAHAP.md` | **TAHAP · <proyek>** — Disalin ke projects/<proyek>/TAHAP.md di awal video. |
 | `claude/motion-graphic/templates/cut-sheet.md` | **Timeline Cut Sheet & Visual Mapping · <project>** — One table for the whole video. |
-| `claude/motion-graphic/templates/handoff-fase.md` | **Handoff fase <n> · <proyek> · <tanggal>** — Kamu subagen untuk satu fase saja. |
+| `claude/motion-graphic/templates/handoff-fase.md` | **Handoff fase <n> · <proyek> · <tanggal>** — Mulai dari kutipan permintaan pemilik dan bagian yang harus tetap utuh. |
 | `claude/motion-graphic/templates/merek/BRAND.md` | **<nama merek>** — ## Siapa dan untuk siapa <2–3 kalimat: apa mereknya, penontonnya, kesan yang harus tertinggal setelah video selesai.> |
 | `claude/motion-graphic/templates/merek/EDITING.md` | **Editing <nama merek>** — ## Arah yang dipilih user <Tema yang user sebut (mis. |
 | `claude/motion-graphic/templates/merek/README.md` | **Profil merek dan folder data user** — Repo ini hanya menyimpan cara kerja dan cetakan kosong. |
@@ -173,6 +173,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gate/tabrakan_cek.py` | Gerbang tabrakan: teks menimpa teks, teks menimpa objek, teks keluar zona aman, diukur dari DOM frame HTML (bukan dari mata). |
 | `claude/motion-graphic/scripts/gate/voice_fidelity.py` | Gerbang suara asli pembicara (format klip podcast/wawancara). |
 | `claude/motion-graphic/scripts/gate/voice_level.py` | Gerbang level suara asli (Lantai E23): suara asli (narasumber, rekaman sendiri, VO) tidak pernah diturunkan, di-loudness-kan, atau di-limit. Yang boleh: peredam noise, lalu gain NAIK yang bersih sampa |
+| `claude/motion-graphic/scripts/gerbang/_bukti_media.py` | Check decodability and sample consistency. Never infer editorial review. |
 | `claude/motion-graphic/scripts/gerbang/_indera_umum.py` | Bantuan bersama alat ukur indera paket I2 (frame_statis, kedip, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py). |
 | `claude/motion-graphic/scripts/gerbang/_proyek.py` | Bantuan bersama serah_gate.py dan scripts/ops/brief_pekerja.py: syarat proyek (DECISIONS + kunci taste) dan blok skill. |
 | `claude/motion-graphic/scripts/gerbang/frame_statis.py` | Alat ukur frame diam: bingkai sama lebih dari N dtk, dan jeda mati (kamera beku sebentar di tengah gerak), tanpa alasan di peta beat. |
@@ -212,8 +213,10 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/lego/peta_beat.py` | Peta beat proyek (`peta_beat.json`) dan cek gerbang yang memeriksanya: 4a-4d (musik + fokus visual) dan 6 (isi kotak). |
 | `claude/motion-graphic/scripts/lego/teks_plan.py` | Kerangka teks.json dari transkrip: isi teks = ucapan hanya di beat bermode TEKS (jalankan dengan `--beats beats.json`); yang dihitung mesin hanya WAKTU dan DURASI tiap blok. Peran, kode gerak (T..), g |
 | `claude/motion-graphic/scripts/lego/wajah_video.py` | Kotak wajah per frame sebuah video (MediaPipe FaceLandmarker, satu wajah), untuk cek kartu vs wajah di gerbang final. |
-| `claude/motion-graphic/scripts/ops/brief_pekerja.py` | Brief pekerja lahir dari skill: kerangka brief yang mewajibkan pekerja memuat skill dan keputusan proyek SEBELUM tugas. |
+| `claude/motion-graphic/scripts/ops/brief_pekerja.py` | Build a focused worker brief or the existing full viewer/legacy brief. |
+| `claude/motion-graphic/scripts/ops/cek_handoff.py` | Build an exact, reviewed scene packet. Source spans are UTF-8 byte offsets. |
 | `claude/motion-graphic/scripts/ops/paket_konteks.py` | Paket konteks satu tugas pekerja: satu markdown ≤ 6 KB yang menggantikan bacaan dokumen proyek utuh. |
+| `claude/motion-graphic/scripts/ops/scenes.py` | Local scene versions. Run from a project, never from a skill directory. |
 | `claude/motion-graphic/scripts/ops/serah_terima.py` | Serah-terima antarsesi: SERAH.md ≤ 2 KB di folder proyek, supaya sesi lanjutan (setelah limit/kuota) tidak memuat ulang semuanya. |
 | `claude/motion-graphic/scripts/ops/tunggu.sh` | Satu panggilan yang memblok sampai proses selesai, ganti polling (claude, agy, qwen; tanpa notifikasi latar pun jalan). |
 | `claude/motion-graphic/scripts/remotion/FlashGrid.tsx` | FlashGrid.tsx — pembungkus kompatibilitas ke komponen kanonik ae-primitives/transisi/GridFlashReveal.tsx. |

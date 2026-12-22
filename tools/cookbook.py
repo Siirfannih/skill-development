@@ -223,7 +223,7 @@ def build_catalog(cards):
             aliases.append((norm_id(a), c["fm"].get("id", "")))
     aliases.sort(key=lambda t: idkey(t[0]))
     L = ["# Cookbook · CATALOG (Daftar Invariant Cards)", "", GENERATED, "",
-         "File ini dibaca otomatis oleh `scripts/cookbook/pilih_kartu.py`. Agen produksi memuat `00-core-invariants.md` lalu 2–4 kartu hasil `pilih_kartu.py`; pack utuh tidak dimuat.", ""]
+         "File ini dibaca otomatis oleh `scripts/cookbook/pilih_kartu.py`. Ambil hanya contoh yang membantu keputusan saat ini. Lewati katalog jika arahnya sudah jelas.", ""]
     if aliases:
         def _alias(a, t):
             return f"`{a} = duplikat dari {DUPLIKAT[a]} → {t}`" if a in DUPLIKAT and not _ada_vault(a) else f"`{a} → {t}`"

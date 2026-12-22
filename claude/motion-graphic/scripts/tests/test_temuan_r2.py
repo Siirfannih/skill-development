@@ -70,7 +70,11 @@ class SerahGateStripKeluhan(unittest.TestCase):
 
     def tulis_strip(self, vd, h, isi=JPEG, frame=24):
         sp = os.path.join(vd, "strip.jpg")
-        open(sp, "wb").write(isi)
+        if isi is not JPEG:
+            open(sp, "wb").write(isi)
+        else:
+            from PIL import Image
+            Image.new("RGB", (64, 64)).save(sp)
         json.dump({"render_md5": h, "strip_md5": md5(sp), "frame": frame, "t0": 0.0, "t1": 2.0, "fps": 24},
                   open(os.path.join(vd, "strip.json"), "w"))
         return sp

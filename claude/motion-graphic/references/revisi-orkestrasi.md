@@ -5,26 +5,25 @@ Tujuan: pemilik meninjau hasil yang sudah matang, bukan mengoreksi kesalahan men
 ## 1. Pola 1 Head Agent
 - Satu Head memilih arah. Bekerja sendiri boleh. Sebelum delegasi, periksa sekali dampak instruksi jika diikuti harfiah, sumber kewajiban, dan hal yang berisiko hilang. Pisahkan usulan dari kata pemilik.
 - Paket per adegan dan revisi terarah mengikuti `references/routes/scenes.md`. Brief umum atau penonton memakai `scripts/ops/brief_pekerja.py`. Gunakan §4 sebagai panduan sesuai kebutuhan.
-- Setelah satu putaran besar, segarkan sesi dengan hanya `DECISIONS.md`, `taste/<slug>/index.html`, `kontrak-wajib.md`, dan berkas kode/audio terakhir.
+- Setelah putaran besar, jaga permintaan asli, keputusan terkait, acuan pilihan dan versi terakhir. Cari potongan yang kurang jika konteks host hanya berisi perubahan.
 - Beban berat (render, Blender, demucs, whisper) dijalankan di server render, bukan di Mac.
 
 ## 2. Dua lapis sebelum serah
-**Lapis 1 · meteran** (0 token, membaca MP4/WAV/JSON final): meteran di `scripts/gerbang/` dan `scripts/audio/`, `scripts/baseline_lock.py check` pada MP4 (wajib di semua engine). fps dibaca dari media (Tuntunly 24); `frame_audit.py` diberi `--fps` hasil ffprobe karena bawaannya 30. Meteran memberi angka, bukan putusan selera.
+**Lapis 1 · meteran** (membaca MP4/WAV/JSON final): meteran di `scripts/gerbang/` dan `scripts/audio/`, `scripts/baseline_lock.py check` pada MP4 (wajib di semua engine). fps dibaca dari media (Tuntunly 24); `frame_audit.py` diberi `--fps` hasil ffprobe karena bawaannya 30. Meteran memberi angka, bukan putusan selera.
 
 **Lapis 2 · penonton steril** (sesi lain dari pembangun, juga saat revisi): menonton SELURUH render lewat `scripts/gerbang/lembar_tonton.py` + klip rentang yang berubah, **tanpa catatan build dan tanpa daftar keluhan** (brief `--peran penonton`); cacat lama di luar rentang yang diubah hanya tertangkap begitu. Rubrik: satu fokus · overlay menempel ke elemennya · tanpa elemen murah (plat/halo di belakang teks, kotak kosong) · teks terbaca tanpa plat · gerak bermakna · regresi vs versi sebelumnya; `halo_teks.py` dan `sorot_tambat.py` menunjuk lokasi. Keluhan diuji ulang sesudahnya, terpisah. Catatannya (`PENULIS:`) masuk manifest serah. Maks 2-3 putaran internal.
 
 **Siapa yang menang**: penonton steril dan meteran hanya masukan. Bila keduanya lulus tetapi pemilik menolak, pemilik menang; selera diputus user dan dicatat di `DECISIONS.md`.
 
 ## 3. Revisi = diff terarah (toward the middle)
-- **Keluhan soal selera: tanya pemilik dulu, selalu, juga saat merasa yakin.** Hanya pemilik yang tahu maksudnya, dan
-  salah tafsir tidak terasa seperti ragu: begitu versi lama terlihat, model mencari beda teknis dengan draft.
+- **Arahan selera yang eksplisit langsung diterapkan pada atribut itu.** Jika arah belum jelas, tanyakan sebelum mengubahnya.
   - **Selera** = font, warna, grade, layout, gerak, musik. Satu pertanyaan per atribut dengan pilihan tetap, satu frame
     (atau potongan bunyi) per pilihan di samping draft: **A** referensi · **B** konsep awal · **C** versi sebelumnya ·
     **D** bukan semuanya. Buka dulu bahan A dan B, lalu sebut dengan kata biasa apa yang terlihat di tiap frame. Satu
     sumber sering memuat lebih dari satu gaya: tiap gaya jadi pilihan sendiri (A1, A2) dengan frame-nya. Pilihan tanpa
     bahan dilewati. Jangan memberi rekomendasi: saranmu condong ke versi lama.
   - **Teknis** = benar-salahnya jelas tanpa selera (subtitle telat, salah ketik, kedip): langsung kerjakan.
-  - Jawaban dicatat di tabel acuan: **frame + gaya yang terlihat**, hanya untuk atribut itu (memilih font ≠ mengganti warna). Mengeluh lagi soal atribut yang sama: tanya lagi.
+  - Jawaban dicatat di tabel acuan: **frame + gaya yang terlihat**, hanya untuk atribut itu (memilih font ≠ mengganti warna). Bila koreksi lanjutan ambigu, klarifikasi bagian itu.
   - Pertanyaan satu ronde digabung satu pesan; sambil menunggu, kerjakan yang teknis.
 - **Acuan dicatat per atribut, bukan per versi**: tabel `atribut | acuan | kutipan pemilik` di `DECISIONS.md` (font,
   warna, grade, layout, gerak, audio, ...), termasuk "versi yang diterima". Tanpa kutipan = "dugaan": titik awal, bukan

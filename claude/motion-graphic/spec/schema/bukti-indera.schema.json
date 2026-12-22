@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "bukti-indera.schema.json",
   "title": "Manifest bukti indera untuk serah_gate",
-  "description": "Bukti bahwa render INI sudah ditonton dan didengar editor sebelum diserahkan. Semua bukti terikat md5 render. Dibaca scripts/gerbang/serah_gate.py; kerangka dibuat dengan `serah_gate.py <mp4> --buat`. Path relatif terhadap folder manifest.",
+  "description": "Berkas pendukung untuk render ini. Pemeriksaan teknis tidak mengesahkan review atau persetujuan. Semua bukti terikat md5 render. Dibaca scripts/gerbang/serah_gate.py; kerangka dibuat dengan `serah_gate.py <mp4> --buat`. Path relatif terhadap folder manifest.",
   "type": "object",
   "required": ["versi", "render", "skill", "pembangun", "penonton", "tonton", "dengar", "keluhan"],
   "properties": {
@@ -18,14 +18,19 @@
     "skill": {
       "type": "object",
       "description": "Bacaan sesuai brief. Tanpa mode memakai format lengkap lama.",
-      "if": {"required":["mode"],"properties":{"mode":{"const":"focused-v1"}}},
-      "then": {"required":["sha256"]},
+      "if": {"required":["mode"],"properties":{"mode":{"const":"focused-v2"}}},
+      "then": {"required":["sha256"],"properties":{"sha256":{"required":["SKILL.md","worker.md"]}}},
+      "else": {
+        "properties":{"dimuat":{"minItems":3}},
+        "if": {"required":["mode"],"properties":{"mode":{"const":"focused-v1"}}},
+        "then": {"required":["sha256"],"properties":{"sha256":{"required":["SKILL.md","worker.md","NEGATIF.md"]}}}
+      },
       "required": ["commit", "dimuat"],
       "properties": {
         "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
-        "mode": {"enum":["full","focused-v1"]},
-        "sha256": {"type":"object","required":["SKILL.md","worker.md","NEGATIF.md"],"additionalProperties":{"type":"string","pattern":"^[a-f0-9]{64}$"}},
-        "dimuat": {"type": "array", "minItems": 3, "items": {"type": "string"}}
+        "mode": {"enum":["full","focused-v1","focused-v2"]},
+        "sha256": {"type":"object","additionalProperties":{"type":"string","pattern":"^[a-f0-9]{64}$"}},
+        "dimuat": {"type": "array", "minItems": 2, "items": {"type": "string"}}
       }
     },
     "pembangun": {"$ref": "#/$defs/sesi", "description": "Sesi/agen yang membangun render ini."},
@@ -46,7 +51,7 @@
         "catatan_editor": {
           "type": "object",
           "required": ["path"],
-          "description": "Markdown tulisan editor. Ditulis penonton steril. Wajib memuat baris `MD5_RENDER: <md5>`, `PENULIS: <penonton.sesi>`, minimal 30 kata di luar templat, dan minimal 2 timestamp (m:ss) yang ditonton.",
+          "description": "Markdown tulisan editor. Ditulis penonton steril. Wajib memuat baris `MD5_RENDER: <md5>`, `PENULIS: <penonton.sesi>`, observasi di luar templat, dan minimal 2 timestamp (m:ss) yang ditonton.",
           "properties": {"path": {"type": "string"}}
         }
       }
@@ -55,8 +60,12 @@
       "type": "object",
       "description": "Bukti DENGAR: laporan audio render ini (keluaran alat audio paket I1 atau catatan dengar editor).",
       "required": ["laporan_audio"],
+      "if": {"required": ["tanpa_trek"]},
+      "then": {"properties": {"laporan_audio": {"maxItems": 0}}},
+      "else": {"properties": {"laporan_audio": {"minItems": 1}}},
       "properties": {
-        "laporan_audio": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/bukti"}}
+        "tanpa_trek": {"type": "string", "minLength": 1, "description": "Acuan brief untuk video yang sengaja tanpa trek audio."},
+        "laporan_audio": {"type": "array", "items": {"$ref": "#/$defs/bukti"}}
       }
     },
     "keluhan": {

@@ -2,15 +2,15 @@
 
 Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECISIONS) → profil merek (folder data `merek/<slug>/BRAND.md` + `DESIGN.md` bila ada; `projects/<proyek>/DESIGN.md` menimpa) → kartu cookbook yang dipilih → `guide/` → file ini. `LANTAI.md` tidak dikalahkan kartu atau gaya.
 
-## 1. Alur: tiga gerbang, lalu bangun
-1. **Pesan.** Isi `BRIEF.md` (dari `templates/BRIEF.md`): akar pesan carousel (satu kalimat), akar pesan per slide, copy persis, urutan baca 1→n, bukti visual (kenapa visual ini membuktikan pesan), aksi tiap karakter (kata kerja). Belum ada kode. Rujukan: `guide/pesan/GUIDE.md`. Copy tidak ditulis di langkah desain: tulis lewat `../script-workshop/SKILL.md` (langkah 3–5, §4, `guide/hindari/`), lalu tulis di BRIEF baris `cek script-workshop:` berisi butir E yang sudah dicek; tanpa baris itu BRIEF belum terisi.
-2. **Racik.** Referensi baru dari aku dibedah dulu lewat `cookbook/BEDAH.md` sampai jadi kartu. Lalu per slide, cari 2–4 kartu lewat `cookbook/INDEX.md`; tulis tabel di `RESEP.md`:
-   | Slide | Akar pesan | Fokus (urutan baca 1→n) | Kartu (ID.Tn) | Remix: dipertahankan → diganti | Peran huruf |
-3. **Sketsa.** Preview kasar tiap slide (`engine/` → `preview_slide`), lalu uji juling: perkecil ke lebar ±300 px atau blur; mata harus jatuh ke elemen urutan 1, lalu 2, lalu 3. Tulis di `TAHAP.md` urutan yang benar-benar terbaca dan pita kosong terlebar (px) beserta tugasnya (KMP-04).
-4. **Bangun.** Satu file per slide di `projects/<proyek>/slides/` (kontrak di `templates/proyek/README.md`). Subagen boleh paralel, satu slide per subagen, dengan brief yang menyebut rute ini. Figur dan adegan digambar dengan `engine/core/ilustrasi.js` (tabung, lipatan, bayangan dari satu arah cahaya yang ditulis di RESEP).
-4b. **Lintasan detail.** Render pertama baru setengah jalan: model cenderung berhenti begitu gambar "sudah kebaca". Untuk setiap slide berilustrasi, jalankan `juri/detail_zoom.js`, periksa setiap petak 200 % dengan lima pertanyaan di `guide/ilustrasi/GUIDE.md`, perbaiki, ulangi sampai `qc/detail/<slide>.md` bersih.
-5. **Juri, lalu export.** Semua gerbang §3 lulus, lalu export 2× (2160 × 2700 untuk 4:5).
-6. **Simpan hasilnya ke repo.** Serah terima belum selesai sebelum kode final tiap slide, render PNG-nya, dan resep/skrip yang membangunnya di-commit ke `projects/<proyek>/` bersama DECISIONS. Bila desain dikerjakan atau diedit pemilik di canvas lain (Claude Design, Figma), baca versi terakhir dari sana dulu, lalu simpan apa adanya di `slides-<alat>/` dengan nomor versinya. Sesi lain belajar dari kode final, bukan hanya dari aturan.
+## 1. Mulai dari pesan
+
+Baca permintaan terbaru, salinan final dan acuan visual yang dipilih. Untuk revisi, ubah bagian yang diminta saja. Untuk desain baru, pesan atau naskah pemilik yang sudah jelas cukup sebagai brief. Pada proyek panjang, simpan keputusan dan sumber di `BRIEF.md`.
+
+Pisahkan teks yang akan dibaca penonton dari catatan tim. Saat salinan dikunci, periksa kata tambahan maupun yang hilang. Jika tugasnya juga menulis, pilih bagian relevan di `../script-workshop/SKILL.md`. Pilih komposisi sendiri. Saat perlu alternatif, buka kartu terkait di `cookbook/INDEX.md`. Sketsa dan `templates/RESEP.md` berguna untuk membandingkan arah yang berbeda.
+
+Buka hasil ekspor pada ukuran pemakaian. Apa yang terbaca dulu? Dapatkah penonton melakukan tindakan yang dijanjikan? Pada seri, periksa apakah benda, warna penanda dan isi yang perlu diingat konsisten dari awal sampai akhir. Bila sumber diedit pemilik di tempat lain, gunakan versi terakhir. Simpan sumber yang dapat diedit bersama ekspor proyek.
+
+Untuk proyek berseri yang perlu catatan dan contoh perintah tambahan, lihat `PRODUKSI-SERI.md`.
 
 ## 2. Pertimbangan yang paling sering menentukan (P; isi lengkap di `guide/`)
 - **Satu fokus per slide**, urutan baca render = urutan BRIEF (HRK-01, HRK-02).
@@ -23,21 +23,12 @@ Urutan menang: instruksiku di sesi → `projects/<proyek>/` (BRIEF, RESEP, DECIS
 - **Emosi dari kedalaman, bukan tanda**: puncak/penutup dibangun dari pose yang membawa pesan, cahaya di dalam adegan, gradasi bentuk, lapisan jarak, dan crop (ILS-05). Garis aksi pendek (pop, kilatan, sparkle di sekitar tangan/kepala/kata) dilarang (HND-02).
 - **Detail selesai sebelum kirim**: satu arah cahaya per adegan, bayangan dari bentuk bendanya, tumpukan sewarna dipisah bayangan bukan kontur warna latar, wajah dan tangan utuh, sambungan tanpa patahan (ILS-01…04).
 
-## 3. Gerbang sebelum kirim
-| Urut | Gerbang | Lulus bila |
-|---|---|---|
-| 0 | Uji juling per slide (perkecil ke lebar ±300 px + blur): titik masuk, jalur, dan titik akhir yang terbaca = urutan BRIEF | still juling tiap slide + urutan yang terbaca ditulis di `TAHAP.md`; slide tanpa catatan ini belum boleh dikirim |
-| 0b | Lintasan detail per slide berilustrasi (`juri/detail_zoom.js`, petak 200 % + strip tepi) | `qc/detail/<slide>.md` terisi, semua jawaban "tidak ada" atau berisi alasan; slide tanpa file ini belum boleh dikirim |
-| 1 | `juri/` teks (tabrakan, terpotong, ukuran minimum) | keluar 0 |
-| 2 | `juri/` kontras (TKS-01) | keluar 0 |
-| 3 | `juri/` hierarki (urutan baca vs BRIEF) | informasi: temuan dibaca lalu dinilai dengan mata (rumusnya hanya menghitung teks); tidak memblokir |
-| 4 | `juri/` aset (manifest, KRK-02) | keluar 0 |
-| 5 | Lembar sanding semua slide berdampingan (≤ 960 px) | dilihat; temuan ditulis di `TAHAP.md` |
+## 3. Periksa sesuai hasil yang diminta
 
-Perintah persisnya ada di `juri/README.md`. Gerbang yang gagal diperbaiki di penyebabnya; jangan mengedit `juri/` di sesi produksi. Selama juri untuk satu gerbang belum ada, gerbang itu dicek dengan still + alasan di `TAHAP.md`, dan statusnya ditulis jujur sebagai "dicek mata", bukan "lulus juri".
+Untuk ekspor final, cek teks, kontras, aset, dan tepi potongan pada gambar sebenarnya (`juri/README.md`, `LANTAI.md`). Baca ulang tanpa judul internal atau penjelasan pembuat. Periksa detail ilustrasi dengan zoom bila perlu. Sandingkan halaman jika berurutan. Catat cacat yang memengaruhi pemakaian dan periksa ulang setelah diperbaiki. Jika alat tidak tersedia, laporkan apa yang benar-benar diperiksa dan apa yang belum. Untuk ide atau kritik, jawab pada tahap itu.
 
 ## 4. Batas mutlak
-- Membangun tanpa BRIEF, atau mengirim slide yang belum kamu lihat hasil render-nya.
+- Mengaku ekspor siap pakai sebelum melihat hasilnya.
 - Memakai maskot, logo, atau karakter milik pihak lain, termasuk "versi mirip" (KRK-02).
 - Font emoji berwarna di render headless (tidak ter-render); ikon emoji digambar sebagai SVG.
 - Menulis ulang slide dari nol saat aku hanya merevisi sebagian.

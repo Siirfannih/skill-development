@@ -7,12 +7,12 @@ description: Mendesain konten statis (carousel Instagram, poster, slide sosial, 
 
 Desain konten = urutan baca yang jelas, visual sebagai pendukung. Ini bukan UI: layout UI menuntut struktur yang seragam dan rapi, sedangkan desain konten menuntut mata pembaca jatuh di tempat yang aku tentukan, lalu bergerak berurutan sampai pesan habis.
 
-Skill ini lapisan penaik mutu, bukan template. **Konsep dan pesanku + 2–4 kartu mekanik dari `cookbook/` = desain baru.** Gaya satu proyek tidak dibawa ke proyek lain.
+Mulai dari pesan dan konteks pembaca. Bila arah sudah jelas, rancang langsung. Gunakan kartu saat membantumu mencari teknik yang tepat. Gaya satu proyek tidak dibawa ke proyek lain.
 
 ## Mulai di sini
-1. **Sesi produksi desain:** baca `DESIGN-CORE.md`, lalu `projects/<proyek>/` (`BRIEF.md`, `RESEP.md`, `DECISIONS.md`, `TAHAP.md`). Belum ada kode sebelum BRIEF terisi.
+1. **Produksi desain**. Buka `DESIGN-CORE.md` dan sumber yang relevan. Naskah final pemilik cukup untuk mulai.
 2. **Revisi dariku:** catat dulu ke `projects/<proyek>/DECISIONS.md`, lalu ubah kode yang ada (bedah, bukan bangun ulang). Bagian yang aku puji atau tidak aku komentari tetap utuh.
-3. **Membedah referensi baru:** `cookbook/BEDAH.md` (tiga lapis, wajib sebelum menulis kartu atau meracik dari referensi baru) → `cookbook/KARTU-TEMPLATE.md`.
+3. **Mendokumentasikan referensi sebagai kartu**. Gunakan `cookbook/BEDAH.md` dan `cookbook/KARTU-TEMPLATE.md` hanya untuk tugas itu.
 4. **Mengubah aturan skill:** `../skill-steward/SKILL.md` (§3 langkah kerja, `references/placement.md` §6 promosi, `references/testing.md` uji); asal-usul ke `SUMBER.md`.
 5. **Profil merek belum ada:** draf dari logo dan aset, tandai DRAF, ajukan bersama sketsa pertama; jangan menunggu (`templates/merek/README.md`).
 
@@ -29,7 +29,7 @@ Untuk desain statis berlaku butir 1-5 dan 7; butir 6 dan 8-10 khusus video. Buti
 |---|---|
 | `DESIGN-CORE.md` | awal setiap sesi produksi |
 | `guide/README.md` → `guide/<urusan>/GUIDE.md` | saat langkahmu menyebut urusan itu (pesan, hierarki, tipografi, komposisi, warna, karakter, hindari) |
-| `cookbook/INDEX.md` | saat meracik; buka 2–4 kartu saja |
+| `cookbook/INDEX.md` | saat butuh contoh teknik |
 | `cookbook/BEDAH.md` | saat ada referensi baru yang belum jadi kartu |
 | `tokens/README.md` | saat butuh ukuran kanvas atau rasio skala |
 | `engine/README.md` | saat membangun, preview, atau export |

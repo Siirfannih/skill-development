@@ -2,7 +2,7 @@
 
 Cookbook ini lapisan penaik mutu (*quality adjustment layer*), bukan pembajak konsep. Isinya mekanik gerak, ritme kamera, hierarki tipografi, dan standar audio yang dibedah dari video referensi yang user setujui. Isinya **bukan** template visual untuk disalin.
 
-**Rumusnya: konsep user + mekanik cookbook = output baru.**
+Bila ide sudah jelas, langsung lanjutkan. Gunakan alur berikut hanya bila eksplorasi mekanik membantu.
 
 ## 1. Prinsip (berlaku sebelum aturan lain di folder ini)
 
@@ -13,14 +13,14 @@ Cookbook ini lapisan penaik mutu (*quality adjustment layer*), bukan pembajak ko
 
 ## 2. Alur video baru: dua langkah
 
-**Tanya sebelum meracik.** Brief yang belum mengunci porsi mode visual, platform dan ritme potong, atau referensi gaya: ajukan maks 3 pertanyaan berpilihan + rekomendasi bersama naskah atau keyframe pertama; sambil menunggu, kerjakan yang tidak bergantung.
+**Tanya sebelum meracik** bila ada pilihan yang sungguh mengubah hasil dan belum bisa dijawab dari arahan atau sumber.
 
 **Langkah 1 · Brainstorm dan racik pola (sebelum kode).**
 1. Bedah bahan user sendiri: naskah/transkrip per beat, footage, aset, brand. Dikerjakan sebelum membuka kartu (`../SKILL.md` · `../references/taste-workflow.md` · `../references/audio-workflow.md`).
 2. Untuk tiap beat, tulis **fungsi ceritanya**: emosi, struktur kalimat, posisi di naskah. Contoh: "kalimat koreksi: bukan X tapi Y", "lompatan waktu", "angka yang harus mendarat".
 3. Cocokkan fungsi cerita itu dengan kolom **Narrative trigger** `CATALOG.md` (dipandu router `INDEX.md`) lewat `python3 ../scripts/cookbook/pilih_kartu.py --cari "<kata kunci fungsi cerita>" [--pack 01..06] [--kategori …] [--bergerak]` (tabel ID, nama, status, path kartu, frame kunci); `CATALOG.md` tidak perlu dibaca utuh. Untuk mencari satu teknik lintas kartu, pakai `POLA.md`. Naskah baru dimulai dari kategori `script` (`03-documentary-story-narrative/`).
-4. Buka **hanya 2–4 kartu**, ditambah frame kuncinya (`../guide/referensi/sheets/keyframes/<id>-k*.jpg`). Jumlah itu untuk seluruh video, semuanya kartu mekanik (pengikat dari kartu hanya bila kartunya bedahan referensi yang dibawa user); tiap beat meminjam dari himpunan kartu itu.
-5. Tulis racikannya sebagai tabel beat (catatan kerjamu; pencarian kartu adalah inspirasi internal). Ke user tunjukkan rencana per beat dalam bahasa biasa (yang terlihat dan terdengar), bukan ID kartu atau menu, kecuali user meminta pilihan; **minta persetujuan user** sebelum kode:
+4. Buka contoh secukupnya. Misalnya, bandingkan 2–4 kartu untuk mengeksplorasi alternatif gerak. Lewati bila arah sudah jelas. Jika memakai kartu, periksa frame kuncinya (`../guide/referensi/sheets/keyframes/<id>-k*.jpg`).
+5. Bila perlu, tulis racikannya sebagai tabel beat (catatan kerjamu; pencarian kartu adalah inspirasi internal). Ke user tunjukkan rencana per beat dalam bahasa biasa (yang terlihat dan terdengar), bukan ID kartu atau menu, kecuali user meminta pilihan; **minta persetujuan user** sebelum kode:
 
    | Beat | Fungsi cerita | Pola (ID.Tn) | Remix: yang dipertahankan → yang diganti | SFX |
    |---|---|---|---|---|
@@ -45,9 +45,9 @@ Cookbook ini lapisan penaik mutu (*quality adjustment layer*), bukan pembajak ko
 |---|---|---|
 | `INDEX.md` | daftar pack + filter `--pack` per tipe konten (< 600 tok) | saat memilih filter `pilih_kartu.py` |
 | `00-core-invariants.md` | 7 default lintas format (< 1.000 tok) | opsional |
-| `01-motion-camera-transitions/` · `02-typography-talking-head/` · `03-documentary-story-narrative/` · `04-ui-cutout-dataviz-visuals/` · `05-audio-sfx-pacing/` · `06-qc-and-verification/` | Invariant Cards ringkas (10–15 baris) per Domain Pack | per kartu, hanya 2–4 kartu hasil `pilih_kartu.py`; pack utuh tidak dimuat |
+| `01-motion-camera-transitions/` · `02-typography-talking-head/` · `03-documentary-story-narrative/` · `04-ui-cutout-dataviz-visuals/` · `05-audio-sfx-pacing/` · `06-qc-and-verification/` | Invariant Cards ringkas (10–15 baris) per Domain Pack | per kartu, pilih hasil `pilih_kartu.py`; pack utuh tidak dimuat |
 | `CATALOG.md` · `POLA.md` · `SFX.md` | daftar lengkap 44 kartu + alias lama (dibangkitkan `tools/cookbook.py index`) | dibaca oleh CLI `pilih_kartu.py` / pencarian SFX |
-| `_vault/` | arsip utuh 97 kartu bedahan penuh (Tier 2 on-demand) | dibuka hanya sesudah racikan 2–4 kartu disetujui untuk sanding visual |
+| `_vault/` | arsip utuh 97 kartu bedahan penuh (Tier 2 on-demand) | buka untuk sanding visual bila diperlukan |
 | `KARTU-TEMPLATE.md` · `NASKAH-TEMPLATE.md` · `RESEP-TEMPLATE.md` | format kartu dan resep per video | saat membedah referensi baru atau membuat `RESEP.md` |
 | `contoh-gagal/` | frame yang pernah ditolak + sebabnya | sebelum merancang dan setiap kali menilai still |
 | `../guide/sfx/SFXIRFAN.md` | katalog bunyi `SFXIrfan` (nama file = fungsi) yang dirujuk kolom SFX | saat mengisi SFX |

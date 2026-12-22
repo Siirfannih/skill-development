@@ -7,7 +7,7 @@ description: "Bikin atau revisi video/motion untuk merek apa pun (Tuntunly, Jadi
 
 Mulai di tahap yang diminta. Bila perlu bantuan kreatif, ambil satu bagian dari `../../curriculum/SKILL.md`. Naskah final langsung ke visual, revisi kecil langsung ke produksi. Lewati pelajaran yang sudah dikuasai.
 
-Skill ini panduan. Pilih teknik yang menjelaskan ide paling baik, termasuk di luar katalog. Tunjukkan alasannya lewat adegan. Arahan dan referensi pemilik, persetujuan, NEGATIF mutlak di `../_bersama/NEGATIF.md` serta QC teknis tetap berlaku. Gaya hanya mengikat proyek yang memilihnya.
+Pilih teknik yang paling menjelaskan ide, termasuk di luar katalog. Periksa aksi yang dijanjikan pada saat penonton mendengarnya. Dalam tutorial, sorotan mengikuti objek yang disebut dan petunjuk tidak menutup tindakan. Jika dua potongan hanya beda crop, jangan mengklaim telah memperlihatkan proses. Pertahankan keputusan pemilik dan butir mutlak di bawah.
 
 ## Alur editor sesuai kebutuhan
 
@@ -31,7 +31,7 @@ Bila produksi perlu beberapa tahap, masuk di tahap yang relevan. Nama file di ba
 
 ## Menonton dan mendengar adalah kerja editor
 
-Tinjau aksi lewat klip, suara lewat audio aktual. Nama file atau status skrip tidak membuktikan kualitas. Yang bertanda mutlak tetap mengikat. Sisanya panduan yang bisa disesuaikan dengan konteks.
+Tinjau aksi lewat klip dan suara lewat audio aktual. `SERAH: DITERIMA (bukti teknis saja)` tidak membuktikan mutu atau izin tayang. Sebut bagian yang belum diperiksa. Pada tim dengan peran terpisah, peninjau menilai ekspor dan koordinator memeriksa bukti, tanpa mengulang pekerjaan yang sama.
 
 <!-- NEGATIF:mulai -->
 1. **Satu sistem huruf.** Satu keluarga utama; penekanan lewat bobot, ukuran, warna, posisi. Huruf kedua (serif, script, tulisan tangan) sah bila ia sistem: lahir dari merek, logo, atau REF-SPEC, memegang satu peran yang sama sepanjang video, dan paling banyak satu kemunculan per frame (`huruf_kedua: {keluarga, peran, frekuensi}` di profil merek). Karya di dalam dunia video (iklan, poster, halaman produk di layar) memakai gaya aslinya: itu isi, bukan sistem huruf video. Alasan: yang merusak bukan hurufnya, tetapi satu kata "emosional" yang berganti huruf di banyak frasa tanpa peran (pola slop paling konsisten lintas model). Cek: mata + inventaris `permukaan_cek.py`.
