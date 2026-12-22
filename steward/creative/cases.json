@@ -297,5 +297,132 @@
     "impact": "Penyederhanaan bisa tampak lebih berhasil karena tugasnya berubah.",
     "try": "Bandingkan informasi yang dibutuhkan pembaca untuk bertindak pada kedua versi.",
     "keep": "penghapusan memang bagian dari penyuntingan dan jenis perubahan dijelaskan."
+  },
+  {
+    "id": "W17",
+    "origin": "owner",
+    "tags": [
+      "hook",
+      "relevansi",
+      "audiens",
+      "tokoh",
+      "pembaca",
+      "urgensi",
+      "pembuka",
+      "karakter",
+      "judul",
+      "dilema",
+      "perhatian"
+    ],
+    "cues": [
+      "naya ambil tawaran ini",
+      "naya punya waktu sampai jumat"
+    ],
+    "symptom": "Pembaca harus peduli pada seseorang yang baru dikenalkan",
+    "evidence": "Irfan menilai pembuka tentang keputusan Naya lebih lemah daripada pertanyaan yang membuat pembaca ikut menimbang tawaran.",
+    "context": "Orang yang baru menemukan konten belum tentu tahu siapa tokohnya.",
+    "goal": "Beri pembaca alasan untuk mencari jawaban di bagian berikutnya.",
+    "rationale": "Menurut Irfan, pembaca yang mengenali masalahnya sendiri merasa perlu tahu jawabannya. Nama asing saja belum memberi alasan untuk berhenti menggulir.",
+    "impact": "Pembaca bisa melewatkan cerita sebelum tahu apa hubungannya dengan dirinya.",
+    "try": "Bayangkan orang yang baru melihat sampul. Mana yang membuatnya ingin tahu kelanjutan cerita, nama tokoh, kejadian tak terduga, atau pilihan yang juga sedang ia hadapi?",
+    "tradeoff": "Sapaan langsung yang terlalu umum bisa menghapus detail paling menarik dari cerita.",
+    "counterexample": "Dalam lanjutan serial, penggemar yang menunggu keputusan tokoh favoritnya mungkin langsung tertarik saat melihat namanya.",
+    "keep": "pembaca sudah punya alasan untuk mengikuti tokoh atau adegannya sendiri segera menunjukkan apa yang dipertaruhkan."
+  },
+  {
+    "id": "W18",
+    "origin": "owner",
+    "tags": [
+      "bridge",
+      "jembatan",
+      "transisi",
+      "perspektif",
+      "sudut pandang",
+      "narasi",
+      "tokoh",
+      "audiens",
+      "cerita",
+      "alur",
+      "payoff",
+      "peralihan"
+    ],
+    "cues": [
+      "rugi mana yang sanggup kamu tanggung",
+      "tanyakan hal yang bisa mengubah pilihanmu"
+    ],
+    "symptom": "Tiba-tiba pembaca yang harus menjawab dilema tokoh",
+    "evidence": "Irfan melihat “Misalnya,” menjembatani pembaca ke Naya di slide 2. Peralihan dari Naya ke pembaca di slide 4 dan 6 tidak punya penghubung serupa.",
+    "context": "Sebuah cerita dipakai untuk menjawab pertanyaan yang dekat dengan audiens.",
+    "goal": "Pembaca paham mengapa contoh ini muncul dan apa yang bisa ia pelajari dari hasilnya.",
+    "rationale": "Irfan ingin pembaca tahu mengapa fokus berpindah. Menjaga satu tokoh sepanjang cerita justru melemahkan pembuka ketika audiens belum mengenal tokoh itu.",
+    "impact": "Pembaca diminta memutuskan sebelum tahu bagaimana tokoh menghadapi pilihannya.",
+    "try": "Baca dua bagian berurutan. Apa yang baru terungkap sehingga sekarang giliran pembaca menimbang? Coba pakai perbedaan keadaan, misalnya lama tabungan bisa bertahan, sebagai penghubung.",
+    "tradeoff": "Menambahkan kata sambung pada setiap pergantian tidak menjelaskan hubungan yang hilang.",
+    "counterexample": "Dalam demonstrasi, hasil percobaan yang tampak di layar bisa menjelaskan sendiri kenapa penonton diajak mencoba.",
+    "keep": "perpindahan sudah terbaca dari sebab akibat, gambar, dialog atau konteks sebelumnya."
+  },
+  {
+    "id": "W19",
+    "origin": "qc",
+    "tags": [
+      "ritme",
+      "tanda baca",
+      "titik",
+      "koma",
+      "spasi",
+      "enter",
+      "jeda",
+      "suara",
+      "intonasi",
+      "pemenggalan",
+      "bahasa",
+      "kalimat"
+    ],
+    "cues": [
+      "jalani periksa lagi",
+      "coba bagian yang bisa kamu uji"
+    ],
+    "symptom": "Kalimat terasa tersendat atau berubah menjadi rentetan instruksi",
+    "evidence": "Irfan menyoroti tanda baca, spasi dan enter. Di seri D Seira, “jalani. Periksa lagi.” memakai titik dan pindah baris pada jeda yang sama.",
+    "context": "Satu ujaran bisa tersebar di pengantar kecil, judul besar dan teks pendukung.",
+    "goal": "Pertahankan cara penutur mengajak pembaca mengikuti ceritanya.",
+    "rationale": "Dugaan QC, saat jeda suara dan jarak visual bertumpuk, pembaca bisa mendengar beberapa perintah terpisah alih-alih satu pikiran yang mengalir.",
+    "impact": "Tokoh yang tadi bercerita terasa berganti menjadi pengajar.",
+    "try": "Baca kalimat utuh tanpa desain, lalu lihat di ponsel. Kalau nadanya sudah berubah sebelum dilayout, coba ubah cara bercerita. Kalau baru tersendat di layar, coba geser batas baris atau jaraknya.",
+    "tradeoff": "Menghapus semua titik bisa mencampur dua gagasan yang sebetulnya perlu dibedakan.",
+    "counterexample": "Dialog yang sengaja ragu-ragu bisa terasa lebih hidup dengan beberapa jeda pendek.",
+    "keep": "jeda membantu pembaca mendengar keraguan, pergantian penutur atau penekanan yang memang dimaksudkan."
+  },
+  {
+    "id": "V16",
+    "origin": "owner",
+    "tags": [
+      "mobile",
+      "feed",
+      "ponsel",
+      "hp",
+      "keterbacaan",
+      "konteks",
+      "hook",
+      "hierarki",
+      "judul",
+      "sampul",
+      "subjudul",
+      "headline",
+      "ukuran"
+    ],
+    "cues": [
+      "ambil yang ada atau tunggu yang kamu mau"
+    ],
+    "symptom": "Konteks yang menentukan relevansi hanya muncul di teks kecil",
+    "evidence": "Irfan menyukai konflik “Ambil yang ada, atau tunggu yang kamu mau?” tetapi menilai penjelas di bawahnya terlalu kecil saat lewat di feed.",
+    "context": "Sampul dilihat sekilas pada ukuran ponsel sebelum pembaca memutuskan membuka konten.",
+    "goal": "Pembaca mengenali masalah yang sedang dibahas pada ukuran tempat ia menemukannya.",
+    "rationale": "Menurut Irfan, pertanyaan terasa mendesak bila orang tahu pilihan apa yang sedang dibahas. Detail yang tak terbaca saat menggulir tidak banyak membantu.",
+    "impact": "Pembaca melihat konflik tetapi belum tahu apakah ini soal pekerjaan, hubungan atau hal lain.",
+    "try": "Lihat sampul pada ukuran feed. Kalau objek pilihan masih kabur, coba pindahkan satu petunjuk ke bagian yang terbaca, misalnya kata “tawaran kerja”, atau tunjukkan lewat foto.",
+    "tradeoff": "Memindahkan seluruh subjudul ke judul bisa membuat bagian paling penting makin kecil.",
+    "counterexample": "Pada video resep, gambar dua bahan yang mudah dikenali bisa membuat pertanyaan singkat “Pakai yang mana?” cukup jelas.",
+    "keep": "objek pilihan sudah dikenali melalui gambar atau konteks kanal yang benar-benar terlihat."
   }
 ]

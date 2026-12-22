@@ -23,7 +23,8 @@ Tentukan dulu tujuan konten, lalu bentuk penutupnya; tulis keduanya di brief.
 Perintah langsung ("tulis…", "simpan…") hanya untuk tujuan aksi, karena pembaca yang disuruh cenderung defensif.
 
 ## Jembatan antar bagian
-- Kalimat terakhir tiap bagian membuka pertanyaan yang dijawab bagian berikut ("Masalahnya, datanya di mana?").
+- Pergantian sudut pandang bisa membantu pembaca melihat masalahnya lewat tokoh lain. Tunjukkan kaitannya lewat contoh, pertanyaan yang terjawab, tindakan atau gambar. Kadang hubungan sudah terlihat sehingga pengantar tambahan justru memperlambat cerita.
+- Coba baca lintas slide tanpa tata letak. Saat pelaku berubah, apakah pembaca tahu mengapa? Menambah kata sambung saja tidak memperbaiki lompatan logika. Lihat W18 dan W19.
 - Pindah dari masalah ke produk lewat alasan pribadi atau data, bukan "Makanya…" yang mendadak.
 - Penawaran muncul setelah penonton paham manfaat, bukan sebelum.
 

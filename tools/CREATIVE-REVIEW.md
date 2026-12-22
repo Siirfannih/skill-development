@@ -1,12 +1,15 @@
 # Creative Failure Library
 
-Open this when a draft feels generic, disconnected or visually crowded. Skip it when the work speaks for itself. The library compares symptoms to earlier cases. The reader, the brief and the actual export determine whether the comparison helps. A case cannot reject work, trigger a rewrite, grant permission, or verify facts.
+Open this when choosing between editorial approaches or when a draft feels generic, disconnected or visually crowded. Skip it when the work speaks for itself. The library compares symptoms to earlier cases. The reader, the brief and the actual export determine whether the comparison helps. A case cannot reject work, trigger a rewrite, grant permission, or verify facts.
 
 ## Ask a narrow question
 
 From the repository root, pick one example. These commands work offline with standard Python 3.9+.
 
 ~~~sh
+python3 tools/creative_review.py find "hook audiens" --brief --limit 1
+python3 tools/creative_review.py find "bridge perspektif" --brief --limit 1
+python3 tools/creative_review.py find "mobile feed" --brief --limit 1
 python3 tools/creative_review.py find "metafora klise"
 python3 tools/creative_review.py find "visual penuh" --limit 1
 python3 tools/creative_review.py find --draft index.html
@@ -16,6 +19,12 @@ python3 tools/creative_review.py find "narasi putus" --draft naskah.txt --json
 Use an Indonesian symptom, a case ID or a plain text or HTML draft up to 2 MB. For larger pages with embedded images, use their source template or copy deck. Search uses literal normalized words in tags and IDs. A query narrows the cases first. Draft phrases break ties or provide hints on their own. HTML extraction ignores scripts, styles, head and template content. It cannot see CSS visibility, pictures, intent or rendered geometry. For a visual problem, inspect the export and search by symptom. No draft is changed, saved or sent elsewhere.
 
 The default is at most two cases. Each includes an observation, a possible impact, an experiment and a reason to leave a choice intact. A matching phrase may belong to a quotation, a deliberate callback or an appropriate analogy. No match says nothing about quality. Keep the original when the alternative weakens the work. The tool never automatically loads the whole catalog into a model.
+
+## Compare reasons across media
+
+Consider a podcast opener. A familiar voice can supply context before the first sentence ends. For a new listener, opening on a dilemma might work better. Search by the shared concern, such as “hook audiens”, even if the example came from a carousel. A change of perspective may help when listeners know why a guest's experience matters to them. For a feed card, inspect what remains understandable when the small text is unreadable.
+
+The optional --brief view retains the reason and a counterexample or a reason to keep the original. Older examples without a rationale retain their usual content. Omit --brief to see the underlying evidence and an experiment. Treat an owner's judgment as evidence about that situation. Reconsider it when the reader, channel or desired outcome changes.
 
 ## Keep new cases local
 
@@ -34,6 +43,19 @@ When feedback deserves a record, keep the original artifact and owner wording in
 }
 ~~~
 
+Add any of these optional strings when useful, each up to 240 printable characters. Existing cards need no migration.
+
+| Field | What to preserve |
+| --- | --- |
+| context | Audience knowledge, medium or constraint that affected the choice |
+| goal | What someone should understand or be able to do |
+| rationale | Why the choice helped in those circumstances |
+| tradeoff | What an otherwise reasonable fix might sacrifice |
+| counterexample | A situation where a different decision could work |
+| origin | owner for a reason directly grounded in owner feedback, qc for an editorial hypothesis |
+
+Origin describes the basis of the reasoning. Suggested experiments and hypothetical counterexamples are editorial interpretations. The label cannot authenticate an author or confer approval. Changing even one field changes the fingerprint.
+
 Use a new ID for each lesson. Cues can be empty for visual cases. No regular expressions are executed. A proposal prints its fingerprint. Inspect the copy in the project's .creative-cases directory, compare the original evidence and the counterexample, and only then decide whether it should appear in that project. Replace HASH below with the returned fingerprint.
 
 ~~~sh
@@ -47,6 +69,8 @@ The fingerprint binds a decision to a specific version. It does not authenticate
 
 ## Evidence and scope
 
-The examples in steward/creative/cases.json use the anonymous IDs from the 22 December 2026 Tuntunly production test, preserved in Bukti-Uji23.zip. Each series has a preview, numbered PNGs and a check.json containing extracted text. The owner described the Indonesian results as generic and overcrowded. Individual interpretations and alternate treatments are editorial hypotheses. The test used HTML, CSS and SVG without external photographs. It does not establish that a particular tool, language or template caused the effect. For broader guidance, see the existing script-workshop and vibedesign guides under guide/hindari.
+Earlier examples in steward/creative/cases.json use the anonymous IDs from the 22 December 2026 Tuntunly production test, preserved in Bukti-Uji23.zip. Each series has a preview, numbered PNGs and a check.json containing extracted text. The owner described the Indonesian results as generic and overcrowded. Individual interpretations and alternate treatments are editorial hypotheses. The test used HTML, CSS and SVG without external photographs. It does not establish that a particular tool, language or template caused the effect. For broader guidance, see the existing script-workshop and vibedesign guides under guide/hindari.
+
+Later examples draw on the real-photo Seira trials and the comparison of two Naya openings. The owner explained how an unfamiliar character weakened the opening, why small contextual text was easy to miss and where perspective changes lacked a bridge. The punctuation analysis is a QC interpretation. No punctuation count or fixed point of view is required.
 
 Run the focused checks with python3 -B -m unittest discover -s steward/evals/creative -p 'test_cases.py'.

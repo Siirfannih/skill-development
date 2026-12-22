@@ -5,9 +5,9 @@ description: Desain statis untuk carousel Instagram, poster dan cover. Pilih fot
 
 # Vibedesign
 
-Desain konten = urutan baca yang jelas, visual sebagai pendukung. Ini bukan UI: layout UI menuntut struktur yang seragam dan rapi, sedangkan desain konten menuntut mata pembaca jatuh di tempat yang aku tentukan, lalu bergerak berurutan sampai pesan habis.
+Rancang urutan baca sesuai pesan. Di feed, bayangkan teks kecil luput. Apakah pembaca masih mengenali situasi yang penting baginya dari gambar dan tulisan yang menonjol? Bila perlu, bandingkan kasus `mobile` di `../../tools/CREATIVE-REVIEW.md`.
 
-Mulai dari pesan dan konteks pembaca. Bila arah sudah jelas, rancang langsung. Gunakan kartu saat membantumu mencari teknik yang tepat. Untuk foto yang bisa diganti tanpa mengubah tata letak, lihat `../../tools/ASSET-RESOLVER.md`. Bila hasil terasa penuh, bandingkan satu kasus di `../../tools/CREATIVE-REVIEW.md` bila membantu.
+Gunakan kartu untuk mencari teknik yang membantu. Untuk foto yang bisa diganti tanpa mengubah tata letak, lihat `../../tools/ASSET-RESOLVER.md`.
 
 ## Mulai di sini
 1. **Produksi desain**. Buka `DESIGN-CORE.md` dan sumber yang relevan. Naskah final pemilik cukup untuk mulai.

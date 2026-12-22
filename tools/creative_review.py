@@ -11,6 +11,7 @@ import unicodedata
 
 BASE = Path(__file__).resolve().parents[1] / "steward/creative/cases.json"
 FIELDS = ("id", "symptom", "evidence", "impact", "try", "keep", "tags", "cues")
+OPTIONAL = ("context", "goal", "rationale", "tradeoff", "counterexample", "origin")
 LIMIT = 2_000_000
 
 
@@ -19,9 +20,12 @@ def words(text):
 
 
 def validate(card):
-    if not isinstance(card, dict) or set(card) != set(FIELDS):
+    if (not isinstance(card, dict) or not set(FIELDS).issubset(card)
+            or set(card).difference(FIELDS + OPTIONAL)):
         raise ValueError("Expected case fields: " + ", ".join(FIELDS))
-    for key in FIELDS:
+    if "origin" in card and card["origin"] not in ("owner", "qc"):
+        raise ValueError("Expected origin owner or qc")
+    for key in card:
         value = card[key]
         multi = key in ("tags", "cues")
         entries = value if multi else [value]
@@ -111,7 +115,7 @@ class Copy(HTMLParser):
             self.parts.append(data)
 
 
-def find(query, path, project, limit):
+def find(query, path, project, limit, brief=False):
     draft = ""
     if path:
         raw = read(path)
@@ -130,7 +134,15 @@ def find(query, path, project, limit):
             continue
         exact = bool(terms) and any(words(query) == words(label) for label in labels)
         rank = (exact, len(common), bool(cues), source == "project")
-        result = {k: card[k] for k in FIELDS[:-2]}
+        result = {k: card[k] for k in FIELDS[:-2] + OPTIONAL if k in card}
+        if brief and card.get("rationale"):
+            # Keep the dilemma and the exception together even in a short reading.
+            result.pop("evidence")
+            result.pop("impact")
+            if card.get("counterexample"):
+                result.pop("keep")
+            if card.get("tradeoff"):
+                result.pop("try")
         result.update(source=source, matched=sorted(common) if terms else cues[:1])
         hits.append((rank, result))
     # A generic tag such as "visual" should not crowd a more precise request.
@@ -150,6 +162,7 @@ def main():
     search.add_argument("--project", type=Path)
     search.add_argument("--limit", type=int, choices=(1, 2, 3), default=2)
     search.add_argument("--json", action="store_true")
+    search.add_argument("--brief", action="store_true", help="Ringkas alasan dan kondisi pengecualian")
     for action in ("propose", "approve", "retire"):
         c = sub.add_parser(action)
         c.add_argument("--project", type=Path, required=True)
@@ -159,7 +172,7 @@ def main():
     args = cli.parse_args()
     if args.action != "find":
         return record(args.project, args.case, getattr(args, "fingerprint", None), args.action == "retire")
-    results = find(args.query, args.draft, args.project, args.limit)
+    results = find(args.query, args.draft, args.project, args.limit, args.brief)
     if args.json:
         print(json.dumps(results, ensure_ascii=False))
     elif not results:
@@ -168,7 +181,13 @@ def main():
         print("Bahan perbandingan. Abaikan jika tidak membantu pembaca.")
         for c in results:
             print(f"[{c['source']}/{c['id']}] {c['symptom']} ({', '.join(c['matched'])})")
-            print(f"{c['evidence']} {c['impact']}\nCoba: {c['try']}\nPertahankan bila: {c['keep']}")
+            if c.get("origin"):
+                print("Dasar pertimbangan dari " + {"owner": "masukan pemilik", "qc": "hipotesis QC"}[c["origin"]])
+            for key, label in (("context", "Situasi"), ("goal", "Tujuan"), ("evidence", "Contoh"),
+                               ("impact", "Dampak"), ("rationale", "Alasan"), ("tradeoff", "Risiko revisi"),
+                               ("try", "Coba"), ("keep", "Pertahankan bila"), ("counterexample", "Contoh tandingan")):
+                if key in c:
+                    print(f"{label} · {c[key]}")
 
 
 if __name__ == "__main__":

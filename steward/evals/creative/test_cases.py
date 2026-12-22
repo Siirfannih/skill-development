@@ -90,6 +90,50 @@ class CreativeCases(unittest.TestCase):
             self.cli("propose", "--project", self.work, src, ok=False)
         self.assertFalse((self.work / ".creative-cases").exists())
 
+    def test_rationale_is_optional_and_fingerprinted(self):
+        src = self.work / "case.json"
+        base = {k: self.cards[0][k] for k in ("id", "tags", "cues", "evidence", "symptom", "keep", "try", "impact")}
+        base.update(id="Spot", tags=["podcast", "pendengar"])
+        src.write_text(json.dumps(base))
+        old = self.cli("propose", "--project", self.work, src)
+        self.assertEqual(old, hashlib.sha256(json.dumps(base, sort_keys=True).encode()).hexdigest())
+        card = dict(base, origin="qc", context="Cerita audio", goal="Menjaga rasa ingin tahu.",
+                    rationale="Pendengar mengenali suaranya.", tradeoff="Perkenalan bisa berulang.",
+                    counterexample="Pendengar baru mungkin perlu pengantar.")
+        src.write_text(json.dumps(card))
+        self.cli("approve", "--project", self.work, src, "--fingerprint", old, ok=False)
+        sha = self.cli("propose", "--project", self.work, src)
+        self.cli("approve", "--project", self.work, src, "--fingerprint", sha)
+        args = ("podcast pendengar", "--project", self.work)
+        full = self.find(*args)[0]
+        summary = self.find(*args, "--brief")[0]
+        self.assertIn("evidence", full)
+        self.assertNotIn("evidence", summary)
+        for k in ("origin", "context", "goal", "rationale", "tradeoff", "counterexample"):
+            self.assertEqual(card[k], summary[k])
+        self.assertIn("hipotesis QC", self.cli("find", *args, "--brief"))
+        self.assertIn("keep", self.find("W03", "--brief")[0])
+
+    def test_editorial_context_transfers_without_verdict(self):
+        for query, expected, origin in (
+            ("podcast hook audiens", "W17", "owner"),
+            ("cerita bridge perspektif", "W18", "owner"),
+            ("feed mobile", "V16", "owner"),
+            ("ritme titik", "W19", "qc"),
+        ):
+            card, = self.find(query, "--brief", "--limit", "1")
+            self.assertEqual((card["id"], card["origin"]), (expected, origin))
+            self.assertTrue(all(card[field] for field in
+                                ("goal", "context", "tradeoff", "rationale", "counterexample")))
+            self.assertNotIn("verdict", card)
+
+    def test_optional_fields_are_bounded(self):
+        src = self.work / "case.json"
+        for change in (dict(origin="model"), dict(rationale="x"*241), dict(force=True), dict(goal=[])):
+            src.write_text(json.dumps(dict(self.cards[0], **change)))
+            self.cli("propose", "--project", self.work, src, ok=False)
+        self.assertFalse((self.work / ".creative-cases").exists())
+
     def test_no_project_directory_redirection(self):
         (self.work / ".creative-cases").symlink_to(self.work, target_is_directory=True)
         self.cli("find", "--project", self.work, ok=False)

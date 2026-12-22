@@ -98,3 +98,5 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | `guide/struktur/` §Carousel (slide 1 menyebut topik, diagram berlabel) dan §Penutup (situasional) | Irfan 14 Des: "orang belum bisa paham apa yang kita maksud pada slide pertama"; penutup memerintah memicu defensif, "ini aturan situasional" |
 | `SKILL.md` §4 butir E23–E26 | sama; evals/cases/sw-003 |
 | `guide/struktur/` §Carousel kata sambung per slide | Irfan 14 Des menambahkan "Masalahnya" di slide 4 carousel Tuntunly lewat canvas dan menyebutnya bagian penting (projects/tuntunly-carousel-draf-pertama D-009) |
+
+- 2026-12-22 [A] Irfan mengoreksi revisi satu tokoh. Pembaca belum mengenal Naya, konflik yang relevan menarik perhatian, konteks pada teks kecil mudah luput, dan pergantian perspektif memerlukan hubungan yang bisa dipahami. Lihat steward/changes/2026-12-22-editorial.md.

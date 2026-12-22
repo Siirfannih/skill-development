@@ -1,9 +1,11 @@
 # Hook
 
-**Tujuan.** Dalam 3 detik penonton merasa "ini soal aku" lalu penasaran kenapa/bagaimana.
+**Pertimbangkan apa yang sudah diketahui pembaca.** Nama yang asing belum tentu memberi alasan untuk berhenti menggulir. Masalah yang mereka kenali bisa memberi alasan itu. Tokoh yang sudah dikenal, aksi yang mengejutkan atau gambar yang menjelaskan taruhan bisa membuka cerita tanpa menyapa pembaca. Lihat kasus W17 dan V16.
 
-## Rumus yang terbukti (referensi Holy Freak, Storytellers, Gawx, Shapes, kaye.creatives)
-Hook = opini yang kita yakini, argumentatif, membawa emosi (marah, sedih, tegang, bahagia) yang berubah jadi penasaran.
+## Salah satu pola untuk opini yang punya dasar (referensi Holy Freak, Storytellers, Gawx, kaye.creatives)
+
+Bila pertentangan memang ada, rasa penasaran bisa tumbuh dari opini yang menantang dugaan penonton.
+
 1. Jangkar nyata yang spesifik (tokoh bernama, karya sendiri, kutipan, angka bersumber) atau langsung melibatkan penonton ("kamu").
 2. Sebut yang semua orang lakukan/percayai.
 3. Vonis tegas yang membantahnya.
@@ -24,7 +26,7 @@ Hook informatif (angka, studi) jarang viral untuk akun kecil; pakai sebagai bukt
 ## Bila basisnya hipotesis (Irfan belum mengalami/mewawancarai)
 Hook berbentuk **pertanyaan atau dugaan yang diuji**, bukan temuan. Contoh arah: "Aku curiga masalah UMKM yang buka cabang bukan di penjualan, tapi di pencatatan. Ini datanya." Data dari `../riset/` jadi jangkar.
 
-## Ditolak Irfan (jangan diulang)
+## Contoh yang ditolak Irfan dalam konteks asalnya
 | Pola | Contoh | Kenapa |
 |---|---|---|
 | Klaim tanpa bukti | "Orang yang paling sering pakai AI, sering paling sedikit hasilnya" | Bagaimana kita tahu? |
@@ -40,8 +42,8 @@ Hook berbentuk **pertanyaan atau dugaan yang diuji**, bukan temuan. Contoh arah:
 | Talking head di video motion | "Kamu bisa mengenali desain AI dalam satu detik" | Butuh wajah; video motion hidup dari teks/objek |
 
 ## Cara
-Tulis kandidat secukupnya (bawaan ≥ 5) → gugurkan yang masuk tabel → skor 1–5: spesifik · jarang diucapkan · familiar · natural · mengarah ke tesis · menyentuh semua audiens → tawarkan 2–3 + rekomendasi.
+Jika ada dua pembuka yang sama kuat, baca bersama kelanjutannya. Mana yang membuat pembaca sasaran paham apa yang dipertaruhkan dan ingin tahu jawabannya? Pilih yang cocok dengan isi.
 
 ## Cek cepat
-- Cari kalimat pembukanya di kepala: "sudah sering dengar?" Ya → ganti sudut.
+- Cari kalimat pembukanya di kepala: "sudah sering dengar?" Jika ya, apakah ada alasan baru untuk menyimak?
 - Ada kata "ternyata/faktanya" tanpa sumber? → hipotesis.
