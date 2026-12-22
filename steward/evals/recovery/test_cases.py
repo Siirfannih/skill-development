@@ -75,6 +75,17 @@ class Cases(unittest.TestCase):
         self.decide(e,'keep',fail=True)
         self.assertEqual(self.decide(e,'owner-record')['state'],'recheck')
 
+    def test_reviewer_can_release_for_actual_production_repair(self):
+        sys.path.insert(0,str(REPO/'tools'))
+        from qc_recovery import machine
+        root=self.folder/'qc/.qc-recovery'
+        e=machine(root,'scene:v1:Scene_01','dispute',['unclear'],b'{}','clip')
+        self.decide(e,'repair','--source','brief','--impact','date not visible')
+        first=machine(root,e['key'],'production',['date hidden'],b'{}','clip')
+        self.assertEqual(first['state'],'repair')
+        second=machine(root,e['key'],'production',['date hidden'],b'{}','clip2')
+        self.assertEqual(second['state'],'independent')
+
     def test_stale_case(self):
         e=self.report('dispute')
         (self.folder/'original').write_text('other')

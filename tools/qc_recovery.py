@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -39,7 +40,9 @@ def record(root, key, kind, reasons, snapshot, artifact, *, passed=False, meta=N
     if passed and (not old or old['state'] == 'closed'):
         return None
     active = old and old['state'] != 'closed'
-    attempts = old['attempts'] if active else 0
+    # An independent decision authorizes a new attempt without erasing history.
+    attempts = old['attempts'] if active and old['event'] not in (
+        'repair','recheck','owner-record') else 0
     hold = active and old['state'] in ('independent', 'owner')
     if passed:
         state = old['state'] if hold else 'closed'
@@ -57,6 +60,9 @@ def record(root, key, kind, reasons, snapshot, artifact, *, passed=False, meta=N
         event['reviewers'] = old.get('reviewers', [])
         if hold:
             event['hold_kind'] = old.get('hold_kind', old['kind'])
+            # Keep the original problem visible after an otherwise positive check.
+            if passed:
+                event['kind'] = event['hold_kind']
     if active and kind == 'integrity':
         event['hold_kind'] = 'integrity'
     if meta:
@@ -143,7 +149,7 @@ def run(a):
         b=read_snapshot(root,a.id)
         if b is None:
             raise ValueError('no snapshot on this event')
-        with a.out.open('xb') as f:
+        with os.fdopen(os.open(a.out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'wb') as f:
             f.write(b)
         return dict(saved=str(a.out))
     old = case(root,a.id)
@@ -164,7 +170,8 @@ def run(a):
         return follow(root,old,'appeal','independent',basis=a.basis,by=a.by,
                       evidence=sha(a.evidence),reviewers=old.get('reviewers',[])+[a.by])
     # IDs are provenance declarations. The host must enforce identity and access.
-    if a.by.casefold() in {name.casefold() for name in old.get('reviewers',[])}:
+    if a.by.casefold() in {
+            name.casefold() for name in old.get('reviewers',[])}:
         raise ValueError('use another reviewer')
     manual=old['key'].startswith('work:')
     if manual and sha(old['case_file']) != old['artifact']:
