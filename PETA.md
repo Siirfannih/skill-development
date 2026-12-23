@@ -276,6 +276,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `tools/creative_review.py` | Optional, local, read-only draft comparisons. Project cases require explicit curation. |
 | `tools/doctor.sh` | Periksa alat yang dipakai model untuk melihat, mendengar, dan membangun video. |
 | `tools/engineering-stack.sh` | Pasang tumpukan skill engineering terkurasi (idempoten). |
+| `tools/line_metrics.js` | (el) => { // Measure one horizontal, single-column text block after fonts load. |
 | `tools/peta.py` | Tulis PETA.md: peta repo supaya model membuka hanya file yang dibutuhkan. |
 | `tools/qc_journal.py` | Append-only local recovery events and optional exact report copies (SQLite). |
 | `tools/qc_recovery.py` | Local review queue. No scores, release permissions or external calls. |
