@@ -7,7 +7,7 @@ const { args, slideNums, build } = require("./lib");
 const a = args();
 if (a.slide) {
   const out = path.resolve(a.out || `/tmp/vd-${path.basename(a.proyek)}-slide-${a.slide}.html`);
-  console.log(build(a.proyek, [+a.slide], out));
+  console.log(build(a.proyek, [+a.slide], out, true));
 } else {
   console.log(build(a.proyek, slideNums(a.proyek), path.join(a.proyek, "index.html")));
 }

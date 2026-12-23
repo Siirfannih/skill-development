@@ -1,3 +1,4 @@
+const canvas = require("./canvas_frames");
 // Pustaka bersama engine + juri: argumen, rakit index.html, buka browser, tunggu halaman siap.
 const fs = require("fs");
 const path = require("path");
@@ -38,7 +39,8 @@ function slideNums(proyek) {
 
 // Rakit satu halaman HTML. Path aset relatif bila outFile ada di folder proyek (portabel),
 // absolut file:// bila outFile di tempat lain (preview paralel di /tmp).
-function build(proyek, nums, outFile) {
+function build(proyek, nums, outFile, single = false) {
+  const frame = canvas.read(proyek, nums, single);
   const outDir = path.dirname(path.resolve(outFile));
   const portable = outDir === path.resolve(proyek);
   const ref = (abs) => portable
@@ -56,7 +58,7 @@ ${base}
 <link rel="stylesheet" href="${ref(path.join(ENGINE, "core", "frame.css"))}">
 <link rel="stylesheet" href="${ref(path.join(ENGINE, "core", "components.css"))}">
 ${fs.existsSync(theme) ? `<link rel="stylesheet" href="${ref(theme)}">` : ""}
-</head>
+${canvas.css(frame)}</head>
 <body>
 ${parts.join("\n\n")}
 <script src="${ref(path.join(ENGINE, "cast", "cast.js"))}"></script>

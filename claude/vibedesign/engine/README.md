@@ -61,3 +61,22 @@ Browser: Chromium milik Playwright. Bila belum terpasang (`npx playwright instal
 ## Ukuran output
 
 PNG 2160×2700 berukuran sekitar 3–4,5 MB per slide (±17 MB untuk 5 slide). Bila total satu proyek melewati 20 MB, simpan PNG di Drive dan simpan JPG kualitas 92 di repo.
+
+## Carousel Canvas (opsional)
+
+Untuk proyek yang mengikuti preset Jadisatu Canvas, siapkan frame satu kali dari checkout Canvas tepercaya sebelum membagi tugas. Jalankan dari direktori engine. Ganti variabel dengan lokasi proyek dan checkout setempat.
+
+```sh
+node scripts/canvas_frames.js "$CANVAS/src/frame/frame-model.mjs" "$PROYEK" ig-carousel-4x5 6
+node scripts/build_index.js --proyek "$PROYEK"
+node scripts/preview_slide.js --proyek "$PROYEK" --slide 2
+node scripts/export_slides.js --proyek "$PROYEK"
+```
+
+Perintah pertama menyimpan keluaran createCarouselItems dalam canvas-frames.json di akar proyek. Berkas lama tidak ditimpa. Simpan bersama sumber desain. Proyek dapat dirender tanpa server Canvas. Untuk membandingkan versi, gunakan salinan berkas yang sama di tiap proyek.
+
+Penulis mengisi slides/slide-01.html dan seterusnya dengan satu section.slide per berkas, berurutan mulai 01. CSS bersama ada di assets/theme.css. Ukuran berasal dari Canvas. Penempatan foto, gaya huruf, susunan isi dan perpindahan cerita tetap mengikuti brief. Periksa keterbacaan dan tepi foto pada hasil ekspor. Ukuran benar masih memungkinkan teks terpotong.
+
+Dengan berkas ini, ekspor memakai 1× secara default dan memeriksa jumlah serta ukuran frame sebelum memotret. Opsi --scale tetap tersedia. Proyek tanpa berkas ini tetap memakai ID slide-N dan ekspor 2×. Integrasi ini membawa geometri ke HTML. Tidak ada sinkronisasi layer ke board.
+
+Saat memindahkan HTML mandiri, cek posisi anak langsung dan alamat foto sesudah perakitan. Contohnya, jika naskah lama memakai alur dokumen normal, awali tema dengan `.slide > * { position: static }` sebelum gaya khusus agar aturan posisi absolut bawaan tidak menumpuk paragraf. Alamat gambar di HTML dihitung dari index.html dan alamat dalam CSS dari assets/theme.css.
