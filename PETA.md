@@ -266,6 +266,9 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `tools/CREATIVE-REVIEW.md` | Open this when choosing between editorial approaches or when a draft feels generic, disconnected or visually crowded. |
 | `tools/ELEVENLABS.md` | Kunci API tidak pernah ada di repo ini, di chat, atau di memori. |
 | `tools/QC-RECOVERY.md` | Tentukan dulu apa yang diklaim. |
+| `tools/REVISION-DIFF.md` | Lihat perbedaan yang perlu ditinjau bila ingin menjaga bagian yang sudah disetujui. |
+| `tools/REVISION-MEMORY.md` | Gunakan saat perlu membedakan bagian yang diinginkan pemilik dari bagian yang dipersoalkan. |
+| `tools/REVISION.md` | Untuk perubahan kecil yang jelas, edit bagian itu dan lihat hasilnya. |
 | `tools/asset_editor.html` | Editor foto lokal untuk carousel, dibuat lewat asset_editor.py. |
 | `tools/asset_editor.py` | Turn a static, self-contained carousel into a local photo-slot editor. |
 | `tools/asset_resolver.py` | Local still-image catalogue and replaceable slots for trusted static HTML. |
@@ -276,6 +279,10 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `tools/peta.py` | Tulis PETA.md: peta repo supaya model membuka hanya file yang dibutuhkan. |
 | `tools/qc_journal.py` | Append-only local recovery events and optional exact report copies (SQLite). |
 | `tools/qc_recovery.py` | Local review queue. No scores, release permissions or external calls. |
+| `tools/revision-intent.txt` | Ukur keberhasilan dari ketepatan hasil bagi pengguna. |
+| `tools/revision.py` | Prepare scoped revision context or evidence for another reviewer; never grade or edit the work. |
+| `tools/revision_diff.py` | Compare two trusted local revisions without executing code or judging suitability. |
+| `tools/revision_memory.py` | Read a scoped creative decision from a local file or an Eff216 intake packet. |
 | `tools/sumber_cek.py` | Tolak tanda sumber dan cerita kegagalan di file instruksi (`claude/skill-steward/references/writing.md` §3, SKILL.md §5). |
 | `tools/sync.sh` | Pasang skill aktif dari repo ke akun Claude Code sebagai SYMLINK, supaya selalu ikut `git pull` |
 | `tools/sync_lantai.py` | Cek MIGRASI-LANTAI.md terhadap LANTAI.md. |
