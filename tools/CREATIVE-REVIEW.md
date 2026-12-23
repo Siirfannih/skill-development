@@ -75,3 +75,18 @@ Earlier examples in steward/creative/cases.json use the anonymous IDs from the 2
 Later examples draw on the real-photo Seira trials and the comparison of two Naya openings. The owner explained how an unfamiliar character weakened the opening, why small contextual text was easy to miss and where perspective changes lacked a bridge. The punctuation analysis is a QC interpretation. No punctuation count or fixed point of view is required.
 
 Run the focused checks with python3 -B -m unittest discover -s steward/evals/creative -p 'test_cases.py'.
+
+## When line breaks change the reading
+
+For phone carousels with a photo, headline and supporting copy, try fitting the headline in up to three lines at its intended size. If it crowds the photo, move secondary detail into the supporting line and check what remains legible without it. A typographic poster or a short poem may call for more lines.
+
+Compare the first two lines and the last pair separately. A shorter line under half the width of its neighbor is a reason to look closer. Read the phrase across the break. Try reflowing the same words first. An isolated word can land a question, while a short trailing word in a quotation may simply have spilled over. Matching line widths can still split a phrase. See V19 and V20 for counterexamples.
+
+For a local page in Python Playwright, select one horizontal text block after the intended fonts have loaded. Compare the export as well. The helper reports CSS pixels and ratios, with null for unavailable pairs. It never assigns a verdict.
+
+~~~python
+from pathlib import Path
+page.evaluate("document.fonts.ready")
+measure = Path("tools/line_metrics.js").read_text(encoding="utf-8")
+print(page.locator("h1").first.evaluate(measure))
+~~~

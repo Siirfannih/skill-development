@@ -705,7 +705,9 @@
       "keseimbangan baris",
       "panjang baris",
       "bentuk judul",
-      "spasi judul"
+      "spasi judul",
+      "tiga baris",
+      "judul panjang"
     ],
     "cues": [],
     "symptom": "Ruang kosong di tengah judul memutus ritme",
@@ -714,7 +716,7 @@
     "goal": "Bantu mata mengikuti urutan kata.",
     "rationale": "Bentuk blok dan makna frasa bersama menentukan jeda.",
     "impact": "Baris pendek bisa terasa seperti akhir kalimat.",
-    "try": "Bandingkan siluet dua judul pada ukuran tayang, lalu baca keduanya.",
+    "try": "Pada carousel editorial, coba sampai tiga baris judul utama. Jika terlalu penuh, uji pemindahan detail ke subjudul sebelum mengecilkan huruf. Pertahankan konflik utama saat subjudul terlewat.",
     "tradeoff": "Memaksa panjang seragam bisa merusak bahasa.",
     "counterexample": "Baris pendek yang mengisolasi pilihan dapat mempertegas dilema.",
     "keep": "jeda mendukung makna."
@@ -726,18 +728,22 @@
       "pemenggalan frasa",
       "potong baris",
       "line break",
-      "pindah baris"
+      "pindah baris",
+      "kata menggantung",
+      "baris pendek",
+      "widow",
+      "rasio baris"
     ],
     "cues": [],
     "symptom": "Pergantian baris memisahkan kata yang dibaca bersama",
-    "evidence": "Dalam beberapa sampul Naya, tawaran dan kerja terbaca pada baris berbeda.",
+    "evidence": "Dalam beberapa sampul Naya, tawaran dan kerja terbaca pada baris berbeda. Pada slide 5, Irfan menyoroti kata “lagi.” yang tertinggal sendiri, sedangkan “tanggung?” pada judul slide 4 tepat menurutnya.",
     "context": "Lebar tampilan memengaruhi pembacaan.",
     "goal": "Jaga arti saat mata berpindah baris.",
-    "rationale": "Pembaca bisa menafsirkan potongan pertama sebelum menemukan pelengkapnya.",
+    "rationale": "Lebar visual dan fungsi kata memengaruhi kelancaran. Kata sisa bisa memutus frasa, sedangkan kata kunci bisa menutup pertanyaan dengan kuat.",
     "impact": "Konteks terlambat terbaca.",
-    "try": "Baca satu baris demi satu lalu coba susunan lain di layar kecil.",
+    "try": "Bandingkan baris pertama dan kedua serta pasangan terakhir. Jika baris pendek kurang dari separuh lebar pasangannya, coba pindahkan satu frasa utuh lalu baca ulang.",
     "tradeoff": "Mengikat semua frasa dapat memaksa huruf terlalu kecil.",
-    "counterexample": "Dalam puisi, jeda di dalam frasa bisa menciptakan makna kedua.",
+    "counterexample": "Kata yang berdiri sendiri bisa membawa tekanan yang tepat. Bahkan lebar yang seimbang bisa memisahkan frasa.",
     "keep": "frasa tetap jelas atau jeda memberi efek yang diinginkan."
   },
   {
