@@ -634,5 +634,175 @@
     "tradeoff": "Mengejar selisih paling kecil juga bisa membuat perbaikan setengah jalan.",
     "counterexample": "Jika pengguna meminta tiga arah desain yang berbeda, keragaman menjadi bagian dari tujuan.",
     "keep": "perbedaan, kecepatan atau keduanya memang termasuk hasil yang diminta."
+  },
+  {
+    "id": "W23",
+    "origin": "owner",
+    "tags": [
+      "kesimpulan prematur",
+      "jawaban terlalu awal",
+      "retensi",
+      "alasan membaca"
+    ],
+    "cues": [],
+    "symptom": "Jawaban awal menghabiskan alasan untuk lanjut",
+    "evidence": "Irfan mempertanyakan manfaat membaca lanjutan bila slide 3 sudah memberi kesimpulan.",
+    "context": "Penjelasan berkembang dalam beberapa bagian.",
+    "goal": "Beri nilai pada bagian sesudah jawaban.",
+    "rationale": "Setelah tahu hasilnya, pembaca mungkin masih perlu memahami prosesnya.",
+    "impact": "Bagian berikut terasa seperti pengisi.",
+    "try": "Baca sampai jawaban pertama. Apa yang ingin diketahui setelah itu?",
+    "tradeoff": "Menahan jawaban demi rasa penasaran bisa membuang waktu.",
+    "counterexample": "Berita dapat membuka dengan hasil lalu menjelaskan akibatnya.",
+    "keep": "lanjutannya membantu pembaca memahami atau memakai jawaban."
+  },
+  {
+    "id": "W24",
+    "origin": "qc",
+    "tags": [
+      "pengulangan fungsi",
+      "pengulangan informasi",
+      "repetisi",
+      "redundan"
+    ],
+    "cues": [],
+    "symptom": "Dua bagian berbeda kata tetapi sama manfaatnya",
+    "evidence": "Dalam revisi Naya, kriteria menanggung rugi muncul lagi sebagai pertanyaan di halaman berikut.",
+    "context": "Dua bagian berturut menyampaikan gagasan serupa.",
+    "goal": "Berikan kemajuan yang terasa.",
+    "rationale": "Contoh, bukti dan ajakan mencoba bisa mengubah fungsi gagasan yang sama.",
+    "impact": "Pembaca merasa berjalan di tempat.",
+    "try": "Bayangkan satu bagian hilang. Apa yang ikut hilang?",
+    "tradeoff": "Meringkas terlalu jauh bisa menghilangkan penekanan.",
+    "counterexample": "Pertanyaan yang diulang setelah contoh bisa menjadi latihan.",
+    "keep": "pengulangan punya tugas yang jelas bagi pembaca."
+  },
+  {
+    "id": "W25",
+    "origin": "qc",
+    "tags": [
+      "bridge berlebihan",
+      "jembatan terlalu panjang",
+      "transisi berlebihan",
+      "spoiler"
+    ],
+    "cues": [],
+    "symptom": "Jembatan mengambil alih isi bagian berikut",
+    "evidence": "Pada revisi Naya, pengantar dari contoh ke pembaca ikut menyebut cara memilih.",
+    "context": "Ada perpindahan tokoh, sudut pandang atau topik.",
+    "goal": "Buat kaitannya terasa tanpa kehilangan arah berikutnya.",
+    "rationale": "Pembaca mungkin hanya perlu tahu mengapa contoh tadi relevan.",
+    "impact": "Kalimat penghubung mengurangi daya tarik gagasan utama.",
+    "try": "Coba kaitkan konsekuensi yang baru terlihat dengan situasi pembaca.",
+    "tradeoff": "Transisi terlalu singkat dapat membingungkan pembaca baru.",
+    "counterexample": "Ringkasan di awal bab panjang membantu orang yang masuk dari tengah.",
+    "keep": "pembaca memerlukan gambaran utuh untuk mengikuti uraian."
+  },
+  {
+    "id": "V19",
+    "origin": "owner",
+    "tags": [
+      "keseimbangan baris",
+      "panjang baris",
+      "bentuk judul",
+      "spasi judul"
+    ],
+    "cues": [],
+    "symptom": "Ruang kosong di tengah judul memutus ritme",
+    "evidence": "Irfan menyukai aliran judul Seri 01 awal dan menyoroti ruang setelah kata tunggu pada acuan lama.",
+    "context": "Judul terbagi beberapa baris.",
+    "goal": "Bantu mata mengikuti urutan kata.",
+    "rationale": "Bentuk blok dan makna frasa bersama menentukan jeda.",
+    "impact": "Baris pendek bisa terasa seperti akhir kalimat.",
+    "try": "Bandingkan siluet dua judul pada ukuran tayang, lalu baca keduanya.",
+    "tradeoff": "Memaksa panjang seragam bisa merusak bahasa.",
+    "counterexample": "Baris pendek yang mengisolasi pilihan dapat mempertegas dilema.",
+    "keep": "jeda mendukung makna."
+  },
+  {
+    "id": "V20",
+    "origin": "qc",
+    "tags": [
+      "pemenggalan frasa",
+      "potong baris",
+      "line break",
+      "pindah baris"
+    ],
+    "cues": [],
+    "symptom": "Pergantian baris memisahkan kata yang dibaca bersama",
+    "evidence": "Dalam beberapa sampul Naya, tawaran dan kerja terbaca pada baris berbeda.",
+    "context": "Lebar tampilan memengaruhi pembacaan.",
+    "goal": "Jaga arti saat mata berpindah baris.",
+    "rationale": "Pembaca bisa menafsirkan potongan pertama sebelum menemukan pelengkapnya.",
+    "impact": "Konteks terlambat terbaca.",
+    "try": "Baca satu baris demi satu lalu coba susunan lain di layar kecil.",
+    "tradeoff": "Mengikat semua frasa dapat memaksa huruf terlalu kecil.",
+    "counterexample": "Dalam puisi, jeda di dalam frasa bisa menciptakan makna kedua.",
+    "keep": "frasa tetap jelas atau jeda memberi efek yang diinginkan."
+  },
+  {
+    "id": "V21",
+    "origin": "owner",
+    "tags": [
+      "beban visual",
+      "beban informasi",
+      "subheadline",
+      "teks pendukung"
+    ],
+    "cues": [],
+    "symptom": "Teks pendukung menambah beban membaca",
+    "evidence": "Irfan merasa subjudul dua baris di sampul lama lebih melelahkan daripada satu baris di Seri 01 awal.",
+    "context": "Pembaca melihat sekilas di feed.",
+    "goal": "Buat pilihan utama mudah dikenali.",
+    "rationale": "Banyaknya hal yang perlu dibaca sekaligus dapat melemahkan urutan perhatian.",
+    "impact": "Judul dan penjelasan berebut perhatian.",
+    "try": "Lihat dulu judul saja. Informasi tambahan mana yang sungguh diperlukan di sini?",
+    "tradeoff": "Mengejar satu baris bisa menghilangkan konteks atau mengecilkan huruf.",
+    "counterexample": "Dua baris yang menjelaskan syarat penting dapat lebih mudah dipahami.",
+    "keep": "penjelasan menambah kejelasan tanpa menyulitkan pemindaian."
+  },
+  {
+    "id": "V22",
+    "origin": "qc",
+    "tags": [
+      "ruang negatif",
+      "red zone",
+      "zona aman",
+      "margin bawah",
+      "ruang kosong"
+    ],
+    "cues": [],
+    "symptom": "Margin sama terasa berbeda",
+    "evidence": "Jarak bawah sampul asli dan Seri 01 awal sama, tetapi tinggi blok teks berbeda.",
+    "context": "Foto, judul dan batas layar berbagi ruang.",
+    "goal": "Pertahankan ruang baca dan bagian foto yang bernilai.",
+    "rationale": "Batas atas blok, kontras dan subjek foto memengaruhi persepsi jarak.",
+    "impact": "Elemen terasa berimpitan walau tidak terpotong.",
+    "try": "Bandingkan blok teks dengan subjek foto dan area antarmuka pada ukuran tujuan.",
+    "tradeoff": "Menambah margin dapat mendorong judul menutupi subjek.",
+    "counterexample": "Poster tipografi dapat sengaja mendekati tepi dalam area aman.",
+    "keep": "kedekatan memberi penekanan tanpa kehilangan keterbacaan."
+  },
+  {
+    "id": "R05",
+    "origin": "qc",
+    "tags": [
+      "regresi qc",
+      "dampak samping",
+      "koreksi qc",
+      "selera per bagian",
+      "preferensi per slide"
+    ],
+    "cues": [],
+    "symptom": "Koreksi lokal mengurangi mutu keseluruhan",
+    "evidence": "Koreksi frasa Seri 01 memperpanjang judul. Irfan menyukai hierarki draf awal dan mengatakan pilihannya bisa berbeda per slide.",
+    "context": "Ada hasil sebelum dan sesudah koreksi.",
+    "goal": "Timbang manfaat per bagian dan kesinambungan keseluruhan.",
+    "rationale": "Pilihan atas satu bagian memberi petunjuk tentang alasannya, bukan persetujuan atas semua detail.",
+    "impact": "Perbaikan bahasa bisa mengganggu komposisi atau urutan informasi.",
+    "try": "Bandingkan bagian terkait bersama tetangganya. Pertahankan, sesuaikan atau batalkan koreksi sesuai dampaknya.",
+    "tradeoff": "Merangkai bagian favorit dapat memutus alur.",
+    "counterexample": "Judul lebih panjang bisa layak bila menghapus ambiguitas yang penting.",
+    "keep": "manfaat perubahan lebih berarti bagi pembaca daripada kerugiannya."
   }
 ]

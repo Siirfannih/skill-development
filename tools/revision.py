@@ -24,17 +24,39 @@ def context(args):
     return out
 
 
+def comparison(a, b):
+    report = diff.compare(a, b)
+    return {"before": report["before_sha256"], "after": report["after_sha256"],
+            "findings": diff.summary(report)}
+
+
 def review(args):
-    report = diff.compare(args.source, args.candidate)
     evidence = {
         "request": args.request,
-        "before": report["before_sha256"], "after": report["after_sha256"],
-        "findings": diff.summary(report),
-        "review": ("Buka acuan dan kandidat sebagai penerima. Periksa apakah masalah awal "
-                   "selesai, apa yang melemah, dan perubahan mana yang dibutuhkan. "
-                   "Bila ada keberatan, tunjukkan bagian, akibat dan contoh tandingan. "
-                   "Bedakan preferensi, kegagalan hasil dan klaim yang bertentangan dengan bukti."),
+        **comparison(args.source, args.candidate),
+        "review": ("Bandingkan hasil utuh dan bagian yang berubah. Apa yang membaik atau hilang "
+                   "bagi pembaca, termasuk di bagian sebelum dan sesudahnya? Preferensi satu "
+                   "slide belum tentu berlaku di slide lain. Pertahankan, sesuaikan atau tolak "
+                   "koreksi dengan bukti. Bedakan selera, masalah hasil dan klaim keliru."),
     }
+    if args.focus:
+        import creative_review
+        # Offer the nearest analogy with its exception, never a pass/fail result.
+        evidence["analogies"] = []
+        seen = set()
+        for query in args.focus:
+            for card in creative_review.find(query, None, None, 1, brief=True):
+                if card["id"] not in seen:
+                    evidence["analogies"].append(card)
+                    seen.add(card["id"])
+    if args.draft:
+        first = comparison(args.source, args.draft)
+        second = comparison(args.draft, args.candidate)
+        if (first["before"] != evidence["before"] or first["after"] != second["before"]
+                or second["after"] != evidence["after"]):
+            raise ValueError("Bahan berubah saat dibandingkan. Gunakan salinan stabil.")
+        evidence["source_to_draft"] = first
+        evidence["draft_to_candidate"] = second
     if args.renders:
         a, b = args.renders
         images = diff.compare(a, b)
@@ -56,6 +78,8 @@ def main():
     r.add_argument("source", type=Path)
     r.add_argument("candidate", type=Path)
     r.add_argument("--request", required=True)
+    r.add_argument("--focus", action="append", help="Cari contoh pembanding opsional per topik")
+    r.add_argument("--draft", type=Path, help="Draf sebelum koreksi QC")
     r.add_argument("--renders", nargs=2, type=Path, metavar=("OLD", "NEW"))
     args = p.parse_args()
     try:

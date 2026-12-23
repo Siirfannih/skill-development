@@ -10,6 +10,7 @@ From the repository root, pick one example. These commands work offline with sta
 python3 tools/creative_review.py find "hook audiens" --brief --limit 1
 python3 tools/creative_review.py find "bridge perspektif" --brief --limit 1
 python3 tools/creative_review.py find "mobile feed" --brief --limit 1
+python3 tools/creative_review.py find "preferensi per slide" --brief --limit 1
 python3 tools/creative_review.py find "metafora klise"
 python3 tools/creative_review.py find "visual penuh" --limit 1
 python3 tools/creative_review.py find --draft index.html

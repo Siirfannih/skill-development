@@ -40,3 +40,9 @@ Teruskan catatan sekali saja. Jika pin sudah ringkas, cukup pakai pin asli. Jika
 Saat resume, pin yang tidak berubah bisa hilang. Jika raw_refs masih tersedia tanpa isi, tambahkan --record DECISIONS.md dari tugas yang sama. Jika raw_refs juga hilang, minta intake terbaru atau periksa bukti asli secara manual. Jangan menganggap riwayat lama masih berlaku. Tanpa proyeksi yang valid, alat keluar dengan status 2 tanpa mengeluarkan isi memori. Pekerjaan yang jelas dari arahan langsung bisa diteruskan.
 
 Batas teknis mengikuti format ringkas Eff216. Pin tersemat dan objek keputusan terpilih hingga 4800 byte, berkas sumber keputusan hingga 512000 byte, tiap daftar maksimal 12 butir dan tiap teks hingga 400 karakter. Paket dan catatan lokal tidak perlu dibagikan ke repo. Alat hanya membaca dan mencetak konteks. Tidak ada persetujuan karya otomatis.
+
+## Membaca pilihan per bagian
+
+Saat pemilik membandingkan versi, simpan alasan yang ia berikan bersama bagian dan konteksnya di catatan yang sama. Contohnya, “Sampul B, pembaca menemukan dua pilihan tanpa membaca teks kecil.” Bila pilihannya setara, belum dinilai atau semuanya kurang cocok, pertahankan perbedaan itu. Jangan isi alasan kosong dengan tebakan.
+
+Untuk mencari pola, bandingkan contoh lain yang fungsinya serupa dan cari contoh yang membatasi kesimpulannya. Misalnya, pembaca mungkin menyukai baris pendukung pendek pada sampul sekaligus membutuhkan dua baris syarat di halaman tindakan. Simpan dugaan di preserve dengan penanda sementara bila relevan, lalu cek lagi saat melihat karya utuh. Jika mengambil bagian berbeda dari beberapa versi, periksa kesinambungan suara, fakta, titik perhatian dan apa yang sudah diketahui pembaca.
