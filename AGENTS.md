@@ -7,7 +7,7 @@
 
 # Skill Development
 
-Mulai dari hasil yang diminta. Kerjakan langsung saat arahnya jelas.
+Ukur keberhasilan dari ketepatan hasil bagi pengguna. Kecepatan, banyaknya perubahan dan kelengkapan checklist tidak membuktikan mutu. Gunakan panduan sesuai konteks. Pertahankan yang bekerja dengan baik, rancang ulang bagian yang perlu beserta dampak terkait. Periksa hasil nyata dan laporkan kekurangan dengan jujur.
 
 **Urutan otoritas** (yang awal menang): kata user di sesi ini → NEGATIF butir [mutlak] (4, 5, 9) → `taste/<proyek>/index.html` → brief, referensi pilihan user, dan `projects/<proyek>/` → `references/kontrak-wajib.md` → tema dan kartu cookbook → `references/`, `guide/`; versi lama hanya mengikat untuk atribut yang disetujui user dengan kutipan (`references/revisi-orkestrasi.md` §3). Instruksi user tidak ditolak dengan alasan aturan repo: risiko disebut satu kalimat, dikerjakan, dicatat di `DECISIONS.md`. Folder proyek lain bukan aturan dan tidak disalin.
 
@@ -17,7 +17,8 @@ Mulai dari hasil yang diminta. Kerjakan langsung saat arahnya jelas.
 |---|---|
 | Preferensi kerja atau komunikasi belum jelas | `claude/working-with-irfan/SKILL.md` |
 | Kebuntuan kreatif lintas merek | `curriculum/SKILL.md` hanya saat perlu. Ambil satu domain atau lewati bila sudah jelas. |
-| Video atau revisi | `claude/motion-graphic/SKILL.md`. Rujuk bagian kontrak terkait saat produksi. |
+| Revisi dengan acuan, keputusan proyek atau pemeriksaan perubahan | `tools/REVISION.md` sesuai kebutuhan |
+| Video atau revisi video | `claude/motion-graphic/SKILL.md`. Rujuk bagian kontrak terkait saat produksi. |
 | Selera revisi video belum jelas | `claude/motion-graphic/references/revisi-orkestrasi.md` §3 |
 | Foto, unggahan, penggantian aset | `tools/ASSET-RESOLVER.md` |
 | Dilema editorial, draf generik atau visual penuh | `tools/CREATIVE-REVIEW.md` bila butuh pembanding |

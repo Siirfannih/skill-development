@@ -424,5 +424,215 @@
     "tradeoff": "Memindahkan seluruh subjudul ke judul bisa membuat bagian paling penting makin kecil.",
     "counterexample": "Pada video resep, gambar dua bahan yang mudah dikenali bisa membuat pertanyaan singkat “Pakai yang mana?” cukup jelas.",
     "keep": "objek pilihan sudah dikenali melalui gambar atau konteks kanal yang benar-benar terlihat."
+  },
+  {
+    "id": "W20",
+    "origin": "qc",
+    "tags": [
+      "fragmen",
+      "gagasan",
+      "pemenggalan",
+      "titik",
+      "sintaks"
+    ],
+    "cues": [
+      "misalnya dinda 23"
+    ],
+    "symptom": "Contoh terpotong sebelum pembaca tahu masalahnya",
+    "evidence": "Irfan menyoroti titik di tengah gagasan pada gambar 3. Contoh QC dari K slide 4 berbunyi “Misalnya Dinda, 23. Jumat ini ia harus menjawab tawaran kerja.”",
+    "context": "Tokoh baru masuk di tengah cerita.",
+    "goal": "Pembaca segera tahu apa yang terjadi pada tokoh.",
+    "rationale": "Usia yang berdiri sendiri menunda informasi yang menjelaskan kemunculan Dinda.",
+    "impact": "Pembaca harus menyusun kembali hubungan nama, usia dan tenggat.",
+    "try": "Coba “Misalnya, Dinda harus menjawab tawaran kerja Jumat ini.” Pertahankan usia bila menjelaskan pilihannya.",
+    "tradeoff": "Menggabungkan semua kalimat bisa menyembunyikan tenggat.",
+    "counterexample": "Dalam kartu identitas narasumber, nama dan usia sudah cukup untuk mengenali orangnya.",
+    "keep": "potongan itu berfungsi sebagai label atau jeda yang disengaja."
+  },
+  {
+    "id": "W21",
+    "origin": "qc",
+    "tags": [
+      "diksi",
+      "janggal",
+      "pendek",
+      "natural",
+      "pilihan",
+      "kata"
+    ],
+    "cues": [
+      "rugi yang itu ia sanggup"
+    ],
+    "symptom": "Pemendekan membuat hubungan antarkata janggal",
+    "evidence": "Irfan menyoroti pilihan kata pada gambar 3. QC menemukan “Rugi yang itu ia sanggup.” di K slide 6.",
+    "context": "Kalimat dipadatkan agar muat di bidang terbatas.",
+    "goal": "Pembaca memahami konsekuensi yang diterima tokoh.",
+    "rationale": "Frasa abstrak menyembunyikan kegiatan yang harus dikorbankan.",
+    "impact": "Makna baru jelas setelah membaca ulang kalimat sebelumnya.",
+    "try": "Coba “Dinda siap mengerjakan portofolionya tiap malam dan akhir pekan.” Periksa apakah ada informasi yang hilang.",
+    "tradeoff": "Kalimat yang lebih lengkap bisa mengulang informasi.",
+    "counterexample": "Dalam dialog setelah pertanyaan yang jelas, jawaban “Sanggup” bisa terasa paling wajar.",
+    "keep": "jawaban pendek sudah jelas dari percakapan."
+  },
+  {
+    "id": "W22",
+    "origin": "qc",
+    "tags": [
+      "nasihat",
+      "penutup",
+      "generik",
+      "tambahan",
+      "kesimpulan"
+    ],
+    "cues": [
+      "tawarannya sama kondisinya berbeda"
+    ],
+    "symptom": "Nasihat tambahan menutupi alasan keputusan",
+    "evidence": "Pada K slide 7, setelah simulasi tabungan enam bulan, masih ada nasihat tentang jawaban teman dan perasaan berat setelah memilih.",
+    "context": "Contoh sudah memperlihatkan kapan pilihan bisa berubah.",
+    "goal": "Bawa pembaca dari hasil contoh ke situasinya sendiri.",
+    "rationale": "Perbedaan lama tabungan sudah membantu pembaca membayangkan pilihan lain.",
+    "impact": "Nasihat yang makin luas dapat memudarkan pelajaran paling konkret.",
+    "try": "Coba baca langsung dari simulasi ke langkah berikutnya. Apa yang hilang?",
+    "tradeoff": "Menghapus seluruh penutup bisa membuat perpindahan terasa mendadak.",
+    "counterexample": "Untuk pembaca yang cemas, pengakuan bahwa ragu masih wajar dapat memenuhi tujuan utama tulisan.",
+    "keep": "pesan penutup menjawab kekhawatiran yang belum terjawab."
+  },
+  {
+    "id": "V17",
+    "origin": "owner",
+    "tags": [
+      "fokus",
+      "hierarki",
+      "padat",
+      "perhatian",
+      "bersaing",
+      "elemen"
+    ],
+    "cues": [],
+    "symptom": "Beberapa elemen sekaligus meminta perhatian",
+    "evidence": "Irfan menilai beberapa slide gambar 3 terlalu penuh dan lemah secara hierarki. Di K slide 4, QC melihat judul, profil, diagram dan dua cabang teks.",
+    "context": "Pembaca menelusuri penjelasan yang padat di ponsel.",
+    "goal": "Pembaca tahu dari bagian mana ia mulai dan ke mana melanjutkan.",
+    "rationale": "Bila semua bagian sama menonjol, hubungan antara pilihan dan akibatnya bisa terlewat.",
+    "impact": "Pembaca perlu mencari sendiri urutan baca.",
+    "try": "Pada ukuran tayang, coba tonjolkan pertanyaan atau perbandingannya. Lihat apakah urutannya menjadi jelas.",
+    "tradeoff": "Mengecilkan informasi pendukung dapat membuatnya sulit dibaca.",
+    "counterexample": "Dua opsi yang dibandingkan berdampingan sering memerlukan bobot setara agar pembaca bisa menilai keduanya.",
+    "keep": "mata sudah mengikuti urutan yang dibutuhkan meski informasinya banyak."
+  },
+  {
+    "id": "V18",
+    "origin": "qc",
+    "tags": [
+      "regresi",
+      "hierarki",
+      "pergeseran",
+      "bobot",
+      "revisi",
+      "visual"
+    ],
+    "cues": [],
+    "symptom": "Revisi memindahkan perhatian dari konteks penting",
+    "evidence": "Irfan menilai konteks pilihan di subjudul Naya terlalu kecil. Gambar 3 memakai aksen kuning di judul. Keduanya berasal dari generasi berbeda.",
+    "context": "Penekanan baru diusulkan untuk menyelesaikan masalah keterbacaan.",
+    "goal": "Pertahankan yang mudah terbaca sambil memperjelas konteks yang luput.",
+    "rationale": "Warna baru dapat menarik mata tanpa memperjelas apa yang dipilih.",
+    "impact": "Versi baru tampak berbeda meskipun masalah awal masih ada.",
+    "try": "Bandingkan dua sampul pada ukuran yang sama. Apa yang masih bisa dipahami jika teks kecil terlewat?",
+    "tradeoff": "Mempertahankan ukuran lama sepenuhnya juga bisa mempertahankan kelemahan lama.",
+    "counterexample": "Menata ulang satu sampul bisa perlu jika ukuran semula membuat konflik utama tak terbaca.",
+    "keep": "perubahan penekanan membantu pembaca memahami persoalan dan bagian lain tetap berfungsi."
+  },
+  {
+    "id": "R01",
+    "origin": "owner",
+    "tags": [
+      "lingkup",
+      "revisi",
+      "perubahan",
+      "merembet",
+      "dependensi",
+      "redesign"
+    ],
+    "cues": [],
+    "symptom": "Perubahan meluas tanpa hubungan dengan permintaan",
+    "evidence": "Irfan meminta kebebasan mendesain ulang bagian yang ditandai atau perlu diubah. Ia menyoroti perubahan lain yang tidak diminta.",
+    "context": "Ada versi sumber yang ingin direvisi.",
+    "goal": "Selesaikan masalah di bagian sasaran beserta ketergantungannya.",
+    "rationale": "Keputusan yang sudah bekerja masih bernilai bagi pengguna.",
+    "impact": "Pengguna harus meninjau lagi bagian yang sebelumnya selesai.",
+    "try": "Periksa selisih dengan sumber. Apa kaitan perubahan di luar sasaran dengan hasil yang diminta?",
+    "tradeoff": "Menutup semua ruang di luar sasaran bisa menyebabkan teks baru terpotong.",
+    "counterexample": "Judul yang lebih panjang dapat memerlukan perubahan posisi foto pada sampul.",
+    "keep": "perubahan tambahan memang diperlukan atau pengguna meminta eksplorasi ulang."
+  },
+  {
+    "id": "R02",
+    "origin": "owner",
+    "tags": [
+      "regresi",
+      "dampak",
+      "perbaikan",
+      "hook",
+      "risiko"
+    ],
+    "cues": [],
+    "symptom": "Satu masalah selesai tetapi keunggulan lain hilang",
+    "evidence": "Ketika seluruh cerita difokuskan pada Naya, Irfan menjelaskan mengapa nama yang belum dikenal melemahkan daya tarik pembuka.",
+    "context": "Peralihan perspektif terasa mendadak.",
+    "goal": "Perbaiki perpindahan tanpa kehilangan alasan pembaca untuk peduli.",
+    "rationale": "Nama tokoh memerlukan konteks bagi orang yang baru melihat cerita.",
+    "impact": "Alur lebih seragam tetapi pembuka kehilangan urgensi.",
+    "try": "Bandingkan alasan untuk membaca sebelum dan sesudah revisi. Coba perbaiki titik peralihannya.",
+    "tradeoff": "Mempertahankan pembuka lama mentah-mentah bisa menyisakan konteks yang kurang terbaca.",
+    "counterexample": "Pada serial dengan tokoh yang ditunggu pembaca, nama tokoh dapat mempertahankan daya tarik awal.",
+    "keep": "perbaikan menyelesaikan masalah tanpa mengurangi tujuan yang lain."
+  },
+  {
+    "id": "R03",
+    "origin": "owner",
+    "tags": [
+      "persetujuan",
+      "approved",
+      "acuan",
+      "keputusan",
+      "riwayat",
+      "referensi"
+    ],
+    "cues": [],
+    "symptom": "Acuan pilihan pemilik tergeser oleh hasil terbaru",
+    "evidence": "Irfan menegaskan gambar 2 Naya masih pilihannya setelah QC mengunggulkan seri K dari uji terpisah.",
+    "context": "Penilaian agen dan pilihan pengguna berbeda.",
+    "goal": "Gunakan versi serta bagian yang benar-benar disetujui.",
+    "rationale": "Pilihan pemilik menunjukkan nilai yang ingin dipertahankan. Usulan QC tidak membuktikan pemilik mengganti pilihan.",
+    "impact": "Revisi bisa dimulai dari sumber keliru.",
+    "try": "Telusuri pilihan eksplisit terakhir dan bagian yang dikoreksi setelahnya. Pisahkan usulan dari persetujuan.",
+    "tradeoff": "Mengunci seluruh detail versi acuan mengabaikan koreksi yang lebih baru.",
+    "counterexample": "Pengguna dapat menyukai tata letak lama sambil meminta naskah baru.",
+    "keep": "pengguna memang mengganti acuan atau memberi ruang untuk mengeksplorasi alternatif."
+  },
+  {
+    "id": "R04",
+    "origin": "owner",
+    "tags": [
+      "ketepatan",
+      "kecepatan",
+      "penilaian",
+      "keberhasilan",
+      "perbedaan",
+      "hasil"
+    ],
+    "cues": [],
+    "symptom": "Banyaknya perubahan dipakai sebagai ukuran keberhasilan",
+    "evidence": "Irfan menilai keberhasilan dari ketepatan terhadap hasil yang diharapkan. Kecepatan dan besarnya perbedaan tidak cukup untuk itu.",
+    "context": "Ada beberapa solusi dengan tingkat perubahan berbeda.",
+    "goal": "Pilih solusi yang paling menjawab tujuan pengguna.",
+    "rationale": "Selisih besar atau kecil saja tidak menjelaskan apakah pekerjaan berhasil.",
+    "impact": "Usaha yang terlihat bisa mengalihkan perhatian dari masalah yang tersisa.",
+    "try": "Bandingkan hasil dengan kebutuhan awal. Jika perbaikannya hanya satu kalimat, lihat apakah masalah benar-benar selesai.",
+    "tradeoff": "Mengejar selisih paling kecil juga bisa membuat perbaikan setengah jalan.",
+    "counterexample": "Jika pengguna meminta tiga arah desain yang berbeda, keragaman menjadi bagian dari tujuan.",
+    "keep": "perbedaan, kecepatan atau keduanya memang termasuk hasil yang diminta."
   }
 ]

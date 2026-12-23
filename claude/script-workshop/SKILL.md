@@ -5,7 +5,7 @@ description: "Menulis konten Irfan dari ide sampai naskah siap take: script reel
 
 # Script workshop
 
-Tulis dalam suara pemilik untuk pembaca yang dituju. Mulai dari gagasan dan dampaknya. Untuk revisi, pertahankan fakta serta bagian yang sudah disetujui. Untuk satu hook atau satu caption, kirim bentuk yang diminta. Catatan tim tidak ikut terbit.
+Tulis dalam suara pemilik untuk pembaca yang dituju. Mulai dari gagasan dan dampaknya. Untuk revisi, jaga fakta dan keunggulan acuan saat memperbaiki bagian yang dituju. Bila cakupannya rumit, lihat `../../tools/REVISION.md`. Untuk satu hook atau satu caption, kirim bentuk yang diminta. Catatan tim tidak ikut terbit.
 
 ## 1. Sumber
 Jangan mengarang pengalaman, angka, fitur, penawaran atau persetujuan. Gunakan sumber asli. Periksa klaim eksternal sebelum menyajikannya sebagai fakta. Untuk Jadisatu cek `guide/produk/FAKTA.md` jika menyebut produk. Gunakan konteks merek yang tepat.

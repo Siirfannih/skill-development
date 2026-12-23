@@ -1,0 +1,7 @@
+# Menilai revisi dari kebutuhan pembaca
+
+Irfan memilih gambar kedua Naya. Ketika ia mengoreksi perpindahan sudut pandang, solusi sebelumnya mengganti tokoh, urutan, foto dan bentuk materi. Ia mengizinkan desain ulang pada bagian yang bermasalah dan bagian yang ikut terdampak. Ia juga meminta agar keberhasilan dinilai lewat hasil yang diharapkan, dengan memperhatikan irama bahasa dan hierarki visual.
+
+Arahan ringkas mengganti pembuka AGENTS. Untuk pemanggil lain tersedia revision-intent.txt. Catatan keputusan dipilih menurut proyek dan sumber, dengan alternatif pin Eff216 yang sudah ada. Pembanding memberikan bukti bagi peninjau. Tidak ada jumlah perubahan ideal, skor selera, kewajiban membuka semua kasus atau penolakan otomatis. W20–22, V17–18 dan R01–04 membedakan gejala, alasan dan contoh tandingan. Kasus lama tetap utuh.
+
+Dalam uji terisolasi Naya, tiga model masing-masing mengerjakan lima kondisi. Panduan B–E memakai snapshot 1c4a6aa6 untuk memisahkan efek arahan, memori dan tinjauan. Kartu baru tidak disuntikkan. Pada putaran awal, kandidat 10 menghubungkan pertanyaan dengan pemeriksaan Naya, sementara 06 mengulang judul di paragraf. Keduanya menerima arahan ringkas. Kandidat 03 mengaku tidak mengedit dan render identik. Pembanding dan catatan peninjau dipakai di E. Satu brief dan variasi antarpercobaan membatasi kesimpulan. Lihat Laporan-Revisi-Naya.md dan Bukti-Revisi-Naya.zip.

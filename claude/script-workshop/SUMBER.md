@@ -100,3 +100,4 @@ Dibuka hanya saat mengubah skill, menilai cakupan sebuah aturan, atau memeriksa 
 | `guide/struktur/` §Carousel kata sambung per slide | Irfan 14 Des menambahkan "Masalahnya" di slide 4 carousel Tuntunly lewat canvas dan menyebutnya bagian penting (projects/tuntunly-carousel-draf-pertama D-009) |
 
 - 2026-12-22 [A] Irfan mengoreksi revisi satu tokoh. Pembaca belum mengenal Naya, konflik yang relevan menarik perhatian, konteks pada teks kecil mudah luput, dan pergantian perspektif memerlukan hubungan yang bisa dipahami. Lihat steward/changes/2026-12-22-editorial.md.
+- 2026-12-23 [A] Irfan, revisi Naya gambar 2. Pertahankan yang berfungsi dan ubah bagian yang perlu beserta dampaknya. Alasan dan batas uji di steward/changes/2026-12-23-revision-ae.md.

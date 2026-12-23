@@ -56,3 +56,4 @@ Bukan instruksi. Jangan dibuka saat mengerjakan tugas: aturan yang berlaku ada d
 - 2026-12-22 [A] Irfan memilih seri Naya “Ambil yang ada, atau tunggu yang kamu mau?” sebagai pemenang uji empat carousel Tuntunly. Preferensi pada karya ini. Aset nyata dan panduan opsional diminta langsung oleh Irfan. Lihat steward/changes/2026-12-22-assets-creative.md.
 
 - 2026-12-22 [A] Irfan mengoreksi revisi satu tokoh. Pembaca belum mengenal Naya, konflik yang relevan menarik perhatian, konteks pada teks kecil mudah luput, dan pergantian perspektif memerlukan hubungan yang bisa dipahami. Lihat steward/changes/2026-12-22-editorial.md.
+- 2026-12-23 [A] Irfan, revisi Naya gambar 2. Pertahankan yang berfungsi dan ubah bagian yang perlu beserta dampaknya. Alasan dan batas uji di steward/changes/2026-12-23-revision-ae.md.

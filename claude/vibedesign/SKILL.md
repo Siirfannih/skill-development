@@ -11,7 +11,7 @@ Gunakan kartu untuk mencari teknik yang membantu. Untuk foto yang bisa diganti t
 
 ## Mulai di sini
 1. **Produksi desain**. Buka `DESIGN-CORE.md` dan sumber yang relevan. Naskah final pemilik cukup untuk mulai.
-2. **Revisi dariku:** catat dulu ke `projects/<proyek>/DECISIONS.md`, lalu ubah kode yang ada (bedah, bukan bangun ulang). Bagian yang aku puji atau tidak aku komentari tetap utuh.
+2. **Revisi dariku.** Mulai dari acuan. Rancang ulang bagian yang dituju dan elemen yang perlu ikut menyesuaikan. Bandingkan hasil pada ukuran tayang. Untuk keputusan proyek dan pemeriksaan perubahan lihat `../../tools/REVISION.md` bila perlu.
 3. **Mendokumentasikan referensi sebagai kartu**. Gunakan `cookbook/BEDAH.md` dan `cookbook/KARTU-TEMPLATE.md` hanya untuk tugas itu.
 4. **Mengubah aturan skill:** `../skill-steward/SKILL.md` (§3 langkah kerja, `references/placement.md` §6 promosi, `references/testing.md` uji); asal-usul ke `SUMBER.md`.
 5. **Profil merek belum ada:** draf dari logo dan aset, tandai DRAF, ajukan bersama sketsa pertama; jangan menunggu (`templates/merek/README.md`).
