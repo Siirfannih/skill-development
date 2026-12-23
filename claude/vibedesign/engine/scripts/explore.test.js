@@ -1,0 +1,47 @@
+const path = require("node:path");
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const {prepare,check} = require("./explore");
+test("fresh starts, optional comparison, asset integrity", t=>{
+ const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"explore-"));
+ t.after(()=>fs.rmSync(dir,{recursive:true}));
+ const a=dir+"/a", b=dir+"/b";
+ fs.mkdirSync(dir+"/photos");
+ fs.writeFileSync(dir+"/BRIEF-ASLI.txt","contoh");
+ fs.writeFileSync(dir+"/canvas-frames.json",JSON.stringify([{type:"frame",width:90,height:120}]));
+ fs.writeFileSync(dir+"/photos/a.jpg","photo");
+ fs.writeFileSync(dir+"/index.html","do not copy");
+ const x=prepare(dir,a);
+ assert(!fs.existsSync(a+"/index.html"));
+ assert(!fs.existsSync(a+"/pertama.jpg"));
+ assert.throws(()=>prepare(dir,a));
+ check(a,x);
+ const y=prepare(dir,b,dir+"/photos/a.jpg");
+ assert.equal(y["pertama.jpg"],x["photos/a.jpg"]);
+ check(b,y);
+ fs.writeFileSync(b+"/photos/a.jpg","other");
+ assert.throws(()=>check(b,y));
+ fs.symlinkSync(dir+"/index.html",dir+"/photos/link.jpg");
+ assert.throws(()=>prepare(dir,dir+"/c"));
+});
+
+test("brief and provenance survive, no photos required", t=>{
+ const dir=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"explore-text-"));
+ t.after(()=>fs.rmSync(dir,{recursive:true}));
+ fs.mkdirSync(dir+"/assets");
+ fs.writeFileSync(dir+"/BRIEF-ASLI.txt","Buat poster tipografi");
+ fs.writeFileSync(dir+"/assets/manifest.json","{}");
+ fs.writeFileSync(dir+"/canvas-frames.json","[]");
+ assert.throws(()=>prepare(dir,dir+"/bad"));
+ assert(!fs.existsSync(dir+"/bad"));
+ fs.writeFileSync(dir+"/canvas-frames.json",JSON.stringify([{type:"frame",width:1080,height:1350}]));
+ const dest=dir+"/new";
+ const hashes=prepare(dir,dest);
+ check(dest,hashes);
+ fs.writeFileSync(dest+"/assets/manifest.json",'{"changed":true}');
+ assert.throws(()=>check(dest,hashes));
+ fs.writeFileSync(dest+"/assets/manifest.json","{}");
+ fs.writeFileSync(dest+"/pertama.jpg","unwanted");
+ assert.throws(()=>check(dest,hashes));
+});

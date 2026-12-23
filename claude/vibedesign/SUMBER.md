@@ -57,3 +57,5 @@ Bukan instruksi. Jangan dibuka saat mengerjakan tugas: aturan yang berlaku ada d
 
 - 2026-12-22 [A] Irfan mengoreksi revisi satu tokoh. Pembaca belum mengenal Naya, konflik yang relevan menarik perhatian, konteks pada teks kecil mudah luput, dan pergantian perspektif memerlukan hubungan yang bisa dipahami. Lihat steward/changes/2026-12-22-editorial.md.
 - 2026-12-23 [A] Irfan, revisi Naya gambar 2. Pertahankan yang berfungsi dan ubah bagian yang perlu beserta dampaknya. Alasan dan batas uji di steward/changes/2026-12-23-revision-ae.md.
+
+- 2026-12-23 · Permintaan Irfan tentang kemiripan seri Sela. SKILL.md dan guide/EKSPLORASI.md memisahkan tujuan visual dari pilihan gaya. engine/scripts/explore.js menyiapkan input setara tanpa mewariskan tata letak. Inspirasi pemisahan instruksi dan pemeriksaan host dari [Lydia Hallie, Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/). Artikel membahas pemrograman. Bukti desain berasal dari uji Sela tersendiri.

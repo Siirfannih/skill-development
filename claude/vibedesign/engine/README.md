@@ -80,3 +80,18 @@ Penulis mengisi slides/slide-01.html dan seterusnya dengan satu section.slide pe
 Dengan berkas ini, ekspor memakai 1× secara default dan memeriksa jumlah serta ukuran frame sebelum memotret. Opsi --scale tetap tersedia. Proyek tanpa berkas ini tetap memakai ID slide-N dan ekspor 2×. Integrasi ini membawa geometri ke HTML. Tidak ada sinkronisasi layer ke board.
 
 Saat memindahkan HTML mandiri, cek posisi anak langsung dan alamat foto sesudah perakitan. Contohnya, jika naskah lama memakai alur dokumen normal, awali tema dengan `.slide > * { position: static }` sebelum gaya khusus agar aturan posisi absolut bawaan tidak menumpuk paragraf. Alamat gambar di HTML dihitung dari index.html dan alamat dalam CSS dari assets/theme.css.
+
+## Eksplorasi opsional dari input yang sama
+
+Siapkan folder sumber terkurasi dengan BRIEF-ASLI.txt dan canvas-frames.json. Bila perlu, sertakan foto pilihan di photos/ dan catatan asal aset di assets/manifest.json. Hanya taruh bahan yang boleh dilihat model di sana. Jalankan dari engine pada host. Gunakan tujuan baru dan simpan sidik input di luar ruang tulis model.
+
+```sh
+node scripts/explore.js prepare sumber arah-a > input-a.json
+node scripts/explore.js check arah-a input-a.json
+node scripts/explore.js prepare sumber arah-b contoh-pertama.jpg > input-b.json
+node scripts/explore.js check arah-b input-b.json
+```
+
+Perintah prepare menyiapkan slides/ dan assets/ kosong dari desain. Naskah, berkas frame, gambar lokal terpilih dan catatan sumber yang tersedia disalin tanpa HTML atau CSS. Argumen JPEG opsional menambahkan pertama.jpg untuk pembanding. Untuk ide independen, hilangkan argumen itu. Sampaikan tujuan alternatif lewat permintaan aktif. Saat merevisi karya yang disetujui, mulai dari sumber aslinya.
+
+Jalankan check sesudah pengerjaan untuk mendeteksi perubahan input, kemudian gunakan perakit dan pemeriksaan render seperti biasa. Simpan catatan tambahan terpisah jika manifest awal dikunci. Hasil check hanya membuktikan kecocokan input terdaftar. Nilai apa yang benar-benar berubah bagi pembaca pada hasil render. Jika dua karya sama-sama berhasil, simpan alasan masing-masing.
