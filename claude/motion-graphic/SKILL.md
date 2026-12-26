@@ -15,7 +15,7 @@ Pilih teknik yang paling menjelaskan ide, termasuk di luar katalog. Periksa aksi
 
 - Ide mentah atau layout baru → `references/routes/ide.md`. Boleh eksplorasi tanpa footage, template atau pilihan gaya dari user.
 - Footage → `references/roughcut.md`. Pertanyaan teknis produksi → cari bagian terkait di `references/routes/production.md` atau `references/buku-editor.md`.
-- Revisi → bandingkan sumber dan apa yang dijaga pada atribut terkait. Lihat `references/revisi-orkestrasi.md` §3 jika perlu.
+- Revisi → bandingkan sumber dan apa yang dijaga pada atribut terkait. Lihat `references/revisi-orkestrasi.md` §3 jika perlu. Sebelum mengirim: `scripts/gerbang/cek_revisi.py`; kesalahan yang sering berulang ada di `guide/hindari/GUIDE.md`.
 - Menyusun versi atau membagi pekerjaan → `references/routes/scenes.md`. Satu Head, satu pemeriksaan sebelum distribusi. Worker menerima kata asli user dan boleh memilih solusi lokal.
 - Serah → `references/delivery-gate.md`. Lihat dan dengarkan hasil aktual. Gunakan `scripts/gerbang/serah_gate.py` dan penonton terpisah dari pembangun untuk hasil akhir.
 

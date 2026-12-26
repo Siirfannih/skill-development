@@ -17,6 +17,24 @@ Ini daftar pindai, bukan larangan teknik. Satu tanda dengan alasan tertulis bole
 
 Daftar lengkap pagar wajib & anti-slop: `../../references/kontrak-wajib.md`.
 
+## Saat merevisi: kesalahan kerja yang berulang
+
+Bukan soal gaya. Sebab umumnya sama: yang diperiksa hanya bagian yang baru diubah, dan yang dinilai hanya apakah gambarnya indah.
+
+| Kesalahan | Tanda di hasil | Yang memeriksa | Cegah |
+|---|---|---|---|
+| Mempertahankan semuanya | kamera maju lalu mundur, dua titik sama kuat, mata pindah jauh dari teks ke objek | `cek_revisi.py` untuk kamera; mata untuk fokus | arahan menyebut satu fokus dan apa yang dibuang, bukan hanya yang dijaga |
+| Memperbaiki satu bagian, merusak yang lain | momen yang disukai hilang; gerak tertinggal setelah bendanya dihapus | `cek_revisi.py` terhadap versi yang diterima | tulis `yang_diubah` sebelum merevisi; di luar itu harus sama |
+| Memeriksa terlalu kecil atau terlalu sedikit | tangan lepas, benda melayang, sambungan putus baru terlihat di layar penuh | lembar besar seluruh video | lihat semua frame dan nilai terbesarnya, bukan contoh pertama |
+| Menganggap versi lama pasti benar | cacat lama ikut lolos karena "sama dengan sebelumnya" | ukur terhadap tujuan geraknya | versi lama mengunci yang dipuji, bukan yang belum dikomentari |
+| Memperbaiki pelaksanaan sebelum menguji alasan | benda digambar makin rapi padahal tidak punya arti | mata orang yang belum tahu ceritanya | tanya per benda: untuk apa, menempel pada apa, siapa yang memakainya |
+| Gerak lama ditulis ulang untuk menambah aksi | laju cepat, pelan, cepat lagi; terasa dipercepat | `cek_revisi.py` untuk kursor | aksi baru menumpang pada jalur, waktu, dan kurva yang sudah disukai |
+| Menafsirkan arahan tanpa menunjukkannya | satu putaran penuh salah arah | pemilik, lewat gambar diam | simpan gambar yang ditunjuk pemilik sebagai acuan; tunjukkan gambar diam sebelum menggerakkan |
+| Bunyi dipilih dari nama gerak | terdengar lebih cepat dari gambarnya, atau muncul dan hilang mendadak | `cek_revisi.py` (`sfx_lembut`), telinga | pilih dari benda yang bersentuhan; bunyi lembut lahir dan hilang bertahap |
+| Aturan tertulis tetapi tidak dijalankan | kesalahan yang sama muncul lagi setelah dicatat | skrip | yang terukur dijadikan pemeriksaan otomatis |
+
+Arti benda, emosi, dan apakah ceritanya sampai tidak bisa dinilai skrip.
+
 ## Cara memutuskan
 - **[QC-01] Gerbang mengukur kegagalan seperti dialami penonton** · kelas P · cek: sebelum menyatakan lulus/selesai
   - Pemicu: menulis, memilih, atau menjalankan gerbang QC; atau menyatakan sebuah keluhan sudah beres.

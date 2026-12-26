@@ -1,5 +1,7 @@
 # Serah: laporan yang dikirim bersama video
 
+> Revisi atas versi yang sudah diterima: `scripts/gerbang/cek_revisi.py <proyek>/gerbang.json` membandingkan render baru dengan versi itu (perubahan tak terdaftar, kamera maju-mundur, kursor tersendat, SFX kosong atau terputus). Pelengkap, bukan pengganti `serah_gate.py`.
+
 Langkah 6. Laporan dikirim **bersama** video, tiap baris dengan bukti (angka meteran, timestamp, nama still). Keluaran meteran adalah informasi untuk editor: lihat sendiri, perbaiki yang memang masalah, tulis alasan untuk sisanya. Yang memblokir serah hanya `scripts/gerbang/serah_gate.py <render.mp4>`: "SERAH: DITOLAK" + alasan (exit 1) bila bukti kurang, "SERAH: DITERIMA" (exit 0) bila lengkap, exit 2 bila render tidak ada atau manifest rusak (manifest belum dibuat = DITOLAK). "PASANG DULU: <perintah>" (exit 2) datang dari alat indera dan meteran yang menghasilkan bukti itu. Keputusan terima ada di pemilik. Alat yang tidak bisa dijalankan dilaporkan **NOT RUN** dengan alasan dan perintah pasangnya; ia tidak pernah jadi alasan melewati langkah.
 
 **Batas pemeriksaan.** Status DITERIMA hanya menyatakan bukti teknis memenuhi pemeriksaan. Sebutkan terpisah apa yang benar-benar ditinjau, oleh siapa, dan apakah pemilik sudah menyetujui. Nama sesi berbeda tidak membuktikan independensi. Gate mendekode gambar, mencocokkan sampel awal lembar dengan render dan memeriksa dua waktu berbeda dalam durasi. Nilai isi catatan lewat adegan yang dirujuk, tanpa kuota kata.

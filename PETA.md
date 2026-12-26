@@ -177,6 +177,7 @@ Dibuat oleh `tools/peta.py` dari isi file; jangan diedit tangan (ubah RUTE di sk
 | `claude/motion-graphic/scripts/gerbang/_indera_umum.py` | Bantuan bersama alat ukur indera paket I2 (frame_statis, kedip, g12, keterbacaan_hp, serah_gate; juga dipakai lint adaptor adaptor/hyperframes/lint/g11_lapisan_duplikat.py). |
 | `claude/motion-graphic/scripts/gerbang/_proyek.py` | Bantuan bersama serah_gate.py dan scripts/ops/brief_pekerja.py: syarat proyek (DECISIONS + kunci taste) dan blok skill. |
 | `claude/motion-graphic/scripts/gerbang/_pulih.py` | Regenerate only missing viewing sheets in a private staging area. |
+| `claude/motion-graphic/scripts/gerbang/cek_revisi.py` | Periksa revisi dari hasil render: kamera maju-mundur, kursor tersendat, bagian lain yang ikut berubah, adegan tanpa SFX, bunyi yang terputus. |
 | `claude/motion-graphic/scripts/gerbang/frame_statis.py` | Alat ukur frame diam: bingkai sama lebih dari N dtk, dan jeda mati (kamera beku sebentar di tengah gerak), tanpa alasan di peta beat. |
 | `claude/motion-graphic/scripts/gerbang/g01_g10_audio.py` | g01_g10_audio.py: meteran audio G1-G10 untuk editor (seperti loudness meter). Membaca MP4 final (+ stem WAV + events.json). |
 | `claude/motion-graphic/scripts/gerbang/g11_lapisan_duplikat.py` | PINDAH: G11 lapisan duplikat sekarang lint adaptor HyperFrames: adaptor/hyperframes/lint/g11_lapisan_duplikat.py. |
